@@ -31,6 +31,8 @@ The three files have the same 85,536 rows in the same order (checked on ER30001 
 | `output/annualize_check.csv` | The 1994-2003 annualized transfers (`_ann`, `_full`) against the PSID-generated annual amounts of 1985-1993 and 2005-2009: recipients, mean and median per recipient head, and how many units were assumed. |
 | `scripts/build_pensions.py RAW_DIR4 [OUT_DIR]` | Head and spouse pension, annuity, VA and IRA income from J366067, by family-year: `pens_h`, `pens_w`, components (`pens_h_va`, `_ret`, `_ann`, `_ira`, `_oth`), `ira_h`/`ira_w`, `othtr_w` (wife's other transfer income, 1976-1983). The variable map is the explicit `PEN` table in the script. Writes `/mnt/project-files/psid/psid_pensions_family_year.parquet`; merge on (`year`, `fid`), 1:1 with the family-year panel. |
 | `output/pensions_by_year.csv` | By survey year: families, share of heads and spouses with positive pension income, mean positive amount, head DK/NA count, the components available. |
+| `scripts/industry_crosswalk.py CENSUS_XWALK_XLS [FAMILY_PARQUET]` | Builds `crosswalks/industry_crosswalk.csv`: every PSID industry code (1970 Census, Census 2000, Census 2012, PSID 2-digit) to a 16-group harmonized industry on the 1990 Census basis, with the rule used and the PSID count. Needs the Census Bureau's `industry-crosswalk-90-00-02-07-12.xls`. |
+| `scripts/build_worker_panel.py [PANEL_DIR]` | Worker panel: one row per head or spouse per earnings year, with person id, real earnings, hours, age, education, harmonized industry, occupation, employment and weights. Codebook: `WORKER_PANEL.md`. Writes `/mnt/project-files/psid/worker_panel.csv` and `output/worker_panel_checks.csv`, `output/worker_panel_industry_shares.csv`. |
 | `/mnt/project-files/psid/psid_family_year.parquet` | 320,456 family-years (one per family and wave, for the head), 164 columns, 20 MB. |
 | `/mnt/project-files/psid/psid_person_year.parquet` | 910,869 person-years (everyone in a responding FU in each wave), 20 columns, 8 MB. |
 
@@ -132,5 +134,8 @@ python3 -I psid/scripts/varmap.py /tmp/it_psid/raw2/J366057.do /tmp/it_psid/raw/
 python3 -I psid/scripts/build.py /tmp/it_psid/raw /tmp/it_psid/raw2 /tmp/it_psid/raw3   # writes /mnt/project-files/psid/*.parquet
 python3 -I psid/scripts/validate.py                                           # writes psid/output/*.csv
 python3 -I psid/scripts/build_pensions.py /tmp/it_psid/raw4                    # pensions (cb.txt = pdftotext -layout of J366067_codebook.pdf)
+curl -sLO https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/industry-crosswalk-90-00-02-07-12.xls
+python3 -I psid/scripts/industry_crosswalk.py industry-crosswalk-90-00-02-07-12.xls /mnt/project-files/psid/psid_family_year.parquet
+python3 -I psid/scripts/build_worker_panel.py                                 # worker panel (WORKER_PANEL.md)
 ```
 `cb.txt` is `pdftotext -layout` of each `J3660xx_codebook.pdf`. Run the scripts from outside the raw directories.
