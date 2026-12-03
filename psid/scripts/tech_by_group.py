@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "psid" / "scripts"))
 from build_worker_panel import bea_pieces  # noqa: E402
 
 PANEL = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/psid")
-TECH = ["rd_stock_share", "rd_inv_share", "ict_stock_share", "ict_inv_share", "sw_inv_share"]
+TECH = ["rd_stock_share", "rd_inv_share", "rd_go", "ict_stock_share", "ict_inv_share", "sw_inv_share"]
 
 
 def main():

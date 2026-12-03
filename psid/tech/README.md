@@ -1,6 +1,6 @@
 # Technology and R&D intensity by industry
 
-`bea_tech_intensity.csv`: one row per BEA industry (74 private industries, 2017 NAICS basis) and year, 1947-2025, built by `psid/scripts/bea_tech_intensity.py` from BEA's detailed fixed-asset tables (investment and current-cost net stock of private nonresidential fixed assets by industry and asset type; files `detailnonres_inv1.xlsx`, `detailnonres_stk1.xlsx`, release of 30 Sep 2026).
+`bea_tech_intensity.csv`: one row per BEA industry (74 private industries, 2017 NAICS basis) and year, 1947-2025, built by `psid/scripts/bea_tech_intensity.py` from BEA's detailed fixed-asset tables (investment and current-cost net stock of private nonresidential fixed assets by industry and asset type; files `detailnonres_inv1.xlsx`, `detailnonres_stk1.xlsx`, release of 30 Sep 2026), plus gross output by industry from BEA's underlying GDP-by-industry tables (`UGdpByInd.zip`, `GrossOutput.xlsx`, sheet UGO205-A, 1997-2025, data published 30 Sep 2026).
 
 | Column | Definition |
 |---|---|
@@ -8,13 +8,20 @@
 | `rd_inv_share` | R&D investment / total investment, same year. |
 | `ict_stock_share`, `ict_inv_share` | Information and communication technology capital: computers and peripherals (EP1A-EP1H), communications equipment (EP20) and software (ENS1-ENS3), as a share of the total. |
 | `sw_inv_share` | Software investment / total investment. |
-| `rd_inv`, `ict_inv`, `sw_inv`, `tot_inv`, `rd_stock`, `ict_stock`, `tot_stock` | The dollar amounts (millions, current dollars). |
+| `rd_go` | R&D over sales: R&D investment / gross output, same year, 1997-2025 only (blank before). |
+| `rd_inv`, `ict_inv`, `sw_inv`, `tot_inv`, `rd_stock`, `ict_stock`, `tot_stock`, `go` | The dollar amounts (millions, current dollars); `go` = gross output. |
 
-**Why shares of fixed assets, not R&D / value added:** the fixed-asset tables give every industry and year since 1947 on one NAICS basis. BEA's value added by detailed industry starts in 1997 (earlier years are on the SIC basis) and uses slightly different industry groupings, so R&D / value added would only cover the second half of the panel. It can be added for 1997+ as a check.
+**R&D over sales (`rd_go`).** Gross output is BEA's closest measure of sales (sales plus inventory change; for wholesale and retail trade it is the trade margin, so trade ratios are relative to margins, not to sales). It is domestic production only, so ratios for industries whose firms sell a lot from abroad (computers and electronics, 26% in 2022) are higher than company R&D-to-sales ratios. BEA publishes gross output by detailed NAICS industry from 1997; 1947-1996 needs the BEA API (a later extension). Mapping notes (`GO_LINES` in the script):
+- Where BEA's gross output table combines fixed-asset industries, each gets the combined ratio and a blank `go`: natural gas distribution with water and sewage (2212, 2213), and the Federal Reserve with credit intermediation (5210, 5221, 5223, 5229).
+- Wholesale "electronic markets and agents and brokers" is split between durable (4210) and nondurable (4220) goods in proportion to their merchant wholesalers' output; customs duties are left out.
+- Real estate (5310) excludes owner-occupied housing; other services (8100) excludes private households.
+- The X pseudo-industries use the matching output: 3250X chemicals minus pharmaceuticals, 336OX all other transportation equipment, 5412X professional services minus scientific R&D services. 6100X uses all educational services (its R&D is 0 anyway); 5110X uses printing's values like its other measures.
+- `rd_go` and the fixed-asset shares answer different questions: `rd_go` is how much an industry spends on R&D relative to what it sells in a year, `rd_stock_share` how much of its capital is R&D. They rank industries similarly (computers and electronics, pharmaceuticals, publishing incl. software and aerospace at the top).
 
 **Caveats**
 - BEA says the industry-by-asset detail is of lower quality than its published aggregates; some cells follow judgmental trends. Several service industries have identical R&D shares (e.g. all retail industries in 1990), a sign that R&D is allocated proportionally there. Differences between manufacturing industries, information, and professional services are the informative part.
 - Private industries only. Government (public administration, postal service) and private households have no value (`bea_code` GOV or HH). Education and hospitals use the private-industry values for all workers, public or private.
+- Small industries with shrinking output get high `rd_go` (apparel 4.4% in 2022). Transportation `rd_go` falls from about 0.3% in 1997 to near 0 in 2010, which comes from BEA's R&D allocation to those industries.
 - Shares are nominal ratios (current-cost stocks), so relative price changes of computers and software move the ICT shares.
 
 ## Sub-industries that carry an industry's R&D (pseudo-industries ending in X)

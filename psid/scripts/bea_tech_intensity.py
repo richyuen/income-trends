@@ -4,6 +4,8 @@ Usage: python3 -I psid/scripts/bea_tech_intensity.py [DOWNLOAD_DIR]
 Downloads (if not already in DOWNLOAD_DIR, default /tmp/bea):
   https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_inv1.xlsx  investment by industry and asset type
   https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_stk1.xlsx  current-cost net stock, same detail
+  https://apps.bea.gov/industry/Release/ZIP/UGdpByInd.zip  underlying GDP by industry (GrossOutput.xlsx, sheet
+      UGO205-A, gross output by industry 1997-2025)
 Writes psid/tech/bea_tech_intensity.csv: one row per BEA industry (74 private industries, 2017 NAICS basis) and
 year 1947-2025 (public BEA data, aggregates only).
 
@@ -13,12 +15,20 @@ Measures (shares of the industry's private nonresidential fixed assets, equipmen
   ict_inv_share    (computers and peripherals EP1A-EP1H + communications equipment EP20 + software ENS1-3) / total investment
   ict_stock_share  same, net stocks
   sw_inv_share     software investment / total investment
-  plus the dollar amounts (millions, current dollars): rd_inv, ict_inv, sw_inv, tot_inv, rd_stock, ict_stock, tot_stock.
+  rd_go            R&D investment / gross output (R&D over sales), 1997-2025 only (gross output before 1997 needs
+                   the BEA API). Gross output is sales plus inventory change; for trade it is the margin, so trade
+                   ratios are relative to margins. Industries that BEA's gross output table combines (2212+2213;
+                   5210+5221+5223+5229) get the combined ratio; wholesale line 82 (electronic markets and agents) is
+                   split between durable and nondurable in proportion to their other lines; real estate excludes
+                   owner-occupied housing; 8100 excludes private households.
+  plus the dollar amounts (millions, current dollars): rd_inv, ict_inv, sw_inv, tot_inv, rd_stock, ict_stock, tot_stock,
+  go (gross output).
 BEA warns that the industry-by-asset detail is of lower quality than published aggregates (judgmental trends for
 some cells), so treat year-to-year wiggles in small industries with care.
 """
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "psid" / "tech" / "bea_tech_intensity.csv"
 URL = "https://apps.bea.gov/national/FA2004/Details/xls/"
 FILES = {"inv": "detailnonres_inv1.xlsx", "stock": "detailnonres_stk1.xlsx"}
+GO_URL = "https://apps.bea.gov/industry/Release/ZIP/UGdpByInd.zip"
 
 ICT = [f"EP1{c}" for c in "ABCDEFGH"] + ["EP20", "ENS1", "ENS2", "ENS3"]
 SW = ["ENS1", "ENS2", "ENS3"]
@@ -48,6 +59,54 @@ def load(path):
 EXCL = {"5412X": ("5412", "RD70"), "3250X": ("3250", "RD11"), "336OX": ("336O", "RD32"), "6100X": ("6100", "RD91"),
         "8100": ("8100", "RD92")}   # 8100: R&D of nonprofit research institutions, not of repair or personal services
 PROXY = {"5110X": "3230"}           # newspaper/book publishing: printing industry values (5110's R&D is software's)
+
+
+# Gross output lines (UGO205-A "Line" numbers) for each fixed-asset industry or combination of industries. A minus sign
+# subtracts a line. Wholesale line 82 is split below.
+GO_LINES = {
+    ("110C",): [4], ("113F",): [7], ("2110",): [9], ("2120",): [10], ("2130",): [11], ("2211",): [13],
+    ("2212", "2213"): [14], ("2300",): [15], ("3210",): [26], ("3270",): [27], ("3310",): [28], ("3320",): [31],
+    ("3330",): [32], ("3340",): [37], ("3350",): [43], ("336M",): [44], ("336O",): [49], ("336OX",): [51],
+    ("3370",): [52], ("3380",): [54], ("3390",): [55], ("3110",): [58], ("3120",): [59, 60], ("313T",): [61],
+    ("315A",): [62], ("3220",): [63], ("3230",): [64], ("3240",): [65], ("3250",): [66], ("3250X",): [66, -69],
+    ("3260",): [71], ("4210",): [73, 74, 75, 76, 77], ("4220",): [78, 79, 80, 81], ("4410",): [85], ("4450",): [86],
+    ("4520",): [87], ("442R",): [88], ("4810",): [96], ("4820",): [97], ("4830",): [98], ("4840",): [99],
+    ("4850",): [100], ("4860",): [101], ("487S",): [102], ("4930",): [105], ("5110",): [107], ("5120",): [110],
+    ("5130",): [111], ("5140",): [116], ("5210", "5221", "5223", "5229"): [121], ("5230",): [122],
+    ("524A",): [124, 125], ("5243",): [126], ("5250",): [127], ("5310",): [129, -131], ("5320",): [134],
+    ("5411",): [137], ("5415",): [138], ("5412",): [139], ("5412X",): [139, -143], ("5500",): [146],
+    ("5610",): [148], ("5620",): [152], ("6100",): [154], ("6100X",): [154], ("6210",): [156], ("622H",): [162],
+    ("6230",): [163], ("6240",): [164], ("711A",): [167], ("7130",): [168], ("7210",): [170], ("7220",): [171],
+    ("8100",): [173, 174, 175],
+}
+
+
+def gross_output(dl):
+    """Gross output (millions of current dollars) by fixed-asset industry code, 1997-2025, as a long frame."""
+    zp = dl / "UGdpByInd.zip"
+    if not zp.exists():
+        subprocess.run(["curl", "-sfL", "-o", str(zp), GO_URL], check=True)
+    with zipfile.ZipFile(zp) as z:
+        name = next(n for n in z.namelist() if n.endswith("GrossOutput.xlsx"))
+        d = pd.read_excel(z.open(name), "UGO205-A", header=None)
+    hdr = d.index[d[0].astype(str).str.strip() == "Line"][0]
+    years = {c: int(v) for c, v in d.loc[hdr].items() if isinstance(v, (int, float)) and 1900 < v < 2100}
+    d = d[pd.to_numeric(d[0], errors="coerce").notna()].copy()
+    d.index = d[0].astype(int)
+    assert d.loc[82, 1].strip().startswith("Wholesale electronic markets") and d.loc[143, 1].strip().startswith(
+        "Scientific research") and d.loc[131, 1].strip() == "Owner-occupied housing", "UGO205-A line numbers moved"
+    v = d[list(years)].rename(columns=years).apply(pd.to_numeric, errors="coerce")
+    dur, nondur = v.loc[[73, 74, 75, 76, 77]].sum(), v.loc[[78, 79, 80, 81]].sum()
+    rows = []
+    for codes, lines in GO_LINES.items():
+        go = sum(np.sign(l) * v.loc[abs(l)] for l in lines)
+        if codes == ("4210",):
+            go = go + v.loc[82] * dur / (dur + nondur)
+        if codes == ("4220",):
+            go = go + v.loc[82] * nondur / (dur + nondur)
+        rows += [pd.DataFrame({"go_group": "+".join(codes), "bea_code": c, "year": go.index, "go": go.values})
+                 for c in codes]
+    return pd.concat(rows)
 
 
 def measures(w, tag, drop=None):
@@ -81,8 +140,18 @@ def main():
         out = pd.concat([out, out.xs(base, level=0, drop_level=False).rename(index={base: new}, level=0)])
     out = out.reset_index()
     out = out[out.year >= 1947].drop(columns=["sw_stock", "sw_stock_share"])
+    # R&D over gross output. Combined gross-output groups get the group's summed R&D over its summed output.
+    go = gross_output(dl).rename(columns={"bea_code": "industry"})
+    go = go.merge(out[["industry", "year", "rd_inv"]], on=["industry", "year"], how="left")
+    go["rd_grp"] = go.groupby(["go_group", "year"]).rd_inv.transform("sum")
+    go["go_grp"] = go.groupby(["go_group", "year"]).go.transform("sum") / go.groupby(["go_group", "year"]).go.transform("size")
+    go["rd_go"] = np.where(go.go_grp > 0, go.rd_grp / go.go_grp, np.nan)
+    go["go"] = np.where(go.go_group.str.contains("+", regex=False), np.nan, go.go)   # combined: no per-industry output
+    go = pd.concat([go] + [go[go.industry == base].assign(industry=new) for new, base in PROXY.items()])
+    out = out.merge(go[["industry", "year", "go", "rd_go"]], on=["industry", "year"], how="left")
     names = pd.read_excel(dl / FILES["inv"], "readme", header=None)
-    names = names[names[1].astype(str).str.fullmatch(r"[0-9A-Z]{4}")].set_index(1)[0].str.strip()
+    names[1] = names[1].astype(str).str.strip()
+    names = names[names[1].str.fullmatch(r"[0-9A-Z]{4}")].set_index(1)[0].str.strip()
     names = pd.concat([names, pd.Series({"5110X": "Publishing except software (printing values as proxy)",
                                          "5412X": "Prof. and technical services except scientific R&D (excl. RD70)",
                                          "3250X": "Chemical products except pharmaceuticals (excl. RD11)",
@@ -91,11 +160,13 @@ def main():
     out.insert(1, "bea_title", out.industry.map(names))
     out = out.rename(columns={"industry": "bea_code"})
     cols = ["bea_code", "bea_title", "year", "rd_inv_share", "rd_stock_share", "ict_inv_share", "ict_stock_share",
-            "sw_inv_share", "rd_inv", "ict_inv", "sw_inv", "tot_inv", "rd_stock", "ict_stock", "tot_stock"]
+            "sw_inv_share", "rd_go", "rd_inv", "ict_inv", "sw_inv", "tot_inv", "rd_stock", "ict_stock", "tot_stock", "go"]
     OUT.parent.mkdir(exist_ok=True)
     out[cols].to_csv(OUT, index=False, float_format="%.6g")
-    print(out[out.year.isin([1970, 1990, 2010, 2022])].pivot_table(index="bea_code", columns="year",
-                                                                    values="rd_stock_share").round(3).to_string())
+    missing = sorted(set(out.bea_code) - set(c for k in GO_LINES for c in k) - set(PROXY))
+    assert not missing, f"no gross output mapping for {missing}"
+    print(out[out.year.isin([1997, 2010, 2022])].pivot_table(index="bea_code", columns="year",
+                                                             values="rd_go").round(4).to_string())
 
 
 if __name__ == "__main__":
