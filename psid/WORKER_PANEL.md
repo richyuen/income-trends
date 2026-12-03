@@ -1,0 +1,100 @@
+# PSID worker panel (`worker_panel.csv`): codebook
+
+One row per person per **earnings year**, for every PSID family head (reference person from 2017) and spouse/partner in a responding family, earnings years 1967-1996 (annual) and 1998-2022 (every other year). 500,212 rows, 45,139 people (320,456 head-years, 179,756 spouse-years).
+
+- **Where:** `/mnt/project-files/psid/worker_panel.csv` (89 MB). It is person-level PSID data, so it stays out of this repo (PSID conditions of use).
+- **Build:** `python3 -I psid/scripts/build_worker_panel.py` (about 15 seconds). It reads the family-year and person-year panels that `build.py` writes, `crosswalks/industry_crosswalk.csv` and `cpi/data/price_indexes_annual.csv`.
+- **Checks:** `output/worker_panel_checks.csv` (by year: rows, coverage of each field, employed share, weighted mean real earnings and hours of employed male heads 25-60) and `output/worker_panel_industry_shares.csv` (weighted industry shares of employed heads, by year).
+
+## Who is in it
+PSID asks labor earnings, hours, occupation and industry only of the head and the spouse/partner, so other family members are not in the panel. The spouse is the family member with relationship 2, 20 or 22 (wife, husband, partner). Someone who is a spouse in some waves and a head in others (7,322 people, mostly after divorce or widowhood) keeps the same `person_id`, and `role` says which they were that wave. Persons in the Latino sample (1990-1995 surveys) are in the file but have zero weights and, for the 1994-1995 surveys, missing earnings.
+
+## The requested fields
+| Field | Definition |
+|---|---|
+| `person_id` | `ER30001 × 1000 + ER30002` (1968 interview number × 1000 + person number). These are PSID's permanent individual identifiers, the same in every wave. Checks: no person has two rows in a year, and no person has two sex codes. |
+| `year` | Calendar year that earnings and hours refer to = survey year − 1. PSID asks about the previous calendar year. Interviews were annual to 1997 and every two years after, so earnings years are 1967-1996, then 1998, 2000, …, 2022. There are no odd earnings years after 1996. |
+| `labor_earnings` | Annual labor earnings in **2025 dollars** (CPI-U annual average, `cpi_u_2025` in `cpi/`, the deflator used elsewhere in this project), for the earnings year. It is PSID's labor income (wages and salaries, bonuses, overtime, tips, commissions, professional practice, market gardening, roomers and boarders) plus, from the 1994 survey on, the labor part of farm and business income, so the definition is the same in every year (`labinc_h_cons` / `labinc_w_cons`, see `README.md`). 0 means no earnings. Missing for the 1994-1995 Latino families and, for 1996 earnings, the 1997 immigrant families' business items. |
+| `annual_hours` | Total annual hours worked on all jobs in the earnings year, including overtime (head: `hours_h`, spouse: `hours_w`). |
+| `age` | Age reached during the earnings year = `year − birth_year`. `birth_year` is the person's most common value of (survey year − age at interview) across all their waves, so `age` rises by exactly one a year and does not jump when a reported age is inconsistent. It equals age at interview − 1 for 85% of rows and is within one year for 99%. The reported age is kept in `age_interview`. |
+| `education_years` | Completed years of schooling, 0-17 (17 = graduate work), as reported that wave (family file for head and spouse; for 1968-1974 and 1985-1990 heads and some early spouses, PSID's bracket codes converted to years, see `README.md`). The 3.4% of rows with no value that wave take the person's nearest earlier wave (or, failing that, the nearest later wave); `educ_src` = `other_wave` marks them. |
+| `industry_code` | **Harmonized industry** of the main job, 16 groups that mean the same thing in every year (table below; crosswalk in `crosswalks/industry_crosswalk.csv`). Heads and spouses. Spouse industry comes from extract 5 (J367939, `scripts/build_spouse_industry.py`). |
+| `occupation_code` | Occupation of the main job, as coded by PSID (not harmonized): 1970 Census 3-digit codes for surveys 1968-2001 (1968-1980 retrospective codes, below), Census 2000 3-digit codes for 2003-2015, Census 2010 4-digit codes for 2017-2023. The vintage is in `occupation_vintage`. Heads and spouses. |
+| `employed` | 1 if the person worked any hours in the earnings year (`annual_hours` > 0), 0 if they worked none. Where hours are missing, 1 if labor earnings were positive. This matches `year`; the status at interview is in `emp_status_interview`. |
+| `person_weight` | PSID individual longitudinal weight of the interview wave: core individual weight for surveys 1968-1996 (`ind_wt_core`: 1968-1989 core weight, 1990-1992 updated 1989 core weight, 1993-1996 Release-4 core longitudinal weight) and the core/immigrant longitudinal weight from 1997 (`ind_wt_long`). The series is in `weight_series`. **Zero for 30% of rows**: nonsample persons (people who married into a PSID family, person number 170 and up), the Latino sample, and new immigrant-sample members before they get a weight. This is PSID's design; use `family_weight` if you need a weight for every head and spouse. |
+
+## Extra fields
+| Field | Definition |
+|---|---|
+| `survey_year` | PSID interview year (= `year` + 1). |
+| `role` | `head` or `spouse` that wave. |
+| `sex` | 1 male, 2 female (ER32000). |
+| `birth_year`, `age_interview` | See `age`. |
+| `pid68`, `pn`, `fid` | 1968 interview number, person number, and that wave's family interview number (to merge with the family-year panel on `survey_year` and `fid`). |
+| `sample` | SRC, SEO, IMM9799, IMM1719, LATINO (from the 1968 ID). |
+| `labor_earnings_nominal` | `labor_earnings` in current dollars. |
+| `labor_earnings_psiddef_nominal` | PSID's own labor income in current dollars, which excludes farm and business labor income from the 1994 survey on. |
+| `educ_src` | `family_file` or `other_wave`. |
+| `industry_label` | Name of the harmonized group. |
+| `industry_code_orig` | The original PSID 3-digit (4-digit from 2017) Census industry code, to audit the mapping. |
+| `industry_vintage` | `census1970`, `census2000` or `census2012`: the classification of `industry_code_orig`. |
+| `industry_code_psid2d` | Original PSID 2-digit industry code, surveys 1971-1980 (heads and spouses). |
+| `industry_src` | Where `industry_code` came from: `census1970`, `census2000`, `census2012`, or `psid_2d` (1971-1980 heads and spouses with no retrospective 3-digit code; 6-14% of employed heads in those years, about 2% of employed spouses). |
+| `occupation_vintage` | `census1970_3d_retro`, `census1970_3d`, `census2000_3d`, `census2010_4d`. |
+| `occupation_code_psid_orig`, `occupation_psid_orig_vintage` | Heads, surveys 1968-1980: PSID's original 1-digit (1968-1970) or 2-digit occupation codes (1974 is already a 1970 Census 3-digit code). |
+| `emp_status_interview` | Employment status at the interview (first mention, 1976+ codes): 1 working, 2 temporarily laid off / sick or maternity leave, 3 unemployed, 4 retired, 5 disabled, 6 keeping house, 7 student, 8 other. Missing for heads before the 1976 survey (different codes) and spouses before 1976 and in 1977-1978. |
+| `working_at_interview` | 1 if `emp_status_interview` is 1 or 2. |
+| `weight_series`, `family_weight` | See `person_weight`. `family_weight` is the family weight of that wave (`fam_weight` in the family panel). |
+
+## Harmonized industry
+The scheme is the 1990 Census industry classification (SIC-based) collapsed to 16 groups. The 1970 Census codes PSID used for surveys 1968-2001 map into it directly, and the Census 2000 and 2012 codes map through the Census Bureau's official crosswalk, which gives the 1990 code each 2000/2012 category came from.
+
+| Code | Group |
+|---|---|
+| 1 | Agriculture, forestry, and fisheries |
+| 2 | Mining |
+| 3 | Construction |
+| 4 | Manufacturing, durable goods |
+| 5 | Manufacturing, nondurable goods |
+| 6 | Transportation, communications, and utilities |
+| 7 | Wholesale trade |
+| 8 | Retail trade (incl. eating and drinking places) |
+| 9 | Finance, insurance, and real estate |
+| 10 | Business and repair services |
+| 11 | Personal services (incl. private households, hotels) |
+| 12 | Entertainment and recreation services |
+| 13 | Health services |
+| 14 | Educational services |
+| 15 | Other professional and social services (legal, engineering, accounting, research, management, social services, religious and membership organizations, museums) |
+| 16 | Public administration (incl. active duty military) |
+
+**How each PSID vintage is mapped** (`scripts/industry_crosswalk.py`; every code, its rule and its PSID count are in `crosswalks/industry_crosswalk.csv`):
+- **1970 Census 3-digit** (surveys 1968-2001): by the ranges of the 1970 Census code list. Four codes are moved to where the 1980/1990 scheme put them: postal service 907 to transportation (1990 code 412), commercial research labs 729 and management consulting 738 from business services to professional services (1990 codes 891, 892), and "not specified manufacturing" 398 to durable goods (as 1990 code 392 and 2000 code 399).
+- **Census 2000 3-digit** (surveys 2003-2015) and **Census 2012 4-digit** (2017-2023): each code goes to the 1990 code the Census crosswalk lists (the first one where a category was split), then to its group. This moves the NAICS reshuffles back to the SIC basis: newspaper and other publishing to nondurable manufacturing, restaurants and bars to retail, software publishing, data processing and computer design to business services, veterinarians and landscaping to agriculture, waste management to utilities, video rental to entertainment, travel agencies to transportation. The few 2000/2012 categories with no 1990 equivalent are assigned by hand: support activities for mining and "not specified mining" to mining; management of companies to group 15 (with 1990 code 892, management services); internet publishing to business services; internet service providers to communications; electronic markets and mail-order to wholesale and retail.
+- **PSID 2-digit codes** (surveys 1971-1980, only for people without a retrospective code): mapped by their labels. Code 49 (manufacturing, NA which) goes to durable; 85 (printing and publishing) to nondurable; 69 (trade, NA wholesale or retail) and 99 (NA) stay missing.
+- **Military** is folded into public administration because the 1970 Census industry scheme has no armed-forces industry: before the 2003 survey PSID coded military heads to public administration, and the separate military codes appear only from 2003. With the fold, public administration is 7.2% of employed heads in 2000 and 7.0% in 2002.
+- Invalid codes (PSID's "wild codes", NA/DK) stay missing: 10 head-years and 10 spouse-years with a wild code.
+
+**Breaks to know about** (`output/worker_panel_industry_shares.csv`, weighted shares of employed heads and of employed spouses, by year). For heads:
+- **1980 to 1981 earnings** (1970 codes throughout): no visible break.
+- **2000 to 2002 earnings** (1970 → 2000 codes): retail rises from 11.2% to 13.7% and stays at 12.3-13.9% afterwards, while both manufacturing groups fall by about 1 point each. Part of the manufacturing drop is the 2001 recession, but the retail step is mostly the classification change: a code-to-code crosswalk cannot split categories that were divided between groups. The same step shows among heads working at the interview (11.2% to 13.1%), so it is not the wider 2003+ coverage (next point).
+- **2014 to 2016 earnings** (2000 → 2012 codes): no visible break.
+- **Coverage:** for surveys 1981-2001 PSID coded industry only for people working (or temporarily laid off) at the interview; from 2003 it codes the current or most recent main job. So 85-93% of heads employed in the earnings year have an industry code for earnings years 1980-2000, against 97.7-99.8% from 2002. In 1967-1969 coverage is 81-90% (retrospective codes only; the original PSID codes for 1968-1970 are not in the extract); 1970-1979 is 97-98% with the 2-digit fallback.
+
+For spouses:
+- **1979 to 1980 earnings:** before the 1981 survey, spouse industry exists only as PSID's retrospective codes, which were assigned to a selected group (original-sample wives who reported jobs in at least three waves, or who had died by 1992), plus a few original 2-digit codes. Among those coded, retail is 16.6-17.6% of employed spouses in 1975-1979 and 13.3% in 1980, while education (15.1% to 18.2%) and health (12.5% to 14.6%) rise. The selected group differs from all working wives, so treat 1967-1979 spouse industry levels with caution and compare trends from 1980 on.
+- **2000 to 2002 earnings** (1970 → 2000 codes): education falls from 19.2% to 17.0% and other professional and social services rise from 7.9% to 9.9%, most likely child day care, which the 1970 scheme put partly under educational services and the 1990 scheme under social services. Retail does not step for spouses (12.8% to 13.0%).
+- **2014 to 2016 earnings:** no visible break.
+- **Coverage of employed spouses:** 72-79% in 1967-1969, 99% in 1970-1977, 91% in 1978-1979, 75-89% in 1980-2000, and 98-99.7% from 2002.
+
+**Timing:** industry and occupation describe the main job at the interview (spring to fall of `year` + 1), not necessarily the job held during `year`. For people who changed jobs between the two, the code is the new job. This is how PSID collects it; the alternative of using the interview in `year` is impossible after 1997, when there is no interview in even years.
+
+## What is missing, and the PSID variables to request
+- **Spouse industry** was added from extract 5 (J367939, downloaded 2026-12-02; the variable list is in `scripts/build_spouse_industry.py` and `/mnt/project-files/notes/psid-extract5-guide.md`). The raw bundle is kept at `/mnt/project-files/psid/raw_extracts/J367939_spouse_industry.tar.gz`.
+- **Odd earnings years after 1996:** PSID was not fielded in even years, so these do not exist in the core files.
+
+## Other caveats
+- Imputation mass points in head labor income in the 1997-2005 surveys (see `README.md`) carry over to `labor_earnings`.
+- Top codes are kept as values ($99,999 in the 1970-1982 surveys, $999,999 in 1983-1992; 66 head and spouse rows in all are at or above the top code, see `README.md`).
+- Weight series breaks at the 1990, 1993 and 1997 surveys (see `README.md`). Use `weight_series` when pooling.
+- Age at interview is inconsistent across waves for some people (4.3% of people have a reported-age-implied birth year that spans more than two years); `age` uses the modal birth year.
