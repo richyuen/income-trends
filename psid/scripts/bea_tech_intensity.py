@@ -6,6 +6,8 @@ Downloads (if not already in DOWNLOAD_DIR, default /tmp/bea):
   https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_stk1.xlsx  current-cost net stock, same detail
   https://apps.bea.gov/industry/Release/ZIP/UGdpByInd.zip  underlying GDP by industry (GrossOutput.xlsx, sheet
       UGO205-A, gross output by industry 1997-2025)
+  https://www.bea.gov/sites/default/files/2020-11/KLEMS-Research-Tables-Underlying-Data_0.xlsx  BEA-BLS integrated
+      production account research data, nominal gross output by industry 1947-2016 (used for 1963-1996)
 Writes psid/tech/bea_tech_intensity.csv: one row per BEA industry (74 private industries, 2017 NAICS basis) and
 year 1947-2025 (public BEA data, aggregates only).
 
@@ -15,8 +17,9 @@ Measures (shares of the industry's private nonresidential fixed assets, equipmen
   ict_inv_share    (computers and peripherals EP1A-EP1H + communications equipment EP20 + software ENS1-3) / total investment
   ict_stock_share  same, net stocks
   sw_inv_share     software investment / total investment
-  rd_go            R&D investment / gross output (R&D over sales), 1997-2025 only (gross output before 1997 needs
-                   the BEA API). Gross output is sales plus inventory change; for trade it is the margin, so trade
+  rd_go            R&D investment / gross output (R&D over sales), 1963-2025. 1997-2025 from the GDP-by-industry
+                   tables; 1963-1996 moves each industry's 1997 output back with the growth of the KLEMS industry
+                   (61 private industries) that contains it. Gross output is sales plus inventory change; for trade it is the margin, so trade
                    ratios are relative to margins. Industries that BEA's gross output table combines (2212+2213;
                    5210+5221+5223+5229) get the combined ratio; wholesale line 82 (electronic markets and agents) is
                    split between durable and nondurable in proportion to their other lines; real estate excludes
@@ -39,6 +42,8 @@ OUT = ROOT / "psid" / "tech" / "bea_tech_intensity.csv"
 URL = "https://apps.bea.gov/national/FA2004/Details/xls/"
 FILES = {"inv": "detailnonres_inv1.xlsx", "stock": "detailnonres_stk1.xlsx"}
 GO_URL = "https://apps.bea.gov/industry/Release/ZIP/UGdpByInd.zip"
+KLEMS_URL = ("https://www.bea.gov/sites/default/files/2020-11/KLEMS-Research-Tables-Underlying-Data_0.xlsx")
+KLEMS_FIRST = 1963   # the 1963-2016 sheet has 61 private industries; the 1947-1963 sheet is coarser
 
 ICT = [f"EP1{c}" for c in "ABCDEFGH"] + ["EP20", "ENS1", "ENS2", "ENS3"]
 SW = ["ENS1", "ENS2", "ENS3"]
@@ -81,6 +86,38 @@ GO_LINES = {
 }
 
 
+# BEA-BLS KLEMS research-file industry (indnum) containing each gross-output group, for 1963-1996.
+KLEMS_IND = {
+    "110C": 1, "113F": 2, "2110": 3, "2120": 4, "2130": 5, "2211": 6, "2212+2213": 6, "2300": 7, "3210": 8,
+    "3270": 9, "3310": 10, "3320": 11, "3330": 12, "3340": 13, "3350": 14, "336M": 15, "336O": 16, "336OX": 16,
+    "3370": 17, "3380": 18, "3390": 18, "3110": 19, "3120": 19, "313T": 20, "315A": 21, "3220": 22, "3230": 23,
+    "3240": 24, "3250": 25, "3250X": 25, "3260": 26, "4210": 27, "4220": 27, "4410": 28, "4450": 28, "4520": 28,
+    "442R": 28, "4810": 29, "4820": 30, "4830": 31, "4840": 32, "4850": 33, "4860": 34, "487S": 35, "4930": 36,
+    "5110": 37, "5120": 38, "5130": 39, "5140": 40, "5210+5221+5223+5229": 41, "5230": 42, "524A": 43, "5243": 43,
+    "5250": 44, "5310": 45, "5320": 46, "5411": 47, "5415": 48, "5412": 49, "5412X": 49, "5500": 50, "5610": 51,
+    "5620": 52, "6100": 53, "6100X": 53, "6210": 54, "622H": 55, "6230": 55, "6240": 56, "711A": 57, "7130": 58,
+    "7210": 59, "7220": 60, "8100": 61,
+}
+
+
+def klems_back(go, dl):
+    """Extend gross output to 1963-1996: each group's 1997 value moved back with the growth of the KLEMS industry
+    that contains it (BEA-BLS research file for 1947-2016). Groups sharing a KLEMS industry keep their 1997 shares."""
+    f = dl / Path(KLEMS_URL).name
+    if not f.exists():
+        subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-o", str(f), KLEMS_URL], check=True)
+    k = pd.read_excel(f, "1963-2016", header=1)
+    assert k.loc[k.indnum == 49, "Description"].iloc[0].startswith("Miscellaneous professional"), "KLEMS file changed"
+    k = k.pivot_table(index="indnum", columns="yr", values="go.")
+    idx = k.loc[:, KLEMS_FIRST:1996].div(k[1997], axis=0)       # KLEMS output relative to its 1997 level
+    rows = []
+    for (grp, code), d in go.groupby(["go_group", "bea_code"]):
+        base = d.loc[d.year == 1997, "go"].iloc[0]
+        r = idx.loc[KLEMS_IND[grp]] * base
+        rows.append(pd.DataFrame({"go_group": grp, "bea_code": code, "year": r.index.astype(int), "go": r.values}))
+    return pd.concat([go] + rows)
+
+
 def gross_output(dl):
     """Gross output (millions of current dollars) by fixed-asset industry code, 1997-2025, as a long frame."""
     zp = dl / "UGdpByInd.zip"
@@ -106,7 +143,7 @@ def gross_output(dl):
             go = go + v.loc[82] * nondur / (dur + nondur)
         rows += [pd.DataFrame({"go_group": "+".join(codes), "bea_code": c, "year": go.index, "go": go.values})
                  for c in codes]
-    return pd.concat(rows)
+    return klems_back(pd.concat(rows), dl)
 
 
 def measures(w, tag, drop=None):
