@@ -4,6 +4,7 @@ Does working in a more technology-intensive industry change average earnings gro
 
 - `scripts/tech_risk.py` estimates everything (about 1 minute; reads `/mnt/project-files/psid/worker_panel.csv`, writes aggregate tables only to `output/`). Method notes are in its docstring.
 - Published report: https://claude.ai/artifact/EN1WVTjUEhpHxCGyw6WAkk
+- `scripts/lags_c.py` reruns spec C with intensity at t+2, t, t-2, t-5, t-10, t-15 and 5/10-year changes (`output/regressions_c_lags.csv`, about 20 seconds). No timing shows lower risk with higher within-industry intensity.
 - `scripts/build_report.py` + `scripts/report_template.html` build `tech_risk_report.html` (self-contained page, charts drawn from embedded data).
 
 ## Method in brief
