@@ -1,0 +1,965 @@
+vintage,code,title,naics,bea_code,bea_title,weight
+census1970,17,,,110C,Farms,1.0
+census1970,18,,,113F,"Forestry, fishing, and related activities",1.0
+census1970,19,,,5610,Administrative and support services,1.0
+census1970,27,,,113F,"Forestry, fishing, and related activities",1.0
+census1970,28,,,113F,"Forestry, fishing, and related activities",1.0
+census1970,29,,,110C,Farms,1.0
+census1970,47,,,2120,"Mining, except oil and gas",1.0
+census1970,48,,,2120,"Mining, except oil and gas",1.0
+census1970,49,,,2110,Oil and gas extraction,1.0
+census1970,57,,,2120,"Mining, except oil and gas",1.0
+census1970,58,,,2110,Oil and gas extraction,0.3333
+census1970,58,,,2120,"Mining, except oil and gas",0.3333
+census1970,58,,,2130,Support activities for mining,0.3333
+census1970,67,,,2300,Construction,1.0
+census1970,68,,,2300,Construction,1.0
+census1970,69,,,2300,Construction,1.0
+census1970,77,,,2300,Construction,1.0
+census1970,78,,,2300,Construction,1.0
+census1970,107,,,113F,"Forestry, fishing, and related activities",1.0
+census1970,108,,,3210,Wood products,1.0
+census1970,109,,,3210,Wood products,1.0
+census1970,118,,,3370,Furniture and related products,1.0
+census1970,119,,,3270,Nonmetallic mineral products,1.0
+census1970,127,,,3270,Nonmetallic mineral products,1.0
+census1970,128,,,3270,Nonmetallic mineral products,1.0
+census1970,137,,,3270,Nonmetallic mineral products,1.0
+census1970,138,,,3270,Nonmetallic mineral products,1.0
+census1970,139,,,3310,Primary metals,1.0
+census1970,147,,,3310,Primary metals,1.0
+census1970,148,,,3310,Primary metals,1.0
+census1970,149,,,3310,Primary metals,1.0
+census1970,157,,,3320,Fabricated metal products,1.0
+census1970,158,,,3320,Fabricated metal products,1.0
+census1970,159,,,3320,Fabricated metal products,1.0
+census1970,167,,,3320,Fabricated metal products,1.0
+census1970,168,,,3320,Fabricated metal products,1.0
+census1970,169,,,3310,Primary metals,0.5
+census1970,169,,,3320,Fabricated metal products,0.5
+census1970,177,,,3330,Machinery,1.0
+census1970,178,,,3330,Machinery,1.0
+census1970,179,,,3330,Machinery,1.0
+census1970,187,,,3330,Machinery,1.0
+census1970,188,,,3340,Computer and electronic products,1.0
+census1970,189,,,3340,Computer and electronic products,1.0
+census1970,197,,,3330,Machinery,1.0
+census1970,198,,,3330,Machinery,1.0
+census1970,199,,,3350,"Electrical equipment, appliances, and components",1.0
+census1970,207,,,3340,Computer and electronic products,1.0
+census1970,208,,,3350,"Electrical equipment, appliances, and components",1.0
+census1970,209,,,3350,"Electrical equipment, appliances, and components",1.0
+census1970,219,,,336M,"Motor vehicles, bodies and trailers, and parts",1.0
+census1970,227,,,336O,Other transportation equipment,1.0
+census1970,228,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census1970,229,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census1970,237,,,3210,Wood products,1.0
+census1970,238,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census1970,239,,,3340,Computer and electronic products,1.0
+census1970,247,,,3380,Medical equipment and supplies,1.0
+census1970,248,,,3330,Machinery,1.0
+census1970,249,,,3340,Computer and electronic products,1.0
+census1970,257,,,3340,Computer and electronic products,0.5
+census1970,257,,,3380,Medical equipment and supplies,0.5
+census1970,258,,,3320,Fabricated metal products,1.0
+census1970,259,,,3390,Other manufacturing,1.0
+census1970,268,,,3110,Food manufacturing,1.0
+census1970,269,,,3110,Food manufacturing,1.0
+census1970,278,,,3110,Food manufacturing,1.0
+census1970,279,,,3110,Food manufacturing,1.0
+census1970,287,,,3110,Food manufacturing,1.0
+census1970,288,,,3110,Food manufacturing,1.0
+census1970,289,,,3120,Beverage and tobacco products,1.0
+census1970,297,,,3110,Food manufacturing,1.0
+census1970,298,,,3110,Food manufacturing,1.0
+census1970,299,,,3120,Beverage and tobacco products,1.0
+census1970,307,,,313T,Textile mills and textile product mills,1.0
+census1970,308,,,313T,Textile mills and textile product mills,1.0
+census1970,309,,,313T,Textile mills and textile product mills,1.0
+census1970,317,,,313T,Textile mills and textile product mills,1.0
+census1970,318,,,313T,Textile mills and textile product mills,1.0
+census1970,319,,,315A,Apparel and leather and allied products,1.0
+census1970,327,,,313T,Textile mills and textile product mills,1.0
+census1970,328,,,3220,Paper products,1.0
+census1970,329,,,3220,Paper products,1.0
+census1970,337,,,3220,Paper products,1.0
+census1970,338,,,5110X,Publishing except software (printing industry values as proxy),1.0
+census1970,339,,,3230,Printing and related support activities,0.5
+census1970,339,,,5110X,Publishing except software (printing industry values as proxy),0.5
+census1970,347,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,348,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,349,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,357,,,3250,Chemical products,1.0
+census1970,358,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,359,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,367,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,368,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,369,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,377,,,3240,Petroleum and coal products,1.0
+census1970,378,,,3240,Petroleum and coal products,1.0
+census1970,379,,,3260,Plastics and rubber products,1.0
+census1970,387,,,3260,Plastics and rubber products,1.0
+census1970,388,,,315A,Apparel and leather and allied products,1.0
+census1970,389,,,315A,Apparel and leather and allied products,1.0
+census1970,397,,,315A,Apparel and leather and allied products,1.0
+census1970,398,,,3110,Food manufacturing,0.0476
+census1970,398,,,3120,Beverage and tobacco products,0.0476
+census1970,398,,,313T,Textile mills and textile product mills,0.0476
+census1970,398,,,315A,Apparel and leather and allied products,0.0476
+census1970,398,,,3210,Wood products,0.0476
+census1970,398,,,3220,Paper products,0.0476
+census1970,398,,,3230,Printing and related support activities,0.0476
+census1970,398,,,3240,Petroleum and coal products,0.0476
+census1970,398,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
+census1970,398,,,3260,Plastics and rubber products,0.0476
+census1970,398,,,3270,Nonmetallic mineral products,0.0476
+census1970,398,,,3310,Primary metals,0.0476
+census1970,398,,,3320,Fabricated metal products,0.0476
+census1970,398,,,3330,Machinery,0.0476
+census1970,398,,,3340,Computer and electronic products,0.0476
+census1970,398,,,3350,"Electrical equipment, appliances, and components",0.0476
+census1970,398,,,336M,"Motor vehicles, bodies and trailers, and parts",0.0476
+census1970,398,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0476
+census1970,398,,,3370,Furniture and related products,0.0476
+census1970,398,,,3380,Medical equipment and supplies,0.0476
+census1970,398,,,3390,Other manufacturing,0.0476
+census1970,407,,,4820,Railroad transportation,1.0
+census1970,408,,,4850,Transit and ground passenger transportation,1.0
+census1970,409,,,4850,Transit and ground passenger transportation,1.0
+census1970,417,,,4840,Truck transportation,1.0
+census1970,418,,,4930,Warehousing and storage,1.0
+census1970,419,,,4830,Water transportation,1.0
+census1970,427,,,4810,Air transportation,1.0
+census1970,428,,,4860,Pipeline transportation,1.0
+census1970,429,,,487S,Other transportation and support activities,1.0
+census1970,447,,,5130,Broadcasting and telecommunications,1.0
+census1970,448,,,5130,Broadcasting and telecommunications,1.0
+census1970,449,,,5130,Broadcasting and telecommunications,1.0
+census1970,467,,,2211,Electric power,1.0
+census1970,468,,,2211,Electric power,0.5
+census1970,468,,,2212,Natural gas distribution,0.5
+census1970,469,,,2212,Natural gas distribution,1.0
+census1970,477,,,2213,"Water, sewage, and other systems",1.0
+census1970,478,,,5620,Waste management and remediation services,1.0
+census1970,479,,,2213,"Water, sewage, and other systems",1.0
+census1970,507,,,4210,"Wholesale trade, durable goods",1.0
+census1970,508,,,4220,"Wholesale trade, nondurable goods",1.0
+census1970,509,,,4220,"Wholesale trade, nondurable goods",1.0
+census1970,527,,,4220,"Wholesale trade, nondurable goods",1.0
+census1970,528,,,4220,"Wholesale trade, nondurable goods",1.0
+census1970,529,,,4210,"Wholesale trade, durable goods",1.0
+census1970,537,,,4210,"Wholesale trade, durable goods",1.0
+census1970,538,,,4210,"Wholesale trade, durable goods",1.0
+census1970,539,,,4210,"Wholesale trade, durable goods",1.0
+census1970,557,,,4210,"Wholesale trade, durable goods",1.0
+census1970,558,,,4220,"Wholesale trade, nondurable goods",1.0
+census1970,559,,,4210,"Wholesale trade, durable goods",1.0
+census1970,567,,,4220,"Wholesale trade, nondurable goods",1.0
+census1970,568,,,4220,"Wholesale trade, nondurable goods",1.0
+census1970,569,,,4210,"Wholesale trade, durable goods",1.0
+census1970,587,,,4210,"Wholesale trade, durable goods",0.5
+census1970,587,,,4220,"Wholesale trade, nondurable goods",0.5
+census1970,588,,,4210,"Wholesale trade, durable goods",0.5
+census1970,588,,,4220,"Wholesale trade, nondurable goods",0.5
+census1970,607,,,442R,Other retail,1.0
+census1970,608,,,442R,Other retail,1.0
+census1970,609,,,4520,General merchandise stores,1.0
+census1970,617,,,4520,General merchandise stores,1.0
+census1970,618,,,442R,Other retail,1.0
+census1970,619,,,442R,Other retail,1.0
+census1970,627,,,4520,General merchandise stores,1.0
+census1970,628,,,4450,Food and beverage stores,1.0
+census1970,629,,,4450,Food and beverage stores,1.0
+census1970,637,,,4450,Food and beverage stores,1.0
+census1970,638,,,4450,Food and beverage stores,1.0
+census1970,639,,,4410,Motor vehicle and parts dealers,1.0
+census1970,647,,,4410,Motor vehicle and parts dealers,1.0
+census1970,648,,,442R,Other retail,1.0
+census1970,649,,,4410,Motor vehicle and parts dealers,1.0
+census1970,657,,,442R,Other retail,1.0
+census1970,658,,,442R,Other retail,1.0
+census1970,667,,,442R,Other retail,1.0
+census1970,668,,,442R,Other retail,1.0
+census1970,669,,,7220,Food services and drinking places,1.0
+census1970,677,,,442R,Other retail,1.0
+census1970,678,,,4450,Food and beverage stores,1.0
+census1970,679,,,442R,Other retail,1.0
+census1970,687,,,442R,Other retail,1.0
+census1970,688,,,442R,Other retail,1.0
+census1970,689,,,442R,Other retail,1.0
+census1970,697,,,442R,Other retail,1.0
+census1970,698,,,442R,Other retail,1.0
+census1970,707,,,5221,Depository credit intermediation,1.0
+census1970,708,,,5229,Nondepository credit intermediation,1.0
+census1970,709,,,5230,"Securities, commodity contracts, and investments",1.0
+census1970,717,,,5243,"Insurance agencies, brokers, and related",0.5
+census1970,717,,,524A,Insurance carriers,0.5
+census1970,718,,,5310,Real estate,1.0
+census1970,727,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census1970,728,,,5610,Administrative and support services,1.0
+census1970,729,,,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census1970,737,,,5610,Administrative and support services,1.0
+census1970,738,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census1970,739,,,5415,Computer systems design and related services,1.0
+census1970,747,,,5610,Administrative and support services,1.0
+census1970,748,,,5610,Administrative and support services,1.0
+census1970,749,,,5320,Rental and leasing services and lessors of intangible assets,1.0
+census1970,757,,,8100,"Other services, except government",1.0
+census1970,758,,,8100,"Other services, except government",1.0
+census1970,759,,,8100,"Other services, except government",1.0
+census1970,769,,,HH,Private households (no BEA private-industry match),1.0
+census1970,777,,,7210,Accommodation,1.0
+census1970,778,,,7210,Accommodation,1.0
+census1970,779,,,8100,"Other services, except government",1.0
+census1970,787,,,8100,"Other services, except government",1.0
+census1970,788,,,8100,"Other services, except government",1.0
+census1970,789,,,8100,"Other services, except government",1.0
+census1970,797,,,8100,"Other services, except government",1.0
+census1970,798,,,8100,"Other services, except government",1.0
+census1970,807,,,5120,Motion picture and sound recording industries,1.0
+census1970,808,,,7130,"Amusements, gambling, and recreation industries",1.0
+census1970,809,,,711A,"Performing arts, spectator sports, museums, and related activities",0.5
+census1970,809,,,7130,"Amusements, gambling, and recreation industries",0.5
+census1970,828,,,6210,Ambulatory health care services,1.0
+census1970,829,,,6210,Ambulatory health care services,1.0
+census1970,837,,,6210,Ambulatory health care services,1.0
+census1970,838,,,622H,Hospitals,1.0
+census1970,839,,,6230,Nursing and residential care facilities,1.0
+census1970,847,,,6210,Ambulatory health care services,1.0
+census1970,848,,,6210,Ambulatory health care services,1.0
+census1970,849,,,5411,Legal services,1.0
+census1970,857,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census1970,858,,,6100,Educational services,1.0
+census1970,859,,,5140,Information and data processing services,1.0
+census1970,867,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census1970,868,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census1970,869,,,711A,"Performing arts, spectator sports, museums, and related activities",1.0
+census1970,877,,,8100,"Other services, except government",1.0
+census1970,878,,,6240,Social assistance,1.0
+census1970,879,,,6230,Nursing and residential care facilities,1.0
+census1970,887,,,8100,"Other services, except government",1.0
+census1970,888,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census1970,889,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census1970,897,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census1970,907,,,GOV,Government (no BEA private-industry match),1.0
+census1970,917,,,GOV,Government (no BEA private-industry match),1.0
+census1970,927,,,GOV,Government (no BEA private-industry match),1.0
+census1970,937,,,GOV,Government (no BEA private-industry match),1.0
+census2000,17,Crop production,111,110C,Farms,1.0
+census2000,18,Animal production,112,110C,Farms,1.0
+census2000,19,Forestry except logging,"1131, 1132",113F,"Forestry, fishing, and related activities",1.0
+census2000,27,Logging,1133,113F,"Forestry, fishing, and related activities",1.0
+census2000,28,"Fishing, hunting, and trapping",114,113F,"Forestry, fishing, and related activities",1.0
+census2000,29,Support activities for agriculture and forestry,115,113F,"Forestry, fishing, and related activities",1.0
+census2000,37,Oil and gas extraction,211,2110,Oil and gas extraction,1.0
+census2000,38,Coal mining,2121,2120,"Mining, except oil and gas",1.0
+census2000,39,Metal ore mining,2122,2120,"Mining, except oil and gas",1.0
+census2000,47,Nonmetallic mineral mining and quarrying,2123,2120,"Mining, except oil and gas",1.0
+census2000,48,Not specified type of mining,Part of 21,2110,Oil and gas extraction,0.3333
+census2000,48,Not specified type of mining,Part of 21,2120,"Mining, except oil and gas",0.3333
+census2000,48,Not specified type of mining,Part of 21,2130,Support activities for mining,0.3333
+census2000,49,Support activities for mining,213,2130,Support activities for mining,1.0
+census2000,57,"Electric power generation, transmission and distribution",2211,2211,Electric power,1.0
+census2000,58,Natural gas distribution,2212,2212,Natural gas distribution,1.0
+census2000,59,Electric and gas and other combinations,"Pts. 2211, 2212",2211,Electric power,0.5
+census2000,59,Electric and gas and other combinations,"Pts. 2211, 2212",2212,Natural gas distribution,0.5
+census2000,67,"Water, steam, air-conditioning, and irrigation systems","22131, 22133",2213,"Water, sewage, and other systems",1.0
+census2000,68,Sewage treatment facilities,22132,2213,"Water, sewage, and other systems",1.0
+census2000,69,Not specified utilities,Part of 22,2211,Electric power,0.3333
+census2000,69,Not specified utilities,Part of 22,2212,Natural gas distribution,0.3333
+census2000,69,Not specified utilities,Part of 22,2213,"Water, sewage, and other systems",0.3333
+census2000,77,Construction,23,2300,Construction,1.0
+census2000,107,"Animal food, grain, and oilseed milling","3111, 3112",3110,Food manufacturing,1.0
+census2000,108,Sugar and confectionery products,3113,3110,Food manufacturing,1.0
+census2000,109,Fruit and vegetable preserving and specialty food manufacturing,3114,3110,Food manufacturing,1.0
+census2000,117,Dairy product manufacturing,3115,3110,Food manufacturing,1.0
+census2000,118,Animal slaughtering and processing,3116,3110,Food manufacturing,1.0
+census2000,119,Retail bakeries,311811,3110,Food manufacturing,1.0
+census2000,127,Bakeries except retail,3118 exc. 311811,3110,Food manufacturing,1.0
+census2000,128,Seafood and other miscellaneous foods n.e.c.,"3117, 3119",3110,Food manufacturing,1.0
+census2000,129,Not specified food industries,Part of 311,3110,Food manufacturing,1.0
+census2000,137,Beverage manufacturing,3121,3120,Beverage and tobacco products,1.0
+census2000,139,Tobacco manufacturing,3122,3120,Beverage and tobacco products,1.0
+census2000,147,"Fiber, yarn, and thread mills",3131,313T,Textile mills and textile product mills,1.0
+census2000,148,"Fabric mills, except knitting",3132 exc. 31324,313T,Textile mills and textile product mills,1.0
+census2000,149,Textile and fabric finishing and coating mills,3133,313T,Textile mills and textile product mills,1.0
+census2000,157,Carpets and rugs manufacturing,31411,313T,Textile mills and textile product mills,1.0
+census2000,159,Textile product mills except carpets and rugs,314 exc. 31411,313T,Textile mills and textile product mills,1.0
+census2000,167,Knitting mills,"31324, 3151",313T,Textile mills and textile product mills,0.5
+census2000,167,Knitting mills,"31324, 3151",315A,Apparel and leather and allied products,0.5
+census2000,168,Cut and sew apparel manufacturing,3152,315A,Apparel and leather and allied products,1.0
+census2000,169,Apparel accessories and other apparel manufacturing,3159,315A,Apparel and leather and allied products,1.0
+census2000,177,Footwear manufacturing,3162,315A,Apparel and leather and allied products,1.0
+census2000,179,"Leather tanning and products, except footwear manufacturing","3161, 3169",315A,Apparel and leather and allied products,1.0
+census2000,187,"Pulp, paper, and paperboard mills",3221,3220,Paper products,1.0
+census2000,188,Paperboard containers and boxes,32221,3220,Paper products,1.0
+census2000,189,Miscellaneous paper and pulp products,"32222, 32223, 32229",3220,Paper products,1.0
+census2000,199,Printing and related support activities,3231,3230,Printing and related support activities,1.0
+census2000,207,Petroleum refining,32411,3240,Petroleum and coal products,1.0
+census2000,209,Miscellaneous petroleum and coal products,"32412, *32419",3240,Petroleum and coal products,1.0
+census2000,217,"Resin, synthetic rubber and fibers, and filaments manufacturing",3252,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,218,Agricultural chemical manufacturing,3253,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,219,Pharmaceutical and medicine manufacturing,3254,3250,Chemical products,1.0
+census2000,227,"Paint, coating, and adhesives manufacturing",3255,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,228,"Soap, cleaning compound, and cosmetic manufacturing",3256,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,229,Industrial and miscellaneous chemicals,"3251, 3259",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,237,Plastics product manufacturing,3261,3260,Plastics and rubber products,1.0
+census2000,238,Tire manufacturing,32621,3260,Plastics and rubber products,1.0
+census2000,239,"Rubber products, except tires, manufacturing","32622, 32629",3260,Plastics and rubber products,1.0
+census2000,247,"Pottery, ceramics, and related products manufacturing",32711,3270,Nonmetallic mineral products,1.0
+census2000,248,Structural clay product manufacturing,32712,3270,Nonmetallic mineral products,1.0
+census2000,249,Glass and glass product manufacturing,3272,3270,Nonmetallic mineral products,1.0
+census2000,257,"Cement, concrete, lime, and gypsum product manufacturing","3273, 3274",3270,Nonmetallic mineral products,1.0
+census2000,259,Miscellaneous nonmetallic mineral product manufacturing,3279,3270,Nonmetallic mineral products,1.0
+census2000,267,Iron and steel mills and steel product manufacturing,"3311, 3312",3310,Primary metals,1.0
+census2000,268,Aluminum production and processing,3313,3310,Primary metals,1.0
+census2000,269,"Nonferrous metal, except aluminum, production and processing",3314,3310,Primary metals,1.0
+census2000,277,Foundries,3315,3310,Primary metals,1.0
+census2000,278,Metal forgings and stampings,3321,3320,Fabricated metal products,1.0
+census2000,279,Cutlery and hand tool manufacturing,3322,3320,Fabricated metal products,1.0
+census2000,287,Structural metals and tank and shipping container manufacturing,"3323, 3324",3320,Fabricated metal products,1.0
+census2000,288,Machine shops; turned product; screw nut and bolt activities,3327,3320,Fabricated metal products,1.0
+census2000,289,"Coating, engraving, heat treating and allied activities",3328,3320,Fabricated metal products,1.0
+census2000,297,Ordnance,"332992, 332993, 332994, 332995",3320,Fabricated metal products,1.0
+census2000,298,Miscellaneous fabricated metal products manufacturing,"3325, 3326, 3329 exc. 332992, 332993, 332994, 332995",3320,Fabricated metal products,1.0
+census2000,299,Not specified metal industries,Part of 331 and 332,3310,Primary metals,0.5
+census2000,299,Not specified metal industries,Part of 331 and 332,3320,Fabricated metal products,0.5
+census2000,307,Agricultural implement manufacturing,33311,3330,Machinery,1.0
+census2000,308,"Construction, mining and oil field manufacturing","33312, 33313",3330,Machinery,1.0
+census2000,309,Commercial and service industry machinery manufacturing,3333,3330,Machinery,1.0
+census2000,317,Metalworking machinery manufacturing,3335,3330,Machinery,1.0
+census2000,318,"Engines, turbines, and power transmission equipment manufacturing",3336,3330,Machinery,1.0
+census2000,319,"Machinery manufacturing, n.e.c.","3332, 3334, 3339",3330,Machinery,1.0
+census2000,329,Not specified machinery manufacturing,Part of 333,3330,Machinery,1.0
+census2000,336,Computer and peripheral equipment manufacturing,3341,3340,Computer and electronic products,1.0
+census2000,337,"Communications, audio, and video equipment manufacturing","3342, 3343",3340,Computer and electronic products,1.0
+census2000,338,"Navigational, measuring, electromedical, and control instruments manufacturing",3345,3340,Computer and electronic products,1.0
+census2000,339,"Electronic component and product manufacturing, n.e.c.","3344, 3346",3340,Computer and electronic products,1.0
+census2000,347,Household appliance manufacturing,3352,3350,"Electrical equipment, appliances, and components",1.0
+census2000,349,"Electrical machinery, equipment, and and supplies manufacturing, n.e.c.","3351, 3353, 3359",3350,"Electrical equipment, appliances, and components",1.0
+census2000,357,Motor vehicles and motor vehicle equipment manufacturing,"3361, 3362, 3363",336M,"Motor vehicles, bodies and trailers, and parts",1.0
+census2000,358,Aircrafts and parts manufacturing,"336411, 336412, 336413",336O,Other transportation equipment,1.0
+census2000,359,Aerospace products and parts manufacturing,"336414, 336415, 336419",336O,Other transportation equipment,1.0
+census2000,367,Railroad rolling stock manufacturing,3365,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2000,368,Ship and boat building,3366,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2000,369,Other transportation equipment manufacturing,3369,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2000,377,Sawmills and wood preservation,3211,3210,Wood products,1.0
+census2000,378,"Veneer, plywood, and engineered wood product manufacturing",3212,3210,Wood products,1.0
+census2000,379,Prefabricated wood buildings and mobile homes manufacturing,"321991, 321992",3210,Wood products,1.0
+census2000,387,Miscellaneous wood product manufacturing,"3219 exc. 321991, 321992",3210,Wood products,1.0
+census2000,389,Furniture and fixtures,337,3370,Furniture and related products,1.0
+census2000,396,Medical equipment and supplies manufacturing,3391,3380,Medical equipment and supplies,1.0
+census2000,397,"Toys, amusement and sporting goods manufacturing","33992, 33993",3390,Other manufacturing,1.0
+census2000,398,"Miscellaneous manufacturing, n.e.c.","3399 exc. 33992, 33993",3390,Other manufacturing,1.0
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3110,Food manufacturing,0.0833
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3120,Beverage and tobacco products,0.0833
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",313T,Textile mills and textile product mills,0.0833
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",315A,Apparel and leather and allied products,0.0833
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3210,Wood products,0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3220,Paper products,0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3230,Printing and related support activities,0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3240,Petroleum and coal products,0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3260,Plastics and rubber products,0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3270,Nonmetallic mineral products,0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3310,Primary metals,0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3320,Fabricated metal products,0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3330,Machinery,0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3340,Computer and electronic products,0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3350,"Electrical equipment, appliances, and components",0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",336M,"Motor vehicles, bodies and trailers, and parts",0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3370,Furniture and related products,0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3380,Medical equipment and supplies,0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3390,Other manufacturing,0.0333
+census2000,407,"Motor vehicles, parts and supplies wholesalers",** 4231,4210,"Wholesale trade, durable goods",1.0
+census2000,408,Furniture and home furnishing wholesalers,** 4232,4210,"Wholesale trade, durable goods",1.0
+census2000,409,Lumber and other construction materials wholesalers,** 4233,4210,"Wholesale trade, durable goods",1.0
+census2000,417,Professional and commercial equipment and supplies wholesalers,** 4234,4210,"Wholesale trade, durable goods",1.0
+census2000,418,"Metals and minerals, except petroleum wholesalers",** 4235,4210,"Wholesale trade, durable goods",1.0
+census2000,419,Electrical goods wholesalers,** 4236,4210,"Wholesale trade, durable goods",1.0
+census2000,426,"Hardware, plumbing and heating equipment, and supplies wholesalers",** 4237,4210,"Wholesale trade, durable goods",1.0
+census2000,427,"Machinery, equipment, and supplies wholesalers",** 4238,4210,"Wholesale trade, durable goods",1.0
+census2000,428,Recyclable material wholesalers,** 42393,4210,"Wholesale trade, durable goods",1.0
+census2000,429,Misc durable goods wholesalers,** 4239 exc. 42393,4210,"Wholesale trade, durable goods",1.0
+census2000,437,Paper and paper product wholesalers,** 4241,4220,"Wholesale trade, nondurable goods",1.0
+census2000,438,"Drugs, sundries, and chemical and allied product wholesalers","** 4242, 4246",4220,"Wholesale trade, nondurable goods",1.0
+census2000,439,"Apparel, fabrics, and notions wholesalers",** 4243,4220,"Wholesale trade, nondurable goods",1.0
+census2000,447,Groceries and related product wholesalers,** 4244,4220,"Wholesale trade, nondurable goods",1.0
+census2000,448,Farm product raw material wholesalers,** 4245,4220,"Wholesale trade, nondurable goods",1.0
+census2000,449,Petroleum and petroleum product wholesalers,** 4247,4220,"Wholesale trade, nondurable goods",1.0
+census2000,456,Alcoholic beverage wholesalers,** 4248,4220,"Wholesale trade, nondurable goods",1.0
+census2000,457,Farm supplies wholesalers,** 42491,4220,"Wholesale trade, nondurable goods",1.0
+census2000,458,Misc. nondurable goods wholesalers,** 4249 exc. 42491,4220,"Wholesale trade, nondurable goods",1.0
+census2000,459,Not specified wholesale trade,Part of 42,4210,"Wholesale trade, durable goods",0.5
+census2000,459,Not specified wholesale trade,Part of 42,4220,"Wholesale trade, nondurable goods",0.5
+census2000,467,Automobile dealers,4411,4410,Motor vehicle and parts dealers,1.0
+census2000,468,Other motor vehicle dealers,4412,4410,Motor vehicle and parts dealers,1.0
+census2000,469,"Auto parts, accessories, and tire stores",4413,4410,Motor vehicle and parts dealers,1.0
+census2000,477,Furniture and home furnishings stores,442,442R,Other retail,1.0
+census2000,478,Household appliance stores,443111,442R,Other retail,1.0
+census2000,479,"Radio, TV, and computer stores","443112, 44312",442R,Other retail,1.0
+census2000,487,Building material and supplies dealers,4441 exc. 44413,442R,Other retail,1.0
+census2000,488,Hardware stores,44413,442R,Other retail,1.0
+census2000,489,Lawn and garden equipment and supplies stores,4442,442R,Other retail,1.0
+census2000,497,Grocery stores,4451,4450,Food and beverage stores,1.0
+census2000,498,Specialty food stores,4452,4450,Food and beverage stores,1.0
+census2000,499,"Beer, wine, and liquor stores",4453,4450,Food and beverage stores,1.0
+census2000,507,Pharmacies and drug stores,44611,442R,Other retail,1.0
+census2000,508,"Health and personal care, except drug, stores",446 exc. 44611,442R,Other retail,1.0
+census2000,509,Gasoline stations,447,442R,Other retail,1.0
+census2000,517,"Clothing and accessories, except shoe, stores","448 exc. 44821, 4483",442R,Other retail,1.0
+census2000,518,Shoe stores,44821,442R,Other retail,1.0
+census2000,519,"Jewelry, luggage, and leather goods stores",4483,442R,Other retail,1.0
+census2000,527,"Sporting goods, camera, and hobby and toy stores","44313, 45111, 45112",442R,Other retail,1.0
+census2000,528,"Sewing, needlework and piece goods stores",45113,442R,Other retail,1.0
+census2000,529,Music stores,"45114, 45122",442R,Other retail,1.0
+census2000,537,Book stores and news dealers,45121,442R,Other retail,1.0
+census2000,538,Department stores,45211,4520,General merchandise stores,1.0
+census2000,539,Miscellaneous general merchandise stores,4529,4520,General merchandise stores,1.0
+census2000,547,Retail florists,4531,442R,Other retail,1.0
+census2000,548,Office supplies and stationary stores,45321,442R,Other retail,1.0
+census2000,549,Used merchandise stores,4533,442R,Other retail,1.0
+census2000,557,"Gift, novelty, and souvenir shops",45322,442R,Other retail,1.0
+census2000,558,Miscellaneous retail stores,4539,442R,Other retail,1.0
+census2000,559,Electronic shopping and mail-order houses,** 454111,442R,Other retail,1.0
+census2000,567,Vending machine operators,4542,442R,Other retail,1.0
+census2000,568,Fuel dealers,45431,442R,Other retail,1.0
+census2000,569,Other direct selling establishments,45439,442R,Other retail,1.0
+census2000,579,Not specified retail trade,"Part of 44, 45",4410,Motor vehicle and parts dealers,0.1667
+census2000,579,Not specified retail trade,"Part of 44, 45",442R,Other retail,0.4167
+census2000,579,Not specified retail trade,"Part of 44, 45",4450,Food and beverage stores,0.1667
+census2000,579,Not specified retail trade,"Part of 44, 45",4520,General merchandise stores,0.25
+census2000,607,Air transportation,481,4810,Air transportation,1.0
+census2000,608,Rail transportation,482,4820,Railroad transportation,1.0
+census2000,609,Water transportation,483,4830,Water transportation,1.0
+census2000,617,Truck transportation,484,4840,Truck transportation,1.0
+census2000,618,Bus service and urban transit,"4851, 4852, 4854, 4855, 4859",4850,Transit and ground passenger transportation,1.0
+census2000,619,Taxi and limousine service,4853,4850,Transit and ground passenger transportation,1.0
+census2000,627,Pipeline transportation,486,4860,Pipeline transportation,1.0
+census2000,628,Scenic and sightseeing transportation,487,487S,Other transportation and support activities,1.0
+census2000,629,Services incidental to transportation,488,487S,Other transportation and support activities,1.0
+census2000,637,Postal Service,491,GOV,Government (no BEA private-industry match),1.0
+census2000,638,Courier and messengers,492,487S,Other transportation and support activities,1.0
+census2000,639,Warehousing and storage,493,4930,Warehousing and storage,1.0
+census2000,647,Newspaper publishers,51111,5110X,Publishing except software (printing industry values as proxy),1.0
+census2000,648,Publishing except newspapers and software,5111 exc. 51111,5110X,Publishing except software (printing industry values as proxy),1.0
+census2000,649,Software publishing,5112,5110,Publishing industries (including software),1.0
+census2000,657,Motion pictures and video industries,5121,5120,Motion picture and sound recording industries,1.0
+census2000,659,Sound recording industries,5122,5120,Motion picture and sound recording industries,1.0
+census2000,667,Radio and television broadcasting and cable,"** 5151, 5152, 5175",5130,Broadcasting and telecommunications,1.0
+census2000,668,Wired telecommunications carriers,** 5171,5130,Broadcasting and telecommunications,1.0
+census2000,669,Other telecommunication services,"** 517 exc. 5171, 5175",5130,Broadcasting and telecommunications,1.0
+census2000,677,Libraries and archives,** 51912,5140,Information and data processing services,1.0
+census2000,678,Other information services,** 5191 exc. 51912,5140,Information and data processing services,1.0
+census2000,679,Data processing services,** 5182,5140,Information and data processing services,1.0
+census2000,687,Banking and related activities,"521, 52211,52219",5221,Depository credit intermediation,1.0
+census2000,688,"Savings institutions, including credit unions","52212, 52213",5221,Depository credit intermediation,1.0
+census2000,689,Non-depository credit and related activities,"5222, 5223",5223,Other intermediation,0.5
+census2000,689,Non-depository credit and related activities,"5222, 5223",5229,Nondepository credit intermediation,0.5
+census2000,697,"Securities, commodities, funds, trusts, and other financial investments","523, 525",5230,"Securities, commodity contracts, and investments",0.5
+census2000,697,"Securities, commodities, funds, trusts, and other financial investments","523, 525",5250,"Funds, trusts, and other financial vehicles",0.5
+census2000,699,Insurance carriers and related activities,524,5243,"Insurance agencies, brokers, and related",0.5
+census2000,699,Insurance carriers and related activities,524,524A,Insurance carriers,0.5
+census2000,707,Real estate,531,5310,Real estate,1.0
+census2000,708,Automotive equipment rental and leasing,5321,5320,Rental and leasing services and lessors of intangible assets,1.0
+census2000,717,Video tape and disk rental,53223,5320,Rental and leasing services and lessors of intangible assets,1.0
+census2000,718,Other consumer goods rental,"53221, 53222, 53229, 5323",5320,Rental and leasing services and lessors of intangible assets,1.0
+census2000,719,"Commercial, industrial, and other intangible assets rental and leasing","5324, 533",5320,Rental and leasing services and lessors of intangible assets,1.0
+census2000,727,Legal services,5411,5411,Legal services,1.0
+census2000,728,"Accounting, tax preparation, bookkeeping and payroll services",5412,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,729,"Architectural, engineering, and related services",5413,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,737,Specialized design services,5414,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,738,Computer systems design and related services,5415,5415,Computer systems design and related services,1.0
+census2000,739,"Management, scientific and technical consulting services",5416,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,746,Scientific research and development services,5417,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2000,747,Advertising and related services,5418,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,748,Veterinary services,54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,749,"Other professional, scientific and technical services",5419 exc. 54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,757,Management of companies and enterprises,551,5500,Management of companies and enterprises,1.0
+census2000,758,Employment services,5613,5610,Administrative and support services,1.0
+census2000,759,Business support services,5614,5610,Administrative and support services,1.0
+census2000,767,Travel arrangement and reservation services,5615,5610,Administrative and support services,1.0
+census2000,768,Investigation and security services,5616,5610,Administrative and support services,1.0
+census2000,769,Services to buildings and dwellings,5617 exc. 56173,5610,Administrative and support services,1.0
+census2000,777,Landscaping services,56173,5610,Administrative and support services,1.0
+census2000,778,Other administrative and other support services,"5611, 5612, 5619",5610,Administrative and support services,1.0
+census2000,779,Waste management and remediation services,562,5620,Waste management and remediation services,1.0
+census2000,786,Elementary and secondary schools,6111,6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2000,787,"Colleges and universities, including junior colleges","6112, 6113",6100,Educational services,1.0
+census2000,788,"Business, technical, and trade schools and training","6114, 6115",6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2000,789,"Other schools, instruction, and educational services","6116, 6117",6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2000,797,Offices of physicians,6211,6210,Ambulatory health care services,1.0
+census2000,798,Offices of dentists,6212,6210,Ambulatory health care services,1.0
+census2000,799,Office of chiropractors,62131,6210,Ambulatory health care services,1.0
+census2000,807,Offices of optometrists,62132,6210,Ambulatory health care services,1.0
+census2000,808,Offices of other health practitioners,"6213 exc. 62131, 62132",6210,Ambulatory health care services,1.0
+census2000,809,Outpatient care centers,6214,6210,Ambulatory health care services,1.0
+census2000,817,Home health care services,6216,6210,Ambulatory health care services,1.0
+census2000,818,Other health care services,"6215, 6219",6210,Ambulatory health care services,1.0
+census2000,819,Hospitals,622,622H,Hospitals,1.0
+census2000,827,Nursing care facilities,6231,6230,Nursing and residential care facilities,1.0
+census2000,829,"Residential care facilities, without nursing","6232, 6233, 6239",6230,Nursing and residential care facilities,1.0
+census2000,837,Individual and family services,6241,6240,Social assistance,1.0
+census2000,838,"Community food and housing, and emergency services",6242,6240,Social assistance,1.0
+census2000,839,Vocational rehabilitation services,6243,6240,Social assistance,1.0
+census2000,847,Child day care services,6244,6240,Social assistance,1.0
+census2000,856,"Independent artists, performing arts, spectator sports, and related industries",711,711A,"Performing arts, spectator sports, museums, and related activities",1.0
+census2000,857,"Museums, art galleries, historical sites, and similar institutions",712,711A,"Performing arts, spectator sports, museums, and related activities",1.0
+census2000,858,Bowling centers,71395,7130,"Amusements, gambling, and recreation industries",1.0
+census2000,859,"Other amusement, gambling, and recreation industries",713 exc. 71395,7130,"Amusements, gambling, and recreation industries",1.0
+census2000,866,Traveler accommodation,7211,7210,Accommodation,1.0
+census2000,867,"Recreational vehicle parks and camps, and rooming and boarding houses","7212, 7213",7210,Accommodation,1.0
+census2000,868,Restaurants and other food services,722 exc. 7224,7220,Food services and drinking places,1.0
+census2000,869,"Drinking places, alcoholic beverages",7224,7220,Food services and drinking places,1.0
+census2000,877,Automotive repair and maintenance,8111 exc. 811192,8100,"Other services, except government",1.0
+census2000,878,Car washes,811192,8100,"Other services, except government",1.0
+census2000,879,Electronic and precision equipment repair and maintenance,8112,8100,"Other services, except government",1.0
+census2000,887,Commercial and industrial machinery and equipment repair and maintenance,8113,8100,"Other services, except government",1.0
+census2000,888,Personal and household goods repair and maintenance,8114 exc. 81143,8100,"Other services, except government",1.0
+census2000,889,Footwear and leather goods repair,81143,8100,"Other services, except government",1.0
+census2000,897,Barber shops,812111,8100,"Other services, except government",1.0
+census2000,898,Beauty salons,812112,8100,"Other services, except government",1.0
+census2000,899,Nail salons and other personal care services,"812113, 81219",8100,"Other services, except government",1.0
+census2000,907,Drycleaning and laundry services,8123,8100,"Other services, except government",1.0
+census2000,908,"Funeral homes, cemeteries and crematories",8122,8100,"Other services, except government",1.0
+census2000,909,Other personal services,8129,8100,"Other services, except government",1.0
+census2000,916,Religious organizations,8131,8100,"Other services, except government",1.0
+census2000,917,"Civic, social, advocacy organizations, and grantmaking and giving services","8132, 8133, 8134",8100,"Other services, except government",1.0
+census2000,918,Labor unions,81393,8100,"Other services, except government",1.0
+census2000,919,"Business, professional, political, and similar organizations",8139 exc. 81393,8100,"Other services, except government",1.0
+census2000,929,Private households,814,HH,Private households (no BEA private-industry match),1.0
+census2000,937,Executive offices and legislative bodies,"92111, 92112, 92114, pt. 92115",GOV,Government (no BEA private-industry match),1.0
+census2000,938,Public finance activities,92113,GOV,Government (no BEA private-industry match),1.0
+census2000,939,Other general government and support,92119,GOV,Government (no BEA private-industry match),1.0
+census2000,947,"Justice, public order, and safety activities","922, pt. 92115",GOV,Government (no BEA private-industry match),1.0
+census2000,948,Administration of human resource programs,923,GOV,Government (no BEA private-industry match),1.0
+census2000,949,Administration of environmental quality and housing programs,"924, 925",GOV,Government (no BEA private-industry match),1.0
+census2000,957,Administration of economic programs and space research,"926, 927",GOV,Government (no BEA private-industry match),1.0
+census2000,959,National security and international affairs,928,GOV,Government (no BEA private-industry match),1.0
+census2000,967,U.S. Army,928110,GOV,Government (no BEA private-industry match),1.0
+census2000,968,U. S. Air Force,928110,GOV,Government (no BEA private-industry match),1.0
+census2000,969,U. S. Navy,928110,GOV,Government (no BEA private-industry match),1.0
+census2000,977,U. S. Marines,928110,GOV,Government (no BEA private-industry match),1.0
+census2000,978,U. S. Coast Guard,928110,GOV,Government (no BEA private-industry match),1.0
+census2000,979,"U. S. Armed Forces, branch not specified",928110,GOV,Government (no BEA private-industry match),1.0
+census2000,987,Military Reserves or National Guard,928110,GOV,Government (no BEA private-industry match),1.0
+census2012,170,Crop production,111,110C,Farms,1.0
+census2012,180,Animal production and aquaculture,112,110C,Farms,1.0
+census2012,190,Forestry except logging,"1131, 1132",113F,"Forestry, fishing, and related activities",1.0
+census2012,270,Logging,1133,113F,"Forestry, fishing, and related activities",1.0
+census2012,280,"Fishing, hunting and trapping",114,113F,"Forestry, fishing, and related activities",1.0
+census2012,290,Support activities for agriculture and forestry,115,113F,"Forestry, fishing, and related activities",1.0
+census2012,370,Oil and gas extraction,211,2110,Oil and gas extraction,1.0
+census2012,380,Coal mining,2121,2120,"Mining, except oil and gas",1.0
+census2012,390,Metal ore mining,2122,2120,"Mining, except oil and gas",1.0
+census2012,470,Nonmetallic mineral mining and quarrying,2123,2120,"Mining, except oil and gas",1.0
+census2012,480,Not specified type of mining,Part of 21,2110,Oil and gas extraction,0.3333
+census2012,480,Not specified type of mining,Part of 21,2120,"Mining, except oil and gas",0.3333
+census2012,480,Not specified type of mining,Part of 21,2130,Support activities for mining,0.3333
+census2012,490,Support activities for mining,213,2130,Support activities for mining,1.0
+census2012,570,"Electric power generation, transmission and distribution",2211,2211,Electric power,1.0
+census2012,580,Natural gas distribution,2212,2212,Natural gas distribution,1.0
+census2012,590,"Electric and gas, and other combinations","Pts. 2211, 2212",2211,Electric power,0.5
+census2012,590,"Electric and gas, and other combinations","Pts. 2211, 2212",2212,Natural gas distribution,0.5
+census2012,670,"Water, steam, air-conditioning, and irrigation systems","22131, 22133",2213,"Water, sewage, and other systems",1.0
+census2012,680,Sewage treatment facilities,22132,2213,"Water, sewage, and other systems",1.0
+census2012,690,Not specified utilities,Part of 22,2211,Electric power,0.3333
+census2012,690,Not specified utilities,Part of 22,2212,Natural gas distribution,0.3333
+census2012,690,Not specified utilities,Part of 22,2213,"Water, sewage, and other systems",0.3333
+census2012,770,Construction (the cleaning of buildings and dwellings is incidental during construction and immediately after construction),23,2300,Construction,1.0
+census2012,1070,"Animal food, grain and oilseed milling","3111, 3112",3110,Food manufacturing,1.0
+census2012,1080,Sugar and confectionery products,3113,3110,Food manufacturing,1.0
+census2012,1090,Fruit and vegetable preserving and specialty food manufacturing,3114,3110,Food manufacturing,1.0
+census2012,1170,Dairy product manufacturing,3115,3110,Food manufacturing,1.0
+census2012,1180,Animal slaughtering and processing,3116,3110,Food manufacturing,1.0
+census2012,1190,Retail bakeries,311811,3110,Food manufacturing,1.0
+census2012,1270,"Bakeries and tortilla manufacturing, except retail bakeries",3118 exc. 311811,3110,Food manufacturing,1.0
+census2012,1280,"Seafood and other miscellaneous foods, n.e.c.","3117, 3119",3110,Food manufacturing,1.0
+census2012,1290,Not specified food industries,Part of 311,3110,Food manufacturing,1.0
+census2012,1370,Beverage manufacturing,3121,3120,Beverage and tobacco products,1.0
+census2012,1390,Tobacco manufacturing,3122,3120,Beverage and tobacco products,1.0
+census2012,1470,"Fiber, yarn, and thread mills",3131,313T,Textile mills and textile product mills,1.0
+census2012,1480,"Fabric mills, except knitting mills",3132 exc. 31324,313T,Textile mills and textile product mills,1.0
+census2012,1490,Textile and fabric finishing and fabric coating mills,3133,313T,Textile mills and textile product mills,1.0
+census2012,1570,Carpet and rug mills,31411,313T,Textile mills and textile product mills,1.0
+census2012,1590,"Textile product mills, except carpet and rug",314 exc. 31411,313T,Textile mills and textile product mills,1.0
+census2012,1670,"Knitting fabric mills, and apparel knitting mills","31324, 3151",313T,Textile mills and textile product mills,0.5
+census2012,1670,"Knitting fabric mills, and apparel knitting mills","31324, 3151",315A,Apparel and leather and allied products,0.5
+census2012,1680,Cut and sew apparel manufacturing,3152,315A,Apparel and leather and allied products,1.0
+census2012,1690,Apparel accessories and other apparel manufacturing,3159,315A,Apparel and leather and allied products,1.0
+census2012,1770,Footwear manufacturing,3162,315A,Apparel and leather and allied products,1.0
+census2012,1790,Leather tanning and finishing and other allied products manufacturing,"3161, 3169",315A,Apparel and leather and allied products,1.0
+census2012,1870,"Pulp, paper, and paperboard mills",3221,3220,Paper products,1.0
+census2012,1880,Paperboard container manufacturing,32221,3220,Paper products,1.0
+census2012,1890,Miscellaneous paper and pulp products,"32222,32223, 32229",3220,Paper products,1.0
+census2012,1990,Printing and related support activities,3231,3230,Printing and related support activities,1.0
+census2012,2070,Petroleum refining,32411,3240,Petroleum and coal products,1.0
+census2012,2090,Miscellaneous petroleum and coal products,"32412, ******32419",3240,Petroleum and coal products,1.0
+census2012,2170,"Resin, synthetic rubber, and fibers and filaments manufacturing",3252,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2180,Agricultural chemical manufacturing,3253,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2190,Pharmaceutical and medicine manufacturing,3254,3250,Chemical products,1.0
+census2012,2270,"Paint, coating, and adhesive manufacturing",3255,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2280,"Soap, cleaning compound, and cosmetics manufacturing",3256,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2290,Industrial and miscellaneous chemicals,"3251, 3259",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2370,Plastics product manufacturing,3261,3260,Plastics and rubber products,1.0
+census2012,2380,Tire manufacturing,32621,3260,Plastics and rubber products,1.0
+census2012,2390,"Rubber products, except tires, manufacturing","32622, 32629",3260,Plastics and rubber products,1.0
+census2012,2470,"Pottery, ceramics, and plumbing fixture manufacturing",32711,3270,Nonmetallic mineral products,1.0
+census2012,2480,Clay building material and refractories manufacturing,32712,3270,Nonmetallic mineral products,1.0
+census2012,2490,Glass and glass product manufacturing,3272,3270,Nonmetallic mineral products,1.0
+census2012,2570,"Cement, concrete, lime, and gypsum product manufacturing","3273, 3274",3270,Nonmetallic mineral products,1.0
+census2012,2590,Miscellaneous nonmetallic mineral product manufacturing,3279,3270,Nonmetallic mineral products,1.0
+census2012,2670,Iron and steel mills and steel product manufacturing,"3311, 3312",3310,Primary metals,1.0
+census2012,2680,Aluminum production and processing,3313,3310,Primary metals,1.0
+census2012,2690,Nonferrous metal (except aluminum) production and processing,3314,3310,Primary metals,1.0
+census2012,2770,Foundries,3315,3310,Primary metals,1.0
+census2012,2780,Metal forgings and stampings,3321,3320,Fabricated metal products,1.0
+census2012,2790,Cutlery and hand tool manufacturing,3322,3320,Fabricated metal products,1.0
+census2012,2870,"Structural metals, and boiler, tank, and shipping container manufacturing","3323, 3324",3320,Fabricated metal products,1.0
+census2012,2880,"Machine shops; turned product; screw, nut, and bolt manufacturing",3327,3320,Fabricated metal products,1.0
+census2012,2890,"Coating, engraving, heat treating, and allied activities",3328,3320,Fabricated metal products,1.0
+census2012,2970,Ordnance,"332992, 332993, 332994",3320,Fabricated metal products,1.0
+census2012,2980,Miscellaneous fabricated metal products manufacturing,"3325, 3326, 3329 exc. 332992, 332993, 332994",3320,Fabricated metal products,1.0
+census2012,2990,Not specified metal industries,Part of 331 and 332,3310,Primary metals,0.5
+census2012,2990,Not specified metal industries,Part of 331 and 332,3320,Fabricated metal products,0.5
+census2012,3070,Agricultural implement manufacturing,33311,3330,Machinery,1.0
+census2012,3080,"Construction, and mining and oil and gas field machinery manufacturing","33312, 33313",3330,Machinery,1.0
+census2012,3095,Commercial and service industry machinery manufacturing,3333,3330,Machinery,1.0
+census2012,3170,Metalworking machinery manufacturing,3335,3330,Machinery,1.0
+census2012,3180,"Engine, turbine, and power transmission equipment manufacturing",3336,3330,Machinery,1.0
+census2012,3190,"Machinery manufacturing, n.e.c.","3332, 3334, 3339",3330,Machinery,1.0
+census2012,3290,Not specified machinery manufacturing,Part of 333,3330,Machinery,1.0
+census2012,3365,Computer and peripheral equipment manufacturing,3341,3340,Computer and electronic products,1.0
+census2012,3370,"Communications, and audio and video equipment manufacturing","3342, 3343",3340,Computer and electronic products,1.0
+census2012,3380,"Navigational, measuring, electromedical, and control instruments manufacturing",3345,3340,Computer and electronic products,1.0
+census2012,3390,"Electronic component and product manufacturing, n.e.c.","3344, 3346",3340,Computer and electronic products,1.0
+census2012,3470,Household appliance manufacturing,3352,3350,"Electrical equipment, appliances, and components",1.0
+census2012,3490,"Electric lighting and electrical equipment manufacturing, and other electrical component manufacturing, n.e.c.","3351, 3353, 3359",3350,"Electrical equipment, appliances, and components",1.0
+census2012,3570,Motor vehicles and motor vehicle equipment manufacturing,"3361, 3362, 3363",336M,"Motor vehicles, bodies and trailers, and parts",1.0
+census2012,3580,Aircraft and parts manufacturing,"336411, 336412, 336413",336O,Other transportation equipment,1.0
+census2012,3590,Aerospace products and parts manufacturing,"336414, 336415, 336419",336O,Other transportation equipment,1.0
+census2012,3670,Railroad rolling stock manufacturing,3365,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2012,3680,Ship and boat building,3366,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2012,3690,Other transportation equipment manufacturing,3369,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2012,3770,Sawmills and wood preservation,3211,3210,Wood products,1.0
+census2012,3780,"Veneer, plywood, and engineered wood products",3212,3210,Wood products,1.0
+census2012,3790,Prefabricated wood buildings and mobile homes manufacturing,"321991, 321992",3210,Wood products,1.0
+census2012,3875,Miscellaneous wood products,"3219 exc. 321991, 321992",3210,Wood products,1.0
+census2012,3895,Furniture and related product manufacturing,337,3370,Furniture and related products,1.0
+census2012,3960,Medical equipment and supplies manufacturing,3391,3380,Medical equipment and supplies,1.0
+census2012,3970,"Sporting and athletic goods, and doll, toy and game manufacturing","33992, 33993",3390,Other manufacturing,1.0
+census2012,3980,"Miscellaneous manufacturing, n.e.c.","3399 exc. 33992, 33993",3390,Other manufacturing,1.0
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3110,Food manufacturing,0.0833
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3120,Beverage and tobacco products,0.0833
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",313T,Textile mills and textile product mills,0.0833
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",315A,Apparel and leather and allied products,0.0833
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3210,Wood products,0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3220,Paper products,0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3230,Printing and related support activities,0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3240,Petroleum and coal products,0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3260,Plastics and rubber products,0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3270,Nonmetallic mineral products,0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3310,Primary metals,0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3320,Fabricated metal products,0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3330,Machinery,0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3340,Computer and electronic products,0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3350,"Electrical equipment, appliances, and components",0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",336M,"Motor vehicles, bodies and trailers, and parts",0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3370,Furniture and related products,0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3380,Medical equipment and supplies,0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3390,Other manufacturing,0.0333
+census2012,4070,Motor vehicle and motor vehicle parts and supplies merchant wholesalers,4231,4210,"Wholesale trade, durable goods",1.0
+census2012,4080,Furniture and home furnishing merchant wholesalers,4232,4210,"Wholesale trade, durable goods",1.0
+census2012,4090,Lumber and other construction materials merchant wholesalers,4233,4210,"Wholesale trade, durable goods",1.0
+census2012,4170,Professional and commercial equipment and supplies merchant wholesalers,4234,4210,"Wholesale trade, durable goods",1.0
+census2012,4180,"Metals and minerals, except petroleum, merchant wholesalers",4235,4210,"Wholesale trade, durable goods",1.0
+census2012,4195,Household appliances and electrical and electronic goods merchant wholesalers,4236,4210,"Wholesale trade, durable goods",1.0
+census2012,4265,"Hardware, plumbing and heating equipment, and supplies merchant wholesalers",4237,4210,"Wholesale trade, durable goods",1.0
+census2012,4270,"Machinery, equipment, and supplies merchant wholesalers",4238,4210,"Wholesale trade, durable goods",1.0
+census2012,4280,Recyclable material merchant wholesalers,42393,4210,"Wholesale trade, durable goods",1.0
+census2012,4290,Miscellaneous durable goods merchant wholesalers,4239 exc. 42393,4210,"Wholesale trade, durable goods",1.0
+census2012,4370,Paper and paper products merchant wholesalers,4241,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4380,"Drugs, sundries, and chemical and allied products merchant  wholesalers","4242, 4246",4220,"Wholesale trade, nondurable goods",1.0
+census2012,4390,"Apparel, piece goods, and notions merchant wholesalers",4243,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4470,Grocery and related product merchant wholesalers,4244,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4480,Farm product raw material merchant wholesalers,4245,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4490,Petroleum and petroleum products merchant wholesalers,4247,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4560,Alcoholic beverages merchant wholesalers,4248,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4570,Farm supplies merchant wholesalers,42491,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4580,Miscellaneous  nondurable goods merchant wholesalers,4249 exc. 42491,4220,"Wholesale trade, nondurable goods",1.0
+census2012,4585,Wholesale electronic markets and agents and brokers,4251,4210,"Wholesale trade, durable goods",1.0
+census2012,4590,Not specified wholesale trade,Part of 42,4210,"Wholesale trade, durable goods",0.5
+census2012,4590,Not specified wholesale trade,Part of 42,4220,"Wholesale trade, nondurable goods",0.5
+census2012,4670,Automobile dealers,4411,4410,Motor vehicle and parts dealers,1.0
+census2012,4680,Other motor vehicle dealers,4412,4410,Motor vehicle and parts dealers,1.0
+census2012,4690,"Automotive parts, accessories, and tire stores",4413,4410,Motor vehicle and parts dealers,1.0
+census2012,4770,Furniture and home furnishings stores,442,442R,Other retail,1.0
+census2012,4780,Household appliance stores,******443141,442R,Other retail,1.0
+census2012,4795,Electronics stores,******443142,442R,Other retail,1.0
+census2012,4870,Building material and supplies dealers,4441 exc. 44413,442R,Other retail,1.0
+census2012,4880,Hardware stores,44413,442R,Other retail,1.0
+census2012,4890,Lawn and garden equipment and supplies stores,4442,442R,Other retail,1.0
+census2012,4970,Grocery stores,4451,4450,Food and beverage stores,1.0
+census2012,4980,Specialty food stores,4452,4450,Food and beverage stores,1.0
+census2012,4990,"Beer, wine, and liquor stores",4453,4450,Food and beverage stores,1.0
+census2012,5070,Pharmacies and drug stores,44611,442R,Other retail,1.0
+census2012,5080,"Health and personal care, except drug, stores",446 exc. 44611,442R,Other retail,1.0
+census2012,5090,Gasoline stations,447,442R,Other retail,1.0
+census2012,5170,Clothing stores,4481,442R,Other retail,1.0
+census2012,5180,Shoe stores,44821,442R,Other retail,1.0
+census2012,5190,"Jewelry, luggage, and leather goods stores",4483,442R,Other retail,1.0
+census2012,5275,"Sporting goods, and hobby and toy stores","45111, 45112",442R,Other retail,1.0
+census2012,5280,"Sewing, needlework, and piece goods stores",45113,442R,Other retail,1.0
+census2012,5295,Musical instrument and supplies stores,45114,442R,Other retail,1.0
+census2012,5370,Book stores and news dealers,45121,442R,Other retail,1.0
+census2012,5380,Department stores and discount stores,45211,4520,General merchandise stores,1.0
+census2012,5390,Miscellaneous general merchandise stores,4529,4520,General merchandise stores,1.0
+census2012,5470,Retail florists,4531,442R,Other retail,1.0
+census2012,5480,Office supplies and stationery stores,45321,442R,Other retail,1.0
+census2012,5490,Used merchandise stores,4533,442R,Other retail,1.0
+census2012,5570,"Gift, novelty, and souvenir shops",45322,442R,Other retail,1.0
+census2012,5580,Miscellaneous retail stores,4539,442R,Other retail,1.0
+census2012,5590,Electronic shopping,454111,442R,Other retail,1.0
+census2012,5591,Electronic auctions,454112,442R,Other retail,1.0
+census2012,5592,Mail-order houses,454113,442R,Other retail,1.0
+census2012,5670,Vending machine operators,4542,442R,Other retail,1.0
+census2012,5680,Fuel dealers,******454310,442R,Other retail,1.0
+census2012,5690,Other direct selling establishments,45439,442R,Other retail,1.0
+census2012,5790,Not specified retail trade,"Part of 44, 45",4410,Motor vehicle and parts dealers,0.1667
+census2012,5790,Not specified retail trade,"Part of 44, 45",442R,Other retail,0.4167
+census2012,5790,Not specified retail trade,"Part of 44, 45",4450,Food and beverage stores,0.1667
+census2012,5790,Not specified retail trade,"Part of 44, 45",4520,General merchandise stores,0.25
+census2012,6070,Air transportation,481,4810,Air transportation,1.0
+census2012,6080,Rail transportation,482,4820,Railroad transportation,1.0
+census2012,6090,Water transportation,483,4830,Water transportation,1.0
+census2012,6170,Truck transportation,484,4840,Truck transportation,1.0
+census2012,6180,Bus service and urban transit,"4851, 4852, 4854, 4855, 4859",4850,Transit and ground passenger transportation,1.0
+census2012,6190,Taxi and limousine service,4853,4850,Transit and ground passenger transportation,1.0
+census2012,6270,Pipeline transportation,486,4860,Pipeline transportation,1.0
+census2012,6280,Scenic and sightseeing transportation,487,487S,Other transportation and support activities,1.0
+census2012,6290,Services incidental to transportation,488,487S,Other transportation and support activities,1.0
+census2012,6370,Postal Service,491,GOV,Government (no BEA private-industry match),1.0
+census2012,6380,Couriers and messengers,492,487S,Other transportation and support activities,1.0
+census2012,6390,Warehousing and storage,493,4930,Warehousing and storage,1.0
+census2012,6470,Newspaper publishers,51111,5110X,Publishing except software (printing industry values as proxy),1.0
+census2012,6480,"Periodical, book, and directory publishers",5111 exc. 51111,5110X,Publishing except software (printing industry values as proxy),1.0
+census2012,6490,Software publishers,5112,5110,Publishing industries (including software),1.0
+census2012,6570,Motion pictures and video industries,5121,5120,Motion picture and sound recording industries,1.0
+census2012,6590,Sound recording industries,5122,5120,Motion picture and sound recording industries,1.0
+census2012,6670,Radio and television broadcasting and cable subscription programming,515,5130,Broadcasting and telecommunications,1.0
+census2012,6672,Internet publishing and broadcasting and web search portals,51913,5140,Information and data processing services,1.0
+census2012,6680,Wired telecommunications carriers,5171,5130,Broadcasting and telecommunications,1.0
+census2012,6690,Other telecommunications services,517 exc. 5171,5130,Broadcasting and telecommunications,1.0
+census2012,6695,"Data processing, hosting, and related services",5182,5140,Information and data processing services,1.0
+census2012,6770,Libraries and archives,51912,5140,Information and data processing services,1.0
+census2012,6780,Other information services,"5191 exc. 51912, 51913",5140,Information and data processing services,1.0
+census2012,6870,Banking and related activities,"521, 52211,52219",5221,Depository credit intermediation,1.0
+census2012,6880,"Savings institutions, including credit unions","52212, 52213",5221,Depository credit intermediation,1.0
+census2012,6890,Nondepository credit and related activities,"5222, 5223",5223,Other intermediation,0.5
+census2012,6890,Nondepository credit and related activities,"5222, 5223",5229,Nondepository credit intermediation,0.5
+census2012,6970,"Securities, commodities, funds, trusts, and other financial investments","523, 525",5230,"Securities, commodity contracts, and investments",0.5
+census2012,6970,"Securities, commodities, funds, trusts, and other financial investments","523, 525",5250,"Funds, trusts, and other financial vehicles",0.5
+census2012,6990,Insurance carriers and related activities,524,5243,"Insurance agencies, brokers, and related",0.5
+census2012,6990,Insurance carriers and related activities,524,524A,Insurance carriers,0.5
+census2012,7070,Real estate,531,5310,Real estate,1.0
+census2012,7080,Automotive equipment rental and leasing,5321,5320,Rental and leasing services and lessors of intangible assets,1.0
+census2012,7170,Video tape and disk rental,53223,5320,Rental and leasing services and lessors of intangible assets,1.0
+census2012,7180,Other consumer goods rental,"53221, 53222, 53229, 5323",5320,Rental and leasing services and lessors of intangible assets,1.0
+census2012,7190,"Commercial, industrial, and other intangible assets rental and leasing","5324, 533",5320,Rental and leasing services and lessors of intangible assets,1.0
+census2012,7270,Legal services,5411,5411,Legal services,1.0
+census2012,7280,"Accounting, tax preparation, bookkeeping, and payroll services",5412,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7290,"Architectural, engineering, and related services",5413,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7370,Specialized design services,5414,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7380,Computer systems design and related services,5415,5415,Computer systems design and related services,1.0
+census2012,7390,"Management, scientific, and technical consulting services",5416,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7460,Scientific research and development services,5417,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2012,7470,"Advertising, public relations, and related services",5418,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7480,Veterinary services,54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7490,"Other professional, scientific, and technical services",5419 exc. 54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7570,Management of companies and enterprises,55,5500,Management of companies and enterprises,1.0
+census2012,7580,Employment services,5613,5610,Administrative and support services,1.0
+census2012,7590,Business support services,5614,5610,Administrative and support services,1.0
+census2012,7670,Travel arrangements and reservation services,5615,5610,Administrative and support services,1.0
+census2012,7680,Investigation and security services,5616,5610,Administrative and support services,1.0
+census2012,7690,Services to buildings and dwellings (except cleaning during construction and immediately after construction),5617 exc. 56173,5610,Administrative and support services,1.0
+census2012,7770,Landscaping services,56173,5610,Administrative and support services,1.0
+census2012,7780,Other administrative and other support services,"5611, 5612, 5619",5610,Administrative and support services,1.0
+census2012,7790,Waste management and remediation services,562,5620,Waste management and remediation services,1.0
+census2012,7860,Elementary and secondary schools,6111,6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2012,7870,"Colleges, universities, and professional schools, including junior colleges","6112, 6113",6100,Educational services,1.0
+census2012,7880,"Business, technical, and trade schools and training","6114, 6115",6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2012,7890,"Other schools and instruction, and educational support services","6116, 6117",6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2012,7970,Offices of physicians,6211,6210,Ambulatory health care services,1.0
+census2012,7980,Offices of dentists,6212,6210,Ambulatory health care services,1.0
+census2012,7990,Offices of chiropractors,62131,6210,Ambulatory health care services,1.0
+census2012,8070,Offices of optometrists,62132,6210,Ambulatory health care services,1.0
+census2012,8080,Offices of other health practitioners,"6213 exc. 62131, 62132",6210,Ambulatory health care services,1.0
+census2012,8090,Outpatient care centers,6214,6210,Ambulatory health care services,1.0
+census2012,8170,Home health care services,6216,6210,Ambulatory health care services,1.0
+census2012,8180,Other health care services,"6215, 6219",6210,Ambulatory health care services,1.0
+census2012,8190,Hospitals,622,622H,Hospitals,1.0
+census2012,8270,Nursing care facilities (skilled nursing facilities),6231,6230,Nursing and residential care facilities,1.0
+census2012,8290,"Residential care facilities, except skilled nursing facilities","6232, 6233, 6239",6230,Nursing and residential care facilities,1.0
+census2012,8370,Individual and family services,6241,6240,Social assistance,1.0
+census2012,8380,"Community food and housing, and emergency services",6242,6240,Social assistance,1.0
+census2012,8390,Vocational rehabilitation services,6243,6240,Social assistance,1.0
+census2012,8470,Child day care services,6244,6240,Social assistance,1.0
+census2012,8560,"Performing arts, spectator sports, and related industries",711,711A,"Performing arts, spectator sports, museums, and related activities",1.0
+census2012,8570,"Museums, art galleries, historical sites, and similar institutions",712,711A,"Performing arts, spectator sports, museums, and related activities",1.0
+census2012,8580,Bowling centers,71395,7130,"Amusements, gambling, and recreation industries",1.0
+census2012,8590,"Other amusement, gambling, and recreation industries",713 exc. 71395,7130,"Amusements, gambling, and recreation industries",1.0
+census2012,8660,Traveler accommodation,7211,7210,Accommodation,1.0
+census2012,8670,"Recreational vehicle parks and camps, and rooming and boarding houses","7212, 7213",7210,Accommodation,1.0
+census2012,8680,Restaurants and other food services,722 exc. 7224,7220,Food services and drinking places,1.0
+census2012,8690,"Drinking places, alcoholic beverages",7224,7220,Food services and drinking places,1.0
+census2012,8770,Automotive repair and maintenance,8111 exc. 811192,8100,"Other services, except government",1.0
+census2012,8780,Car washes,811192,8100,"Other services, except government",1.0
+census2012,8790,Electronic and precision equipment repair and maintenance,8112,8100,"Other services, except government",1.0
+census2012,8870,Commercial and industrial machinery and equipment repair and maintenance,8113,8100,"Other services, except government",1.0
+census2012,8880,Personal and household goods repair and maintenance,8114 exc. 81143,8100,"Other services, except government",1.0
+census2012,8890,Footwear and leather goods repair,81143,8100,"Other services, except government",1.0
+census2012,8970,Barber shops,812111,8100,"Other services, except government",1.0
+census2012,8980,Beauty salons,812112,8100,"Other services, except government",1.0
+census2012,8990,Nail salons and other personal care services,"812113, 81219",8100,"Other services, except government",1.0
+census2012,9070,Drycleaning and laundry services,8123,8100,"Other services, except government",1.0
+census2012,9080,"Funeral homes, and cemeteries and crematories",8122,8100,"Other services, except government",1.0
+census2012,9090,Other personal services,8129,8100,"Other services, except government",1.0
+census2012,9160,Religious organizations,8131,8100,"Other services, except government",1.0
+census2012,9170,"Civic, social, advocacy organizations, and grantmaking and giving services","8132, 8133, 8134",8100,"Other services, except government",1.0
+census2012,9180,Labor unions,81393,8100,"Other services, except government",1.0
+census2012,9190,"Business, professional, political, and similar organizations",8139 exc. 81393,8100,"Other services, except government",1.0
+census2012,9290,Private households,814,HH,Private households (no BEA private-industry match),1.0
+census2012,9370,Executive offices and legislative bodies,"92111, 92112, 92114, pt. 92115",GOV,Government (no BEA private-industry match),1.0
+census2012,9380,Public finance activities,92113,GOV,Government (no BEA private-industry match),1.0
+census2012,9390,Other general government and support,92119,GOV,Government (no BEA private-industry match),1.0
+census2012,9470,"Justice, public order, and safety activities","922, pt. 92115",GOV,Government (no BEA private-industry match),1.0
+census2012,9480,Administration of human resource programs,923,GOV,Government (no BEA private-industry match),1.0
+census2012,9490,Administration of environmental quality and housing programs,"924, 925",GOV,Government (no BEA private-industry match),1.0
+census2012,9570,Administration of economic programs and space research,"926, 927",GOV,Government (no BEA private-industry match),1.0
+census2012,9590,National security and international affairs,928,GOV,Government (no BEA private-industry match),1.0
+census2012,9670,U. S. Army,928110,GOV,Government (no BEA private-industry match),1.0
+census2012,9680,U. S. Air Force,928110,GOV,Government (no BEA private-industry match),1.0
+census2012,9690,U. S. Navy,928110,GOV,Government (no BEA private-industry match),1.0
+census2012,9770,U. S. Marines,928110,GOV,Government (no BEA private-industry match),1.0
+census2012,9780,U. S. Coast Guard,928110,GOV,Government (no BEA private-industry match),1.0
+census2012,9790,"Armed Forces, Branch not specified",928110,GOV,Government (no BEA private-industry match),1.0
+census2012,9870,Military Reserves or National Guard,928110,GOV,Government (no BEA private-industry match),1.0
+psid_2d,11,,,110C,Farms,0.5
+psid_2d,11,,,113F,"Forestry, fishing, and related activities",0.5
+psid_2d,21,,,2110,Oil and gas extraction,0.3333
+psid_2d,21,,,2120,"Mining, except oil and gas",0.3333
+psid_2d,21,,,2130,Support activities for mining,0.3333
+psid_2d,30,,,3310,Primary metals,0.5
+psid_2d,30,,,3320,Fabricated metal products,0.5
+psid_2d,31,,,3330,Machinery,0.3333
+psid_2d,31,,,3340,Computer and electronic products,0.3333
+psid_2d,31,,,3350,"Electrical equipment, appliances, and components",0.3333
+psid_2d,32,,,336M,"Motor vehicles, bodies and trailers, and parts",0.5
+psid_2d,32,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.5
+psid_2d,33,,,3210,Wood products,0.2
+psid_2d,33,,,3270,Nonmetallic mineral products,0.2
+psid_2d,33,,,3370,Furniture and related products,0.2
+psid_2d,33,,,3380,Medical equipment and supplies,0.2
+psid_2d,33,,,3390,Other manufacturing,0.2
+psid_2d,34,,,3210,Wood products,0.0833
+psid_2d,34,,,3270,Nonmetallic mineral products,0.0833
+psid_2d,34,,,3310,Primary metals,0.0833
+psid_2d,34,,,3320,Fabricated metal products,0.0833
+psid_2d,34,,,3330,Machinery,0.0833
+psid_2d,34,,,3340,Computer and electronic products,0.0833
+psid_2d,34,,,3350,"Electrical equipment, appliances, and components",0.0833
+psid_2d,34,,,336M,"Motor vehicles, bodies and trailers, and parts",0.0833
+psid_2d,34,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0833
+psid_2d,34,,,3370,Furniture and related products,0.0833
+psid_2d,34,,,3380,Medical equipment and supplies,0.0833
+psid_2d,34,,,3390,Other manufacturing,0.0833
+psid_2d,40,,,3110,Food manufacturing,1.0
+psid_2d,41,,,3120,Beverage and tobacco products,1.0
+psid_2d,42,,,313T,Textile mills and textile product mills,0.5
+psid_2d,42,,,315A,Apparel and leather and allied products,0.5
+psid_2d,43,,,3220,Paper products,1.0
+psid_2d,44,,,3240,Petroleum and coal products,0.5
+psid_2d,44,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.5
+psid_2d,45,,,315A,Apparel and leather and allied products,0.5
+psid_2d,45,,,3260,Plastics and rubber products,0.5
+psid_2d,46,,,3110,Food manufacturing,0.1111
+psid_2d,46,,,3120,Beverage and tobacco products,0.1111
+psid_2d,46,,,313T,Textile mills and textile product mills,0.1111
+psid_2d,46,,,315A,Apparel and leather and allied products,0.1111
+psid_2d,46,,,3220,Paper products,0.1111
+psid_2d,46,,,3230,Printing and related support activities,0.1111
+psid_2d,46,,,3240,Petroleum and coal products,0.1111
+psid_2d,46,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.1111
+psid_2d,46,,,3260,Plastics and rubber products,0.1111
+psid_2d,49,,,3110,Food manufacturing,0.0476
+psid_2d,49,,,3120,Beverage and tobacco products,0.0476
+psid_2d,49,,,313T,Textile mills and textile product mills,0.0476
+psid_2d,49,,,315A,Apparel and leather and allied products,0.0476
+psid_2d,49,,,3210,Wood products,0.0476
+psid_2d,49,,,3220,Paper products,0.0476
+psid_2d,49,,,3230,Printing and related support activities,0.0476
+psid_2d,49,,,3240,Petroleum and coal products,0.0476
+psid_2d,49,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
+psid_2d,49,,,3260,Plastics and rubber products,0.0476
+psid_2d,49,,,3270,Nonmetallic mineral products,0.0476
+psid_2d,49,,,3310,Primary metals,0.0476
+psid_2d,49,,,3320,Fabricated metal products,0.0476
+psid_2d,49,,,3330,Machinery,0.0476
+psid_2d,49,,,3340,Computer and electronic products,0.0476
+psid_2d,49,,,3350,"Electrical equipment, appliances, and components",0.0476
+psid_2d,49,,,336M,"Motor vehicles, bodies and trailers, and parts",0.0476
+psid_2d,49,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0476
+psid_2d,49,,,3370,Furniture and related products,0.0476
+psid_2d,49,,,3380,Medical equipment and supplies,0.0476
+psid_2d,49,,,3390,Other manufacturing,0.0476
+psid_2d,51,,,2300,Construction,1.0
+psid_2d,55,,,4810,Air transportation,0.125
+psid_2d,55,,,4820,Railroad transportation,0.125
+psid_2d,55,,,4830,Water transportation,0.125
+psid_2d,55,,,4840,Truck transportation,0.125
+psid_2d,55,,,4850,Transit and ground passenger transportation,0.125
+psid_2d,55,,,4860,Pipeline transportation,0.125
+psid_2d,55,,,487S,Other transportation and support activities,0.125
+psid_2d,55,,,4930,Warehousing and storage,0.125
+psid_2d,56,,,5130,Broadcasting and telecommunications,1.0
+psid_2d,57,,,2211,Electric power,0.25
+psid_2d,57,,,2212,Natural gas distribution,0.25
+psid_2d,57,,,2213,"Water, sewage, and other systems",0.25
+psid_2d,57,,,5620,Waste management and remediation services,0.25
+psid_2d,61,,,4410,Motor vehicle and parts dealers,0.2
+psid_2d,61,,,442R,Other retail,0.2
+psid_2d,61,,,4450,Food and beverage stores,0.2
+psid_2d,61,,,4520,General merchandise stores,0.2
+psid_2d,61,,,7220,Food services and drinking places,0.2
+psid_2d,62,,,4210,"Wholesale trade, durable goods",0.5
+psid_2d,62,,,4220,"Wholesale trade, nondurable goods",0.5
+psid_2d,71,,,5221,Depository credit intermediation,0.1667
+psid_2d,71,,,5229,Nondepository credit intermediation,0.1667
+psid_2d,71,,,5230,"Securities, commodity contracts, and investments",0.1667
+psid_2d,71,,,5243,"Insurance agencies, brokers, and related",0.1667
+psid_2d,71,,,524A,Insurance carriers,0.1667
+psid_2d,71,,,5310,Real estate,0.1667
+psid_2d,81,,,8100,"Other services, except government",1.0
+psid_2d,82,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),0.3333
+psid_2d,82,,,5415,Computer systems design and related services,0.3333
+psid_2d,82,,,5610,Administrative and support services,0.3333
+psid_2d,83,,,7210,Accommodation,0.5
+psid_2d,83,,,8100,"Other services, except government",0.5
+psid_2d,84,,,5120,Motion picture and sound recording industries,0.3333
+psid_2d,84,,,711A,"Performing arts, spectator sports, museums, and related activities",0.3333
+psid_2d,84,,,7130,"Amusements, gambling, and recreation industries",0.3333
+psid_2d,85,,,3230,Printing and related support activities,0.5
+psid_2d,85,,,5110X,Publishing except software (printing industry values as proxy),0.5
+psid_2d,86,,,6210,Ambulatory health care services,0.3333
+psid_2d,86,,,622H,Hospitals,0.3333
+psid_2d,86,,,6230,Nursing and residential care facilities,0.3333
+psid_2d,87,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
+psid_2d,88,,,5411,Legal services,0.25
+psid_2d,88,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),0.25
+psid_2d,88,,,6240,Social assistance,0.25
+psid_2d,88,,,8100,"Other services, except government",0.25
+psid_2d,91,,,GOV,Government (no BEA private-industry match),1.0
+psid_2d,92,,,GOV,Government (no BEA private-industry match),1.0
