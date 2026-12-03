@@ -1,0 +1,316 @@
+<title>Tech Intensity and Earnings Risk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research report for an economist building a life-cycle model
+   IDEA a newspaper graphics-desk page: finding headline, annotated charts, small multiples
+   PICTURE dot rows of downside risk by tech tercile and period, whiskers = 95% intervals
+   COLOUR pale pink ground, ink, teal = high-tech tercile, claret = mid, grey = low
+   TYPE Libre Franklin 800 + Libre Franklin
+   LAYOUT finding + key figures across the top, main chart beneath; sections alternate text beside chart */
+:root{color-scheme:light dark;--bg:light-dark(#fff1ec,#1c1512);--panel:light-dark(#ffe3dc,#2a201c);--ink:light-dark(#1a1817,#f3ece8);--mute:light-dark(#5e5552,#b3a7a2);--rule:light-dark(#e6c9c0,#45362f);--hi:light-dark(#0d7680,#4fc1c9);--mid:light-dark(#990f3d,#e0668f);--lo:light-dark(#9b8f8a,#8a7f7a);--gov:light-dark(#1a1817,#f3ece8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px;max-width:34ch}
+h3{font-size:16px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;max-width:62ch}
+.small{font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:8px}
+.figs div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.figs em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--mute);margin:2px 0 4px;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section+section{border-top:1px solid var(--rule)}
+.fig{position:relative;min-height:300px}
+.fig.tall{min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:80ch}
+.ft{font-weight:600;font-size:15px;margin-bottom:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:4px 0 8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;margin:4px 0 14px}
+.seg button{font:600 14px "Libre Franklin",sans-serif;background:transparent;color:var(--ink);border:0;padding:9px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--hi);outline-offset:-3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{border-bottom:2px solid var(--ink);font-weight:600;vertical-align:bottom}
+td.sig{font-weight:600}
+svg text{font:13px "Libre Franklin",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab{fill:var(--ink);font-weight:600}
+svg .grid{stroke:var(--rule)}
+svg .axis{stroke:var(--ink)}
+ul{margin:0 0 12px;padding-left:20px;max-width:70ch}
+li{margin-bottom:6px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<div class="band"><div class="wrap top">
+  <div>
+    <h1>Men in R&amp;D-intensive industries face less downside risk, mostly because of which industries those are</h1>
+    <p class="lede">PSID men aged 25-60, 1967-2022. Workers in the most R&amp;D-intensive third of private industries have smaller two-year earnings swings, fewer large losses and less transitory risk. Average growth and permanent risk barely differ, and most of the gap disappears once the comparison is within broad industry groups. ICT intensity shows a weaker version of the same pattern that fades after 2000.</p>
+    <div class="figs">
+      <div><b id="k1"></b><em id="k1b"></em><span>chance of losing 30+ log points relative to peers in 2 years</span></div>
+      <div><b id="k2"></b><em id="k2b"></em><span>chance earnings halve, incl. job exit</span></div>
+      <div><b id="k3"></b><em id="k3b"></em><span>transitory variance</span></div>
+      <div><b id="k4"></b><em id="k4b"></em><span>permanent variance (annual)</span></div>
+    </div>
+    <p class="small" style="margin-top:8px">Big figure: high R&amp;D third; below it, the low third. All years pooled. Sample: <span id="nsamp"></span>.</p>
+  </div>
+  <figure>
+    <div class="ft">Share of men losing 30+ log points relative to peers over two years</div>
+    <div class="seg" role="group" aria-label="Technology measure"><button data-m="rd" aria-pressed="true">R&amp;D intensity</button><button data-m="ict" aria-pressed="false">ICT intensity</button></div>
+    <div class="key" id="key1"></div>
+    <div class="fig tall" id="f1"></div>
+    <figcaption>Dots are point estimates; lines are 95% intervals from a person-level bootstrap. Terciles are within-year ranks of the worker's origin industry (job two years before the end of the window). The measure buttons switch every tercile chart on the page.</figcaption>
+  </figure>
+</div></div>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Downside risk falls with R&amp;D intensity across the distribution, and drops most at the top</h2>
+    <p>Ranking industries into deciles instead of thirds shows the same thing: the chance of a large relative loss is 15-18% in the bottom six R&amp;D deciles and 12-14% in the top four. The step comes where manufacturing industries start (machinery, motor vehicles, electronics, chemicals, aerospace) along with professional and computer services. For ICT, the bottom decile (agriculture, construction trades and similar) is the riskiest, at 19%, and the rest is flat.</p>
+    <p>The share whose earnings halve, which also counts men who stop working, follows the same pattern: about 10% in the bottom half of R&amp;D industries against 7-8% in the top three deciles.</p>
+    <p class="small">"Relative" means residual log earnings: each man's log earnings minus the average for his age and year (a year-specific cubic in age), so economy-wide growth and life-cycle growth are taken out.</p>
+  </div>
+  <figure>
+    <div class="ft">Share losing 30+ log points over two years, by decile of industry intensity</div>
+    <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D intensity</span><span><i style="background:var(--mid)"></i>ICT intensity</span></div>
+    <div class="fig" id="f2"></div>
+    <figcaption>All years pooled, men. Decile 1 = least intensive private industries that year.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>The safety gap was widest before 1985 and is smaller but persistent since</h2>
+    <p>The standard deviation of two-year residual earnings growth rose in every tercile from about 0.4-0.5 in the 1970s to 0.5-0.6 after 2000. For R&amp;D, the high tercile stayed below the others throughout. For ICT, the gap of the 1970s and early 1980s closed in the 1990s.</p>
+    <p>Before 1997 the PSID is annual; after, biennial. Using two-year changes everywhere keeps the two eras on one footing.</p>
+  </div>
+  <figure>
+    <div class="ft">Standard deviation of two-year residual earnings growth, by tercile</div>
+    <div class="key" id="key3"></div>
+    <div class="fig" id="f3"></div>
+    <figcaption>Centred 5-year averages of yearly values (weighted by observations). Year = start of the two-year window.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Average growth: no consistent tech premium, and a manufacturing slump in 1986-1999</h2>
+  <div class="two">
+    <div>
+      <p>Mean residual growth differs by tercile by less than one percentage point a year in most periods. The exception is 1986-1999, when men in the high R&amp;D tercile grew 1.2% a year slower than their age-year peers, while the low and mid terciles grew 0.2% faster. That was the era of manufacturing restructuring. In 2000-2022 the terciles are within 0.5 points of each other.</p>
+      <p>In regressions with year, age and education controls, moving from the bottom to the top of the R&amp;D ranking lowers annual growth by 0.56 points pooled (t = -2.0), by 2.3 points in 1986-1999 and by nothing in the other periods (table below).</p>
+      <p>Levels are another story. High R&amp;D industries pay 16 log points above age-year peers on average; the low and mid terciles are 8 points below.</p>
+    </div>
+    <figure>
+      <div class="ft">Mean residual earnings growth, % a year</div>
+      <div class="key" id="key4"></div>
+      <div class="fig" id="f4"></div>
+    </figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Dispersion: high R&amp;D industries were far more equal, but their upper tail has stretched and they have caught up</h2>
+  <div class="two">
+    <div>
+      <p>Within-year cross-sectional dispersion of residual log earnings is lowest in high R&amp;D industries (SD 0.65 pooled, against 0.71-0.73 in the other two terciles), and government is lowest of all (0.49). The difference sits in the lower half: P50-P10 is 0.76 in the high tercile against 0.99 in the low.</p>
+      <p>Over time the high tercile caught up: its SD rose from about 0.46 in the late 1960s to about 0.80 by 2020, the same as the other terciles, while the low and mid terciles rose from about 0.62. The upper half did most of that. P90-P50 in the high R&amp;D tercile rose from 0.52 in 1967-1985 to 0.89 in 2000-2022, overtaking the low tercile (0.86). High ICT industries (business services, finance, information) became the most dispersed group after 1986, with an SD of 0.84 in 2000-2022.</p>
+    </div>
+    <figure>
+      <div class="ft">Cross-sectional SD of residual log earnings, by tercile</div>
+      <div class="key" id="key5"></div>
+      <div class="fig" id="f5"></div>
+      <figcaption>Centred 5-year averages. Industry of the same year's row (job at the next interview).</figcaption>
+    </figure>
+  </div>
+  <div class="scroll" style="margin-top:18px"><table id="t5"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Shocks: high R&amp;D industries have much less transitory risk; permanent risk is similar after 1985</h2>
+  <div class="two">
+    <div>
+      <p>Two estimators, both on residual log earnings of men:</p>
+      <ul>
+        <li><b>Two-year moments</b> (local, works the same in the annual and biennial eras): with d1 and d2 the consecutive two-year changes, transitory variance = -Cov(d1, d2) and annual permanent variance = (Var(d) + 2 Cov(d1, d2)) / 2. Tercile from the industry at the start.</li>
+        <li><b>Carroll-Samwick / CGM</b>, the estimator used throughout this project: OLS of Var(r<sub>d</sub>) on lag d, with the person's most frequent tercile in the period.</li>
+      </ul>
+      <p>Both say the same about transitory risk: it is about a third lower in the high R&amp;D tercile (0.067 vs 0.099 with the moment estimator, 0.062 vs 0.117 with Carroll-Samwick). Permanent variance is lower in the high tercile only in 1967-1985 (0.018 vs 0.029-0.038); since 1986 it is 0.035-0.036 in the high tercile and 0.033-0.040 in the others. Carroll-Samwick gives 0.021 for the high tercile and 0.018-0.022 for the others.</p>
+      <p>For ICT, no tercile is consistently safer on either measure. The low ICT tercile has the most transitory risk before 2000.</p>
+    </div>
+    <div>
+      <div class="pair">
+        <figure><div class="ft">Permanent variance (annual)</div><div class="fig" id="f6a"></div></figure>
+        <figure><div class="ft">Transitory variance</div><div class="fig" id="f6b"></div></figure>
+      </div>
+      <div class="key" id="key6"></div>
+      <figcaption>Two-year moment estimator, 95% bootstrap intervals. Both estimates are for individual earnings, so they are larger than the household CGM values in the main income-process report (permanent 0.011-0.025).</figcaption>
+    </div>
+  </div>
+  <details><summary>Carroll-Samwick estimates by tercile and period</summary><div class="scroll"><table id="t6"></table></div></details>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How much is technology, and how much is industry?</h2>
+  <p>Person-level regressions of each outcome on the within-year intensity rank of the origin industry (0 = least, 1 = most intensive), clustered by person. Coefficients are the bottom-to-top difference.</p>
+  <ul>
+    <li><b>A</b>: controls for year, five-year age band and four education groups. The R&amp;D effect on large losses is -4.7 points (t = -7.5) on a mean of 14.9%.</li>
+    <li><b>B</b>: adds the 16 harmonized industry groups, so only differences among BEA industries within a group count. The large-loss effect halves, to -2.4 (t = -2.7), and the effect on the chance earnings halve is no longer significant.</li>
+    <li><b>C</b>: BEA-industry fixed effects with the intensity level (standardized), so only changes in an industry's intensity over time count. Every coefficient is close to zero. Industries that became more R&amp;D-intensive did not become safer.</li>
+    <li><b>J</b>: R&amp;D and ICT ranks together. R&amp;D carries the effect; ICT adds little.</li>
+  </ul>
+  <p>So the lower risk goes with being in a stable, R&amp;D-heavy industry (a lot of it durable manufacturing and professional services), not with intensity itself rising. That is a correlation across industries, not a causal effect of innovation.</p>
+  <div class="seg" role="group" aria-label="Outcome" id="segO"></div>
+  <div class="scroll"><table id="t7"></table></div>
+  <p class="small">Bold where |t| &ge; 2. Spec P: separate rank effects by period. R&amp;D/sales = R&amp;D investment over gross output (robustness measure). Growth outcomes in % a year; losses in percentage points.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>What the terciles contain, and how intensity changed</h2>
+    <p>R&amp;D's share of private capital held by the average man's industry was flat at 5-6% to 2010 and rose to 7% by 2022. ICT's share rose from 2% in 1967 to 9% in 2000, then fell back to 7% as computer prices fell. Industries are ranked within each year, so the terciles follow these trends.</p>
+    <p>A third of private-sector men is a large group, so the high R&amp;D tercile also takes in mid-intensity industries such as durable wholesale trade and food manufacturing. The decile chart above isolates the top.</p>
+    <div class="scroll"><table id="t8"></table></div>
+  </div>
+  <figure>
+    <div class="ft">Intensity of the average man's industry, share of the industry's fixed-asset stock</div>
+    <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D</span><span><i style="background:var(--mid)"></i>ICT</span><span>Thin lines: high tercile mean</span></div>
+    <div class="fig" id="f8"></div>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Women: weaker gradients</h2>
+    <p>The same analysis for women (SRC, 25-60, above the floor) shows smaller differences. The high R&amp;D tercile has slightly fewer halvings (12.5% vs 13.5% low) and lower permanent variance (0.046 vs 0.053), but large-loss shares and growth SDs are about equal. Women's moves in and out of work dominate their earnings changes, and their industries are less concentrated in manufacturing. Before 1980 the PSID coded industry for a selected group of wives only.</p>
+  </div>
+  <div class="scroll"><table id="t9"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Method and caveats</h2>
+  <ul>
+    <li><b>Sample.</b> PSID worker panel, SRC sample, men aged 25-60 (heads and spouses), earnings at least $2,000 in 1992 dollars (the project's floor, about $4,600 in 2025 dollars), unweighted as in CGM. <span id="nsamp2"></span></li>
+    <li><b>Intensity.</b> BEA detailed fixed assets: R&amp;D share of the net stock (main), ICT (computers, communications equipment, software) share of the net stock, and R&amp;D investment over gross output. Government and private households have no value and are shown as a separate reference group.</li>
+    <li><b>Timing.</b> PSID codes the job at the interview after the earnings year. For growth from t to t+2 the industry comes from the row of t-2 (the job at the interview in t-1), so it is fixed before the window and measured the same way in both eras.</li>
+    <li><b>Downside measures.</b> Kelley skewness of two-year growth is negative in most cells. The high R&amp;D tercile is a little more left-skewed than the middle one pooled (-0.06 vs 0.00), but not consistently by period, so the report uses loss shares as the downside measure. Kurtosis is highest in the high R&amp;D tercile and government (13-18, against 9-10): their changes are mostly small, with rare large ones.</li>
+    <li><b>Limits.</b> Industry intensity is not the worker's own exposure: an engineer in a low-tech industry gets the low rank. 1971-1980 two-digit industry codes cannot pick out R&amp;D-heavy sub-industries. The 2000 to 2002 classification change moves some workers between groups. Selection into industries (by skill, union status, firm size) is not modelled.</li>
+    <li><b>Code.</b> <code>tech_risk/scripts/tech_risk.py</code> (estimates, about 1 minute) and <code>build_report.py</code> in richyuen/income-trends; aggregate tables in <code>tech_risk/output/</code>.</li>
+  </ul>
+</div></section>
+
+<script>
+{
+const D=/*__DATA__*/null;
+const LAB={low:"Low third",mid:"Middle third",high:"High third",gov:"Government"};
+const COL={low:"var(--lo)",mid:"var(--mid)",high:"var(--hi)",gov:"var(--gov)"};
+const PER=["1967-1985","1986-1999","2000-2022","all"];
+const PLAB={"1967-1985":"1967-1985","1986-1999":"1986-1999","2000-2022":"2000-2022","all":"All years"};
+let M="rd";
+const fmtPct=x=>(x*100).toFixed(1)+"%";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=(arr,f)=>arr.filter(f);
+function key(id,bins){$(id).innerHTML=bins.map(b=>`<span><i style="background:${COL[b]}"></i>${LAB[b]}</span>`).join("")}
+function ticks(lo,hi,n){const sp=hi-lo;let st=Math.pow(10,Math.floor(Math.log10(sp/n)));for(const m of [1,2,2.5,5,10]){if(sp/(st*m)<=n){st*=m;break}}const o=[];for(let t=Math.ceil(lo/st-1e-9)*st;t<=hi+st*1e-6;t+=st)o.push(+t.toFixed(10));return o}
+const charts=[];
+function mount(el,draw){const f=()=>{if(el.clientWidth>0)draw(el,el.clientWidth,el.clientHeight)};charts.push(f);const ro=new ResizeObserver(f);ro.observe(el)}
+function redraw(){charts.forEach(f=>f())}
+
+/* dot rows: rows of periods, one dot per bin with CI whiskers */
+function dotRows(el,getRows,bins,fmt,opts={}){mount(el,(el,W,H)=>{
+  const rows=getRows();const ml=W<480?78:96,mr=16,mt=8,mb=30;const rh=(H-mt-mb)/rows.length;
+  let vals=[];rows.forEach(r=>bins.forEach(b=>{const v=r.v[b];if(v!=null){vals.push(v-(r.se[b]||0)*1.96,v+(r.se[b]||0)*1.96)}}));
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(opts.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const tk=ticks(lo,hi,W<480?3:5);lo=Math.min(lo,tk[0]);hi=Math.max(hi,tk[tk.length-1]);
+  const X=v=>ml+(v-lo)/(hi-lo)*(W-ml-mr);let s="";
+  tk.forEach(t=>{s+=`<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${H-mb}"/><text x="${X(t)}" y="${H-mb+18}" text-anchor="middle">${fmt(t)}</text>`});
+  if(opts.zero&&lo<0)s+=`<line class="axis" x1="${X(0)}" x2="${X(0)}" y1="${mt}" y2="${H-mb}"/>`;
+  rows.forEach((r,i)=>{const yc=mt+rh*(i+.5);s+=`<text class="lab" x="0" y="${yc+4}">${esc(r.label)}</text>`;
+    const off=bins.length>1?Math.min(7,rh/(bins.length+1)):0;
+    bins.forEach((b,j)=>{const v=r.v[b];if(v==null)return;const y=yc+(j-(bins.length-1)/2)*off,e=(r.se[b]||0)*1.96;
+      s+=`<line x1="${X(v-e)}" x2="${X(v+e)}" y1="${y}" y2="${y}" stroke="${COL[b]}" stroke-width="2" opacity=".55"/><circle cx="${X(v)}" cy="${y}" r="${b==="gov"?4:5.5}" fill="${b==="gov"?"var(--bg)":COL[b]}" stroke="${COL[b]}" stroke-width="2"><title>${LAB[b]}: ${fmt(v)}</title></circle>`});
+  });el.innerHTML=`<svg role="img" aria-label="${esc(opts.aria||"chart")}">${s}</svg>`})}
+
+/* lines */
+function lines(el,getSeries,fmt,opts={}){mount(el,(el,W,H)=>{
+  const ser=getSeries();const ml=48,mr=W<480?12:20,mt=10,mb=30;
+  const xs=ser.flatMap(s=>s.pts.map(p=>p[0])),ys=ser.flatMap(s=>s.pts.map(p=>p[1])).filter(v=>v!=null);
+  const x0=opts.x0??Math.min(...xs),x1=opts.x1??Math.max(...xs);let y0=Math.min(...ys),y1=Math.max(...ys);if(opts.zero)y0=Math.min(0,y0);const pd=(y1-y0)*.08;y0-=pd;y1+=pd;
+  const yt=ticks(y0,y1,5);y0=Math.min(y0,yt[0]);y1=Math.max(y1,yt[yt.length-1]);
+  const X=x=>ml+(x-x0)/(x1-x0)*(W-ml-mr),Y=y=>mt+(1-(y-y0)/(y1-y0))*(H-mt-mb);let s="";
+  yt.forEach(t=>{s+=`<line class="grid" x1="${ml}" x2="${W-mr}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${ml-6}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`});
+  const xt=opts.xticks||ticks(x0,x1,W<480?4:7);xt.filter(t=>t>=x0&&t<=x1).forEach(t=>{s+=`<text x="${X(t)}" y="${H-mb+18}" text-anchor="middle">${t}</text>`});
+  s+=`<line class="axis" x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}"/>`;
+  ser.forEach(sr=>{let d="",pen=false;sr.pts.forEach(p=>{if(p[1]==null||(sr.gap&&sr.gap(p[0]))){pen=false;return}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);pen=true});
+    s+=`<path d="${d}" fill="none" stroke="${sr.col}" stroke-width="${sr.w||2.25}" ${sr.dash?'stroke-dasharray="4 3"':""} stroke-linejoin="round"/>`;
+    if(sr.dots)sr.pts.forEach(p=>{if(p[1]!=null)s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="${sr.col}"><title>${p[0]}: ${fmt(p[1])}</title></circle>`})});
+  el.innerHTML=`<svg role="img" aria-label="${esc(opts.aria||"chart")}">${s}</svg>`})}
+
+const G=(m,p,b,sex="men")=>D.growth.find(r=>r.measure===m&&r.period===p&&r.bin===b&&r.sex===sex);
+const S=(m,p,b,sex="men")=>D.shocks.find(r=>r.measure===m&&r.period===p&&r.bin===b&&r.sex===sex);
+const B4=["low","mid","high","gov"],B3=["low","mid","high"];
+const rowsOf=(src,field,scale=1)=>PER.map(p=>{const v={},se={};B4.forEach(b=>{const r=src(M,p,b);if(r){v[b]=r[field]*scale;se[b]=(r[field+"_se"]||0)*scale}});return{label:PLAB[p],v,se}});
+
+/* headline figures */
+function heads(){const a=G("rd","all","high"),b=G("rd","all","low"),c=S("rd","all","high"),d=S("rd","all","low");
+  const kv=[[fmtPct(a.loss30),fmtPct(b.loss30)],[fmtPct(a.drop_half),fmtPct(b.drop_half)],[c.s2_trans.toFixed(3),d.s2_trans.toFixed(3)],[c.s2_perm.toFixed(3),d.s2_perm.toFixed(3)]];
+  kv.forEach((x,i)=>{$("k"+(i+1)).textContent=x[0];$("k"+(i+1)+"b").textContent="vs "+x[1]+" low third"});
+  const n=`${D.sample.rows.toLocaleString()} person-years, ${D.sample.persons.toLocaleString()} men; ${D.sample.growth_obs.toLocaleString()} two-year changes`;$("nsamp").textContent=n;$("nsamp2").textContent=n+".";}
+heads();
+key("key1",B4);key("key3",B3);key("key4",B4);key("key5",B4);key("key6",B4);
+dotRows($("f1"),()=>rowsOf(G,"loss30",100),B4,v=>v.toFixed(0)+"%",{aria:"Large loss share by tercile and period"});
+lines($("f2"),()=>["rd","ict"].map(m=>({col:m==="rd"?"var(--hi)":"var(--mid)",dots:true,pts:D.dec.filter(r=>r.measure===m).map(r=>[r.decile,r.loss30*100])})),v=>v.toFixed(0)+"%",{x0:1,x1:10,xticks:[1,2,3,4,5,6,7,8,9,10],aria:"Large loss share by decile"});
+const gap=x=>false;
+lines($("f3"),()=>B3.map(b=>({col:COL[b],pts:D.smooth.filter(r=>r.measure===M&&r.bin===b).map(r=>[r.t,r.sd])})),v=>v.toFixed(2),{aria:"SD of growth by year"});
+dotRows($("f4"),()=>rowsOf(G,"mean_resid",100),B4,v=>(v>0?"+":"")+v.toFixed(1),{zero:true,aria:"Mean residual growth"});
+lines($("f5"),()=>B4.map(b=>({col:COL[b],dash:b==="gov",w:b==="gov"?1.5:2.25,pts:D.dsmooth.filter(r=>r.measure===M&&r.bin===b).map(r=>[r.t,r.sd])})),v=>v.toFixed(2),{aria:"Cross-sectional SD by year"});
+dotRows($("f6a"),()=>rowsOf(S,"s2_perm"),B4,v=>v.toFixed(3),{aria:"Permanent variance"});
+dotRows($("f6b"),()=>rowsOf(S,"s2_trans"),B4,v=>v.toFixed(3),{aria:"Transitory variance"});
+lines($("f8"),()=>[{col:"var(--hi)",pts:D.intensity.map(r=>[r.year,r.mean_rd*100])},{col:"var(--mid)",pts:D.intensity.map(r=>[r.year,r.mean_ict*100])},
+  {col:"var(--hi)",w:1,dash:true,pts:D.intensity.map(r=>[r.year,r.mean_rd_high*100])},{col:"var(--mid)",w:1,dash:true,pts:D.intensity.map(r=>[r.year,r.mean_ict_high*100])}],v=>v.toFixed(0)+"%",{zero:true,aria:"Intensity over time"});
+
+/* tables */
+function t5(){const h=`<thead><tr><th>${M==="rd"?"R&amp;D":"ICT"} tercile, period</th><th>SD</th><th>P90-P10</th><th>P50-P10</th><th>P90-P50</th><th>Mean level vs peers</th></tr></thead>`;
+  const b=PER.flatMap(p=>B4.map(bn=>{const r=D.disp.find(x=>x.sex==="men"&&x.measure===M&&x.period===p&&x.bin===bn);return r?`<tr><td>${LAB[bn]}, ${PLAB[p]}</td><td>${r.sd.toFixed(2)}</td><td>${r.p90_p10.toFixed(2)}</td><td>${r.p50_p10.toFixed(2)}</td><td>${r.p90_p50.toFixed(2)}</td><td>${(r.rel_level>0?"+":"")+r.rel_level.toFixed(2)}</td></tr>`:""}));
+  $("t5").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
+function t6(){const h=`<thead><tr><th>${M==="rd"?"R&amp;D":"ICT"} tercile, period</th><th>Men</th><th>Permanent</th><th>SE</th><th>Transitory</th><th>SE</th></tr></thead>`;
+  const b=PER.flatMap(p=>B4.map(bn=>{const r=D.cs.find(x=>x.measure===M&&x.period===p&&x.bin===bn);return r?`<tr><td>${LAB[bn]}, ${PLAB[p]}</td><td>${r.n_persons.toLocaleString()}</td><td>${r.s2_perm.toFixed(4)}</td><td>${r.s2_perm_se.toFixed(4)}</td><td>${r.s2_trans.toFixed(4)}</td><td>${r.s2_trans_se.toFixed(4)}</td></tr>`:""}));
+  $("t6").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
+const OUTC=[["loss30","Loss of 30+ log pts"],["drop_half","Earnings halve, incl. exits"],["sq","Squared growth"],["g_ann","Residual growth"]];
+let O="loss30";
+$("segO").innerHTML=OUTC.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===O}">${l}</button>`).join("");
+function t7(){const cols=[["A","rank","A: controls"],["B","rank","B: + industry group"],["C","z","C: within BEA industry"],["J","rank","J: R&amp;D + ICT"],["P","rank_1967-1985","P: 1967-85"],["P","rank_1986-1999","P: 1986-99"],["P","rank_2000-2022","P: 2000-22"]];
+  const h=`<thead><tr><th>Measure</th>${cols.map(c=>`<th>${c[2]}</th>`).join("")}</tr></thead>`;
+  const b=[["rd","R&amp;D stock share"],["ict","ICT stock share"],["rdgo","R&amp;D / sales"]].map(([m,l])=>`<tr><td>${l}</td>${cols.map(([sp,t])=>{const r=D.reg.find(x=>x.outcome===O&&x.measure===m&&x.spec===sp&&x.term===t);if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(O==="sq"?3:2)}<br><span class="small">(${r.se.toFixed(O==="sq"?3:2)})</span></td>`}).join("")}</tr>`);
+  const r0=D.reg.find(x=>x.outcome===O);
+  $("t7").innerHTML=h+"<tbody>"+b.join("")+`</tbody><caption style="caption-side:bottom;text-align:left" class="small">Sample mean of outcome ${r0.mean_y.toFixed(O==="sq"?3:2)}; ${r0.n_obs.toLocaleString()} two-year changes. Standard errors clustered by person in parentheses.</caption>`}
+$("segO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;O=b.dataset.o;$("segO").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t7()});
+function t8(){const h=`<thead><tr><th>Biggest in the high third, 2000-22</th><th>Share</th><th>Intensity</th></tr></thead>`;
+  const tp=D.top.find(x=>x.measure===M&&x.period==="2000-2022");
+  $("t8").innerHTML=h+"<tbody>"+tp.rows.map(r=>`<tr><td>${esc(r.bea_title)}</td><td>${(r.share_of_bin*100).toFixed(0)}%</td><td>${(r.mean_intensity*100).toFixed(1)}%</td></tr>`).join("")+"</tbody>"}
+function t9(){const h=`<thead><tr><th>Women, all years, ${M==="rd"?"R&amp;D":"ICT"}</th><th>Large loss</th><th>Halve</th><th>SD growth</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
+  const b=B4.map(bn=>{const g=G(M,"all",bn,"women"),s=S(M,"all",bn,"women");return g&&s?`<tr><td>${LAB[bn]}</td><td>${fmtPct(g.loss30)}</td><td>${fmtPct(g.drop_half)}</td><td>${g.sd.toFixed(2)}</td><td>${s.s2_perm.toFixed(3)}</td><td>${s.s2_trans.toFixed(3)}</td></tr>`:""});
+  $("t9").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
+function tables(){t5();t6();t7();t8();t9()}
+tables();
+document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));redraw();tables()}));
+}
+</script>

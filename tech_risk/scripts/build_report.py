@@ -1,0 +1,93 @@
+"""Build the tech intensity and earnings risk report (one self-contained HTML page, charts drawn in the browser
+from data embedded in the page) from the aggregate tables in tech_risk/output/.
+
+Usage: python3 -I tech_risk/scripts/build_report.py   -> tech_risk/tech_risk_report.html
+"""
+import json
+import os
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TR = os.path.dirname(HERE)
+OUT = os.path.join(TR, "output")
+PAGE = os.path.join(TR, "tech_risk_report.html")
+TEMPLATE = os.path.join(HERE, "report_template.html")
+
+
+def rd(x, k=4):
+    return None if x is None or (isinstance(x, float) and not np.isfinite(x)) else round(float(x), k)
+
+
+def records(df, cols, k=4):
+    return [{c: (rd(r[c], k) if isinstance(r[c], (float, np.floating)) else (int(r[c]) if isinstance(r[c], (np.integer,)) else r[c]))
+             for c in cols} for _, r in df.iterrows()]
+
+
+def main():
+    g = pd.read_csv(os.path.join(OUT, "growth_moments.csv"))
+    s = pd.read_csv(os.path.join(OUT, "shocks_moments.csv"))
+    cs = pd.read_csv(os.path.join(OUT, "shocks_cs.csv"))
+    d = pd.read_csv(os.path.join(OUT, "dispersion.csv"))
+    dec = pd.read_csv(os.path.join(OUT, "growth_by_decile.csv"))
+    gy = pd.read_csv(os.path.join(OUT, "growth_by_year.csv"))
+    iy = pd.read_csv(os.path.join(OUT, "intensity_by_year.csv"))
+    reg = pd.read_csv(os.path.join(OUT, "regressions.csv"))
+    bi = pd.read_csv(os.path.join(OUT, "bin_industries.csv"))
+    smp = pd.read_csv(os.path.join(OUT, "sample.csv")).iloc[0]
+
+    # smoothed yearly SD of growth and loss share: centred 5-year window of available years (+-2 years)
+    sm = []
+    for (m, bn), D in gy[gy["bin"].isin(["low", "mid", "high", "gov"])].groupby(["measure", "bin"]):
+        D = D.set_index("t").sort_index()
+        for t in D.index:
+            W = D[(D.index >= t - 2) & (D.index <= t + 2)]
+            w = W["n_obs"]
+            sm.append(dict(measure=m, bin=bn, t=int(t), sd=float((W["sd"] * w).sum() / w.sum()),
+                           loss30=float((W["loss30"] * w).sum() / w.sum()),
+                           p90_p50=float((W["p90_p50"] * w).sum() / w.sum()),
+                           p50_p10=float((W["p50_p10"] * w).sum() / w.sum())))
+    sm = pd.DataFrame(sm)
+    dy = d[d["period"].str.startswith("y")].copy()
+    dy["t"] = dy["period"].str[1:].astype(int)
+    dsm = []
+    for (m, bn), D in dy[dy["sex"] == "men"].groupby(["measure", "bin"]):
+        D = D.set_index("t").sort_index()
+        for t in D.index:
+            W = D[(D.index >= t - 2) & (D.index <= t + 2)]
+            dsm.append(dict(measure=m, bin=bn, t=int(t), sd=float((W["sd"] * W["n_obs"]).sum() / W["n_obs"].sum())))
+    dsm = pd.DataFrame(dsm)
+
+    top = []
+    for m in ["rd", "ict"]:
+        for pk in ["1967-1985", "2000-2022"]:
+            x = bi[(bi["measure"] == m) & (bi["period"] == pk) & (bi["bin"] == "high")].sort_values("n", ascending=False).head(6)
+            top.append(dict(measure=m, period=pk, rows=records(x, ["bea_title", "share_of_bin", "mean_intensity"], 3)))
+
+    data = dict(
+        sample=dict(rows=int(smp["rows"]), persons=int(smp["persons"]), growth_obs=int(smp["growth_obs"]),
+                    shock_obs=int(smp["shock_obs"])),
+        growth=records(g[g["period"] != "x"], [c for c in g.columns if c not in ("n_obs_ext",)]),
+        shocks=records(s, list(s.columns)),
+        cs=records(cs, ["sex", "measure", "period", "bin", "n_persons", "n_pairs", "s2_perm", "s2_perm_se", "s2_trans",
+                        "s2_trans_se"]),
+        disp=records(d[~d["period"].str.startswith("y")], ["sex", "measure", "period", "bin", "n_obs", "sd", "p90_p10",
+                                                           "p50_p10", "p90_p50", "rel_level"]),
+        dec=records(dec, ["measure", "decile", "n_obs", "mean_resid", "sd", "loss30", "drop_half", "kelley", "p50_p10",
+                          "p90_p50"]),
+        smooth=records(sm, list(sm.columns)),
+        dsmooth=records(dsm, list(dsm.columns)),
+        intensity=records(iy, ["year", "mean_rd", "mean_ict", "mean_rd_high", "mean_ict_high", "mean_rd_mid",
+                               "mean_ict_mid"]),
+        reg=records(reg, ["sex", "outcome", "measure", "spec", "term", "coef", "se", "n_obs", "mean_y"]),
+        top=top,
+    )
+    html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
+    with open(PAGE, "w") as f:
+        f.write(html)
+    print(f"wrote {PAGE} ({len(html) / 1e3:.0f} KB)")
+
+
+if __name__ == "__main__":
+    main()
