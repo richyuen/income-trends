@@ -1,0 +1,24 @@
+code23,label23,code16,label16,cps_a_mjind_1992_2002,cps_wemind_1992_2002
+1,Agriculture,1,"Agriculture, forestry, and fisheries",1,1
+2,Mining,2,Mining,2,2
+3,Construction,3,Construction,3,3
+4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",4,4
+5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",5,5
+6,Transportation,6,"Transportation, communications, and utilities",6,6
+7,Communications,6,"Transportation, communications, and utilities",7,6
+8,Utilities and sanitary services,6,"Transportation, communications, and utilities",8,6
+9,Wholesale trade,7,Wholesale trade,9,7
+10,Retail trade,8,Retail trade (incl. eating and drinking places),10,8
+11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",11,9
+12,Private households,11,"Personal services (incl. private households, hotels)",12,11
+13,Business and repair services,10,Business and repair services,13,10
+14,"Personal services, except private households",11,"Personal services (incl. private households, hotels)",14,11
+15,Entertainment and recreation services,12,Entertainment and recreation services,15,12
+16,Hospitals,13,Health services,16,13
+17,"Medical services, except hospitals",13,Health services,17,13
+18,Educational services,14,Educational services,18,13
+19,Social services,15,Other professional and social services,19,13
+20,Other professional services,15,Other professional and social services,20,13
+21,Forestry and fisheries,1,"Agriculture, forestry, and fisheries",21,1
+22,Public administration,16,Public administration (incl. active duty military),22,14
+23,Armed forces,16,Public administration (incl. active duty military),23,

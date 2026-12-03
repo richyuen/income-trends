@@ -28,6 +28,8 @@ def main():
     cpi = pd.read_csv(ROOT / "cpi" / "data" / "price_indexes_annual.csv").set_index("year")["cpi_u_2025"]
     harm = cw.dropna(subset=["harm"]).set_index(["vintage", "code"])["harm"].astype(int)
     labels = cw.dropna(subset=["harm"]).drop_duplicates("harm").set_index("harm")["harm_label"]
+    harm23 = cw.dropna(subset=["harm23"]).set_index(["vintage", "code"])["harm23"].astype(int)
+    labels23 = cw.dropna(subset=["harm23"]).drop_duplicates("harm23").set_index("harm23")["harm23_label"]
 
     # ---- heads
     h = pd.DataFrame({
@@ -119,6 +121,13 @@ def main():
     df.loc[use2, "industry_src"] = "psid_2d"
     df["industry_code"] = df.industry_code.astype("Int64")
     df["industry_label"] = df.industry_code.map(labels)
+    # 23-group version (CPS A-MJIND 1992-2002 numbering), from the same source code as industry_code. Blank where
+    # the source code straddles two of the 23 groups (PSID 2-digit 83, 86, 88; 1970 code 499).
+    c23 = pd.Series(keys).map(harm23).values
+    c23_2d = pd.Series(list(zip(["psid_2d"] * len(df), df.industry_code_psid2d))).map(harm23).values
+    df["industry_code23"] = pd.array(np.where(df.industry_src.eq("psid_2d"), c23_2d, c23), dtype="Int64")
+    df.loc[df.industry_code.isna(), "industry_code23"] = pd.NA
+    df["industry_label23"] = df.industry_code23.map(labels23)
     for c in ["industry_code_orig", "industry_code_psid2d", "occupation_code", "occupation_code_psid_orig"]:
         df[c] = df[c].where(df[c] > 0).astype("Int64")
 
@@ -131,7 +140,7 @@ def main():
             # extras
             "survey_year", "role", "sex", "birth_year", "age_interview", "pid68", "pn", "fid", "sample",
             "labor_earnings_nominal", "labor_earnings_psiddef_nominal", "educ_src",
-            "industry_label", "industry_src", "industry_code_orig", "industry_vintage", "industry_code_psid2d",
+            "industry_label", "industry_code23", "industry_label23", "industry_src", "industry_code_orig", "industry_vintage", "industry_code_psid2d",
             "occupation_vintage", "occupation_code_psid_orig", "occupation_psid_orig_vintage",
             "emp_status_interview", "working_at_interview", "weight_series", "family_weight"]
     df = df[cols].sort_values(["person_id", "year"]).reset_index(drop=True)
