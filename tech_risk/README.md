@@ -5,6 +5,7 @@ Does working in a more technology-intensive industry change average earnings gro
 - `scripts/tech_risk.py` estimates everything (about 1 minute; reads `/mnt/project-files/psid/worker_panel.csv`, writes aggregate tables only to `output/`). Method notes are in its docstring.
 - Published report: https://claude.ai/artifact/EN1WVTjUEhpHxCGyw6WAkk
 - `scripts/lags_c.py` reruns spec C with intensity at t+2, t, t-2, t-5, t-10, t-15 and 5/10-year changes (`output/regressions_c_lags.csv`, about 20 seconds). No timing shows lower risk with higher within-industry intensity.
+- `scripts/extensions.py` (about 1 minute): upside risk (30+/50+ log point gains, P5-P95 by tercile), unconditional quantile (RIF) regressions, persistent worker traits (E: earnings history before the window; D: person fixed effects; Ds: stayers; Dr: D + starting level), heterogeneity (earnings tercile at t-2, industry switchers, college, age), and every analysis with the 10-year change in intensity instead of the level. Outputs `output/ext_*.csv`.
 - `scripts/build_report.py` + `scripts/report_template.html` build `tech_risk_report.html` (self-contained page, charts drawn from embedded data).
 
 ## Method in brief
@@ -21,3 +22,10 @@ Does working in a more technology-intensive industry change average earnings gro
 - No consistent growth premium; high R&D grew 1.2% a year slower than peers in 1986-1999.
 - Cross-sectional dispersion in high R&D industries was far lower in the 1970s and has caught up; their P90-P50 rose from 0.52 to 0.89.
 - ICT: a weaker version that fades after 2000. Women: smaller gradients.
+
+## Extensions (2026-12-03)
+- Upside: high R&D tercile also has fewer large gains (30+ log points: 11.9% vs 16.1% low); P95 +56 vs +77. Raw differences compress both tails.
+- Quantile (RIF) regressions, R&D rank 0 to 1: P5 +23, P10 +19, median 0, P90 -20, P95 -31 log points (A). With earnings-history controls (E) the bottom tail stays (+25, +21) and the top shrinks to about -5.
+- Persistent traits: E strengthens the loss effect (-5.5 points) and makes growth positive (+2.5% a year). Person fixed effects (D) flip the sign (losses +3.7); adding the starting earnings level (Dr) removes it (+0.4), so D's flip is within-person mean reversion.
+- Heterogeneity: effects concentrated among non-college men and the bottom earnings third; stayers more than switchers; top earners in high R&D grow 1.1% a year faster.
+- Intensity changes: industries whose R&D rose most are no safer than those where it fell; within industries and persons, rising R&D goes with slightly more large losses. ICT changes: a cross-industry link to fewer losses that vanishes within industry groups.

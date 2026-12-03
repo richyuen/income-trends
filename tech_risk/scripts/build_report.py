@@ -36,6 +36,10 @@ def main():
     reg = pd.read_csv(os.path.join(OUT, "regressions.csv"))
     bi = pd.read_csv(os.path.join(OUT, "bin_industries.csv"))
     lags = pd.read_csv(os.path.join(OUT, "regressions_c_lags.csv"))
+    ext = {k: pd.read_csv(os.path.join(OUT, f"ext_{k}.csv")) for k in
+           ["percentiles", "quantile_regs", "regressions", "heterogeneity", "change_shocks", "change_summary"]}
+    q = ext["quantile_regs"]
+    q = q[q["q"] != "mean"].assign(q=lambda d: d["q"].astype(float))
     smp = pd.read_csv(os.path.join(OUT, "sample.csv")).iloc[0]
 
     # smoothed yearly SD of growth and loss share: centred 5-year window of available years (+-2 years)
@@ -83,6 +87,13 @@ def main():
                                "mean_ict_mid"]),
         reg=records(reg, ["sex", "outcome", "measure", "spec", "term", "coef", "se", "n_obs", "mean_y"]),
         top=top,
+        ext=dict(pct=records(ext["percentiles"], list(ext["percentiles"].columns)),
+                 rif=records(q, ["q", "measure", "spec", "coef", "se"]),
+                 reg=records(ext["regressions"], ["outcome", "measure", "spec", "coef", "se", "n_obs", "mean_y"]),
+                 het=records(ext["heterogeneity"], ["dim", "group", "outcome", "measure", "coef", "se", "diff_vs_first",
+                                                    "diff_se", "n_obs"]),
+                 chs=records(ext["change_shocks"], ["measure", "period", "bin", "s2_perm", "s2_trans"]),
+                 chsum=records(ext["change_summary"], list(ext["change_summary"].columns))),
         lags=records(lags, ["measure", "outcome", "timing", "coef", "se", "n_obs", "mean_y", "scale_sd", "within_sd"]),
     )
     html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
