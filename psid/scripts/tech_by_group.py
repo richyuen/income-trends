@@ -26,6 +26,9 @@ from build_worker_panel import bea_pieces  # noqa: E402
 
 PANEL = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/psid")
 TECH = ["rd_stock_share", "rd_inv_share", "rd_go", "ict_stock_share", "ict_inv_share", "sw_inv_share"]
+# components of the ratios (millions of current dollars), BEA-level file only: group values are means of ratios
+COMP = ["rd_inv", "tot_inv", "rd_stock", "tot_stock", "ict_inv", "ict_stock", "sw_inv", "rd_go_num", "go_den", "go",
+        "go_group"]
 
 
 def main():
@@ -37,8 +40,9 @@ def main():
     xw = pd.read_csv(ROOT / "psid" / "crosswalks" / "industry_to_bea.csv")
     out_dir = ROOT / "psid" / "tech"
 
-    bea = tech[(tech.year >= 1967) & (tech.year <= 2022)][["bea_code", "bea_title", "year"] + TECH]
+    bea = tech[(tech.year >= 1967) & (tech.year <= 2022)][["bea_code", "bea_title", "year"] + TECH + COMP]
     bea.to_csv(out_dir / "tech_intensity_bea.csv", index=False, float_format="%.6g")
+    bea = bea.drop(columns=COMP)
 
     df = df.reset_index(drop=True)
     m = bea_pieces(df, xw)

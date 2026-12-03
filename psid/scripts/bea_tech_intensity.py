@@ -25,7 +25,9 @@ Measures (shares of the industry's private nonresidential fixed assets, equipmen
                    split between durable and nondurable in proportion to their other lines; real estate excludes
                    owner-occupied housing; 8100 excludes private households.
   plus the dollar amounts (millions, current dollars): rd_inv, ict_inv, sw_inv, tot_inv, rd_stock, ict_stock, tot_stock,
-  go (gross output).
+  go (gross output). rd_go = rd_go_num / go_den exactly: for most industries rd_go_num = rd_inv and go_den = go; for
+  industries that share a gross-output line (go_group, e.g. 2212+2213) they are the group's summed R&D and output and
+  go is blank.
 BEA warns that the industry-by-asset detail is of lower quality than published aggregates (judgmental trends for
 some cells), so treat year-to-year wiggles in small industries with care.
 """
@@ -183,9 +185,12 @@ def main():
     go["rd_grp"] = go.groupby(["go_group", "year"]).rd_inv.transform("sum")
     go["go_grp"] = go.groupby(["go_group", "year"]).go.transform("sum") / go.groupby(["go_group", "year"]).go.transform("size")
     go["rd_go"] = np.where(go.go_grp > 0, go.rd_grp / go.go_grp, np.nan)
+    go["go_group"] = np.where(go.go_group.str.contains("+", regex=False), go.go_group, go.industry)
     go["go"] = np.where(go.go_group.str.contains("+", regex=False), np.nan, go.go)   # combined: no per-industry output
     go = pd.concat([go] + [go[go.industry == base].assign(industry=new) for new, base in PROXY.items()])
-    out = out.merge(go[["industry", "year", "go", "rd_go"]], on=["industry", "year"], how="left")
+    go = go.rename(columns={"rd_grp": "rd_go_num", "go_grp": "go_den"})
+    out = out.merge(go[["industry", "year", "go", "rd_go", "rd_go_num", "go_den", "go_group"]], on=["industry", "year"],
+                    how="left")
     names = pd.read_excel(dl / FILES["inv"], "readme", header=None)
     names[1] = names[1].astype(str).str.strip()
     names = names[names[1].str.fullmatch(r"[0-9A-Z]{4}")].set_index(1)[0].str.strip()
@@ -197,7 +202,8 @@ def main():
     out.insert(1, "bea_title", out.industry.map(names))
     out = out.rename(columns={"industry": "bea_code"})
     cols = ["bea_code", "bea_title", "year", "rd_inv_share", "rd_stock_share", "ict_inv_share", "ict_stock_share",
-            "sw_inv_share", "rd_go", "rd_inv", "ict_inv", "sw_inv", "tot_inv", "rd_stock", "ict_stock", "tot_stock", "go"]
+            "sw_inv_share", "rd_go", "rd_inv", "ict_inv", "sw_inv", "tot_inv", "rd_stock", "ict_stock", "tot_stock", "go",
+            "rd_go_num", "go_den", "go_group"]
     OUT.parent.mkdir(exist_ok=True)
     out[cols].to_csv(OUT, index=False, float_format="%.6g")
     missing = sorted(set(out.bea_code) - set(c for k in GO_LINES for c in k) - set(PROXY))
