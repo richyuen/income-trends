@@ -1,0 +1,25 @@
+# Technology and R&D intensity by industry
+
+`bea_tech_intensity.csv`: one row per BEA industry (63 private industries, 2017 NAICS basis) and year, 1947-2025, built by `psid/scripts/bea_tech_intensity.py` from BEA's detailed fixed-asset tables (investment and current-cost net stock of private nonresidential fixed assets by industry and asset type; files `detailnonres_inv1.xlsx`, `detailnonres_stk1.xlsx`, release of 30 Sep 2026).
+
+| Column | Definition |
+|---|---|
+| `rd_stock_share` | R&D net stock / total net stock (equipment + structures + intellectual property products). Main measure: smooth, and comparable over the whole period. |
+| `rd_inv_share` | R&D investment / total investment, same year. |
+| `ict_stock_share`, `ict_inv_share` | Information and communication technology capital: computers and peripherals (EP1A-EP1H), communications equipment (EP20) and software (ENS1-ENS3), as a share of the total. |
+| `sw_inv_share` | Software investment / total investment. |
+| `rd_inv`, `ict_inv`, `sw_inv`, `tot_inv`, `rd_stock`, `ict_stock`, `tot_stock` | The dollar amounts (millions, current dollars). |
+
+**Why shares of fixed assets, not R&D / value added:** the fixed-asset tables give every industry and year since 1947 on one NAICS basis. BEA's value added by detailed industry starts in 1997 (earlier years are on the SIC basis) and uses slightly different industry groupings, so R&D / value added would only cover the second half of the panel. It can be added for 1997+ as a check.
+
+**Caveats**
+- BEA says the industry-by-asset detail is of lower quality than its published aggregates; some cells follow judgmental trends. Several service industries have identical R&D shares (e.g. all retail industries in 1990), a sign that R&D is allocated proportionally there. Differences between manufacturing industries, information, and professional services are the informative part.
+- Private industries only. Government (public administration, postal service) and private households have no value (`bea_code` GOV or HH). Education and hospitals use the private-industry values for all workers, public or private.
+- Shares are nominal ratios (current-cost stocks), so relative price changes of computers and software move the ICT shares.
+
+## Matching to PSID (`crosswalks/industry_to_bea.csv`, `scripts/industry_to_bea.py`)
+- Census 2000 and 2012 codes go to BEA industries through the NAICS codes the Census crosswalk lists for each category.
+- 1970 Census codes (surveys 1968-2001) are mapped by hand from their titles (`T1970` in the script).
+- PSID 2-digit codes (1971-1980 fallback) are coarse and usually span several BEA industries.
+- A code that spans several BEA industries (e.g. "not specified manufacturing", 1970 "printing, publishing and allied industries", the 2-digit codes) gets equal weights; the panel then carries the weighted mean of their intensities and flags it with `bea_split` = 1.
+- In the worker panel, intensity is matched on the earnings `year`. Industry describes the job at the interview (year + 1), so lag or lead as the analysis needs.

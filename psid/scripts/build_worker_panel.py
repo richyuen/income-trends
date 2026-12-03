@@ -128,6 +128,31 @@ def main():
     df["industry_code23"] = pd.array(np.where(df.industry_src.eq("psid_2d"), c23_2d, c23), dtype="Int64")
     df.loc[df.industry_code.isna(), "industry_code23"] = pd.NA
     df["industry_label23"] = df.industry_code23.map(labels23)
+    # BEA industry and technology intensity (industry_to_bea.py, bea_tech_intensity.py), when built. A code that
+    # spans several BEA industries gets the weighted mean of their intensities; bea_code is its largest piece.
+    xb, tf = ROOT / "psid" / "crosswalks" / "industry_to_bea.csv", ROOT / "psid" / "tech" / "bea_tech_intensity.csv"
+    TECH = ["rd_stock_share", "rd_inv_share", "ict_stock_share", "ict_inv_share"]
+    if xb.exists() and tf.exists():
+        xw = pd.read_csv(xb)
+        tech = pd.read_csv(tf)
+        src_v = np.where(df.industry_src.eq("psid_2d"), "psid_2d", df.industry_vintage)
+        src_c = np.where(df.industry_src.eq("psid_2d"), df.industry_code_psid2d, df.industry_code_orig)
+        k = pd.DataFrame({"row": np.arange(len(df)), "vintage": src_v, "code": src_c, "year": df.year.values})
+        k = k[df.industry_code.notna().values].dropna(subset=["code"]).astype({"code": int})
+        m = k.merge(xw[["vintage", "code", "bea_code", "weight"]], on=["vintage", "code"])
+        top = m.sort_values("weight", ascending=False).drop_duplicates("row").set_index("row")
+        df["bea_code"] = top.bea_code.reindex(np.arange(len(df))).values
+        df["bea_split"] = m.groupby("row").size().gt(1).astype(float).reindex(np.arange(len(df))).values
+        m = m.merge(tech[["bea_code", "year"] + TECH], on=["bea_code", "year"], how="left")
+        for t in TECH:  # weighted mean over the pieces that have a value (GOV/HH pieces have none)
+            ok = m[t].notna()
+            num = (m[t] * m.weight).where(ok).groupby(m.row).sum(min_count=1)
+            den = m.weight.where(ok).groupby(m.row).sum(min_count=1)
+            df[t] = (num / den).reindex(np.arange(len(df))).values
+    else:
+        df["bea_code"], df["bea_split"] = None, np.nan
+        for t in TECH:
+            df[t] = np.nan
     for c in ["industry_code_orig", "industry_code_psid2d", "occupation_code", "occupation_code_psid_orig"]:
         df[c] = df[c].where(df[c] > 0).astype("Int64")
 
@@ -140,7 +165,8 @@ def main():
             # extras
             "survey_year", "role", "sex", "birth_year", "age_interview", "pid68", "pn", "fid", "sample",
             "labor_earnings_nominal", "labor_earnings_psiddef_nominal", "educ_src",
-            "industry_label", "industry_code23", "industry_label23", "industry_src", "industry_code_orig", "industry_vintage", "industry_code_psid2d",
+            "industry_label", "industry_code23", "industry_label23", "bea_code", "bea_split", "rd_stock_share",
+            "rd_inv_share", "ict_stock_share", "ict_inv_share", "industry_src", "industry_code_orig", "industry_vintage", "industry_code_psid2d",
             "occupation_vintage", "occupation_code_psid_orig", "occupation_psid_orig_vintage",
             "emp_status_interview", "working_at_interview", "weight_series", "family_weight"]
     df = df[cols].sort_values(["person_id", "year"]).reset_index(drop=True)

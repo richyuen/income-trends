@@ -36,6 +36,9 @@ PSID asks labor earnings, hours, occupation and industry only of the head and th
 | `labor_earnings_psiddef_nominal` | PSID's own labor income in current dollars, which excludes farm and business labor income from the 1994 survey on. |
 | `educ_src` | `family_file` or `other_wave`. |
 | `industry_label` | Name of the harmonized group. |
+| `bea_code` | BEA fixed-asset industry (63 private industries, NAICS basis) of the job, from the original industry code (`crosswalks/industry_to_bea.csv`); GOV for government, HH for private households. Where the code spans several BEA industries, the largest piece. |
+| `bea_split` | 1 if the industry code spans several BEA industries (intensities are then weighted means). |
+| `rd_stock_share`, `rd_inv_share`, `ict_stock_share`, `ict_inv_share` | Technology intensity of the BEA industry in the earnings `year`: R&D (or computers, communications equipment and software) as a share of the industry's net stock or investment of private fixed assets. Blank for GOV and HH. See `tech/README.md`. |
 | `industry_code23`, `industry_label23` | Finer version of `industry_code`: the 23 major industry groups of the 1990-basis Census scheme, numbered as the CPS ASEC major industry recode A-MJIND in the 1992-2002 files. Nests exactly in the 16 groups (`crosswalks/industry_groups_23_to_16.csv`). Blank where the source code straddles two of the 23 groups (see "23-group version" below). |
 | `industry_code_orig` | The original PSID 3-digit (4-digit from 2017) Census industry code, to audit the mapping. |
 | `industry_vintage` | `census1970`, `census2000` or `census2012`: the classification of `industry_code_orig`. |
