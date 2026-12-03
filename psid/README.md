@@ -129,6 +129,24 @@ The codebook gives no annualization rule and the extracts have no months-receive
 - Occupation is missing for most non-workers from 1975 (CGM footnote 8). The retrospective 1968-1980 codes cover selected heads only.
 - Latino families (1990-1995) have zero core weights and missing income in 1994-1995. Use `sample` to drop them.
 
+## Rebuild worker_panel.csv from the repo
+Needs Python 3 with pandas, numpy and pyarrow (`pip install pandas numpy pyarrow`), about 3 GB of RAM, and four PSID extracts (not in the repo; copies are in the project folder: `uploads/hearth/` for the zips, `psid/raw_extracts/` for J367939):
+
+| Extract | Folder (any path) |
+|---|---|
+| J366052 (zip) | `raw1/` |
+| J366057 (zip) | `raw2/` |
+| J366062 (zip) | `raw3/` |
+| J367939 (tar.gz) | `raw5/` |
+
+Unzip each into its own folder (each holds `J3xxxxx.txt` and `.do`), then from the repo root:
+```
+python3 -I psid/scripts/build.py raw1 raw2 raw3 OUT              # family-year and person-year parquet, ~1 min
+python3 -I psid/scripts/build_spouse_industry.py raw5 OUT        # spouse industry parquet
+python3 -I psid/scripts/build_worker_panel.py OUT                # OUT/worker_panel.csv
+```
+`OUT` is any folder outside the repo (default `/mnt/project-files/psid`). `varmap.csv`, `crosswalks/industry_crosswalk.csv` and `cpi/data/price_indexes_annual.csv` are already committed, so `varmap.py`, `industry_crosswalk.py`, the Census crosswalk file and the codebook PDFs are not needed. J366067 (pensions) is not used. Checked 2026-12-03: a clean run from the four extracts reproduces `worker_panel.csv` byte for byte.
+
 ## How to rerun
 ```
 python3 -I psid/scripts/varmap.py /tmp/it_psid/raw2/J366057.do /tmp/it_psid/raw/J366052.do /tmp/it_psid/raw3/J366062.do \
