@@ -72,6 +72,18 @@ class Extract:
         return self.cache[v]
 
 
+def find_extract(d, job):
+    """(txt, do) for extract `job` in folder d. A re-download from a saved PSID cart gets a new job number,
+    so if J<job>.txt is not there, use the one J*.txt/.do pair in the folder."""
+    t, f = os.path.join(d, f"J{job}.txt"), os.path.join(d, f"J{job}.do")
+    if os.path.exists(t):
+        return t, f
+    dos = [x for x in os.listdir(d) if re.fullmatch(r"J\d+\.do", x)]
+    assert len(dos) == 1, f"{d}: expected J{job}.txt or exactly one J*.do, found {dos}"
+    stem = os.path.join(d, dos[0][:-3])
+    return stem + ".txt", stem + ".do"
+
+
 def load_map():
     rows = list(csv.DictReader(open(os.path.join(PSID, "varmap.csv"))))
     def nums(s): return [float(x) for x in s.split()] if s else []
@@ -89,11 +101,13 @@ def main():
     raw1, raw2, raw3 = sys.argv[1], sys.argv[2], sys.argv[3]
     out = sys.argv[4] if len(sys.argv) > 4 else "/mnt/project-files/psid"
     os.makedirs(out, exist_ok=True)
-    X = {"366052": Extract(os.path.join(raw1, "J366052.txt"), os.path.join(raw1, "J366052.do")),
-         "366057": Extract(os.path.join(raw2, "J366057.txt"), os.path.join(raw2, "J366057.do")),
-         "366062": Extract(os.path.join(raw3, "J366062.txt"), os.path.join(raw3, "J366062.do"))}
+    X = {"366052": Extract(*find_extract(raw1, "366052")),
+         "366057": Extract(*find_extract(raw2, "366057")),
+         "366062": Extract(*find_extract(raw3, "366062"))}
     a, b, c3 = X["366052"], X["366057"], X["366062"]
-    assert a.n == b.n == c3.n == 85536, (a.n, b.n, c3.n)
+    assert a.n == b.n == c3.n, (a.n, b.n, c3.n)
+    if b.n != 85536:
+        print(f"note: {b.n} individuals (the 2026-10 extracts had 85,536); PSID has updated the file")
     for v in ("ER30001", "ER30002"):
         assert np.array_equal(a.get(v), b.get(v)), f"row order differs on {v}"
         assert np.array_equal(c3.get(v), b.get(v)), f"row order of J366062 differs on {v}"

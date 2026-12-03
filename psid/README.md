@@ -130,22 +130,24 @@ The codebook gives no annualization rule and the extracts have no months-receive
 - Latino families (1990-1995) have zero core weights and missing income in 1994-1995. Use `sample` to drop them.
 
 ## Rebuild worker_panel.csv from the repo
-Needs Python 3 with pandas, numpy and pyarrow (`pip install pandas numpy pyarrow`), about 3 GB of RAM, and four PSID extracts (not in the repo; copies are in the project folder: `uploads/hearth/` for the zips, `psid/raw_extracts/` for J367939):
+Works on any machine with GitHub and PSID access; nothing else is needed. Needs Python 3 with pandas, numpy and pyarrow (`pip install pandas numpy pyarrow`) and about 3 GB of RAM.
 
-| Extract | Folder (any path) |
-|---|---|
-| J366052 (zip) | `raw1/` |
-| J366057 (zip) | `raw2/` |
-| J366062 (zip) | `raw3/` |
-| J367939 (tar.gz) | `raw5/` |
+**1. Download the extracts from PSID.** Log in, go to *Data Center* → *Previous Carts*, and for each of the carts 366052, 366057, 366062 and 367939 (366067 is pensions, not needed) click **Select**, then check out with:
+- Data Output Type: **ASCII Data With Stata Statements** (the default is SAS; the scripts read the `.txt` with the `.do`)
+- tick **Create compressed file (.zip format)**
+- All Individuals; subsetting criteria blank; codebook PDF is fine.
 
-Unzip each into its own folder (each holds `J3xxxxx.txt` and `.do`), then from the repo root:
+Each checkout gets a new job number; that is fine. Download the four zips into one folder, all on the same day (PSID revises releases, and the extracts must line up row for row). If the saved carts are gone, build a new cart from *Data Center* → *Variable List* by pasting the matching file in `extract_varlists/` (one per original job).
+
+**2. Run one command** from the repo root (`python` instead of `python3` on Windows):
 ```
-python3 -I psid/scripts/build.py raw1 raw2 raw3 OUT              # family-year and person-year parquet, ~1 min
-python3 -I psid/scripts/build_spouse_industry.py raw5 OUT        # spouse industry parquet
-python3 -I psid/scripts/build_worker_panel.py OUT                # OUT/worker_panel.csv
+python3 -I psid/scripts/rebuild_worker_panel.py ZIP_FOLDER OUT_FOLDER
 ```
-`OUT` is any folder outside the repo (default `/mnt/project-files/psid`). `varmap.csv`, `crosswalks/industry_crosswalk.csv` and `cpi/data/price_indexes_annual.csv` are already committed, so `varmap.py`, `industry_crosswalk.py`, the Census crosswalk file and the codebook PDFs are not needed. J366067 (pensions) is not used. Checked 2026-12-03: a clean run from the four extracts reproduces `worker_panel.csv` byte for byte.
+It matches each zip to its role by its variable list (job numbers and file names don't matter), unzips into `OUT_FOLDER/_raw/`, runs `build.py`, `build_spouse_industry.py` and `build_worker_panel.py`, and writes `OUT_FOLDER/worker_panel.csv`. Takes about a minute. Keep `OUT_FOLDER` outside the repo; the script refuses a folder inside it.
+
+The variable map, industry crosswalk and CPI series are committed, so the Census crosswalk file, codebook PDFs and `varmap.py`/`industry_crosswalk.py` are not needed. Checked 2026-12-03: from the original four zips (renamed to new job numbers to mimic a fresh checkout) this reproduces `worker_panel.csv` byte for byte. A fresh download may differ slightly if PSID has revised the data; `build.py` prints a note if the number of individuals is no longer 85,536.
+
+The step-by-step commands are in the next section; `build.py` and `build_spouse_industry.py` accept a folder holding a single `J*.txt`/`.do` pair with any job number.
 
 ## How to rerun
 ```
