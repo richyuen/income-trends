@@ -17,6 +17,20 @@
 - Private industries only. Government (public administration, postal service) and private households have no value (`bea_code` GOV or HH). Education and hospitals use the private-industry values for all workers, public or private.
 - Shares are nominal ratios (current-cost stocks), so relative price changes of computers and software move the ICT shares.
 
+## Sub-industries that carry an industry's R&D (pseudo-industries ending in X)
+BEA records R&D by type of performer, which shows when one sub-industry carries most of a BEA industry's R&D. Workers outside that sub-industry would otherwise get its intensity, so they go to a pseudo-industry with that R&D type removed from numerator and denominator (`EXCL` in `bea_tech_intensity.py`, `OWN` in `industry_to_bea.py`):
+
+| BEA industry | R&D carried by (share of the industry's R&D, 2022) | Other workers get | R&D stock share 2022: full / X |
+|---|---|---|---|
+| 5110 Publishing | software publishers (85%) | `5110X`: printing industry (3230) values as proxy, all measures | 47.6% / 7.9% |
+| 3250 Chemicals | pharmaceuticals (92%) | `3250X`: excludes pharmaceutical R&D (RD11) | 62.2% / 11.2% |
+| 336O Other transportation equipment | aerospace (85%) | `336OX`: excludes aerospace R&D (RD32) | 29.5% / 5.9% |
+| 5412 Professional and technical services | scientific R&D services (24%) | `5412X`: excludes R&D-services R&D (RD70) | 38.5% / 32.2% |
+| 6100 Educational services | colleges and universities (all) | `6100X`: excludes university R&D (RD91), so 0 | 4.1% / 0% |
+| 8100 Other services | nonprofit research institutions (75%) | everyone: 8100 excludes RD92 | 6.3% / 1.7% |
+
+The sub-industry's own workers (software publishers, pharmaceutical, aircraft and aerospace, scientific R&D services, colleges and universities, identified by their 1970/2000/2012 Census codes) keep the full BEA values. PSID 2-digit codes (1971-1980 fallback) cannot identify them and all get the X values. The X values remove the sub-industry's R&D but not the rest of its capital from the denominator, so they are slightly low. Computer and electronic products (3340) also mixes R&D types (semiconductors 54%, communications equipment 17%, computers, instruments), but every part is R&D-intensive, so it is not split.
+
 ## Files to merge with the worker panel (`scripts/tech_by_group.py`)
 The panel carries only the keys; the measures live here, one file per level, earnings years 1967-2022:
 | File | Key |

@@ -43,8 +43,19 @@ def load(path):
     return long.pivot_table(index=["industry", "year"], columns="asset", values="v", aggfunc="sum")
 
 
-def measures(w, tag):
+# Pseudo-industries for workers outside the sub-industry that performs most of a BEA industry's R&D (see
+# industry_to_bea.py OWN): the R&D asset type of that sub-industry is removed from numerator and denominator.
+EXCL = {"5412X": ("5412", "RD70"), "3250X": ("3250", "RD11"), "336OX": ("336O", "RD32"), "6100X": ("6100", "RD91"),
+        "8100": ("8100", "RD92")}   # 8100: R&D of nonprofit research institutions, not of repair or personal services
+PROXY = {"5110X": "3230"}           # newspaper/book publishing: printing industry values (5110's R&D is software's)
+
+
+def measures(w, tag, drop=None):
+    w = w.copy()
     tot = w[["EQ00", "ST00", "IP00"]].sum(axis=1)
+    if drop:
+        tot = tot - w[drop]
+        w[drop] = 0
     rd = w[[c for c in w.columns if c.startswith("RD")]].sum(axis=1)
     ict = w[[c for c in ICT if c in w]].sum(axis=1)
     sw = w[[c for c in SW if c in w]].sum(axis=1)
@@ -60,12 +71,23 @@ def main():
     for f in FILES.values():
         if not (dl / f).exists():
             subprocess.run(["curl", "-sfL", "-o", str(dl / f), URL + f], check=True)
-    inv = measures(load(dl / FILES["inv"]), "inv")
-    stk = measures(load(dl / FILES["stock"]), "stock")
-    out = inv.join(stk).reset_index()
+    wi, ws = load(dl / FILES["inv"]), load(dl / FILES["stock"])
+    out = measures(wi, "inv").join(measures(ws, "stock"))
+    for new, (base, asset) in EXCL.items():
+        sub = lambda w: w.xs(base, level=0, drop_level=False).rename(index={base: new}, level=0)
+        x = measures(sub(wi), "inv", asset).join(measures(sub(ws), "stock", asset))
+        out = pd.concat([out.drop(index=new, level=0, errors="ignore"), x])
+    for new, base in PROXY.items():
+        out = pd.concat([out, out.xs(base, level=0, drop_level=False).rename(index={base: new}, level=0)])
+    out = out.reset_index()
     out = out[out.year >= 1947].drop(columns=["sw_stock", "sw_stock_share"])
     names = pd.read_excel(dl / FILES["inv"], "readme", header=None)
     names = names[names[1].astype(str).str.fullmatch(r"[0-9A-Z]{4}")].set_index(1)[0].str.strip()
+    names = pd.concat([names, pd.Series({"5110X": "Publishing except software (printing values as proxy)",
+                                         "5412X": "Prof. and technical services except scientific R&D (excl. RD70)",
+                                         "3250X": "Chemical products except pharmaceuticals (excl. RD11)",
+                                         "336OX": "Other transportation equipment except aerospace (excl. RD32)",
+                                         "6100X": "Educational services except colleges (excl. RD91)"})])
     out.insert(1, "bea_title", out.industry.map(names))
     out = out.rename(columns={"industry": "bea_code"})
     cols = ["bea_code", "bea_title", "year", "rd_inv_share", "rd_stock_share", "ict_inv_share", "ict_stock_share",

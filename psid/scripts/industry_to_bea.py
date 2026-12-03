@@ -54,6 +54,11 @@ BEA = {  # code: title (BEA detailed fixed assets, private industries)
     "6240": "Social assistance", "711A": "Performing arts, spectator sports, museums, and related activities",
     "7130": "Amusements, gambling, and recreation industries", "7210": "Accommodation",
     "7220": "Food services and drinking places", "8100": "Other services, except government",
+    "5110X": "Publishing except software (printing industry values as proxy)",
+    "5412X": "Professional and technical services except scientific R&D services (excl. R&D-services R&D)",
+    "3250X": "Chemical products except pharmaceuticals (excl. pharmaceutical R&D)",
+    "336OX": "Other transportation equipment except aerospace (excl. aerospace R&D)",
+    "6100X": "Educational services except colleges and universities (excl. university R&D)",
     "GOV": "Government (no BEA private-industry match)", "HH": "Private households (no BEA private-industry match)",
 }
 
@@ -162,6 +167,17 @@ T2D = {11: "110C|113F", 21: "2110|2120|2130", 30: "3310|3320", 31: "3330|3340|33
        86: "6210|622H|6230", 87: "6100", 88: "5412|5411|6240|8100", 91: "GOV", 92: "GOV"}
 
 
+# Where one sub-industry carries most of a BEA industry's R&D (bea_tech_intensity.py, R&D by type of performer),
+# workers outside that sub-industry go to a pseudo-industry "<code>X" whose R&D excludes it. OWN lists the PSID codes
+# of the R&D-performing sub-industry, which keep the BEA industry's own values.
+OWN = {"5110": {("census2000", 649), ("census2012", 6490)},                                    # software publishers
+       "5412": {("census1970", 729), ("census2000", 746), ("census2012", 7460)},              # scientific R&D services
+       "3250": {("census1970", 357), ("census2000", 219), ("census2012", 2190)},              # pharmaceuticals
+       "336O": {("census1970", 227), ("census2000", 358), ("census2000", 359), ("census2012", 3580),
+                ("census2012", 3590)},                                                         # aircraft, aerospace
+       "6100": {("census1970", 858), ("census2000", 787), ("census2012", 7870)}}              # colleges, universities
+
+
 def census_rows(xls):
     x = pd.read_excel(xls, header=None, dtype=str).fillna("")
     start = x.index[x[0].str.strip() == "1990 Census"][0] + 1
@@ -194,6 +210,9 @@ def main():
             for b in bs:
                 r70.append(dict(vintage=vint, code=code, naics="", bea_code=b, weight=1 / len(bs), title=""))
     out = pd.concat([pd.DataFrame(r70), c], ignore_index=True)
+    split = out.bea_code.isin(list(OWN)) & ~pd.Series([(v, c) in OWN.get(b, ()) for v, c, b in
+                                                        zip(out.vintage, out.code, out.bea_code)], index=out.index)
+    out.loc[split, "bea_code"] = out.loc[split, "bea_code"] + "X"
     out["bea_title"] = out.bea_code.map(BEA)
     assert out.bea_title.notna().all(), out[out.bea_title.isna()]
     out["weight"] = out.weight.round(4)

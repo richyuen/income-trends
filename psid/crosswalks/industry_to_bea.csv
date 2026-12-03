@@ -51,10 +51,10 @@ census1970,208,,,3350,"Electrical equipment, appliances, and components",1.0
 census1970,209,,,3350,"Electrical equipment, appliances, and components",1.0
 census1970,219,,,336M,"Motor vehicles, bodies and trailers, and parts",1.0
 census1970,227,,,336O,Other transportation equipment,1.0
-census1970,228,,,336O,Other transportation equipment,1.0
-census1970,229,,,336O,Other transportation equipment,1.0
+census1970,228,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census1970,229,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
 census1970,237,,,3210,Wood products,1.0
-census1970,238,,,336O,Other transportation equipment,1.0
+census1970,238,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
 census1970,239,,,3340,Computer and electronic products,1.0
 census1970,247,,,3380,Medical equipment and supplies,1.0
 census1970,248,,,3330,Machinery,1.0
@@ -83,18 +83,18 @@ census1970,327,,,313T,Textile mills and textile product mills,1.0
 census1970,328,,,3220,Paper products,1.0
 census1970,329,,,3220,Paper products,1.0
 census1970,337,,,3220,Paper products,1.0
-census1970,338,,,5110,Publishing industries (including software),1.0
+census1970,338,,,5110X,Publishing except software (printing industry values as proxy),1.0
 census1970,339,,,3230,Printing and related support activities,0.5
-census1970,339,,,5110,Publishing industries (including software),0.5
-census1970,347,,,3250,Chemical products,1.0
-census1970,348,,,3250,Chemical products,1.0
-census1970,349,,,3250,Chemical products,1.0
+census1970,339,,,5110X,Publishing except software (printing industry values as proxy),0.5
+census1970,347,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,348,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,349,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
 census1970,357,,,3250,Chemical products,1.0
-census1970,358,,,3250,Chemical products,1.0
-census1970,359,,,3250,Chemical products,1.0
-census1970,367,,,3250,Chemical products,1.0
-census1970,368,,,3250,Chemical products,1.0
-census1970,369,,,3250,Chemical products,1.0
+census1970,358,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,359,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,367,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,368,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census1970,369,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
 census1970,377,,,3240,Petroleum and coal products,1.0
 census1970,378,,,3240,Petroleum and coal products,1.0
 census1970,379,,,3260,Plastics and rubber products,1.0
@@ -110,7 +110,7 @@ census1970,398,,,3210,Wood products,0.0476
 census1970,398,,,3220,Paper products,0.0476
 census1970,398,,,3230,Printing and related support activities,0.0476
 census1970,398,,,3240,Petroleum and coal products,0.0476
-census1970,398,,,3250,Chemical products,0.0476
+census1970,398,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
 census1970,398,,,3260,Plastics and rubber products,0.0476
 census1970,398,,,3270,Nonmetallic mineral products,0.0476
 census1970,398,,,3310,Primary metals,0.0476
@@ -119,7 +119,7 @@ census1970,398,,,3330,Machinery,0.0476
 census1970,398,,,3340,Computer and electronic products,0.0476
 census1970,398,,,3350,"Electrical equipment, appliances, and components",0.0476
 census1970,398,,,336M,"Motor vehicles, bodies and trailers, and parts",0.0476
-census1970,398,,,336O,Other transportation equipment,0.0476
+census1970,398,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0476
 census1970,398,,,3370,Furniture and related products,0.0476
 census1970,398,,,3380,Medical equipment and supplies,0.0476
 census1970,398,,,3390,Other manufacturing,0.0476
@@ -195,11 +195,11 @@ census1970,709,,,5230,"Securities, commodity contracts, and investments",1.0
 census1970,717,,,5243,"Insurance agencies, brokers, and related",0.5
 census1970,717,,,524A,Insurance carriers,0.5
 census1970,718,,,5310,Real estate,1.0
-census1970,727,,,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census1970,727,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census1970,728,,,5610,Administrative and support services,1.0
 census1970,729,,,5412,"Miscellaneous professional, scientific, and technical services",1.0
 census1970,737,,,5610,Administrative and support services,1.0
-census1970,738,,,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census1970,738,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census1970,739,,,5415,Computer systems design and related services,1.0
 census1970,747,,,5610,Administrative and support services,1.0
 census1970,748,,,5610,Administrative and support services,1.0
@@ -228,19 +228,19 @@ census1970,839,,,6230,Nursing and residential care facilities,1.0
 census1970,847,,,6210,Ambulatory health care services,1.0
 census1970,848,,,6210,Ambulatory health care services,1.0
 census1970,849,,,5411,Legal services,1.0
-census1970,857,,,6100,Educational services,1.0
+census1970,857,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
 census1970,858,,,6100,Educational services,1.0
 census1970,859,,,5140,Information and data processing services,1.0
-census1970,867,,,6100,Educational services,1.0
-census1970,868,,,6100,Educational services,1.0
+census1970,867,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census1970,868,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
 census1970,869,,,711A,"Performing arts, spectator sports, museums, and related activities",1.0
 census1970,877,,,8100,"Other services, except government",1.0
 census1970,878,,,6240,Social assistance,1.0
 census1970,879,,,6230,Nursing and residential care facilities,1.0
 census1970,887,,,8100,"Other services, except government",1.0
-census1970,888,,,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census1970,889,,,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census1970,897,,,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census1970,888,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census1970,889,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census1970,897,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census1970,907,,,GOV,Government (no BEA private-industry match),1.0
 census1970,917,,,GOV,Government (no BEA private-industry match),1.0
 census1970,927,,,GOV,Government (no BEA private-industry match),1.0
@@ -297,12 +297,12 @@ census2000,189,Miscellaneous paper and pulp products,"32222, 32223, 32229",3220,
 census2000,199,Printing and related support activities,3231,3230,Printing and related support activities,1.0
 census2000,207,Petroleum refining,32411,3240,Petroleum and coal products,1.0
 census2000,209,Miscellaneous petroleum and coal products,"32412, *32419",3240,Petroleum and coal products,1.0
-census2000,217,"Resin, synthetic rubber and fibers, and filaments manufacturing",3252,3250,Chemical products,1.0
-census2000,218,Agricultural chemical manufacturing,3253,3250,Chemical products,1.0
+census2000,217,"Resin, synthetic rubber and fibers, and filaments manufacturing",3252,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,218,Agricultural chemical manufacturing,3253,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
 census2000,219,Pharmaceutical and medicine manufacturing,3254,3250,Chemical products,1.0
-census2000,227,"Paint, coating, and adhesives manufacturing",3255,3250,Chemical products,1.0
-census2000,228,"Soap, cleaning compound, and cosmetic manufacturing",3256,3250,Chemical products,1.0
-census2000,229,Industrial and miscellaneous chemicals,"3251, 3259",3250,Chemical products,1.0
+census2000,227,"Paint, coating, and adhesives manufacturing",3255,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,228,"Soap, cleaning compound, and cosmetic manufacturing",3256,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2000,229,Industrial and miscellaneous chemicals,"3251, 3259",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
 census2000,237,Plastics product manufacturing,3261,3260,Plastics and rubber products,1.0
 census2000,238,Tire manufacturing,32621,3260,Plastics and rubber products,1.0
 census2000,239,"Rubber products, except tires, manufacturing","32622, 32629",3260,Plastics and rubber products,1.0
@@ -340,9 +340,9 @@ census2000,349,"Electrical machinery, equipment, and and supplies manufacturing,
 census2000,357,Motor vehicles and motor vehicle equipment manufacturing,"3361, 3362, 3363",336M,"Motor vehicles, bodies and trailers, and parts",1.0
 census2000,358,Aircrafts and parts manufacturing,"336411, 336412, 336413",336O,Other transportation equipment,1.0
 census2000,359,Aerospace products and parts manufacturing,"336414, 336415, 336419",336O,Other transportation equipment,1.0
-census2000,367,Railroad rolling stock manufacturing,3365,336O,Other transportation equipment,1.0
-census2000,368,Ship and boat building,3366,336O,Other transportation equipment,1.0
-census2000,369,Other transportation equipment manufacturing,3369,336O,Other transportation equipment,1.0
+census2000,367,Railroad rolling stock manufacturing,3365,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2000,368,Ship and boat building,3366,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2000,369,Other transportation equipment manufacturing,3369,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
 census2000,377,Sawmills and wood preservation,3211,3210,Wood products,1.0
 census2000,378,"Veneer, plywood, and engineered wood product manufacturing",3212,3210,Wood products,1.0
 census2000,379,Prefabricated wood buildings and mobile homes manufacturing,"321991, 321992",3210,Wood products,1.0
@@ -359,7 +359,7 @@ census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3210,Wood produc
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3220,Paper products,0.0476
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3230,Printing and related support activities,0.0476
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3240,Petroleum and coal products,0.0476
-census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3250,Chemical products,0.0476
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3260,Plastics and rubber products,0.0476
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3270,Nonmetallic mineral products,0.0476
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3310,Primary metals,0.0333
@@ -368,7 +368,7 @@ census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3330,Machinery,0
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3340,Computer and electronic products,0.0333
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3350,"Electrical equipment, appliances, and components",0.0333
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",336M,"Motor vehicles, bodies and trailers, and parts",0.0333
-census2000,399,Not specified manufacturing,"Part of 31, 32, 33",336O,Other transportation equipment,0.0333
+census2000,399,Not specified manufacturing,"Part of 31, 32, 33",336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0333
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3370,Furniture and related products,0.0333
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3380,Medical equipment and supplies,0.0333
 census2000,399,Not specified manufacturing,"Part of 31, 32, 33",3390,Other manufacturing,0.0333
@@ -442,8 +442,8 @@ census2000,629,Services incidental to transportation,488,487S,Other transportati
 census2000,637,Postal Service,491,GOV,Government (no BEA private-industry match),1.0
 census2000,638,Courier and messengers,492,487S,Other transportation and support activities,1.0
 census2000,639,Warehousing and storage,493,4930,Warehousing and storage,1.0
-census2000,647,Newspaper publishers,51111,5110,Publishing industries (including software),1.0
-census2000,648,Publishing except newspapers and software,5111 exc. 51111,5110,Publishing industries (including software),1.0
+census2000,647,Newspaper publishers,51111,5110X,Publishing except software (printing industry values as proxy),1.0
+census2000,648,Publishing except newspapers and software,5111 exc. 51111,5110X,Publishing except software (printing industry values as proxy),1.0
 census2000,649,Software publishing,5112,5110,Publishing industries (including software),1.0
 census2000,657,Motion pictures and video industries,5121,5120,Motion picture and sound recording industries,1.0
 census2000,659,Sound recording industries,5122,5120,Motion picture and sound recording industries,1.0
@@ -467,15 +467,15 @@ census2000,717,Video tape and disk rental,53223,5320,Rental and leasing services
 census2000,718,Other consumer goods rental,"53221, 53222, 53229, 5323",5320,Rental and leasing services and lessors of intangible assets,1.0
 census2000,719,"Commercial, industrial, and other intangible assets rental and leasing","5324, 533",5320,Rental and leasing services and lessors of intangible assets,1.0
 census2000,727,Legal services,5411,5411,Legal services,1.0
-census2000,728,"Accounting, tax preparation, bookkeeping and payroll services",5412,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2000,729,"Architectural, engineering, and related services",5413,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2000,737,Specialized design services,5414,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2000,728,"Accounting, tax preparation, bookkeeping and payroll services",5412,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,729,"Architectural, engineering, and related services",5413,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,737,Specialized design services,5414,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census2000,738,Computer systems design and related services,5415,5415,Computer systems design and related services,1.0
-census2000,739,"Management, scientific and technical consulting services",5416,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2000,739,"Management, scientific and technical consulting services",5416,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census2000,746,Scientific research and development services,5417,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2000,747,Advertising and related services,5418,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2000,748,Veterinary services,54194,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2000,749,"Other professional, scientific and technical services",5419 exc. 54194,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2000,747,Advertising and related services,5418,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,748,Veterinary services,54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2000,749,"Other professional, scientific and technical services",5419 exc. 54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census2000,757,Management of companies and enterprises,551,5500,Management of companies and enterprises,1.0
 census2000,758,Employment services,5613,5610,Administrative and support services,1.0
 census2000,759,Business support services,5614,5610,Administrative and support services,1.0
@@ -485,10 +485,10 @@ census2000,769,Services to buildings and dwellings,5617 exc. 56173,5610,Administ
 census2000,777,Landscaping services,56173,5610,Administrative and support services,1.0
 census2000,778,Other administrative and other support services,"5611, 5612, 5619",5610,Administrative and support services,1.0
 census2000,779,Waste management and remediation services,562,5620,Waste management and remediation services,1.0
-census2000,786,Elementary and secondary schools,6111,6100,Educational services,1.0
+census2000,786,Elementary and secondary schools,6111,6100X,Educational services except colleges and universities (excl. university R&D),1.0
 census2000,787,"Colleges and universities, including junior colleges","6112, 6113",6100,Educational services,1.0
-census2000,788,"Business, technical, and trade schools and training","6114, 6115",6100,Educational services,1.0
-census2000,789,"Other schools, instruction, and educational services","6116, 6117",6100,Educational services,1.0
+census2000,788,"Business, technical, and trade schools and training","6114, 6115",6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2000,789,"Other schools, instruction, and educational services","6116, 6117",6100X,Educational services except colleges and universities (excl. university R&D),1.0
 census2000,797,Offices of physicians,6211,6210,Ambulatory health care services,1.0
 census2000,798,Offices of dentists,6212,6210,Ambulatory health care services,1.0
 census2000,799,Office of chiropractors,62131,6210,Ambulatory health care services,1.0
@@ -596,12 +596,12 @@ census2012,1890,Miscellaneous paper and pulp products,"32222,32223, 32229",3220,
 census2012,1990,Printing and related support activities,3231,3230,Printing and related support activities,1.0
 census2012,2070,Petroleum refining,32411,3240,Petroleum and coal products,1.0
 census2012,2090,Miscellaneous petroleum and coal products,"32412, ******32419",3240,Petroleum and coal products,1.0
-census2012,2170,"Resin, synthetic rubber, and fibers and filaments manufacturing",3252,3250,Chemical products,1.0
-census2012,2180,Agricultural chemical manufacturing,3253,3250,Chemical products,1.0
+census2012,2170,"Resin, synthetic rubber, and fibers and filaments manufacturing",3252,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2180,Agricultural chemical manufacturing,3253,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
 census2012,2190,Pharmaceutical and medicine manufacturing,3254,3250,Chemical products,1.0
-census2012,2270,"Paint, coating, and adhesive manufacturing",3255,3250,Chemical products,1.0
-census2012,2280,"Soap, cleaning compound, and cosmetics manufacturing",3256,3250,Chemical products,1.0
-census2012,2290,Industrial and miscellaneous chemicals,"3251, 3259",3250,Chemical products,1.0
+census2012,2270,"Paint, coating, and adhesive manufacturing",3255,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2280,"Soap, cleaning compound, and cosmetics manufacturing",3256,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
+census2012,2290,Industrial and miscellaneous chemicals,"3251, 3259",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),1.0
 census2012,2370,Plastics product manufacturing,3261,3260,Plastics and rubber products,1.0
 census2012,2380,Tire manufacturing,32621,3260,Plastics and rubber products,1.0
 census2012,2390,"Rubber products, except tires, manufacturing","32622, 32629",3260,Plastics and rubber products,1.0
@@ -639,9 +639,9 @@ census2012,3490,"Electric lighting and electrical equipment manufacturing, and o
 census2012,3570,Motor vehicles and motor vehicle equipment manufacturing,"3361, 3362, 3363",336M,"Motor vehicles, bodies and trailers, and parts",1.0
 census2012,3580,Aircraft and parts manufacturing,"336411, 336412, 336413",336O,Other transportation equipment,1.0
 census2012,3590,Aerospace products and parts manufacturing,"336414, 336415, 336419",336O,Other transportation equipment,1.0
-census2012,3670,Railroad rolling stock manufacturing,3365,336O,Other transportation equipment,1.0
-census2012,3680,Ship and boat building,3366,336O,Other transportation equipment,1.0
-census2012,3690,Other transportation equipment manufacturing,3369,336O,Other transportation equipment,1.0
+census2012,3670,Railroad rolling stock manufacturing,3365,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2012,3680,Ship and boat building,3366,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
+census2012,3690,Other transportation equipment manufacturing,3369,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),1.0
 census2012,3770,Sawmills and wood preservation,3211,3210,Wood products,1.0
 census2012,3780,"Veneer, plywood, and engineered wood products",3212,3210,Wood products,1.0
 census2012,3790,Prefabricated wood buildings and mobile homes manufacturing,"321991, 321992",3210,Wood products,1.0
@@ -658,7 +658,7 @@ census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3210
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3220,Paper products,0.0476
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3230,Printing and related support activities,0.0476
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3240,Petroleum and coal products,0.0476
-census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3250,Chemical products,0.0476
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3260,Plastics and rubber products,0.0476
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3270,Nonmetallic mineral products,0.0476
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3310,Primary metals,0.0333
@@ -667,7 +667,7 @@ census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3330
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3340,Computer and electronic products,0.0333
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3350,"Electrical equipment, appliances, and components",0.0333
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",336M,"Motor vehicles, bodies and trailers, and parts",0.0333
-census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",336O,Other transportation equipment,0.0333
+census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0333
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3370,Furniture and related products,0.0333
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3380,Medical equipment and supplies,0.0333
 census2012,3990,Not specified manufacturing industries,"Part of 31, 32, 33",3390,Other manufacturing,0.0333
@@ -744,8 +744,8 @@ census2012,6290,Services incidental to transportation,488,487S,Other transportat
 census2012,6370,Postal Service,491,GOV,Government (no BEA private-industry match),1.0
 census2012,6380,Couriers and messengers,492,487S,Other transportation and support activities,1.0
 census2012,6390,Warehousing and storage,493,4930,Warehousing and storage,1.0
-census2012,6470,Newspaper publishers,51111,5110,Publishing industries (including software),1.0
-census2012,6480,"Periodical, book, and directory publishers",5111 exc. 51111,5110,Publishing industries (including software),1.0
+census2012,6470,Newspaper publishers,51111,5110X,Publishing except software (printing industry values as proxy),1.0
+census2012,6480,"Periodical, book, and directory publishers",5111 exc. 51111,5110X,Publishing except software (printing industry values as proxy),1.0
 census2012,6490,Software publishers,5112,5110,Publishing industries (including software),1.0
 census2012,6570,Motion pictures and video industries,5121,5120,Motion picture and sound recording industries,1.0
 census2012,6590,Sound recording industries,5122,5120,Motion picture and sound recording industries,1.0
@@ -770,15 +770,15 @@ census2012,7170,Video tape and disk rental,53223,5320,Rental and leasing service
 census2012,7180,Other consumer goods rental,"53221, 53222, 53229, 5323",5320,Rental and leasing services and lessors of intangible assets,1.0
 census2012,7190,"Commercial, industrial, and other intangible assets rental and leasing","5324, 533",5320,Rental and leasing services and lessors of intangible assets,1.0
 census2012,7270,Legal services,5411,5411,Legal services,1.0
-census2012,7280,"Accounting, tax preparation, bookkeeping, and payroll services",5412,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2012,7290,"Architectural, engineering, and related services",5413,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2012,7370,Specialized design services,5414,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2012,7280,"Accounting, tax preparation, bookkeeping, and payroll services",5412,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7290,"Architectural, engineering, and related services",5413,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7370,Specialized design services,5414,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census2012,7380,Computer systems design and related services,5415,5415,Computer systems design and related services,1.0
-census2012,7390,"Management, scientific, and technical consulting services",5416,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2012,7390,"Management, scientific, and technical consulting services",5416,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census2012,7460,Scientific research and development services,5417,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2012,7470,"Advertising, public relations, and related services",5418,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2012,7480,Veterinary services,54194,5412,"Miscellaneous professional, scientific, and technical services",1.0
-census2012,7490,"Other professional, scientific, and technical services",5419 exc. 54194,5412,"Miscellaneous professional, scientific, and technical services",1.0
+census2012,7470,"Advertising, public relations, and related services",5418,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7480,Veterinary services,54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
+census2012,7490,"Other professional, scientific, and technical services",5419 exc. 54194,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1.0
 census2012,7570,Management of companies and enterprises,55,5500,Management of companies and enterprises,1.0
 census2012,7580,Employment services,5613,5610,Administrative and support services,1.0
 census2012,7590,Business support services,5614,5610,Administrative and support services,1.0
@@ -788,10 +788,10 @@ census2012,7690,Services to buildings and dwellings (except cleaning during cons
 census2012,7770,Landscaping services,56173,5610,Administrative and support services,1.0
 census2012,7780,Other administrative and other support services,"5611, 5612, 5619",5610,Administrative and support services,1.0
 census2012,7790,Waste management and remediation services,562,5620,Waste management and remediation services,1.0
-census2012,7860,Elementary and secondary schools,6111,6100,Educational services,1.0
+census2012,7860,Elementary and secondary schools,6111,6100X,Educational services except colleges and universities (excl. university R&D),1.0
 census2012,7870,"Colleges, universities, and professional schools, including junior colleges","6112, 6113",6100,Educational services,1.0
-census2012,7880,"Business, technical, and trade schools and training","6114, 6115",6100,Educational services,1.0
-census2012,7890,"Other schools and instruction, and educational support services","6116, 6117",6100,Educational services,1.0
+census2012,7880,"Business, technical, and trade schools and training","6114, 6115",6100X,Educational services except colleges and universities (excl. university R&D),1.0
+census2012,7890,"Other schools and instruction, and educational support services","6116, 6117",6100X,Educational services except colleges and universities (excl. university R&D),1.0
 census2012,7970,Offices of physicians,6211,6210,Ambulatory health care services,1.0
 census2012,7980,Offices of dentists,6212,6210,Ambulatory health care services,1.0
 census2012,7990,Offices of chiropractors,62131,6210,Ambulatory health care services,1.0
@@ -858,7 +858,7 @@ psid_2d,31,,,3330,Machinery,0.3333
 psid_2d,31,,,3340,Computer and electronic products,0.3333
 psid_2d,31,,,3350,"Electrical equipment, appliances, and components",0.3333
 psid_2d,32,,,336M,"Motor vehicles, bodies and trailers, and parts",0.5
-psid_2d,32,,,336O,Other transportation equipment,0.5
+psid_2d,32,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.5
 psid_2d,33,,,3210,Wood products,0.2
 psid_2d,33,,,3270,Nonmetallic mineral products,0.2
 psid_2d,33,,,3370,Furniture and related products,0.2
@@ -872,7 +872,7 @@ psid_2d,34,,,3330,Machinery,0.0833
 psid_2d,34,,,3340,Computer and electronic products,0.0833
 psid_2d,34,,,3350,"Electrical equipment, appliances, and components",0.0833
 psid_2d,34,,,336M,"Motor vehicles, bodies and trailers, and parts",0.0833
-psid_2d,34,,,336O,Other transportation equipment,0.0833
+psid_2d,34,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0833
 psid_2d,34,,,3370,Furniture and related products,0.0833
 psid_2d,34,,,3380,Medical equipment and supplies,0.0833
 psid_2d,34,,,3390,Other manufacturing,0.0833
@@ -882,7 +882,7 @@ psid_2d,42,,,313T,Textile mills and textile product mills,0.5
 psid_2d,42,,,315A,Apparel and leather and allied products,0.5
 psid_2d,43,,,3220,Paper products,1.0
 psid_2d,44,,,3240,Petroleum and coal products,0.5
-psid_2d,44,,,3250,Chemical products,0.5
+psid_2d,44,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.5
 psid_2d,45,,,315A,Apparel and leather and allied products,0.5
 psid_2d,45,,,3260,Plastics and rubber products,0.5
 psid_2d,46,,,3110,Food manufacturing,0.1111
@@ -892,7 +892,7 @@ psid_2d,46,,,315A,Apparel and leather and allied products,0.1111
 psid_2d,46,,,3220,Paper products,0.1111
 psid_2d,46,,,3230,Printing and related support activities,0.1111
 psid_2d,46,,,3240,Petroleum and coal products,0.1111
-psid_2d,46,,,3250,Chemical products,0.1111
+psid_2d,46,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.1111
 psid_2d,46,,,3260,Plastics and rubber products,0.1111
 psid_2d,49,,,3110,Food manufacturing,0.0476
 psid_2d,49,,,3120,Beverage and tobacco products,0.0476
@@ -902,7 +902,7 @@ psid_2d,49,,,3210,Wood products,0.0476
 psid_2d,49,,,3220,Paper products,0.0476
 psid_2d,49,,,3230,Printing and related support activities,0.0476
 psid_2d,49,,,3240,Petroleum and coal products,0.0476
-psid_2d,49,,,3250,Chemical products,0.0476
+psid_2d,49,,,3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),0.0476
 psid_2d,49,,,3260,Plastics and rubber products,0.0476
 psid_2d,49,,,3270,Nonmetallic mineral products,0.0476
 psid_2d,49,,,3310,Primary metals,0.0476
@@ -911,7 +911,7 @@ psid_2d,49,,,3330,Machinery,0.0476
 psid_2d,49,,,3340,Computer and electronic products,0.0476
 psid_2d,49,,,3350,"Electrical equipment, appliances, and components",0.0476
 psid_2d,49,,,336M,"Motor vehicles, bodies and trailers, and parts",0.0476
-psid_2d,49,,,336O,Other transportation equipment,0.0476
+psid_2d,49,,,336OX,Other transportation equipment except aerospace (excl. aerospace R&D),0.0476
 psid_2d,49,,,3370,Furniture and related products,0.0476
 psid_2d,49,,,3380,Medical equipment and supplies,0.0476
 psid_2d,49,,,3390,Other manufacturing,0.0476
@@ -943,7 +943,7 @@ psid_2d,71,,,5243,"Insurance agencies, brokers, and related",0.1667
 psid_2d,71,,,524A,Insurance carriers,0.1667
 psid_2d,71,,,5310,Real estate,0.1667
 psid_2d,81,,,8100,"Other services, except government",1.0
-psid_2d,82,,,5412,"Miscellaneous professional, scientific, and technical services",0.3333
+psid_2d,82,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),0.3333
 psid_2d,82,,,5415,Computer systems design and related services,0.3333
 psid_2d,82,,,5610,Administrative and support services,0.3333
 psid_2d,83,,,7210,Accommodation,0.5
@@ -952,13 +952,13 @@ psid_2d,84,,,5120,Motion picture and sound recording industries,0.3333
 psid_2d,84,,,711A,"Performing arts, spectator sports, museums, and related activities",0.3333
 psid_2d,84,,,7130,"Amusements, gambling, and recreation industries",0.3333
 psid_2d,85,,,3230,Printing and related support activities,0.5
-psid_2d,85,,,5110,Publishing industries (including software),0.5
+psid_2d,85,,,5110X,Publishing except software (printing industry values as proxy),0.5
 psid_2d,86,,,6210,Ambulatory health care services,0.3333
 psid_2d,86,,,622H,Hospitals,0.3333
 psid_2d,86,,,6230,Nursing and residential care facilities,0.3333
-psid_2d,87,,,6100,Educational services,1.0
+psid_2d,87,,,6100X,Educational services except colleges and universities (excl. university R&D),1.0
 psid_2d,88,,,5411,Legal services,0.25
-psid_2d,88,,,5412,"Miscellaneous professional, scientific, and technical services",0.25
+psid_2d,88,,,5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),0.25
 psid_2d,88,,,6240,Social assistance,0.25
 psid_2d,88,,,8100,"Other services, except government",0.25
 psid_2d,91,,,GOV,Government (no BEA private-industry match),1.0

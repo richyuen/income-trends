@@ -26,8 +26,9 @@ bea_code,bea_title,code23,label23,code16,label16,share_of_bea,share_of_23,share_
 3230,Printing and related support activities,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0183,0.0010,0.0010
 3240,Petroleum and coal products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9431,0.0261,0.0261
 3240,Petroleum and coal products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0569,0.0010,0.0010
-3250,Chemical products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9911,0.1755,0.1755
-3250,Chemical products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0089,0.0010,0.0010
+3250,Chemical products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",1.0000,0.0553,0.0553
+3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9871,0.1202,0.1202
+3250X,Chemical products except pharmaceuticals (excl. pharmaceutical R&D),4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0129,0.0010,0.0010
 3260,Plastics and rubber products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9802,0.0780,0.0780
 3260,Plastics and rubber products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0198,0.0010,0.0010
 3270,Nonmetallic mineral products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0411,0.0411
@@ -37,7 +38,8 @@ bea_code,bea_title,code23,label23,code16,label16,share_of_bea,share_of_23,share_
 3340,Computer and electronic products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1149,0.1149
 3350,"Electrical equipment, appliances, and components",4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1013,0.1013
 336M,"Motor vehicles, bodies and trailers, and parts",4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1456,0.1456
-336O,Other transportation equipment,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0962,0.0962
+336O,Other transportation equipment,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0665,0.0665
+336OX,Other transportation equipment except aerospace (excl. aerospace R&D),4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0297,0.0297
 3370,Furniture and related products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0430,0.0430
 3380,Medical equipment and supplies,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0283,0.0283
 3390,Other manufacturing,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0413,0.0413
@@ -55,8 +57,8 @@ bea_code,bea_title,code23,label23,code16,label16,share_of_bea,share_of_23,share_
 4860,Pipeline transportation,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.0043,0.0024
 487S,Other transportation and support activities,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.1140,0.0642
 4930,Warehousing and storage,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.0375,0.0211
-5110,Publishing industries (including software),5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9851,0.1320,0.1320
-5110,Publishing industries (including software),13,Business and repair services,10,Business and repair services,0.0149,0.0026,0.0026
+5110,Publishing industries (including software),13,Business and repair services,10,Business and repair services,1.0000,0.0026,0.0026
+5110X,Publishing except software (printing industry values as proxy),5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",1.0000,0.1320,0.1320
 5120,Motion picture and sound recording industries,15,Entertainment and recreation services,12,Entertainment and recreation services,0.9588,0.1942,0.1942
 5120,Motion picture and sound recording industries,13,Business and repair services,10,Business and repair services,0.0412,0.0021,0.0021
 5130,Broadcasting and telecommunications,7,Communications,6,"Transportation, communications, and utilities",1.0000,1.0000,0.2281
@@ -73,16 +75,18 @@ bea_code,bea_title,code23,label23,code16,label16,share_of_bea,share_of_23,share_
 5320,Rental and leasing services and lessors of intangible assets,13,Business and repair services,10,Business and repair services,0.9812,0.0531,0.0531
 5320,Rental and leasing services and lessors of intangible assets,15,Entertainment and recreation services,12,Entertainment and recreation services,0.0188,0.0040,0.0040
 5411,Legal services,20,Other professional services,15,Other professional and social services,1.0000,0.1967,0.1460
-5412,"Miscellaneous professional, scientific, and technical services",20,Other professional services,15,Other professional and social services,0.8038,0.5134,0.3811
-5412,"Miscellaneous professional, scientific, and technical services",13,Business and repair services,10,Business and repair services,0.1675,0.1091,0.1091
-5412,"Miscellaneous professional, scientific, and technical services",1,Agriculture,1,"Agriculture, forestry, and fisheries",0.0287,0.0299,0.0283
+5412,"Miscellaneous professional, scientific, and technical services",20,Other professional services,15,Other professional and social services,1.0000,0.0379,0.0281
+5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),20,Other professional services,15,Other professional and social services,0.7914,0.4755,0.3530
+5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),13,Business and repair services,10,Business and repair services,0.1781,0.1091,0.1091
+5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1,Agriculture,1,"Agriculture, forestry, and fisheries",0.0305,0.0299,0.0283
 5415,Computer systems design and related services,13,Business and repair services,10,Business and repair services,1.0000,0.1813,0.1813
 5500,Management of companies and enterprises,20,Other professional services,15,Other professional and social services,1.0000,0.0025,0.0019
 5610,Administrative and support services,13,Business and repair services,10,Business and repair services,0.7348,0.3813,0.3813
 5610,Administrative and support services,1,Agriculture,1,"Agriculture, forestry, and fisheries",0.2321,0.1927,0.1824
 5610,Administrative and support services,6,Transportation,6,"Transportation, communications, and utilities",0.0330,0.0231,0.0130
 5620,Waste management and remediation services,8,Utilities and sanitary services,6,"Transportation, communications, and utilities",1.0000,0.2284,0.0477
-6100,Educational services,18,Educational services,14,Educational services,1.0000,0.9824,0.9824
+6100,Educational services,18,Educational services,14,Educational services,1.0000,0.2324,0.2324
+6100X,Educational services except colleges and universities (excl. university R&D),18,Educational services,14,Educational services,1.0000,0.7500,0.7500
 6210,Ambulatory health care services,17,"Medical services, except hospitals",13,Health services,1.0000,0.7122,0.3860
 622H,Hospitals,16,Hospitals,13,Health services,1.0000,1.0000,0.4580
 6230,Nursing and residential care facilities,17,"Medical services, except hospitals",13,Health services,0.8352,0.2878,0.1560
