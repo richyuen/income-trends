@@ -35,6 +35,7 @@ def main():
     iy = pd.read_csv(os.path.join(OUT, "intensity_by_year.csv"))
     reg = pd.read_csv(os.path.join(OUT, "regressions.csv"))
     bi = pd.read_csv(os.path.join(OUT, "bin_industries.csv"))
+    lags = pd.read_csv(os.path.join(OUT, "regressions_c_lags.csv"))
     smp = pd.read_csv(os.path.join(OUT, "sample.csv")).iloc[0]
 
     # smoothed yearly SD of growth and loss share: centred 5-year window of available years (+-2 years)
@@ -82,6 +83,7 @@ def main():
                                "mean_ict_mid"]),
         reg=records(reg, ["sex", "outcome", "measure", "spec", "term", "coef", "se", "n_obs", "mean_y"]),
         top=top,
+        lags=records(lags, ["measure", "outcome", "timing", "coef", "se", "n_obs", "mean_y", "scale_sd", "within_sd"]),
     )
     html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     with open(PAGE, "w") as f:
