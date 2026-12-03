@@ -1,0 +1,98 @@
+bea_code,bea_title,code23,label23,code16,label16,share_of_bea,share_of_23,share_of_16
+110C,Farms,1,Agriculture,1,"Agriculture, forestry, and fisheries",1.0000,0.6732,0.6372
+113F,"Forestry, fishing, and related activities",1,Agriculture,1,"Agriculture, forestry, and fisheries",0.4536,0.1043,0.0987
+113F,"Forestry, fishing, and related activities",4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.3006,0.0198,0.0198
+113F,"Forestry, fishing, and related activities",21,Forestry and fisheries,1,"Agriculture, forestry, and fisheries",0.2458,1.0000,0.0535
+2110,Oil and gas extraction,2,Mining,2,Mining,1.0000,0.4615,0.4615
+2120,"Mining, except oil and gas",2,Mining,2,Mining,1.0000,0.4595,0.4595
+2130,Support activities for mining,2,Mining,2,Mining,1.0000,0.0790,0.0790
+2211,Electric power,8,Utilities and sanitary services,6,"Transportation, communications, and utilities",1.0000,0.4370,0.0913
+2212,Natural gas distribution,8,Utilities and sanitary services,6,"Transportation, communications, and utilities",1.0000,0.1319,0.0276
+2213,"Water, sewage, and other systems",8,Utilities and sanitary services,6,"Transportation, communications, and utilities",1.0000,0.2028,0.0424
+2300,Construction,3,Construction,3,Construction,1.0000,1.0000,1.0000
+3110,Food manufacturing,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9726,0.1828,0.1828
+3110,Food manufacturing,10,Retail trade,8,Retail trade (incl. eating and drinking places),0.0181,0.0017,0.0017
+3110,Food manufacturing,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0092,0.0011,0.0011
+3120,Beverage and tobacco products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9597,0.0414,0.0414
+3120,Beverage and tobacco products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0403,0.0011,0.0011
+313T,Textile mills and textile product mills,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9794,0.0825,0.0825
+313T,Textile mills and textile product mills,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0206,0.0011,0.0011
+315A,Apparel and leather and allied products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9880,0.1429,0.1429
+315A,Apparel and leather and allied products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0120,0.0011,0.0011
+3210,Wood products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0541,0.0541
+3220,Paper products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9718,0.0543,0.0543
+3220,Paper products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0282,0.0010,0.0010
+3230,Printing and related support activities,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9817,0.0844,0.0844
+3230,Printing and related support activities,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0183,0.0010,0.0010
+3240,Petroleum and coal products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9431,0.0261,0.0261
+3240,Petroleum and coal products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0569,0.0010,0.0010
+3250,Chemical products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9911,0.1755,0.1755
+3250,Chemical products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0089,0.0010,0.0010
+3260,Plastics and rubber products,5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9802,0.0780,0.0780
+3260,Plastics and rubber products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",0.0198,0.0010,0.0010
+3270,Nonmetallic mineral products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0411,0.0411
+3310,Primary metals,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0558,0.0558
+3320,Fabricated metal products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1097,0.1097
+3330,Machinery,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1400,0.1400
+3340,Computer and electronic products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1149,0.1149
+3350,"Electrical equipment, appliances, and components",4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1013,0.1013
+336M,"Motor vehicles, bodies and trailers, and parts",4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.1456,0.1456
+336O,Other transportation equipment,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0962,0.0962
+3370,Furniture and related products,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0430,0.0430
+3380,Medical equipment and supplies,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0283,0.0283
+3390,Other manufacturing,4,"Manufacturing, durable goods",4,"Manufacturing, durable goods",1.0000,0.0413,0.0413
+4210,"Wholesale trade, durable goods",9,Wholesale trade,7,Wholesale trade,1.0000,0.5068,0.5068
+4220,"Wholesale trade, nondurable goods",9,Wholesale trade,7,Wholesale trade,1.0000,0.4932,0.4932
+4410,Motor vehicle and parts dealers,10,Retail trade,8,Retail trade (incl. eating and drinking places),1.0000,0.0981,0.0981
+442R,Other retail,10,Retail trade,8,Retail trade (incl. eating and drinking places),1.0000,0.3636,0.3636
+4450,Food and beverage stores,10,Retail trade,8,Retail trade (incl. eating and drinking places),1.0000,0.1313,0.1313
+4520,General merchandise stores,10,Retail trade,8,Retail trade (incl. eating and drinking places),1.0000,0.1292,0.1292
+4810,Air transportation,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.1414,0.0796
+4820,Railroad transportation,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.0816,0.0459
+4830,Water transportation,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.0304,0.0171
+4840,Truck transportation,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.3703,0.2084
+4850,Transit and ground passenger transportation,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.1975,0.1112
+4860,Pipeline transportation,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.0043,0.0024
+487S,Other transportation and support activities,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.1140,0.0642
+4930,Warehousing and storage,6,Transportation,6,"Transportation, communications, and utilities",1.0000,0.0375,0.0211
+5110,Publishing industries (including software),5,"Manufacturing, nondurable goods",5,"Manufacturing, nondurable goods",0.9851,0.1320,0.1320
+5110,Publishing industries (including software),13,Business and repair services,10,Business and repair services,0.0149,0.0026,0.0026
+5120,Motion picture and sound recording industries,15,Entertainment and recreation services,12,Entertainment and recreation services,0.9588,0.1942,0.1942
+5120,Motion picture and sound recording industries,13,Business and repair services,10,Business and repair services,0.0412,0.0021,0.0021
+5130,Broadcasting and telecommunications,7,Communications,6,"Transportation, communications, and utilities",1.0000,1.0000,0.2281
+5140,Information and data processing services,18,Educational services,14,Educational services,0.7837,0.0176,0.0176
+5140,Information and data processing services,13,Business and repair services,10,Business and repair services,0.2163,0.0098,0.0098
+5221,Depository credit intermediation,11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.2533,0.2533
+5223,Other intermediation,11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.0152,0.0152
+5229,Nondepository credit intermediation,11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.0600,0.0600
+5230,"Securities, commodity contracts, and investments",11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.0809,0.0809
+5243,"Insurance agencies, brokers, and related",11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.1560,0.1560
+524A,Insurance carriers,11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.1560,0.1560
+5250,"Funds, trusts, and other financial vehicles",11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.0285,0.0285
+5310,Real estate,11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.2501,0.2501
+5320,Rental and leasing services and lessors of intangible assets,13,Business and repair services,10,Business and repair services,0.9812,0.0531,0.0531
+5320,Rental and leasing services and lessors of intangible assets,15,Entertainment and recreation services,12,Entertainment and recreation services,0.0188,0.0040,0.0040
+5411,Legal services,20,Other professional services,15,Other professional and social services,1.0000,0.1967,0.1460
+5412,"Miscellaneous professional, scientific, and technical services",20,Other professional services,15,Other professional and social services,0.8038,0.5134,0.3811
+5412,"Miscellaneous professional, scientific, and technical services",13,Business and repair services,10,Business and repair services,0.1675,0.1091,0.1091
+5412,"Miscellaneous professional, scientific, and technical services",1,Agriculture,1,"Agriculture, forestry, and fisheries",0.0287,0.0299,0.0283
+5415,Computer systems design and related services,13,Business and repair services,10,Business and repair services,1.0000,0.1813,0.1813
+5500,Management of companies and enterprises,20,Other professional services,15,Other professional and social services,1.0000,0.0025,0.0019
+5610,Administrative and support services,13,Business and repair services,10,Business and repair services,0.7348,0.3813,0.3813
+5610,Administrative and support services,1,Agriculture,1,"Agriculture, forestry, and fisheries",0.2321,0.1927,0.1824
+5610,Administrative and support services,6,Transportation,6,"Transportation, communications, and utilities",0.0330,0.0231,0.0130
+5620,Waste management and remediation services,8,Utilities and sanitary services,6,"Transportation, communications, and utilities",1.0000,0.2284,0.0477
+6100,Educational services,18,Educational services,14,Educational services,1.0000,0.9824,0.9824
+6210,Ambulatory health care services,17,"Medical services, except hospitals",13,Health services,1.0000,0.7122,0.3860
+622H,Hospitals,16,Hospitals,13,Health services,1.0000,1.0000,0.4580
+6230,Nursing and residential care facilities,17,"Medical services, except hospitals",13,Health services,0.8352,0.2878,0.1560
+6230,Nursing and residential care facilities,19,Social services,15,Other professional and social services,0.1648,0.1638,0.0422
+6240,Social assistance,19,Social services,15,Other professional and social services,1.0000,0.8362,0.2154
+711A,"Performing arts, spectator sports, museums, and related activities",15,Entertainment and recreation services,12,Entertainment and recreation services,0.7785,0.3673,0.3673
+711A,"Performing arts, spectator sports, museums, and related activities",20,Other professional services,15,Other professional and social services,0.2215,0.0260,0.0193
+7130,"Amusements, gambling, and recreation industries",15,Entertainment and recreation services,12,Entertainment and recreation services,1.0000,0.4345,0.4345
+7210,Accommodation,14,"Personal services, except private households",11,"Personal services (incl. private households, hotels)",1.0000,0.4908,0.4908
+7220,Food services and drinking places,10,Retail trade,8,Retail trade (incl. eating and drinking places),1.0000,0.2761,0.2761
+8100,"Other services, except government",14,"Personal services, except private households",11,"Personal services (incl. private households, hotels)",0.3660,0.5092,0.5092
+8100,"Other services, except government",20,Other professional services,15,Other professional and social services,0.3206,0.2614,0.1941
+8100,"Other services, except government",13,Business and repair services,10,Business and repair services,0.3134,0.2607,0.2607

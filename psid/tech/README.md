@@ -1,6 +1,6 @@
 # Technology and R&D intensity by industry
 
-`bea_tech_intensity.csv`: one row per BEA industry (63 private industries, 2017 NAICS basis) and year, 1947-2025, built by `psid/scripts/bea_tech_intensity.py` from BEA's detailed fixed-asset tables (investment and current-cost net stock of private nonresidential fixed assets by industry and asset type; files `detailnonres_inv1.xlsx`, `detailnonres_stk1.xlsx`, release of 30 Sep 2026).
+`bea_tech_intensity.csv`: one row per BEA industry (74 private industries, 2017 NAICS basis) and year, 1947-2025, built by `psid/scripts/bea_tech_intensity.py` from BEA's detailed fixed-asset tables (investment and current-cost net stock of private nonresidential fixed assets by industry and asset type; files `detailnonres_inv1.xlsx`, `detailnonres_stk1.xlsx`, release of 30 Sep 2026).
 
 | Column | Definition |
 |---|---|
@@ -16,6 +16,18 @@
 - BEA says the industry-by-asset detail is of lower quality than its published aggregates; some cells follow judgmental trends. Several service industries have identical R&D shares (e.g. all retail industries in 1990), a sign that R&D is allocated proportionally there. Differences between manufacturing industries, information, and professional services are the informative part.
 - Private industries only. Government (public administration, postal service) and private households have no value (`bea_code` GOV or HH). Education and hospitals use the private-industry values for all workers, public or private.
 - Shares are nominal ratios (current-cost stocks), so relative price changes of computers and software move the ICT shares.
+
+## Files to merge with the worker panel (`scripts/tech_by_group.py`)
+The panel carries only the keys; the measures live here, one file per level, earnings years 1967-2022:
+| File | Key |
+|---|---|
+| `tech_intensity_bea.csv` | `bea_code`, `year` (74 BEA industries) |
+| `tech_intensity_23.csv` | `industry_code23`, `year` |
+| `tech_intensity_16.csv` | `industry_code`, `year` |
+
+A 23- or 16-group value is the weighted mean of its BEA industries' values. Weights are PSID employed heads' and spouses' person weights across BEA industries within the group, pooled over all years and held fixed, so a group's series moves only when its industries' intensities move, not when the PSID worker mix shifts. `n_bea` and `top_bea` give the number of BEA industries in the group and the largest. Government, armed forces and private households have no value.
+
+`crosswalks/industry_bea_to_groups.csv` lists every BEA industry x 23 group (with its 16 group) pair seen in PSID, with `share_of_bea` (of the BEA industry's PSID workers, the share in that group), `share_of_23` and `share_of_16` (the weights above). BEA's NAICS industries do not nest in the 1990-basis groups: 54 of 73 map to a single 23 group and 66 have 90% or more in one; the rest straddle groups because NAICS moved activities (publishing between manufacturing and information, logging from manufacturing to forestry, restaurants from retail to food services, and so on).
 
 ## Matching to PSID (`crosswalks/industry_to_bea.csv`, `scripts/industry_to_bea.py`)
 - Census 2000 and 2012 codes go to BEA industries through the NAICS codes the Census crosswalk lists for each category.

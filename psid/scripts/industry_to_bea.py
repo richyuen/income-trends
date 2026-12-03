@@ -5,7 +5,7 @@ Usage: python3 -I psid/scripts/industry_to_bea.py CENSUS_XWALK_XLS
 Writes psid/crosswalks/industry_to_bea.csv: one row per (vintage, code, bea_code) with a weight (weights of a code
 sum to 1; a Census code that spans several BEA industries gets equal weights).
 
-BEA industries are the 63 private industries of BEA's detailed fixed-asset tables (2017 NAICS basis).
+BEA industries are the 74 private industries of BEA's detailed fixed-asset tables (2017 NAICS basis).
 - Census 2000 and 2012 codes: through the NAICS codes the Census crosswalk lists for each category.
 - 1970 Census codes (surveys 1968-2001): mapped by hand by title (table T1970 below; the 1970 code list as in
   IPUMS IND1970).

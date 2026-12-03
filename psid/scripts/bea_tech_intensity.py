@@ -4,7 +4,7 @@ Usage: python3 -I psid/scripts/bea_tech_intensity.py [DOWNLOAD_DIR]
 Downloads (if not already in DOWNLOAD_DIR, default /tmp/bea):
   https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_inv1.xlsx  investment by industry and asset type
   https://apps.bea.gov/national/FA2004/Details/xls/detailnonres_stk1.xlsx  current-cost net stock, same detail
-Writes psid/tech/bea_tech_intensity.csv: one row per BEA industry (63 private industries, 2017 NAICS basis) and
+Writes psid/tech/bea_tech_intensity.csv: one row per BEA industry (74 private industries, 2017 NAICS basis) and
 year 1947-2025 (public BEA data, aggregates only).
 
 Measures (shares of the industry's private nonresidential fixed assets, equipment + structures + IPP):
