@@ -1,800 +1,814 @@
-vintage,code,title,ind1990,harm,harm_label,rule,n_psid_heads
-census1970,17,,,1,"Agriculture, forestry, and fisheries",1970 range,4411
-census1970,18,,,1,"Agriculture, forestry, and fisheries",1970 range,382
-census1970,19,,,1,"Agriculture, forestry, and fisheries",1970 range,898
-census1970,27,,,1,"Agriculture, forestry, and fisheries",1970 range,155
-census1970,28,,,1,"Agriculture, forestry, and fisheries",1970 range,147
-census1970,47,,,2,Mining,1970 range,108
-census1970,48,,,2,Mining,1970 range,228
-census1970,49,,,2,Mining,1970 range,636
-census1970,57,,,2,Mining,1970 range,249
-census1970,67,,,3,Construction,1970 range,4349
-census1970,68,,,3,Construction,1970 range,2338
-census1970,69,,,3,Construction,1970 range,6298
-census1970,77,,,3,Construction,1970 range,656
-census1970,107,,,4,"Manufacturing, durable goods",1970 range,704
-census1970,108,,,4,"Manufacturing, durable goods",1970 range,1117
-census1970,109,,,4,"Manufacturing, durable goods",1970 range,269
-census1970,118,,,4,"Manufacturing, durable goods",1970 range,1077
-census1970,119,,,4,"Manufacturing, durable goods",1970 range,317
-census1970,127,,,4,"Manufacturing, durable goods",1970 range,451
-census1970,128,,,4,"Manufacturing, durable goods",1970 range,95
-census1970,137,,,4,"Manufacturing, durable goods",1970 range,102
-census1970,138,,,4,"Manufacturing, durable goods",1970 range,181
-census1970,139,,,4,"Manufacturing, durable goods",1970 range,566
-census1970,147,,,4,"Manufacturing, durable goods",1970 range,511
-census1970,148,,,4,"Manufacturing, durable goods",1970 range,219
-census1970,149,,,4,"Manufacturing, durable goods",1970 range,231
-census1970,157,,,4,"Manufacturing, durable goods",1970 range,230
-census1970,158,,,4,"Manufacturing, durable goods",1970 range,884
-census1970,159,,,4,"Manufacturing, durable goods",1970 range,166
-census1970,167,,,4,"Manufacturing, durable goods",1970 range,143
-census1970,168,,,4,"Manufacturing, durable goods",1970 range,670
-census1970,169,,,4,"Manufacturing, durable goods",1970 range,222
-census1970,177,,,4,"Manufacturing, durable goods",1970 range,261
-census1970,178,,,4,"Manufacturing, durable goods",1970 range,327
-census1970,179,,,4,"Manufacturing, durable goods",1970 range,422
-census1970,187,,,4,"Manufacturing, durable goods",1970 range,491
-census1970,188,,,4,"Manufacturing, durable goods",1970 range,198
-census1970,189,,,4,"Manufacturing, durable goods",1970 range,872
-census1970,197,,,4,"Manufacturing, durable goods",1970 range,1247
-census1970,198,,,4,"Manufacturing, durable goods",1970 range,118
-census1970,199,,,4,"Manufacturing, durable goods",1970 range,329
-census1970,207,,,4,"Manufacturing, durable goods",1970 range,601
-census1970,208,,,4,"Manufacturing, durable goods",1970 range,1372
-census1970,209,,,4,"Manufacturing, durable goods",1970 range,315
-census1970,219,,,4,"Manufacturing, durable goods",1970 range,3002
-census1970,227,,,4,"Manufacturing, durable goods",1970 range,1198
-census1970,228,,,4,"Manufacturing, durable goods",1970 range,853
-census1970,229,,,4,"Manufacturing, durable goods",1970 range,87
-census1970,237,,,4,"Manufacturing, durable goods",1970 range,188
-census1970,238,,,4,"Manufacturing, durable goods",1970 range,109
-census1970,239,,,4,"Manufacturing, durable goods",1970 range,188
-census1970,247,,,4,"Manufacturing, durable goods",1970 range,349
-census1970,248,,,4,"Manufacturing, durable goods",1970 range,70
-census1970,249,,,4,"Manufacturing, durable goods",1970 range,16
-census1970,258,,,4,"Manufacturing, durable goods",1970 range,310
-census1970,259,,,4,"Manufacturing, durable goods",1970 range,759
-census1970,268,,,5,"Manufacturing, nondurable goods",1970 range,920
-census1970,269,,,5,"Manufacturing, nondurable goods",1970 range,236
-census1970,278,,,5,"Manufacturing, nondurable goods",1970 range,291
-census1970,279,,,5,"Manufacturing, nondurable goods",1970 range,250
-census1970,287,,,5,"Manufacturing, nondurable goods",1970 range,339
-census1970,288,,,5,"Manufacturing, nondurable goods",1970 range,47
-census1970,289,,,5,"Manufacturing, nondurable goods",1970 range,364
-census1970,297,,,5,"Manufacturing, nondurable goods",1970 range,328
-census1970,298,,,5,"Manufacturing, nondurable goods",1970 range,128
-census1970,299,,,5,"Manufacturing, nondurable goods",1970 range,188
-census1970,307,,,5,"Manufacturing, nondurable goods",1970 range,236
-census1970,308,,,5,"Manufacturing, nondurable goods",1970 range,72
-census1970,309,,,5,"Manufacturing, nondurable goods",1970 range,148
-census1970,310,,,5,"Manufacturing, nondurable goods",1970 range,1
-census1970,317,,,5,"Manufacturing, nondurable goods",1970 range,1102
-census1970,318,,,5,"Manufacturing, nondurable goods",1970 range,64
-census1970,319,,,5,"Manufacturing, nondurable goods",1970 range,1101
-census1970,327,,,5,"Manufacturing, nondurable goods",1970 range,304
-census1970,328,,,5,"Manufacturing, nondurable goods",1970 range,516
-census1970,329,,,5,"Manufacturing, nondurable goods",1970 range,308
-census1970,331,,,5,"Manufacturing, nondurable goods",1970 range,1
-census1970,337,,,5,"Manufacturing, nondurable goods",1970 range,337
-census1970,338,,,5,"Manufacturing, nondurable goods",1970 range,716
-census1970,339,,,5,"Manufacturing, nondurable goods",1970 range,1673
-census1970,347,,,5,"Manufacturing, nondurable goods",1970 range,490
-census1970,348,,,5,"Manufacturing, nondurable goods",1970 range,264
-census1970,349,,,5,"Manufacturing, nondurable goods",1970 range,39
-census1970,357,,,5,"Manufacturing, nondurable goods",1970 range,423
-census1970,358,,,5,"Manufacturing, nondurable goods",1970 range,234
-census1970,359,,,5,"Manufacturing, nondurable goods",1970 range,174
-census1970,367,,,5,"Manufacturing, nondurable goods",1970 range,164
-census1970,368,,,5,"Manufacturing, nondurable goods",1970 range,162
-census1970,369,,,5,"Manufacturing, nondurable goods",1970 range,334
-census1970,377,,,5,"Manufacturing, nondurable goods",1970 range,298
-census1970,378,,,5,"Manufacturing, nondurable goods",1970 range,99
-census1970,379,,,5,"Manufacturing, nondurable goods",1970 range,568
-census1970,387,,,5,"Manufacturing, nondurable goods",1970 range,559
-census1970,388,,,5,"Manufacturing, nondurable goods",1970 range,53
-census1970,389,,,5,"Manufacturing, nondurable goods",1970 range,241
-census1970,397,,,5,"Manufacturing, nondurable goods",1970 range,71
-census1970,398,,,4,"Manufacturing, durable goods","not specified manufacturing: listed with nondurables in 1970, durable in 1990 (392)",552
-census1970,407,,,6,"Transportation, communications, and utilities",1970 range,860
-census1970,408,,,6,"Transportation, communications, and utilities",1970 range,955
-census1970,409,,,6,"Transportation, communications, and utilities",1970 range,271
-census1970,417,,,6,"Transportation, communications, and utilities",1970 range,3248
-census1970,418,,,6,"Transportation, communications, and utilities",1970 range,255
-census1970,419,,,6,"Transportation, communications, and utilities",1970 range,418
-census1970,427,,,6,"Transportation, communications, and utilities",1970 range,1015
-census1970,428,,,6,"Transportation, communications, and utilities",1970 range,42
-census1970,429,,,6,"Transportation, communications, and utilities",1970 range,209
-census1970,441,,,6,"Transportation, communications, and utilities",1970 range,1
-census1970,447,,,6,"Transportation, communications, and utilities",1970 range,336
-census1970,448,,,6,"Transportation, communications, and utilities",1970 range,1552
-census1970,449,,,6,"Transportation, communications, and utilities",1970 range,250
-census1970,467,,,6,"Transportation, communications, and utilities",1970 range,1207
-census1970,468,,,6,"Transportation, communications, and utilities",1970 range,228
-census1970,469,,,6,"Transportation, communications, and utilities",1970 range,323
-census1970,477,,,6,"Transportation, communications, and utilities",1970 range,488
-census1970,478,,,6,"Transportation, communications, and utilities",1970 range,995
-census1970,479,,,6,"Transportation, communications, and utilities",1970 range,132
-census1970,507,,,7,Wholesale trade,1970 range,430
-census1970,508,,,7,Wholesale trade,1970 range,243
-census1970,509,,,7,Wholesale trade,1970 range,151
-census1970,527,,,7,Wholesale trade,1970 range,1501
-census1970,528,,,7,Wholesale trade,1970 range,165
-census1970,529,,,7,Wholesale trade,1970 range,301
-census1970,531,,,7,Wholesale trade,1970 range,1
-census1970,537,,,7,Wholesale trade,1970 range,295
-census1970,538,,,7,Wholesale trade,1970 range,7
-census1970,539,,,7,Wholesale trade,1970 range,861
-census1970,557,,,7,Wholesale trade,1970 range,165
-census1970,558,,,7,Wholesale trade,1970 range,205
-census1970,559,,,7,Wholesale trade,1970 range,391
-census1970,567,,,7,Wholesale trade,1970 range,213
-census1970,568,,,7,Wholesale trade,1970 range,216
-census1970,569,,,7,Wholesale trade,1970 range,411
-census1970,571,,,7,Wholesale trade,1970 range,1
-census1970,587,,,7,Wholesale trade,1970 range,768
-census1970,588,,,7,Wholesale trade,1970 range,171
-census1970,607,,,8,Retail trade (incl. eating and drinking places),1970 range,633
-census1970,608,,,8,Retail trade (incl. eating and drinking places),1970 range,435
-census1970,609,,,8,Retail trade (incl. eating and drinking places),1970 range,1619
-census1970,617,,,8,Retail trade (incl. eating and drinking places),1970 range,143
-census1970,618,,,8,Retail trade (incl. eating and drinking places),1970 range,115
-census1970,619,,,8,Retail trade (incl. eating and drinking places),1970 range,278
-census1970,627,,,8,Retail trade (incl. eating and drinking places),1970 range,184
-census1970,628,,,8,Retail trade (incl. eating and drinking places),1970 range,2396
-census1970,629,,,8,Retail trade (incl. eating and drinking places),1970 range,15
-census1970,637,,,8,Retail trade (incl. eating and drinking places),1970 range,243
-census1970,638,,,8,Retail trade (incl. eating and drinking places),1970 range,207
-census1970,639,,,8,Retail trade (incl. eating and drinking places),1970 range,1775
-census1970,641,,,8,Retail trade (incl. eating and drinking places),1970 range,1
-census1970,647,,,8,Retail trade (incl. eating and drinking places),1970 range,484
-census1970,648,,,8,Retail trade (incl. eating and drinking places),1970 range,655
-census1970,649,,,8,Retail trade (incl. eating and drinking places),1970 range,211
-census1970,657,,,8,Retail trade (incl. eating and drinking places),1970 range,521
-census1970,658,,,8,Retail trade (incl. eating and drinking places),1970 range,183
-census1970,667,,,8,Retail trade (incl. eating and drinking places),1970 range,606
-census1970,668,,,8,Retail trade (incl. eating and drinking places),1970 range,470
-census1970,669,,,8,Retail trade (incl. eating and drinking places),1970 range,4994
-census1970,677,,,8,Retail trade (incl. eating and drinking places),1970 range,480
-census1970,678,,,8,Retail trade (incl. eating and drinking places),1970 range,152
-census1970,679,,,8,Retail trade (incl. eating and drinking places),1970 range,191
-census1970,687,,,8,Retail trade (incl. eating and drinking places),1970 range,127
-census1970,688,,,8,Retail trade (incl. eating and drinking places),1970 range,100
-census1970,689,,,8,Retail trade (incl. eating and drinking places),1970 range,90
-census1970,697,,,8,Retail trade (incl. eating and drinking places),1970 range,1124
-census1970,698,,,8,Retail trade (incl. eating and drinking places),1970 range,185
-census1970,707,,,9,"Finance, insurance, and real estate",1970 range,1581
-census1970,708,,,9,"Finance, insurance, and real estate",1970 range,447
-census1970,709,,,9,"Finance, insurance, and real estate",1970 range,551
-census1970,717,,,9,"Finance, insurance, and real estate",1970 range,2188
-census1970,718,,,9,"Finance, insurance, and real estate",1970 range,2096
-census1970,727,,,10,Business and repair services,1970 range,344
-census1970,728,,,10,Business and repair services,1970 range,948
-census1970,729,,,15,Other professional and social services,"commercial research labs: business services in 1970, professional in 1990 (891)",147
-census1970,737,,,10,Business and repair services,1970 range,221
-census1970,738,,,15,Other professional and social services,"management consulting: business services in 1970, professional in 1990 (892)",582
-census1970,739,,,10,Business and repair services,1970 range,816
-census1970,747,,,10,Business and repair services,1970 range,512
-census1970,748,,,10,Business and repair services,1970 range,1048
-census1970,749,,,10,Business and repair services,1970 range,552
-census1970,757,,,10,Business and repair services,1970 range,1992
-census1970,758,,,10,Business and repair services,1970 range,213
-census1970,759,,,10,Business and repair services,1970 range,671
-census1970,769,,,11,"Personal services (incl. private households, hotels)",1970 range,2490
-census1970,777,,,11,"Personal services (incl. private households, hotels)",1970 range,1672
-census1970,778,,,11,"Personal services (incl. private households, hotels)",1970 range,748
-census1970,779,,,11,"Personal services (incl. private households, hotels)",1970 range,794
-census1970,787,,,11,"Personal services (incl. private households, hotels)",1970 range,520
-census1970,788,,,11,"Personal services (incl. private households, hotels)",1970 range,179
-census1970,789,,,11,"Personal services (incl. private households, hotels)",1970 range,48
-census1970,797,,,11,"Personal services (incl. private households, hotels)",1970 range,74
-census1970,798,,,11,"Personal services (incl. private households, hotels)",1970 range,374
-census1970,807,,,12,Entertainment and recreation services,1970 range,396
-census1970,808,,,12,Entertainment and recreation services,1970 range,78
-census1970,809,,,12,Entertainment and recreation services,1970 range,990
-census1970,828,,,13,Health services,1970 range,577
-census1970,829,,,13,Health services,1970 range,272
-census1970,832,,,13,Health services,1970 range,1
-census1970,837,,,13,Health services,1970 range,49
-census1970,838,,,13,Health services,1970 range,5382
-census1970,839,,,13,Health services,1970 range,1764
-census1970,847,,,13,Health services,1970 range,125
-census1970,848,,,13,Health services,1970 range,1425
-census1970,849,,,15,Other professional and social services,legal services (1990 code 841),1011
-census1970,857,,,14,Educational services,1970 range,6534
-census1970,858,,,14,Educational services,1970 range,2960
-census1970,859,,,14,Educational services,1970 range,165
-census1970,867,,,14,Educational services,1970 range,410
-census1970,868,,,14,Educational services,1970 range,18
-census1970,869,,,15,Other professional and social services,1970 range,126
-census1970,877,,,15,Other professional and social services,1970 range,1008
-census1970,878,,,15,Other professional and social services,1970 range,1282
-census1970,879,,,15,Other professional and social services,1970 range,328
-census1970,887,,,15,Other professional and social services,1970 range,585
-census1970,888,,,15,Other professional and social services,1970 range,861
-census1970,889,,,15,Other professional and social services,1970 range,673
-census1970,897,,,15,Other professional and social services,1970 range,537
-census1970,907,,,6,"Transportation, communications, and utilities","postal service: public administration in 1970, transportation from 1980 (1990 code 412)",1521
-census1970,917,,,16,Public administration (incl. active duty military),1970 range,4861
-census1970,927,,,16,Public administration (incl. active duty military),1970 range,2120
-census1970,937,,,16,Public administration (incl. active duty military),1970 range,3397
-census2000,3,,,,,"no 1990 equivalent: new code, unmapped",0
-census2000,17,Crop production,10,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 010,460
-census2000,18,Animal production,11,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 011,398
-census2000,19,Forestry except logging,31,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 31,24
-census2000,27,Logging,230,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 230*,136
-census2000,28,"Fishing, hunting, and trapping",32,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 032,26
-census2000,29,Support activities for agriculture and forestry,30,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 030,109
-census2000,37,Oil and gas extraction,42,2,Mining,Census crosswalk: 1990 code 042,105
-census2000,38,Coal mining,41,2,Mining,Census crosswalk: 1990 code 041,36
-census2000,39,Metal ore mining,40,2,Mining,Census crosswalk: 1990 code 040,17
-census2000,47,Nonmetallic mineral mining and quarrying,50,2,Mining,Census crosswalk: 1990 code 050,43
-census2000,48,Not specified type of mining,,2,Mining,no 1990 equivalent: not specified mining,7
-census2000,49,Support activities for mining,,2,Mining,no 1990 equivalent: support activities for mining,85
-census2000,57,"Electric power generation, transmission and distribution",450,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 450,223
-census2000,58,Natural gas distribution,451,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 451-,31
-census2000,59,Electric and gas and other combinations,452,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 452,89
-census2000,67,"Water, steam, air-conditioning, and irrigation systems",470,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 470+,116
-census2000,68,Sewage treatment facilities,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,73
-census2000,69,Not specified utilities,472,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 472,15
-census2000,77,Construction,60,3,Construction,Census crosswalk: 1990 code 060+,4208
-census2000,107,"Animal food, grain, and oilseed milling",110,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 110,35
-census2000,108,Sugar and confectionery products,112,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 112,28
-census2000,109,Fruit and vegetable preserving and specialty food manufacturing,102,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 102,90
-census2000,117,Dairy product manufacturing,101,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 101,64
-census2000,118,Animal slaughtering and processing,100,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 100,229
-census2000,119,Retail bakeries,610,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 610*,22
-census2000,120,,,,,not a valid code in this vintage (wild code or NA/DK),2
-census2000,127,Bakeries except retail,111,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 111,75
-census2000,128,Seafood and other miscellaneous foods n.e.c.,121,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 121,117
-census2000,129,Not specified food industries,122,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 122,8
-census2000,137,Beverage manufacturing,120,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 120,93
-census2000,139,Tobacco manufacturing,130,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 130,28
-census2000,147,"Fiber, yarn, and thread mills",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,13
-census2000,148,"Fabric mills, except knitting",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,49
-census2000,149,Textile and fabric finishing and coating mills,140,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 140,9
-census2000,157,Carpets and rugs manufacturing,141,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 141,13
-census2000,159,Textile product mills except carpets and rugs,150,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 150,51
-census2000,167,Knitting mills,132,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 132,17
-census2000,168,Cut and sew apparel manufacturing,151,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 151,75
-census2000,169,Apparel accessories and other apparel manufacturing,152,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 152,4
-census2000,177,Footwear manufacturing,221,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 221+,21
-census2000,179,"Leather tanning and products, except footwear manufacturing",222,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 222,9
-census2000,187,"Pulp, paper, and paperboard mills",160,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 160,90
-census2000,188,Paperboard containers and boxes,162,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 162,88
-census2000,189,Miscellaneous paper and pulp products,161,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 161,72
-census2000,199,Printing and related support activities,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,206
-census2000,207,Petroleum refining,200,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 200,79
-census2000,209,Miscellaneous petroleum and coal products,201,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 201,20
-census2000,217,"Resin, synthetic rubber and fibers, and filaments manufacturing",180,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 180,27
-census2000,218,Agricultural chemical manufacturing,191,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 191,23
-census2000,219,Pharmaceutical and medicine manufacturing,181,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 181,215
-census2000,220,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2000,227,"Paint, coating, and adhesives manufacturing",190,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 190,42
-census2000,228,"Soap, cleaning compound, and cosmetic manufacturing",182,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 182,53
-census2000,229,Industrial and miscellaneous chemicals,192,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 192,174
-census2000,237,Plastics product manufacturing,212,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 212,275
-census2000,238,Tire manufacturing,210,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 210,83
-census2000,239,"Rubber products, except tires, manufacturing",211,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 211-,46
-census2000,247,"Pottery, ceramics, and related products manufacturing",261,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 261,19
-census2000,248,Structural clay product manufacturing,252,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 252,11
-census2000,249,Glass and glass product manufacturing,250,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 250,47
-census2000,257,"Cement, concrete, lime, and gypsum product manufacturing",251,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 251,77
-census2000,259,Miscellaneous nonmetallic mineral product manufacturing,262,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 262,23
-census2000,267,Iron and steel mills and steel product manufacturing,270,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 270,131
-census2000,268,Aluminum production and processing,272,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 272+/-,26
-census2000,269,"Nonferrous metal, except aluminum, production and processing",280,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 280-,36
-census2000,277,Foundries,271,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 271+,47
-census2000,278,Metal forgings and stampings,291,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 291,27
-census2000,279,Cutlery and hand tool manufacturing,281,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 281,22
-census2000,287,Structural metals and tank and shipping container manufacturing,282,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 282,224
-census2000,288,Machine shops; turned product; screw nut and bolt activities,290,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 290,63
-census2000,289,"Coating, engraving, heat treating and allied activities",300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,35
-census2000,297,Ordnance,292,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 292,27
-census2000,298,Miscellaneous fabricated metal products manufacturing,300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,151
-census2000,299,Not specified metal industries,301,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 301,13
-census2000,307,Agricultural implement manufacturing,311,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 311,75
-census2000,308,"Construction, mining and oil field manufacturing",312,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 312,61
-census2000,309,Commercial and service industry machinery manufacturing,321,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 321,44
-census2000,317,Metalworking machinery manufacturing,320,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 320,81
-census2000,318,"Engines, turbines, and power transmission equipment manufacturing",310,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 310,22
-census2000,319,"Machinery manufacturing, n.e.c.",331,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 331+,266
-census2000,329,Not specified machinery manufacturing,332,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 332,8
-census2000,336,Computer and peripheral equipment manufacturing,322,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 322,98
-census2000,337,"Communications, audio, and video equipment manufacturing",341,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 341,71
-census2000,338,"Navigational, measuring, electromedical, and control instruments manufacturing",371,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 371,57
-census2000,339,"Electronic component and product manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p,149
-census2000,347,Household appliance manufacturing,340,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 340,43
-census2000,349,"Electrical machinery, equipment, and and supplies manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p+,148
-census2000,357,Motor vehicles and motor vehicle equipment manufacturing,351,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 351+,819
-census2000,358,Aircrafts and parts manufacturing,352,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 352,176
-census2000,359,Aerospace products and parts manufacturing,362,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 362,112
-census2000,367,Railroad rolling stock manufacturing,361,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 361,21
-census2000,368,Ship and boat building,360,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 360,98
-census2000,369,Other transportation equipment manufacturing,370,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 370-,14
-census2000,377,Sawmills and wood preservation,231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,69
-census2000,378,"Veneer, plywood, and engineered wood product manufacturing",231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,66
-census2000,379,Prefabricated wood buildings and mobile homes manufacturing,232,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 232,29
-census2000,387,Miscellaneous wood product manufacturing,241,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 241,77
-census2000,389,Furniture and fixtures,242,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 242,202
-census2000,396,Medical equipment and supplies manufacturing,372,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 372+,188
-census2000,397,"Toys, amusement and sporting goods manufacturing",390,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 390,71
-census2000,398,"Miscellaneous manufacturing, n.e.c.",391,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 391,101
-census2000,399,Not specified manufacturing,392,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 392,48
-census2000,407,"Motor vehicles, parts and supplies wholesalers",500,7,Wholesale trade,Census crosswalk: 1990 code 500,120
-census2000,408,Furniture and home furnishing wholesalers,501,7,Wholesale trade,Census crosswalk: 1990 code 501,27
-census2000,409,Lumber and other construction materials wholesalers,502,7,Wholesale trade,Census crosswalk: 1990 code 502,104
-census2000,417,Professional and commercial equipment and supplies wholesalers,510,7,Wholesale trade,Census crosswalk: 1990 code 510,160
-census2000,418,"Metals and minerals, except petroleum wholesalers",511,7,Wholesale trade,Census crosswalk: 1990 code 511,25
-census2000,419,Electrical goods wholesalers,512,7,Wholesale trade,Census crosswalk: 1990 code 512,89
-census2000,426,"Hardware, plumbing and heating equipment, and supplies wholesalers",521,7,Wholesale trade,Census crosswalk: 1990 code 521,68
-census2000,427,"Machinery, equipment, and supplies wholesalers",530,7,Wholesale trade,Census crosswalk: 1990 code 530,175
-census2000,428,Recyclable material wholesalers,531,7,Wholesale trade,Census crosswalk: 1990 code 531,87
-census2000,429,Misc durable goods wholesalers,532,7,Wholesale trade,Census crosswalk: 1990 code 532,49
-census2000,437,Paper and paper product wholesalers,540,7,Wholesale trade,Census crosswalk: 1990 code 540,50
-census2000,438,"Drugs, sundries, and chemical and allied product wholesalers",541,7,Wholesale trade,Census crosswalk: 1990 code 541,69
-census2000,439,"Apparel, fabrics, and notions wholesalers",542,7,Wholesale trade,Census crosswalk: 1990 code 542,35
-census2000,447,Groceries and related product wholesalers,550,7,Wholesale trade,Census crosswalk: 1990 code 550,369
-census2000,448,Farm product raw material wholesalers,551,7,Wholesale trade,Census crosswalk: 1990 code 551,27
-census2000,449,Petroleum and petroleum product wholesalers,552,7,Wholesale trade,Census crosswalk: 1990 code 552,45
-census2000,456,Alcoholic beverage wholesalers,560,7,Wholesale trade,Census crosswalk: 1990 code 560,74
-census2000,457,Farm supplies wholesalers,561,7,Wholesale trade,Census crosswalk: 1990 code 561,21
-census2000,458,Misc. nondurable goods wholesalers,562,7,Wholesale trade,Census crosswalk: 1990 code 562,76
-census2000,459,Not specified wholesale trade,571,7,Wholesale trade,Census crosswalk: 1990 code 571,27
-census2000,467,Automobile dealers,612,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 612,475
-census2000,468,Other motor vehicle dealers,622,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 622,64
-census2000,469,"Auto parts, accessories, and tire stores",620,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 620,152
-census2000,477,Furniture and home furnishings stores,631,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 631,138
-census2000,478,Household appliance stores,632,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 632,28
-census2000,479,"Radio, TV, and computer stores",633,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 633+,138
-census2000,487,Building material and supplies dealers,580,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 580,310
-census2000,488,Hardware stores,581,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 581,25
-census2000,489,Lawn and garden equipment and supplies stores,582,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 582,107
-census2000,497,Grocery stores,601,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 601,598
-census2000,498,Specialty food stores,611,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 611,35
-census2000,499,"Beer, wine, and liquor stores",650,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 650,49
-census2000,507,Pharmacies and drug stores,642,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 642,152
-census2000,508,"Health and personal care, except drug, stores",682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,38
-census2000,509,Gasoline stations,621,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 621,203
-census2000,517,"Clothing and accessories, except shoe, stores",623,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 623,226
-census2000,518,Shoe stores,630,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 630,47
-census2000,519,"Jewelry, luggage, and leather goods stores",660,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 660+,30
-census2000,527,"Sporting goods, camera, and hobby and toy stores",651,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 651,85
-census2000,528,"Sewing, needlework and piece goods stores",662,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 662,4
-census2000,529,Music stores,640,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 640,37
-census2000,537,Book stores and news dealers,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p+,19
-census2000,538,Department stores,591,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 591,618
-census2000,539,Miscellaneous general merchandise stores,600,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 600+,196
-census2000,547,Retail florists,681,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 681,19
-census2000,548,Office supplies and stationary stores,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p,54
-census2000,549,Used merchandise stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,65
-census2000,557,"Gift, novelty, and souvenir shops",661,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 661,39
-census2000,558,Miscellaneous retail stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,95
-census2000,559,Electronic shopping and mail-order houses,663,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 663+,120
-census2000,567,Vending machine operators,670,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 670,24
-census2000,568,Fuel dealers,672,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 672,22
-census2000,569,Other direct selling establishments,671,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 671-,118
-census2000,570,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2000,579,Not specified retail trade,691,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 691,48
-census2000,607,Air transportation,421,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 421,170
-census2000,608,Rail transportation,400,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 400,121
-census2000,609,Water transportation,420,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 420,49
-census2000,617,Truck transportation,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,926
-census2000,618,Bus service and urban transit,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p-,405
-census2000,619,Taxi and limousine service,402,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 402+,101
-census2000,627,Pipeline transportation,422,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 422+,10
-census2000,628,Scenic and sightseeing transportation,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p,12
-census2000,629,Services incidental to transportation,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p+,244
-census2000,637,Postal Service,412,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 412,277
-census2000,638,Courier and messengers,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,276
-census2000,639,Warehousing and storage,411,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 411,138
-census2000,647,Newspaper publishers,171,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 171,96
-census2000,648,Publishing except newspapers and software,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,76
-census2000,649,Software publishing,732,10,Business and repair services,Census crosswalk: 1990 code 732p,5
-census2000,657,Motion pictures and video industries,800,12,Entertainment and recreation services,Census crosswalk: 1990 code 800-,86
-census2000,659,Sound recording industries,741,10,Business and repair services,Census crosswalk: 1990 code 741p,9
-census2000,667,Radio and television broadcasting and cable,440,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 440,235
-census2000,668,Wired telecommunications carriers,441,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 441,330
-census2000,669,Other telecommunication services,442,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 442,195
-census2000,677,Libraries and archives,852,14,Educational services,Census crosswalk: 1990 code 852,78
-census2000,678,Other information services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,49
-census2000,679,Data processing services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,14
-census2000,687,Banking and related activities,700,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 700,504
-census2000,688,"Savings institutions, including credit unions",701,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 701,90
-census2000,689,Non-depository credit and related activities,702,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 702+,219
-census2000,697,"Securities, commodities, funds, trusts, and other financial investments",710,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 710-,290
-census2000,699,Insurance carriers and related activities,711,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 711,728
-census2000,707,Real estate,712,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 712,695
-census2000,708,Automotive equipment rental and leasing,742,10,Business and repair services,Census crosswalk: 1990 code 742,87
-census2000,709,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2000,717,Video tape and disk rental,801,12,Entertainment and recreation services,Census crosswalk: 1990 code 801*,9
-census2000,718,Other consumer goods rental,741,10,Business and repair services,Census crosswalk: 1990 code 741p,35
-census2000,719,"Commercial, industrial, and other intangible assets rental and leasing",741,10,Business and repair services,Census crosswalk: 1990 code 741p,68
-census2000,727,Legal services,841,15,Other professional and social services,Census crosswalk: 1990 code 841+,358
-census2000,728,"Accounting, tax preparation, bookkeeping and payroll services",890,15,Other professional and social services,Census crosswalk: 1990 code 890,259
-census2000,729,"Architectural, engineering, and related services",882,15,Other professional and social services,Census crosswalk: 1990 code 882,380
-census2000,737,Specialized design services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,67
-census2000,738,Computer systems design and related services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,660
-census2000,739,"Management, scientific and technical consulting services",892,15,Other professional and social services,Census crosswalk: 1990 code 892,225
-census2000,746,Scientific research and development services,891,15,Other professional and social services,Census crosswalk: 1990 code 891,138
-census2000,747,Advertising and related services,721,10,Business and repair services,Census crosswalk: 1990 code 721,215
-census2000,748,Veterinary services,12,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 012*,54
-census2000,749,"Other professional, scientific and technical services",893,15,Other professional and social services,Census crosswalk: 1990 code 893p,104
-census2000,757,Management of companies and enterprises,,15,Other professional and social services,no 1990 equivalent: management of companies: put with 1990 892 management services,28
-census2000,758,Employment services,731,10,Business and repair services,Census crosswalk: 1990 code 731,169
-census2000,759,Business support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,252
-census2000,767,Travel arrangement and reservation services,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p,65
-census2000,768,Investigation and security services,740,10,Business and repair services,Census crosswalk: 1990 code 740,370
-census2000,769,Services to buildings and dwellings,722,10,Business and repair services,Census crosswalk: 1990 code 722,453
-census2000,777,Landscaping services,20,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 020*,670
-census2000,778,Other administrative and other support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,77
-census2000,779,Waste management and remediation services,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,226
-census2000,786,Elementary and secondary schools,842,14,Educational services,Census crosswalk: 1990 code 842,1811
-census2000,787,"Colleges and universities, including junior colleges",850,14,Educational services,Census crosswalk: 1990 code 850,910
-census2000,788,"Business, technical, and trade schools and training",851,14,Educational services,Census crosswalk: 1990 code 851,42
-census2000,789,"Other schools, instruction, and educational services",860,14,Educational services,Census crosswalk: 1990 code 860,157
-census2000,797,Offices of physicians,812,13,Health services,Census crosswalk: 1990 code 812p,254
-census2000,798,Offices of dentists,820,13,Health services,Census crosswalk: 1990 code 820,131
-census2000,799,Office of chiropractors,821,13,Health services,Census crosswalk: 1990 code 821,22
-census2000,807,Offices of optometrists,822,13,Health services,Census crosswalk: 1990 code 822,17
-census2000,808,Offices of other health practitioners,830,13,Health services,Census crosswalk: 1990 code 830,40
-census2000,809,Outpatient care centers,812,13,Health services,Census crosswalk: 1990 code 812p,293
-census2000,817,Home health care services,840,13,Health services,Census crosswalk: 1990 code 840p,436
-census2000,818,Other health care services,840,13,Health services,Census crosswalk: 1990 code 840p+,301
-census2000,819,Hospitals,831,13,Health services,Census crosswalk: 1990 code 831,1619
-census2000,827,Nursing care facilities,832,13,Health services,Census crosswalk: 1990 code 832,776
-census2000,829,"Residential care facilities, without nursing",870,15,Other professional and social services,Census crosswalk: 1990 code 870,259
-census2000,835,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2000,837,Individual and family services,871,15,Other professional and social services,Census crosswalk: 1990 code 871p,410
-census2000,838,"Community food and housing, and emergency services",871,15,Other professional and social services,Census crosswalk: 1990 code 871p,60
-census2000,839,Vocational rehabilitation services,861,15,Other professional and social services,Census crosswalk: 1990 code 861,33
-census2000,847,Child day care services,862,15,Other professional and social services,Census crosswalk: 1990 code 862,473
-census2000,856,"Independent artists, performing arts, spectator sports, and related industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p+,275
-census2000,857,"Museums, art galleries, historical sites, and similar institutions",872,15,Other professional and social services,Census crosswalk: 1990 code 872*,125
-census2000,858,Bowling centers,802,12,Entertainment and recreation services,Census crosswalk: 1990 code 802,19
-census2000,859,"Other amusement, gambling, and recreation industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p,397
-census2000,866,Traveler accommodation,762,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 762,515
-census2000,867,"Recreational vehicle parks and camps, and rooming and boarding houses",770,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 770,24
-census2000,868,Restaurants and other food services,641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p+,2268
-census2000,869,"Drinking places, alcoholic beverages",641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p,94
-census2000,877,Automotive repair and maintenance,751,10,Business and repair services,Census crosswalk: 1990 code 751,546
-census2000,878,Car washes,750,10,Business and repair services,Census crosswalk: 1990 code 750-,67
-census2000,879,Electronic and precision equipment repair and maintenance,752,10,Business and repair services,Census crosswalk: 1990 code 752,93
-census2000,887,Commercial and industrial machinery and equipment repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,83
-census2000,888,Personal and household goods repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,99
-census2000,889,Footwear and leather goods repair,782,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 782,3
-census2000,897,Barber shops,780,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 780,87
-census2000,898,Beauty salons,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,284
-census2000,899,Nail salons and other personal care services,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,36
-census2000,907,Drycleaning and laundry services,771,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 771,141
-census2000,908,"Funeral homes, cemeteries and crematories",781,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 781+,82
-census2000,909,Other personal services,791,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 791+,72
-census2000,916,Religious organizations,880,15,Other professional and social services,Census crosswalk: 1990 code 880,320
-census2000,917,"Civic, social, advocacy organizations, and grantmaking and giving services",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,245
-census2000,918,Labor unions,873,15,Other professional and social services,Census crosswalk: 1990 code 873+,23
-census2000,919,"Business, professional, political, and similar organizations",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,34
-census2000,929,Private households,761,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 761,391
-census2000,937,Executive offices and legislative bodies,900,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 900,151
-census2000,938,Public finance activities,921,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 921,157
-census2000,939,Other general government and support,901,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 901,155
-census2000,947,"Justice, public order, and safety activities",910,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 910+,1344
-census2000,948,Administration of human resource programs,922,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 922,268
-census2000,949,Administration of environmental quality and housing programs,930,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 930,108
-census2000,957,Administration of economic programs and space research,931,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 931,221
-census2000,959,National security and international affairs,932,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 932,299
-census2000,967,U.S. Army,940,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 940; military folded into public administration (no military industry in the 1970 scheme),240
-census2000,968,U. S. Air Force,941,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 941; military folded into public administration (no military industry in the 1970 scheme),150
-census2000,969,U. S. Navy,942,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 942; military folded into public administration (no military industry in the 1970 scheme),122
-census2000,977,U. S. Marines,950,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 950; military folded into public administration (no military industry in the 1970 scheme),42
-census2000,978,U. S. Coast Guard,951,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 951; military folded into public administration (no military industry in the 1970 scheme),22
-census2000,979,"U. S. Armed Forces, branch not specified",952,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 952; military folded into public administration (no military industry in the 1970 scheme),10
-census2000,980,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2000,987,Military Reserves or National Guard,960,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 960; military folded into public administration (no military industry in the 1970 scheme),71
-census2000,992,"Unemployed, no work experience since 1994",992,,,Census crosswalk: 1990 code 992,0
-census2012,170,Crop production,10,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 010,216
-census2012,180,Animal production,11,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 011,180
-census2012,190,Forestry except logging,31,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 31,13
-census2012,270,Logging,230,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 230*,46
-census2012,280,"Fishing, hunting, and trapping",32,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 032,32
-census2012,290,Support activities for agriculture and forestry,30,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 030,78
-census2012,370,Oil and gas extraction,42,2,Mining,Census crosswalk: 1990 code 042,67
-census2012,380,Coal mining,41,2,Mining,Census crosswalk: 1990 code 041,12
-census2012,390,Metal ore mining,40,2,Mining,Census crosswalk: 1990 code 040,3
-census2012,470,Nonmetallic mineral mining and quarrying,50,2,Mining,Census crosswalk: 1990 code 050,16
-census2012,480,Not specified type of mining,,2,Mining,no 1990 equivalent: not specified mining,1
-census2012,490,Support activities for mining,,2,Mining,no 1990 equivalent: support activities for mining,29
-census2012,570,"Electric power generation, transmission and distribution",450,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 450,143
-census2012,580,Natural gas distribution,451,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 451-,22
-census2012,590,Electric and gas and other combinations,452,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 452,67
-census2012,670,"Water, steam, air-conditioning, and irrigation systems",470,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 470+,54
-census2012,680,Sewage treatment facilities,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,36
-census2012,690,Not specified utilities,472,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 472,4
-census2012,770,Construction,60,3,Construction,Census crosswalk: 1990 code 060+,2370
-census2012,1070,"Animal food, grain, and oilseed milling",110,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 110,44
-census2012,1080,Sugar and confectionery products,112,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 112,17
-census2012,1090,Fruit and vegetable preserving and specialty food manufacturing,102,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 102,46
-census2012,1170,Dairy product manufacturing,101,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 101,33
-census2012,1180,Animal slaughtering and processing,100,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 100,180
-census2012,1190,Retail bakeries,610,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 610*,13
-census2012,1270,Bakeries except retail,111,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 111,43
-census2012,1280,Seafood and other miscellaneous foods n.e.c.,121,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 121,76
-census2012,1290,Not specified food industries,122,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 122,18
-census2012,1370,Beverage manufacturing,120,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 120,106
-census2012,1390,Tobacco manufacturing,130,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 130,14
-census2012,1470,"Fiber, yarn, and thread mills",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,16
-census2012,1480,"Fabric mills, except knitting",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,14
-census2012,1490,Textile and fabric finishing and coating mills,140,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 140,4
-census2012,1570,Carpets and rugs manufacturing,141,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 141,0
-census2012,1590,Textile product mills except carpets and rugs,150,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 150,10
-census2012,1670,Knitting mills,132,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 132,1
-census2012,1680,Cut and sew apparel manufacturing,151,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 151,29
-census2012,1690,Apparel accessories and other apparel manufacturing,152,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 152,0
-census2012,1770,Footwear manufacturing,221,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 221+,7
-census2012,1790,"Leather tanning and products, except footwear manufacturing",222,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 222,6
-census2012,1870,"Pulp, paper, and paperboard mills",160,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 160,29
-census2012,1880,Paperboard containers and boxes,162,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 162,31
-census2012,1890,Miscellaneous paper and pulp products,161,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 161,29
-census2012,1990,Printing and related support activities,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,93
-census2012,2070,Petroleum refining,200,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 200,37
-census2012,2090,Miscellaneous petroleum and coal products,201,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 201,9
-census2012,2170,"Resin, synthetic rubber and fibers, and filaments manufacturing",180,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 180,15
-census2012,2180,Agricultural chemical manufacturing,191,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 191,5
-census2012,2190,Pharmaceutical and medicine manufacturing,181,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 181,106
-census2012,2270,"Paint, coating, and adhesives manufacturing",190,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 190,23
-census2012,2280,"Soap, cleaning compound, and cosmetic manufacturing",182,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 182,38
-census2012,2290,Industrial and miscellaneous chemicals,192,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 192,82
-census2012,2370,Plastics product manufacturing,212,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 212,101
-census2012,2380,Tire manufacturing,210,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 210,44
-census2012,2390,"Rubber products, except tires, manufacturing",211,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 211-,34
-census2012,2470,"Pottery, ceramics, and related products manufacturing",261,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 261,11
-census2012,2480,Structural clay product manufacturing,252,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 252,7
-census2012,2490,Glass and glass product manufacturing,250,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 250,18
-census2012,2570,"Cement, concrete, lime, and gypsum product manufacturing",251,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 251,52
-census2012,2590,Miscellaneous nonmetallic mineral product manufacturing,262,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 262,11
-census2012,2600,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2012,2670,Iron and steel mills and steel product manufacturing,270,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 270,75
-census2012,2680,Aluminum production and processing,272,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 272+/-,29
-census2012,2690,"Nonferrous metal, except aluminum, production and processing",280,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 280-,25
-census2012,2770,Foundries,271,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 271+,22
-census2012,2780,Metal forgings and stampings,291,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 291,4
-census2012,2790,Cutlery and hand tool manufacturing,281,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 281,10
-census2012,2870,Structural metals and tank and shipping container manufacturing,282,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 282,80
-census2012,2880,Machine shops; turned product; screw nut and bolt activities,290,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 290,45
-census2012,2890,"Coating, engraving, heat treating and allied activities",300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,23
-census2012,2970,Ordnance,292,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 292,26
-census2012,2980,Miscellaneous fabricated metal products manufacturing,300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,68
-census2012,2990,Not specified metal industries,301,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 301,1
-census2012,3070,Agricultural implement manufacturing,311,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 311,66
-census2012,3080,"Construction, mining and oil field manufacturing",312,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 312,42
-census2012,3095,Commercial and service industry machinery manufacturing,321,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 321,25
-census2012,3170,Metalworking machinery manufacturing,320,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 320,31
-census2012,3180,"Engines, turbines, and power transmission equipment manufacturing",310,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 310,11
-census2012,3190,"Machinery manufacturing, n.e.c.",331,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 331+,125
-census2012,3290,Not specified machinery manufacturing,332,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 332,5
-census2012,3333,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2012,3365,Computer and peripheral equipment manufacturing,322,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 322,43
-census2012,3370,"Communications, audio, and video equipment manufacturing",341,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 341,24
-census2012,3380,"Navigational, measuring, electromedical, and control instruments manufacturing",371,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 371,42
-census2012,3390,"Electronic component and product manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p,65
-census2012,3470,Household appliance manufacturing,340,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 340,24
-census2012,3490,"Electrical machinery, equipment, and and supplies manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p+,93
-census2012,3570,Motor vehicles and motor vehicle equipment manufacturing,351,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 351+,546
-census2012,3580,Aircrafts and parts manufacturing,352,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 352,108
-census2012,3590,Aerospace products and parts manufacturing,362,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 362,65
-census2012,3670,Railroad rolling stock manufacturing,361,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 361,9
-census2012,3680,Ship and boat building,360,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 360,53
-census2012,3690,Other transportation equipment manufacturing,370,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 370-,12
-census2012,3770,Sawmills and wood preservation,231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,30
-census2012,3780,"Veneer, plywood, and engineered wood product manufacturing",231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,28
-census2012,3790,Prefabricated wood buildings and mobile homes manufacturing,232,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 232,8
-census2012,3875,Miscellaneous wood product manufacturing,241,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 241,37
-census2012,3895,Furniture and fixtures,242,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 242,78
-census2012,3960,Medical equipment and supplies manufacturing,372,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 372+,122
-census2012,3970,"Toys, amusement and sporting goods manufacturing",390,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 390,33
-census2012,3980,"Miscellaneous manufacturing, n.e.c.",391,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 391,82
-census2012,3990,Not specified manufacturing,392,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 392,42
-census2012,4070,"Motor vehicles, parts and supplies wholesalers",500,7,Wholesale trade,Census crosswalk: 1990 code 500,78
-census2012,4080,Furniture and home furnishing wholesalers,501,7,Wholesale trade,Census crosswalk: 1990 code 501,14
-census2012,4090,Lumber and other construction materials wholesalers,502,7,Wholesale trade,Census crosswalk: 1990 code 502,27
-census2012,4170,Professional and commercial equipment and supplies wholesalers,510,7,Wholesale trade,Census crosswalk: 1990 code 510,78
-census2012,4180,"Metals and minerals, except petroleum wholesalers",511,7,Wholesale trade,Census crosswalk: 1990 code 511,8
-census2012,4195,Electrical goods wholesalers,512,7,Wholesale trade,Census crosswalk: 1990 code 512,32
-census2012,4265,"Hardware, plumbing and heating equipment, and supplies wholesalers",521,7,Wholesale trade,Census crosswalk: 1990 code 521,29
-census2012,4270,"Machinery, equipment, and supplies wholesalers",530,7,Wholesale trade,Census crosswalk: 1990 code 530,91
-census2012,4280,Recyclable material wholesalers,531,7,Wholesale trade,Census crosswalk: 1990 code 531,31
-census2012,4290,Misc durable goods wholesalers,532,7,Wholesale trade,Census crosswalk: 1990 code 532,19
-census2012,4370,Paper and paper product wholesalers,540,7,Wholesale trade,Census crosswalk: 1990 code 540,17
-census2012,4380,"Drugs, sundries, and chemical and allied product wholesalers",541,7,Wholesale trade,Census crosswalk: 1990 code 541,37
-census2012,4390,"Apparel, fabrics, and notions wholesalers",542,7,Wholesale trade,Census crosswalk: 1990 code 542,16
-census2012,4470,Groceries and related product wholesalers,550,7,Wholesale trade,Census crosswalk: 1990 code 550,238
-census2012,4480,Farm product raw material wholesalers,551,7,Wholesale trade,Census crosswalk: 1990 code 551,4
-census2012,4490,Petroleum and petroleum product wholesalers,552,7,Wholesale trade,Census crosswalk: 1990 code 552,11
-census2012,4560,Alcoholic beverage wholesalers,560,7,Wholesale trade,Census crosswalk: 1990 code 560,51
-census2012,4570,Farm supplies wholesalers,561,7,Wholesale trade,Census crosswalk: 1990 code 561,8
-census2012,4580,Misc. nondurable goods wholesalers,562,7,Wholesale trade,Census crosswalk: 1990 code 562,40
-census2012,4585,,,7,Wholesale trade,no 1990 equivalent: wholesale electronic markets,4
-census2012,4590,Not specified wholesale trade,571,7,Wholesale trade,Census crosswalk: 1990 code 571,10
-census2012,4670,Automobile dealers,612,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 612,289
-census2012,4680,Other motor vehicle dealers,622,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 622,30
-census2012,4690,"Auto parts, accessories, and tire stores",620,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 620,100
-census2012,4770,Furniture and home furnishings stores,631,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 631,109
-census2012,4780,Household appliance stores,632,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 632,16
-census2012,4795,"Radio, TV, and computer stores",633,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 633+,78
-census2012,4870,Building material and supplies dealers,580,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 580,178
-census2012,4880,Hardware stores,581,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 581,20
-census2012,4890,Lawn and garden equipment and supplies stores,582,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 582,47
-census2012,4970,Grocery stores,601,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 601,377
-census2012,4980,Specialty food stores,611,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 611,25
-census2012,4990,"Beer, wine, and liquor stores",650,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 650,12
-census2012,5070,Pharmacies and drug stores,642,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 642,126
-census2012,5080,"Health and personal care, except drug, stores",682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,33
-census2012,5090,Gasoline stations,621,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 621,100
-census2012,5170,"Clothing and accessories, except shoe, stores",623,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 623,118
-census2012,5180,Shoe stores,630,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 630,25
-census2012,5190,"Jewelry, luggage, and leather goods stores",660,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 660+,14
-census2012,5275,"Sporting goods, camera, and hobby and toy stores",651,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 651,46
-census2012,5280,"Sewing, needlework and piece goods stores",662,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 662,6
-census2012,5295,Music stores,640,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 640,19
-census2012,5370,Book stores and news dealers,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p+,4
-census2012,5380,Department stores,591,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 591,358
-census2012,5390,Miscellaneous general merchandise stores,600,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 600+,64
-census2012,5470,Retail florists,681,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 681,5
-census2012,5480,Office supplies and stationary stores,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p,11
-census2012,5490,Used merchandise stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,50
-census2012,5570,"Gift, novelty, and souvenir shops",661,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 661,6
-census2012,5580,Miscellaneous retail stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,57
-census2012,5590,Electronic shopping and mail-order houses,663,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 663+,177
-census2012,5591,,,8,Retail trade (incl. eating and drinking places),no 1990 equivalent: electronic auctions (1990 663 mail order),3
-census2012,5592,,,8,Retail trade (incl. eating and drinking places),no 1990 equivalent: mail-order houses (1990 663),12
-census2012,5670,Vending machine operators,670,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 670,10
-census2012,5680,Fuel dealers,672,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 672,15
-census2012,5690,Other direct selling establishments,671,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 671-,65
-census2012,5790,Not specified retail trade,691,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 691,37
-census2012,6070,Air transportation,421,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 421,110
-census2012,6080,Rail transportation,400,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 400,45
-census2012,6090,Water transportation,420,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 420,22
-census2012,6170,Truck transportation,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,719
-census2012,6180,Bus service and urban transit,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p-,247
-census2012,6190,Taxi and limousine service,402,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 402+,156
-census2012,6270,Pipeline transportation,422,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 422+,16
-census2012,6280,Scenic and sightseeing transportation,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p,6
-census2012,6290,Services incidental to transportation,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p+,141
-census2012,6370,Postal Service,412,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 412,177
-census2012,6380,Courier and messengers,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,215
-census2012,6390,Warehousing and storage,411,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 411,179
-census2012,6470,Newspaper publishers,171,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 171,14
-census2012,6480,Publishing except newspapers and software,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,39
-census2012,6490,Software publishing,732,10,Business and repair services,Census crosswalk: 1990 code 732p,12
-census2012,6570,Motion pictures and video industries,800,12,Entertainment and recreation services,Census crosswalk: 1990 code 800-,67
-census2012,6590,Sound recording industries,741,10,Business and repair services,Census crosswalk: 1990 code 741p,22
-census2012,6670,Radio and television broadcasting and cable,440,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 440,93
-census2012,6672,,,10,Business and repair services,no 1990 equivalent: internet publishing and web search (1990 732),32
-census2012,6680,Wired telecommunications carriers,441,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 441,143
-census2012,6690,Other telecommunication services,442,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 442,82
-census2012,6695,Data processing services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,17
-census2012,6770,Libraries and archives,852,14,Educational services,Census crosswalk: 1990 code 852,48
-census2012,6780,Other information services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,23
-census2012,6870,Banking and related activities,700,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 700,268
-census2012,6880,"Savings institutions, including credit unions",701,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 701,74
-census2012,6890,Non-depository credit and related activities,702,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 702+,136
-census2012,6970,"Securities, commodities, funds, trusts, and other financial investments",710,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 710-,215
-census2012,6990,Insurance carriers and related activities,711,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 711,481
-census2012,7070,Real estate,712,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 712,448
-census2012,7080,Automotive equipment rental and leasing,742,10,Business and repair services,Census crosswalk: 1990 code 742,65
-census2012,7170,Video tape and disk rental,801,12,Entertainment and recreation services,Census crosswalk: 1990 code 801*,2
-census2012,7180,Other consumer goods rental,741,10,Business and repair services,Census crosswalk: 1990 code 741p,25
-census2012,7190,"Commercial, industrial, and other intangible assets rental and leasing",741,10,Business and repair services,Census crosswalk: 1990 code 741p,39
-census2012,7270,Legal services,841,15,Other professional and social services,Census crosswalk: 1990 code 841+,216
-census2012,7280,"Accounting, tax preparation, bookkeeping and payroll services",890,15,Other professional and social services,Census crosswalk: 1990 code 890,167
-census2012,7290,"Architectural, engineering, and related services",882,15,Other professional and social services,Census crosswalk: 1990 code 882,244
-census2012,7370,Specialized design services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,56
-census2012,7380,Computer systems design and related services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,502
-census2012,7390,"Management, scientific and technical consulting services",892,15,Other professional and social services,Census crosswalk: 1990 code 892,216
-census2012,7460,Scientific research and development services,891,15,Other professional and social services,Census crosswalk: 1990 code 891,88
-census2012,7470,Advertising and related services,721,10,Business and repair services,Census crosswalk: 1990 code 721,129
-census2012,7480,Veterinary services,12,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 012*,21
-census2012,7490,"Other professional, scientific and technical services",893,15,Other professional and social services,Census crosswalk: 1990 code 893p,87
-census2012,7570,Management of companies and enterprises,,15,Other professional and social services,no 1990 equivalent: management of companies: put with 1990 892 management services,8
-census2012,7580,Employment services,731,10,Business and repair services,Census crosswalk: 1990 code 731,136
-census2012,7590,Business support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,155
-census2012,7670,Travel arrangement and reservation services,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p,41
-census2012,7680,Investigation and security services,740,10,Business and repair services,Census crosswalk: 1990 code 740,324
-census2012,7690,Services to buildings and dwellings,722,10,Business and repair services,Census crosswalk: 1990 code 722,344
-census2012,7770,Landscaping services,20,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 020*,481
-census2012,7780,Other administrative and other support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,52
-census2012,7790,Waste management and remediation services,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,119
-census2012,7860,Elementary and secondary schools,842,14,Educational services,Census crosswalk: 1990 code 842,1083
-census2012,7870,"Colleges and universities, including junior colleges",850,14,Educational services,Census crosswalk: 1990 code 850,514
-census2012,7880,"Business, technical, and trade schools and training",851,14,Educational services,Census crosswalk: 1990 code 851,27
-census2012,7890,"Other schools, instruction, and educational services",860,14,Educational services,Census crosswalk: 1990 code 860,117
-census2012,7970,Offices of physicians,812,13,Health services,Census crosswalk: 1990 code 812p,100
-census2012,7980,Offices of dentists,820,13,Health services,Census crosswalk: 1990 code 820,86
-census2012,7990,Office of chiropractors,821,13,Health services,Census crosswalk: 1990 code 821,13
-census2012,8070,Offices of optometrists,822,13,Health services,Census crosswalk: 1990 code 822,16
-census2012,8080,Offices of other health practitioners,830,13,Health services,Census crosswalk: 1990 code 830,41
-census2012,8090,Outpatient care centers,812,13,Health services,Census crosswalk: 1990 code 812p,308
-census2012,8170,Home health care services,840,13,Health services,Census crosswalk: 1990 code 840p,346
-census2012,8180,Other health care services,840,13,Health services,Census crosswalk: 1990 code 840p+,264
-census2012,8190,Hospitals,831,13,Health services,Census crosswalk: 1990 code 831,1064
-census2012,8270,Nursing care facilities,832,13,Health services,Census crosswalk: 1990 code 832,353
-census2012,8290,"Residential care facilities, without nursing",870,15,Other professional and social services,Census crosswalk: 1990 code 870,157
-census2012,8370,Individual and family services,871,15,Other professional and social services,Census crosswalk: 1990 code 871p,310
-census2012,8380,"Community food and housing, and emergency services",871,15,Other professional and social services,Census crosswalk: 1990 code 871p,38
-census2012,8390,Vocational rehabilitation services,861,15,Other professional and social services,Census crosswalk: 1990 code 861,15
-census2012,8470,Child day care services,862,15,Other professional and social services,Census crosswalk: 1990 code 862,267
-census2012,8560,"Independent artists, performing arts, spectator sports, and related industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p+,166
-census2012,8570,"Museums, art galleries, historical sites, and similar institutions",872,15,Other professional and social services,Census crosswalk: 1990 code 872*,80
-census2012,8580,Bowling centers,802,12,Entertainment and recreation services,Census crosswalk: 1990 code 802,12
-census2012,8590,"Other amusement, gambling, and recreation industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p,250
-census2012,8660,Traveler accommodation,762,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 762,284
-census2012,8670,"Recreational vehicle parks and camps, and rooming and boarding houses",770,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 770,19
-census2012,8680,Restaurants and other food services,641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p+,1491
-census2012,8690,"Drinking places, alcoholic beverages",641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p,42
-census2012,8770,Automotive repair and maintenance,751,10,Business and repair services,Census crosswalk: 1990 code 751,297
-census2012,8780,Car washes,750,10,Business and repair services,Census crosswalk: 1990 code 750-,39
-census2012,8790,Electronic and precision equipment repair and maintenance,752,10,Business and repair services,Census crosswalk: 1990 code 752,44
-census2012,8870,Commercial and industrial machinery and equipment repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,54
-census2012,8880,Personal and household goods repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,40
-census2012,8890,Footwear and leather goods repair,782,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 782,4
-census2012,8970,Barber shops,780,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 780,64
-census2012,8980,Beauty salons,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,191
-census2012,8990,Nail salons and other personal care services,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,41
-census2012,9070,Drycleaning and laundry services,771,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 771,47
-census2012,9080,"Funeral homes, cemeteries and crematories",781,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 781+,43
-census2012,9090,Other personal services,791,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 791+,86
-census2012,9130,,,,,not a valid code in this vintage (wild code or NA/DK),1
-census2012,9160,Religious organizations,880,15,Other professional and social services,Census crosswalk: 1990 code 880,176
-census2012,9170,"Civic, social, advocacy organizations, and grantmaking and giving services",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,91
-census2012,9180,Labor unions,873,15,Other professional and social services,Census crosswalk: 1990 code 873+,9
-census2012,9190,"Business, professional, political, and similar organizations",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,33
-census2012,9290,Private households,761,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 761,260
-census2012,9370,Executive offices and legislative bodies,900,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 900,81
-census2012,9380,Public finance activities,921,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 921,83
-census2012,9390,Other general government and support,901,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 901,86
-census2012,9470,"Justice, public order, and safety activities",910,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 910+,758
-census2012,9480,Administration of human resource programs,922,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 922,160
-census2012,9490,Administration of environmental quality and housing programs,930,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 930,63
-census2012,9570,Administration of economic programs and space research,931,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 931,127
-census2012,9590,National security and international affairs,932,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 932,147
-census2012,9670,U.S. Army,940,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 940; military folded into public administration (no military industry in the 1970 scheme),141
-census2012,9680,U. S. Air Force,941,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 941; military folded into public administration (no military industry in the 1970 scheme),54
-census2012,9690,U. S. Navy,942,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 942; military folded into public administration (no military industry in the 1970 scheme),67
-census2012,9770,U. S. Marines,950,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 950; military folded into public administration (no military industry in the 1970 scheme),18
-census2012,9780,U. S. Coast Guard,951,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 951; military folded into public administration (no military industry in the 1970 scheme),4
-census2012,9790,"U. S. Armed Forces, branch not specified",952,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 952; military folded into public administration (no military industry in the 1970 scheme),7
-census2012,9870,Military Reserves or National Guard,960,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 960; military folded into public administration (no military industry in the 1970 scheme),42
-census2012,9920,"Unemployed, no work experience since 1994",992,,,Census crosswalk: 1990 code 992,0
-psid_2d,11,,,1,"Agriculture, forestry, and fisheries",PSID 2-digit code,1668
-psid_2d,21,,,2,Mining,PSID 2-digit code,344
-psid_2d,30,,,4,"Manufacturing, durable goods",PSID 2-digit code,1373
-psid_2d,31,,,4,"Manufacturing, durable goods",PSID 2-digit code,1905
-psid_2d,32,,,4,"Manufacturing, durable goods",PSID 2-digit code,1759
-psid_2d,33,,,4,"Manufacturing, durable goods",PSID 2-digit code,1712
-psid_2d,34,,,4,"Manufacturing, durable goods",PSID 2-digit code,119
-psid_2d,40,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,910
-psid_2d,41,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,59
-psid_2d,42,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,974
-psid_2d,43,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,331
-psid_2d,44,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,1092
-psid_2d,45,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,103
-psid_2d,46,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,11
-psid_2d,49,,,4,"Manufacturing, durable goods","manufacturing, NA durable or nondurable: put with durable (as 1990 code 392)",159
-psid_2d,51,,,3,Construction,PSID 2-digit code,3660
-psid_2d,55,,,6,"Transportation, communications, and utilities",PSID 2-digit code,2014
-psid_2d,56,,,6,"Transportation, communications, and utilities",PSID 2-digit code,543
-psid_2d,57,,,6,"Transportation, communications, and utilities",PSID 2-digit code,828
-psid_2d,61,,,8,Retail trade (incl. eating and drinking places),PSID 2-digit code,4342
-psid_2d,62,,,7,Wholesale trade,PSID 2-digit code,1127
-psid_2d,69,,,,,"trade, NA wholesale or retail: left unmapped",316
-psid_2d,71,,,9,"Finance, insurance, and real estate",PSID 2-digit code,1664
-psid_2d,81,,,10,Business and repair services,PSID 2-digit code,870
-psid_2d,82,,,10,Business and repair services,PSID 2-digit code,684
-psid_2d,83,,,11,"Personal services (incl. private households, hotels)",PSID 2-digit code,1594
-psid_2d,84,,,12,Entertainment and recreation services,PSID 2-digit code,312
-psid_2d,85,,,5,"Manufacturing, nondurable goods",printing and publishing: nondurable manufacturing (SIC 27),599
-psid_2d,86,,,13,Health services,PSID 2-digit code,2182
-psid_2d,87,,,14,Educational services,PSID 2-digit code,2751
-psid_2d,88,,,15,Other professional and social services,PSID 2-digit code,1291
-psid_2d,91,,,16,Public administration (incl. active duty military),armed services: folded into public administration (the 1970 Census scheme has no military industry),778
-psid_2d,92,,,16,Public administration (incl. active duty military),PSID 2-digit code,2619
-psid_2d,99,,,,,NA/DK,197
+vintage,code,title,ind1990,harm,harm_label,rule,n_psid_heads,n_psid_spouses
+census1970,17,,,1,"Agriculture, forestry, and fisheries",1970 range,4411,604
+census1970,18,,,1,"Agriculture, forestry, and fisheries",1970 range,382,186
+census1970,19,,,1,"Agriculture, forestry, and fisheries",1970 range,898,80
+census1970,27,,,1,"Agriculture, forestry, and fisheries",1970 range,155,26
+census1970,28,,,1,"Agriculture, forestry, and fisheries",1970 range,147,10
+census1970,47,,,2,Mining,1970 range,108,2
+census1970,48,,,2,Mining,1970 range,228,18
+census1970,49,,,2,Mining,1970 range,636,120
+census1970,57,,,2,Mining,1970 range,249,8
+census1970,67,,,3,Construction,1970 range,4349,226
+census1970,68,,,3,Construction,1970 range,2338,113
+census1970,69,,,3,Construction,1970 range,6298,319
+census1970,77,,,3,Construction,1970 range,656,74
+census1970,107,,,4,"Manufacturing, durable goods",1970 range,704,4
+census1970,108,,,4,"Manufacturing, durable goods",1970 range,1117,73
+census1970,109,,,4,"Manufacturing, durable goods",1970 range,269,49
+census1970,118,,,4,"Manufacturing, durable goods",1970 range,1077,327
+census1970,119,,,4,"Manufacturing, durable goods",1970 range,317,55
+census1970,127,,,4,"Manufacturing, durable goods",1970 range,451,36
+census1970,128,,,4,"Manufacturing, durable goods",1970 range,95,4
+census1970,137,,,4,"Manufacturing, durable goods",1970 range,102,47
+census1970,138,,,4,"Manufacturing, durable goods",1970 range,181,23
+census1970,139,,,4,"Manufacturing, durable goods",1970 range,566,31
+census1970,147,,,4,"Manufacturing, durable goods",1970 range,511,22
+census1970,148,,,4,"Manufacturing, durable goods",1970 range,219,38
+census1970,149,,,4,"Manufacturing, durable goods",1970 range,231,54
+census1970,157,,,4,"Manufacturing, durable goods",1970 range,230,58
+census1970,158,,,4,"Manufacturing, durable goods",1970 range,884,79
+census1970,159,,,4,"Manufacturing, durable goods",1970 range,166,43
+census1970,167,,,4,"Manufacturing, durable goods",1970 range,143,29
+census1970,168,,,4,"Manufacturing, durable goods",1970 range,670,105
+census1970,169,,,4,"Manufacturing, durable goods",1970 range,222,33
+census1970,177,,,4,"Manufacturing, durable goods",1970 range,261,14
+census1970,178,,,4,"Manufacturing, durable goods",1970 range,327,42
+census1970,179,,,4,"Manufacturing, durable goods",1970 range,422,39
+census1970,187,,,4,"Manufacturing, durable goods",1970 range,491,94
+census1970,188,,,4,"Manufacturing, durable goods",1970 range,198,46
+census1970,189,,,4,"Manufacturing, durable goods",1970 range,872,285
+census1970,197,,,4,"Manufacturing, durable goods",1970 range,1247,214
+census1970,198,,,4,"Manufacturing, durable goods",1970 range,118,15
+census1970,199,,,4,"Manufacturing, durable goods",1970 range,329,112
+census1970,207,,,4,"Manufacturing, durable goods",1970 range,601,227
+census1970,208,,,4,"Manufacturing, durable goods",1970 range,1372,685
+census1970,209,,,4,"Manufacturing, durable goods",1970 range,315,181
+census1970,219,,,4,"Manufacturing, durable goods",1970 range,3002,545
+census1970,227,,,4,"Manufacturing, durable goods",1970 range,1198,198
+census1970,228,,,4,"Manufacturing, durable goods",1970 range,853,41
+census1970,229,,,4,"Manufacturing, durable goods",1970 range,87,4
+census1970,237,,,4,"Manufacturing, durable goods",1970 range,188,32
+census1970,238,,,4,"Manufacturing, durable goods",1970 range,109,21
+census1970,239,,,4,"Manufacturing, durable goods",1970 range,188,36
+census1970,247,,,4,"Manufacturing, durable goods",1970 range,349,118
+census1970,248,,,4,"Manufacturing, durable goods",1970 range,70,37
+census1970,249,,,4,"Manufacturing, durable goods",1970 range,16,5
+census1970,257,,,4,"Manufacturing, durable goods",1970 range,0,2
+census1970,258,,,4,"Manufacturing, durable goods",1970 range,310,82
+census1970,259,,,4,"Manufacturing, durable goods",1970 range,759,270
+census1970,268,,,5,"Manufacturing, nondurable goods",1970 range,920,311
+census1970,269,,,5,"Manufacturing, nondurable goods",1970 range,236,27
+census1970,276,,,5,"Manufacturing, nondurable goods",1970 range,0,1
+census1970,278,,,5,"Manufacturing, nondurable goods",1970 range,291,152
+census1970,279,,,5,"Manufacturing, nondurable goods",1970 range,250,16
+census1970,287,,,5,"Manufacturing, nondurable goods",1970 range,339,103
+census1970,288,,,5,"Manufacturing, nondurable goods",1970 range,47,20
+census1970,289,,,5,"Manufacturing, nondurable goods",1970 range,364,45
+census1970,297,,,5,"Manufacturing, nondurable goods",1970 range,328,127
+census1970,298,,,5,"Manufacturing, nondurable goods",1970 range,128,49
+census1970,299,,,5,"Manufacturing, nondurable goods",1970 range,188,105
+census1970,307,,,5,"Manufacturing, nondurable goods",1970 range,236,272
+census1970,308,,,5,"Manufacturing, nondurable goods",1970 range,72,22
+census1970,309,,,5,"Manufacturing, nondurable goods",1970 range,148,43
+census1970,310,,,5,"Manufacturing, nondurable goods",1970 range,1,0
+census1970,317,,,5,"Manufacturing, nondurable goods",1970 range,1102,409
+census1970,318,,,5,"Manufacturing, nondurable goods",1970 range,64,52
+census1970,319,,,5,"Manufacturing, nondurable goods",1970 range,1101,2065
+census1970,327,,,5,"Manufacturing, nondurable goods",1970 range,304,208
+census1970,328,,,5,"Manufacturing, nondurable goods",1970 range,516,60
+census1970,329,,,5,"Manufacturing, nondurable goods",1970 range,308,127
+census1970,331,,,5,"Manufacturing, nondurable goods",1970 range,1,0
+census1970,337,,,5,"Manufacturing, nondurable goods",1970 range,337,37
+census1970,338,,,5,"Manufacturing, nondurable goods",1970 range,716,318
+census1970,339,,,5,"Manufacturing, nondurable goods",1970 range,1673,751
+census1970,347,,,5,"Manufacturing, nondurable goods",1970 range,490,45
+census1970,348,,,5,"Manufacturing, nondurable goods",1970 range,264,70
+census1970,349,,,5,"Manufacturing, nondurable goods",1970 range,39,11
+census1970,357,,,5,"Manufacturing, nondurable goods",1970 range,423,224
+census1970,358,,,5,"Manufacturing, nondurable goods",1970 range,234,108
+census1970,359,,,5,"Manufacturing, nondurable goods",1970 range,174,10
+census1970,367,,,5,"Manufacturing, nondurable goods",1970 range,164,2
+census1970,368,,,5,"Manufacturing, nondurable goods",1970 range,162,19
+census1970,369,,,5,"Manufacturing, nondurable goods",1970 range,334,21
+census1970,377,,,5,"Manufacturing, nondurable goods",1970 range,298,21
+census1970,378,,,5,"Manufacturing, nondurable goods",1970 range,99,6
+census1970,379,,,5,"Manufacturing, nondurable goods",1970 range,568,140
+census1970,387,,,5,"Manufacturing, nondurable goods",1970 range,559,186
+census1970,388,,,5,"Manufacturing, nondurable goods",1970 range,53,6
+census1970,389,,,5,"Manufacturing, nondurable goods",1970 range,241,347
+census1970,391,,,5,"Manufacturing, nondurable goods",1970 range,0,1
+census1970,397,,,5,"Manufacturing, nondurable goods",1970 range,71,60
+census1970,398,,,4,"Manufacturing, durable goods","not specified manufacturing: listed with nondurables in 1970, durable in 1990 (392)",552,185
+census1970,407,,,6,"Transportation, communications, and utilities",1970 range,860,40
+census1970,408,,,6,"Transportation, communications, and utilities",1970 range,955,389
+census1970,409,,,6,"Transportation, communications, and utilities",1970 range,271,28
+census1970,417,,,6,"Transportation, communications, and utilities",1970 range,3248,270
+census1970,418,,,6,"Transportation, communications, and utilities",1970 range,255,41
+census1970,419,,,6,"Transportation, communications, and utilities",1970 range,418,15
+census1970,427,,,6,"Transportation, communications, and utilities",1970 range,1015,269
+census1970,428,,,6,"Transportation, communications, and utilities",1970 range,42,0
+census1970,429,,,6,"Transportation, communications, and utilities",1970 range,209,196
+census1970,441,,,6,"Transportation, communications, and utilities",1970 range,1,0
+census1970,447,,,6,"Transportation, communications, and utilities",1970 range,336,125
+census1970,448,,,6,"Transportation, communications, and utilities",1970 range,1552,854
+census1970,449,,,6,"Transportation, communications, and utilities",1970 range,250,66
+census1970,467,,,6,"Transportation, communications, and utilities",1970 range,1207,128
+census1970,468,,,6,"Transportation, communications, and utilities",1970 range,228,31
+census1970,469,,,6,"Transportation, communications, and utilities",1970 range,323,22
+census1970,477,,,6,"Transportation, communications, and utilities",1970 range,488,63
+census1970,478,,,6,"Transportation, communications, and utilities",1970 range,995,43
+census1970,479,,,6,"Transportation, communications, and utilities",1970 range,132,30
+census1970,507,,,7,Wholesale trade,1970 range,430,101
+census1970,508,,,7,Wholesale trade,1970 range,243,73
+census1970,509,,,7,Wholesale trade,1970 range,151,47
+census1970,527,,,7,Wholesale trade,1970 range,1501,366
+census1970,528,,,7,Wholesale trade,1970 range,165,53
+census1970,529,,,7,Wholesale trade,1970 range,301,82
+census1970,531,,,7,Wholesale trade,1970 range,1,0
+census1970,537,,,7,Wholesale trade,1970 range,295,76
+census1970,538,,,7,Wholesale trade,1970 range,7,2
+census1970,539,,,7,Wholesale trade,1970 range,861,234
+census1970,557,,,7,Wholesale trade,1970 range,165,17
+census1970,558,,,7,Wholesale trade,1970 range,205,49
+census1970,559,,,7,Wholesale trade,1970 range,391,38
+census1970,567,,,7,Wholesale trade,1970 range,213,13
+census1970,568,,,7,Wholesale trade,1970 range,216,62
+census1970,569,,,7,Wholesale trade,1970 range,411,54
+census1970,571,,,7,Wholesale trade,1970 range,1,0
+census1970,587,,,7,Wholesale trade,1970 range,768,286
+census1970,588,,,7,Wholesale trade,1970 range,171,54
+census1970,607,,,8,Retail trade (incl. eating and drinking places),1970 range,633,99
+census1970,608,,,8,Retail trade (incl. eating and drinking places),1970 range,435,133
+census1970,609,,,8,Retail trade (incl. eating and drinking places),1970 range,1619,1773
+census1970,617,,,8,Retail trade (incl. eating and drinking places),1970 range,143,98
+census1970,618,,,8,Retail trade (incl. eating and drinking places),1970 range,115,34
+census1970,619,,,8,Retail trade (incl. eating and drinking places),1970 range,278,448
+census1970,627,,,8,Retail trade (incl. eating and drinking places),1970 range,184,128
+census1970,628,,,8,Retail trade (incl. eating and drinking places),1970 range,2396,1427
+census1970,629,,,8,Retail trade (incl. eating and drinking places),1970 range,15,21
+census1970,637,,,8,Retail trade (incl. eating and drinking places),1970 range,243,157
+census1970,638,,,8,Retail trade (incl. eating and drinking places),1970 range,207,72
+census1970,639,,,8,Retail trade (incl. eating and drinking places),1970 range,1775,175
+census1970,641,,,8,Retail trade (incl. eating and drinking places),1970 range,1,0
+census1970,647,,,8,Retail trade (incl. eating and drinking places),1970 range,484,63
+census1970,648,,,8,Retail trade (incl. eating and drinking places),1970 range,655,100
+census1970,649,,,8,Retail trade (incl. eating and drinking places),1970 range,211,35
+census1970,657,,,8,Retail trade (incl. eating and drinking places),1970 range,521,673
+census1970,658,,,8,Retail trade (incl. eating and drinking places),1970 range,183,72
+census1970,667,,,8,Retail trade (incl. eating and drinking places),1970 range,606,221
+census1970,668,,,8,Retail trade (incl. eating and drinking places),1970 range,470,170
+census1970,669,,,8,Retail trade (incl. eating and drinking places),1970 range,4994,3035
+census1970,677,,,8,Retail trade (incl. eating and drinking places),1970 range,480,330
+census1970,678,,,8,Retail trade (incl. eating and drinking places),1970 range,152,33
+census1970,679,,,8,Retail trade (incl. eating and drinking places),1970 range,191,45
+census1970,687,,,8,Retail trade (incl. eating and drinking places),1970 range,127,123
+census1970,688,,,8,Retail trade (incl. eating and drinking places),1970 range,100,29
+census1970,689,,,8,Retail trade (incl. eating and drinking places),1970 range,90,145
+census1970,697,,,8,Retail trade (incl. eating and drinking places),1970 range,1124,809
+census1970,698,,,8,Retail trade (incl. eating and drinking places),1970 range,185,185
+census1970,707,,,9,"Finance, insurance, and real estate",1970 range,1581,1908
+census1970,708,,,9,"Finance, insurance, and real estate",1970 range,447,511
+census1970,709,,,9,"Finance, insurance, and real estate",1970 range,551,267
+census1970,717,,,9,"Finance, insurance, and real estate",1970 range,2188,1683
+census1970,718,,,9,"Finance, insurance, and real estate",1970 range,2096,885
+census1970,727,,,10,Business and repair services,1970 range,344,146
+census1970,728,,,10,Business and repair services,1970 range,948,455
+census1970,729,,,15,Other professional and social services,"commercial research labs: business services in 1970, professional in 1990 (891)",147,79
+census1970,737,,,10,Business and repair services,1970 range,221,231
+census1970,738,,,15,Other professional and social services,"management consulting: business services in 1970, professional in 1990 (892)",582,333
+census1970,739,,,10,Business and repair services,1970 range,816,216
+census1970,747,,,10,Business and repair services,1970 range,512,80
+census1970,748,,,10,Business and repair services,1970 range,1048,651
+census1970,749,,,10,Business and repair services,1970 range,552,93
+census1970,757,,,10,Business and repair services,1970 range,1992,57
+census1970,758,,,10,Business and repair services,1970 range,213,21
+census1970,759,,,10,Business and repair services,1970 range,671,91
+census1970,769,,,11,"Personal services (incl. private households, hotels)",1970 range,2490,1950
+census1970,777,,,11,"Personal services (incl. private households, hotels)",1970 range,1672,937
+census1970,778,,,11,"Personal services (incl. private households, hotels)",1970 range,748,1589
+census1970,779,,,11,"Personal services (incl. private households, hotels)",1970 range,794,497
+census1970,787,,,11,"Personal services (incl. private households, hotels)",1970 range,520,924
+census1970,788,,,11,"Personal services (incl. private households, hotels)",1970 range,179,30
+census1970,789,,,11,"Personal services (incl. private households, hotels)",1970 range,48,8
+census1970,797,,,11,"Personal services (incl. private households, hotels)",1970 range,74,132
+census1970,798,,,11,"Personal services (incl. private households, hotels)",1970 range,374,273
+census1970,806,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census1970,807,,,12,Entertainment and recreation services,1970 range,396,136
+census1970,808,,,12,Entertainment and recreation services,1970 range,78,43
+census1970,809,,,12,Entertainment and recreation services,1970 range,990,334
+census1970,828,,,13,Health services,1970 range,577,1133
+census1970,829,,,13,Health services,1970 range,272,606
+census1970,831,,,13,Health services,1970 range,0,1
+census1970,832,,,13,Health services,1970 range,1,0
+census1970,837,,,13,Health services,1970 range,49,53
+census1970,838,,,13,Health services,1970 range,5382,5198
+census1970,839,,,13,Health services,1970 range,1764,1956
+census1970,847,,,13,Health services,1970 range,125,132
+census1970,848,,,13,Health services,1970 range,1425,1434
+census1970,849,,,15,Other professional and social services,legal services (1990 code 841),1011,725
+census1970,857,,,14,Educational services,1970 range,6534,8126
+census1970,858,,,14,Educational services,1970 range,2960,1571
+census1970,859,,,14,Educational services,1970 range,165,102
+census1970,867,,,14,Educational services,1970 range,410,377
+census1970,868,,,14,Educational services,1970 range,18,13
+census1970,869,,,15,Other professional and social services,1970 range,126,46
+census1970,877,,,15,Other professional and social services,1970 range,1008,478
+census1970,878,,,15,Other professional and social services,1970 range,1282,902
+census1970,879,,,15,Other professional and social services,1970 range,328,192
+census1970,887,,,15,Other professional and social services,1970 range,585,291
+census1970,888,,,15,Other professional and social services,1970 range,861,174
+census1970,889,,,15,Other professional and social services,1970 range,673,505
+census1970,894,,,15,Other professional and social services,1970 range,0,1
+census1970,897,,,15,Other professional and social services,1970 range,537,308
+census1970,907,,,6,"Transportation, communications, and utilities","postal service: public administration in 1970, transportation from 1980 (1990 code 412)",1521,593
+census1970,917,,,16,Public administration (incl. active duty military),1970 range,4861,1156
+census1970,927,,,16,Public administration (incl. active duty military),1970 range,2120,825
+census1970,937,,,16,Public administration (incl. active duty military),1970 range,3397,1211
+census1970,957,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census1970,961,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census1970,998,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census2000,3,,,,,"no 1990 equivalent: new code, unmapped",0,0
+census2000,17,Crop production,10,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 010,460,84
+census2000,18,Animal production,11,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 011,398,58
+census2000,19,Forestry except logging,31,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 31,24,7
+census2000,27,Logging,230,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 230*,136,4
+census2000,28,"Fishing, hunting, and trapping",32,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 032,26,2
+census2000,29,Support activities for agriculture and forestry,30,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 030,109,75
+census2000,37,Oil and gas extraction,42,2,Mining,Census crosswalk: 1990 code 042,105,23
+census2000,38,Coal mining,41,2,Mining,Census crosswalk: 1990 code 041,36,0
+census2000,39,Metal ore mining,40,2,Mining,Census crosswalk: 1990 code 040,17,1
+census2000,47,Nonmetallic mineral mining and quarrying,50,2,Mining,Census crosswalk: 1990 code 050,43,1
+census2000,48,Not specified type of mining,,2,Mining,no 1990 equivalent: not specified mining,7,1
+census2000,49,Support activities for mining,,2,Mining,no 1990 equivalent: support activities for mining,85,13
+census2000,57,"Electric power generation, transmission and distribution",450,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 450,223,62
+census2000,58,Natural gas distribution,451,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 451-,31,6
+census2000,59,Electric and gas and other combinations,452,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 452,89,22
+census2000,67,"Water, steam, air-conditioning, and irrigation systems",470,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 470+,116,23
+census2000,68,Sewage treatment facilities,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,73,16
+census2000,69,Not specified utilities,472,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 472,15,6
+census2000,77,Construction,60,3,Construction,Census crosswalk: 1990 code 060+,4208,319
+census2000,107,"Animal food, grain, and oilseed milling",110,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 110,35,10
+census2000,108,Sugar and confectionery products,112,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 112,28,9
+census2000,109,Fruit and vegetable preserving and specialty food manufacturing,102,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 102,90,59
+census2000,112,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census2000,117,Dairy product manufacturing,101,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 101,64,8
+census2000,118,Animal slaughtering and processing,100,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 100,229,60
+census2000,119,Retail bakeries,610,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 610*,22,16
+census2000,120,,,,,not a valid code in this vintage (wild code or NA/DK),2,0
+census2000,127,Bakeries except retail,111,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 111,75,19
+census2000,128,Seafood and other miscellaneous foods n.e.c.,121,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 121,117,21
+census2000,129,Not specified food industries,122,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 122,8,0
+census2000,137,Beverage manufacturing,120,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 120,93,20
+census2000,139,Tobacco manufacturing,130,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 130,28,6
+census2000,147,"Fiber, yarn, and thread mills",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,13,5
+census2000,148,"Fabric mills, except knitting",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,49,23
+census2000,149,Textile and fabric finishing and coating mills,140,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 140,9,4
+census2000,157,Carpets and rugs manufacturing,141,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 141,13,3
+census2000,159,Textile product mills except carpets and rugs,150,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 150,51,27
+census2000,167,Knitting mills,132,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 132,17,5
+census2000,168,Cut and sew apparel manufacturing,151,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 151,75,55
+census2000,169,Apparel accessories and other apparel manufacturing,152,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 152,4,5
+census2000,177,Footwear manufacturing,221,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 221+,21,10
+census2000,179,"Leather tanning and products, except footwear manufacturing",222,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 222,9,3
+census2000,187,"Pulp, paper, and paperboard mills",160,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 160,90,14
+census2000,188,Paperboard containers and boxes,162,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 162,88,15
+census2000,189,Miscellaneous paper and pulp products,161,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 161,72,22
+census2000,199,Printing and related support activities,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,206,89
+census2000,207,Petroleum refining,200,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 200,79,7
+census2000,209,Miscellaneous petroleum and coal products,201,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 201,20,5
+census2000,217,"Resin, synthetic rubber and fibers, and filaments manufacturing",180,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 180,27,10
+census2000,218,Agricultural chemical manufacturing,191,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 191,23,4
+census2000,219,Pharmaceutical and medicine manufacturing,181,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 181,215,111
+census2000,220,,,,,not a valid code in this vintage (wild code or NA/DK),1,0
+census2000,227,"Paint, coating, and adhesives manufacturing",190,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 190,42,0
+census2000,228,"Soap, cleaning compound, and cosmetic manufacturing",182,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 182,53,17
+census2000,229,Industrial and miscellaneous chemicals,192,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 192,174,10
+census2000,237,Plastics product manufacturing,212,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 212,275,59
+census2000,238,Tire manufacturing,210,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 210,83,4
+census2000,239,"Rubber products, except tires, manufacturing",211,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 211-,46,10
+census2000,247,"Pottery, ceramics, and related products manufacturing",261,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 261,19,12
+census2000,248,Structural clay product manufacturing,252,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 252,11,1
+census2000,249,Glass and glass product manufacturing,250,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 250,47,4
+census2000,257,"Cement, concrete, lime, and gypsum product manufacturing",251,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 251,77,5
+census2000,259,Miscellaneous nonmetallic mineral product manufacturing,262,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 262,23,6
+census2000,267,Iron and steel mills and steel product manufacturing,270,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 270,131,6
+census2000,268,Aluminum production and processing,272,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 272+/-,26,2
+census2000,269,"Nonferrous metal, except aluminum, production and processing",280,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 280-,36,1
+census2000,277,Foundries,271,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 271+,47,2
+census2000,278,Metal forgings and stampings,291,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 291,27,13
+census2000,279,Cutlery and hand tool manufacturing,281,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 281,22,12
+census2000,287,Structural metals and tank and shipping container manufacturing,282,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 282,224,28
+census2000,288,Machine shops; turned product; screw nut and bolt activities,290,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 290,63,8
+census2000,289,"Coating, engraving, heat treating and allied activities",300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,35,6
+census2000,297,Ordnance,292,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 292,27,2
+census2000,298,Miscellaneous fabricated metal products manufacturing,300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,151,34
+census2000,299,Not specified metal industries,301,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 301,13,1
+census2000,307,Agricultural implement manufacturing,311,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 311,75,16
+census2000,308,"Construction, mining and oil field manufacturing",312,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 312,61,20
+census2000,309,Commercial and service industry machinery manufacturing,321,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 321,44,5
+census2000,317,Metalworking machinery manufacturing,320,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 320,81,6
+census2000,318,"Engines, turbines, and power transmission equipment manufacturing",310,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 310,22,2
+census2000,319,"Machinery manufacturing, n.e.c.",331,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 331+,266,79
+census2000,329,Not specified machinery manufacturing,332,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 332,8,2
+census2000,336,Computer and peripheral equipment manufacturing,322,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 322,98,33
+census2000,337,"Communications, audio, and video equipment manufacturing",341,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 341,71,29
+census2000,338,"Navigational, measuring, electromedical, and control instruments manufacturing",371,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 371,57,20
+census2000,339,"Electronic component and product manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p,149,65
+census2000,347,Household appliance manufacturing,340,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 340,43,19
+census2000,349,"Electrical machinery, equipment, and and supplies manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p+,148,35
+census2000,357,Motor vehicles and motor vehicle equipment manufacturing,351,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 351+,819,191
+census2000,358,Aircrafts and parts manufacturing,352,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 352,176,40
+census2000,359,Aerospace products and parts manufacturing,362,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 362,112,36
+census2000,367,Railroad rolling stock manufacturing,361,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 361,21,1
+census2000,368,Ship and boat building,360,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 360,98,9
+census2000,369,Other transportation equipment manufacturing,370,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 370-,14,7
+census2000,377,Sawmills and wood preservation,231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,69,7
+census2000,378,"Veneer, plywood, and engineered wood product manufacturing",231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,66,4
+census2000,379,Prefabricated wood buildings and mobile homes manufacturing,232,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 232,29,7
+census2000,387,Miscellaneous wood product manufacturing,241,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 241,77,11
+census2000,389,Furniture and fixtures,242,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 242,202,50
+census2000,396,Medical equipment and supplies manufacturing,372,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 372+,188,76
+census2000,397,"Toys, amusement and sporting goods manufacturing",390,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 390,71,20
+census2000,398,"Miscellaneous manufacturing, n.e.c.",391,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 391,101,46
+census2000,399,Not specified manufacturing,392,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 392,48,21
+census2000,407,"Motor vehicles, parts and supplies wholesalers",500,7,Wholesale trade,Census crosswalk: 1990 code 500,120,21
+census2000,408,Furniture and home furnishing wholesalers,501,7,Wholesale trade,Census crosswalk: 1990 code 501,27,10
+census2000,409,Lumber and other construction materials wholesalers,502,7,Wholesale trade,Census crosswalk: 1990 code 502,104,8
+census2000,417,Professional and commercial equipment and supplies wholesalers,510,7,Wholesale trade,Census crosswalk: 1990 code 510,160,53
+census2000,418,"Metals and minerals, except petroleum wholesalers",511,7,Wholesale trade,Census crosswalk: 1990 code 511,25,0
+census2000,419,Electrical goods wholesalers,512,7,Wholesale trade,Census crosswalk: 1990 code 512,89,20
+census2000,426,"Hardware, plumbing and heating equipment, and supplies wholesalers",521,7,Wholesale trade,Census crosswalk: 1990 code 521,68,14
+census2000,427,"Machinery, equipment, and supplies wholesalers",530,7,Wholesale trade,Census crosswalk: 1990 code 530,175,41
+census2000,428,Recyclable material wholesalers,531,7,Wholesale trade,Census crosswalk: 1990 code 531,87,6
+census2000,429,Misc durable goods wholesalers,532,7,Wholesale trade,Census crosswalk: 1990 code 532,49,23
+census2000,437,Paper and paper product wholesalers,540,7,Wholesale trade,Census crosswalk: 1990 code 540,50,22
+census2000,438,"Drugs, sundries, and chemical and allied product wholesalers",541,7,Wholesale trade,Census crosswalk: 1990 code 541,69,19
+census2000,439,"Apparel, fabrics, and notions wholesalers",542,7,Wholesale trade,Census crosswalk: 1990 code 542,35,31
+census2000,447,Groceries and related product wholesalers,550,7,Wholesale trade,Census crosswalk: 1990 code 550,369,134
+census2000,448,Farm product raw material wholesalers,551,7,Wholesale trade,Census crosswalk: 1990 code 551,27,7
+census2000,449,Petroleum and petroleum product wholesalers,552,7,Wholesale trade,Census crosswalk: 1990 code 552,45,6
+census2000,456,Alcoholic beverage wholesalers,560,7,Wholesale trade,Census crosswalk: 1990 code 560,74,1
+census2000,457,Farm supplies wholesalers,561,7,Wholesale trade,Census crosswalk: 1990 code 561,21,7
+census2000,458,Misc. nondurable goods wholesalers,562,7,Wholesale trade,Census crosswalk: 1990 code 562,76,28
+census2000,459,Not specified wholesale trade,571,7,Wholesale trade,Census crosswalk: 1990 code 571,27,7
+census2000,467,Automobile dealers,612,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 612,475,77
+census2000,468,Other motor vehicle dealers,622,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 622,64,16
+census2000,469,"Auto parts, accessories, and tire stores",620,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 620,152,16
+census2000,477,Furniture and home furnishings stores,631,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 631,138,84
+census2000,478,Household appliance stores,632,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 632,28,5
+census2000,479,"Radio, TV, and computer stores",633,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 633+,138,34
+census2000,487,Building material and supplies dealers,580,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 580,310,61
+census2000,488,Hardware stores,581,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 581,25,9
+census2000,489,Lawn and garden equipment and supplies stores,582,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 582,107,22
+census2000,497,Grocery stores,601,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 601,598,320
+census2000,498,Specialty food stores,611,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 611,35,20
+census2000,499,"Beer, wine, and liquor stores",650,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 650,49,15
+census2000,507,Pharmacies and drug stores,642,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 642,152,165
+census2000,508,"Health and personal care, except drug, stores",682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,38,48
+census2000,509,Gasoline stations,621,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 621,203,142
+census2000,517,"Clothing and accessories, except shoe, stores",623,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 623,226,178
+census2000,518,Shoe stores,630,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 630,47,19
+census2000,519,"Jewelry, luggage, and leather goods stores",660,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 660+,30,32
+census2000,527,"Sporting goods, camera, and hobby and toy stores",651,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 651,85,85
+census2000,528,"Sewing, needlework and piece goods stores",662,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 662,4,15
+census2000,529,Music stores,640,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 640,37,3
+census2000,537,Book stores and news dealers,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p+,19,13
+census2000,538,Department stores,591,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 591,618,370
+census2000,539,Miscellaneous general merchandise stores,600,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 600+,196,109
+census2000,547,Retail florists,681,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 681,19,19
+census2000,548,Office supplies and stationary stores,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p,54,16
+census2000,549,Used merchandise stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,65,48
+census2000,557,"Gift, novelty, and souvenir shops",661,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 661,39,28
+census2000,558,Miscellaneous retail stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,95,40
+census2000,559,Electronic shopping and mail-order houses,663,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 663+,120,81
+census2000,567,Vending machine operators,670,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 670,24,7
+census2000,568,Fuel dealers,672,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 672,22,14
+census2000,569,Other direct selling establishments,671,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 671-,118,141
+census2000,570,,,,,not a valid code in this vintage (wild code or NA/DK),1,0
+census2000,579,Not specified retail trade,691,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 691,48,40
+census2000,607,Air transportation,421,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 421,170,59
+census2000,608,Rail transportation,400,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 400,121,4
+census2000,609,Water transportation,420,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 420,49,4
+census2000,617,Truck transportation,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,926,75
+census2000,618,Bus service and urban transit,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p-,405,150
+census2000,619,Taxi and limousine service,402,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 402+,101,16
+census2000,627,Pipeline transportation,422,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 422+,10,0
+census2000,628,Scenic and sightseeing transportation,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p,12,2
+census2000,629,Services incidental to transportation,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p+,244,44
+census2000,637,Postal Service,412,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 412,277,145
+census2000,638,Courier and messengers,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,276,47
+census2000,639,Warehousing and storage,411,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 411,138,18
+census2000,647,Newspaper publishers,171,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 171,96,45
+census2000,648,Publishing except newspapers and software,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,76,66
+census2000,649,Software publishing,732,10,Business and repair services,Census crosswalk: 1990 code 732p,5,1
+census2000,657,Motion pictures and video industries,800,12,Entertainment and recreation services,Census crosswalk: 1990 code 800-,86,26
+census2000,659,Sound recording industries,741,10,Business and repair services,Census crosswalk: 1990 code 741p,9,0
+census2000,667,Radio and television broadcasting and cable,440,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 440,235,58
+census2000,668,Wired telecommunications carriers,441,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 441,330,95
+census2000,669,Other telecommunication services,442,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 442,195,52
+census2000,673,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census2000,677,Libraries and archives,852,14,Educational services,Census crosswalk: 1990 code 852,78,47
+census2000,678,Other information services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,49,10
+census2000,679,Data processing services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,14,11
+census2000,687,Banking and related activities,700,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 700,504,449
+census2000,688,"Savings institutions, including credit unions",701,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 701,90,111
+census2000,689,Non-depository credit and related activities,702,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 702+,219,175
+census2000,697,"Securities, commodities, funds, trusts, and other financial investments",710,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 710-,290,149
+census2000,699,Insurance carriers and related activities,711,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 711,728,611
+census2000,707,Real estate,712,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 712,695,412
+census2000,708,Automotive equipment rental and leasing,742,10,Business and repair services,Census crosswalk: 1990 code 742,87,16
+census2000,709,,,,,not a valid code in this vintage (wild code or NA/DK),1,1
+census2000,717,Video tape and disk rental,801,12,Entertainment and recreation services,Census crosswalk: 1990 code 801*,9,7
+census2000,718,Other consumer goods rental,741,10,Business and repair services,Census crosswalk: 1990 code 741p,35,13
+census2000,719,"Commercial, industrial, and other intangible assets rental and leasing",741,10,Business and repair services,Census crosswalk: 1990 code 741p,68,6
+census2000,727,Legal services,841,15,Other professional and social services,Census crosswalk: 1990 code 841+,358,291
+census2000,728,"Accounting, tax preparation, bookkeeping and payroll services",890,15,Other professional and social services,Census crosswalk: 1990 code 890,259,190
+census2000,729,"Architectural, engineering, and related services",882,15,Other professional and social services,Census crosswalk: 1990 code 882,380,117
+census2000,737,Specialized design services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,67,104
+census2000,738,Computer systems design and related services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,660,163
+census2000,739,"Management, scientific and technical consulting services",892,15,Other professional and social services,Census crosswalk: 1990 code 892,225,112
+census2000,746,Scientific research and development services,891,15,Other professional and social services,Census crosswalk: 1990 code 891,138,56
+census2000,747,Advertising and related services,721,10,Business and repair services,Census crosswalk: 1990 code 721,215,110
+census2000,748,Veterinary services,12,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 012*,54,57
+census2000,749,"Other professional, scientific and technical services",893,15,Other professional and social services,Census crosswalk: 1990 code 893p,104,124
+census2000,757,Management of companies and enterprises,,15,Other professional and social services,no 1990 equivalent: management of companies: put with 1990 892 management services,28,12
+census2000,758,Employment services,731,10,Business and repair services,Census crosswalk: 1990 code 731,169,101
+census2000,759,Business support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,252,163
+census2000,767,Travel arrangement and reservation services,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p,65,61
+census2000,768,Investigation and security services,740,10,Business and repair services,Census crosswalk: 1990 code 740,370,63
+census2000,769,Services to buildings and dwellings,722,10,Business and repair services,Census crosswalk: 1990 code 722,453,159
+census2000,775,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census2000,777,Landscaping services,20,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 020*,670,20
+census2000,778,Other administrative and other support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,77,34
+census2000,779,Waste management and remediation services,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,226,22
+census2000,786,Elementary and secondary schools,842,14,Educational services,Census crosswalk: 1990 code 842,1811,2714
+census2000,787,"Colleges and universities, including junior colleges",850,14,Educational services,Census crosswalk: 1990 code 850,910,562
+census2000,788,"Business, technical, and trade schools and training",851,14,Educational services,Census crosswalk: 1990 code 851,42,42
+census2000,789,"Other schools, instruction, and educational services",860,14,Educational services,Census crosswalk: 1990 code 860,157,210
+census2000,797,Offices of physicians,812,13,Health services,Census crosswalk: 1990 code 812p,254,538
+census2000,798,Offices of dentists,820,13,Health services,Census crosswalk: 1990 code 820,131,335
+census2000,799,Office of chiropractors,821,13,Health services,Census crosswalk: 1990 code 821,22,27
+census2000,807,Offices of optometrists,822,13,Health services,Census crosswalk: 1990 code 822,17,24
+census2000,808,Offices of other health practitioners,830,13,Health services,Census crosswalk: 1990 code 830,40,66
+census2000,809,Outpatient care centers,812,13,Health services,Census crosswalk: 1990 code 812p,293,318
+census2000,817,Home health care services,840,13,Health services,Census crosswalk: 1990 code 840p,436,372
+census2000,818,Other health care services,840,13,Health services,Census crosswalk: 1990 code 840p+,301,214
+census2000,819,Hospitals,831,13,Health services,Census crosswalk: 1990 code 831,1619,1741
+census2000,827,Nursing care facilities,832,13,Health services,Census crosswalk: 1990 code 832,776,766
+census2000,829,"Residential care facilities, without nursing",870,15,Other professional and social services,Census crosswalk: 1990 code 870,259,142
+census2000,835,,,,,not a valid code in this vintage (wild code or NA/DK),1,0
+census2000,837,Individual and family services,871,15,Other professional and social services,Census crosswalk: 1990 code 871p,410,374
+census2000,838,"Community food and housing, and emergency services",871,15,Other professional and social services,Census crosswalk: 1990 code 871p,60,32
+census2000,839,Vocational rehabilitation services,861,15,Other professional and social services,Census crosswalk: 1990 code 861,33,33
+census2000,847,Child day care services,862,15,Other professional and social services,Census crosswalk: 1990 code 862,473,728
+census2000,856,"Independent artists, performing arts, spectator sports, and related industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p+,275,153
+census2000,857,"Museums, art galleries, historical sites, and similar institutions",872,15,Other professional and social services,Census crosswalk: 1990 code 872*,125,75
+census2000,858,Bowling centers,802,12,Entertainment and recreation services,Census crosswalk: 1990 code 802,19,3
+census2000,859,"Other amusement, gambling, and recreation industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p,397,202
+census2000,866,Traveler accommodation,762,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 762,515,248
+census2000,867,"Recreational vehicle parks and camps, and rooming and boarding houses",770,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 770,24,9
+census2000,868,Restaurants and other food services,641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p+,2268,1057
+census2000,869,"Drinking places, alcoholic beverages",641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p,94,36
+census2000,875,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census2000,877,Automotive repair and maintenance,751,10,Business and repair services,Census crosswalk: 1990 code 751,546,43
+census2000,878,Car washes,750,10,Business and repair services,Census crosswalk: 1990 code 750-,67,2
+census2000,879,Electronic and precision equipment repair and maintenance,752,10,Business and repair services,Census crosswalk: 1990 code 752,93,13
+census2000,887,Commercial and industrial machinery and equipment repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,83,5
+census2000,888,Personal and household goods repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,99,20
+census2000,889,Footwear and leather goods repair,782,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 782,3,2
+census2000,897,Barber shops,780,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 780,87,12
+census2000,898,Beauty salons,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,284,298
+census2000,899,Nail salons and other personal care services,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,36,62
+census2000,907,Drycleaning and laundry services,771,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 771,141,61
+census2000,908,"Funeral homes, cemeteries and crematories",781,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 781+,82,19
+census2000,909,Other personal services,791,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 791+,72,77
+census2000,916,Religious organizations,880,15,Other professional and social services,Census crosswalk: 1990 code 880,320,175
+census2000,917,"Civic, social, advocacy organizations, and grantmaking and giving services",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,245,191
+census2000,918,Labor unions,873,15,Other professional and social services,Census crosswalk: 1990 code 873+,23,10
+census2000,919,"Business, professional, political, and similar organizations",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,34,31
+census2000,927,,,,,not a valid code in this vintage (wild code or NA/DK),0,1
+census2000,929,Private households,761,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 761,391,350
+census2000,937,Executive offices and legislative bodies,900,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 900,151,81
+census2000,938,Public finance activities,921,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 921,157,132
+census2000,939,Other general government and support,901,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 901,155,97
+census2000,947,"Justice, public order, and safety activities",910,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 910+,1344,401
+census2000,948,Administration of human resource programs,922,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 922,268,247
+census2000,949,Administration of environmental quality and housing programs,930,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 930,108,40
+census2000,957,Administration of economic programs and space research,931,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 931,221,103
+census2000,959,National security and international affairs,932,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 932,299,89
+census2000,967,U.S. Army,940,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 940; military folded into public administration (no military industry in the 1970 scheme),240,21
+census2000,968,U. S. Air Force,941,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 941; military folded into public administration (no military industry in the 1970 scheme),150,36
+census2000,969,U. S. Navy,942,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 942; military folded into public administration (no military industry in the 1970 scheme),122,11
+census2000,977,U. S. Marines,950,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 950; military folded into public administration (no military industry in the 1970 scheme),42,1
+census2000,978,U. S. Coast Guard,951,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 951; military folded into public administration (no military industry in the 1970 scheme),22,2
+census2000,979,"U. S. Armed Forces, branch not specified",952,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 952; military folded into public administration (no military industry in the 1970 scheme),10,2
+census2000,980,,,,,not a valid code in this vintage (wild code or NA/DK),1,0
+census2000,987,Military Reserves or National Guard,960,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 960; military folded into public administration (no military industry in the 1970 scheme),71,19
+census2000,992,"Unemployed, no work experience since 1994",992,,,Census crosswalk: 1990 code 992,0,0
+census2012,170,Crop production,10,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 010,216,60
+census2012,180,Animal production,11,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 011,180,27
+census2012,190,Forestry except logging,31,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 31,13,2
+census2012,270,Logging,230,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 230*,46,2
+census2012,280,"Fishing, hunting, and trapping",32,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 032,32,9
+census2012,290,Support activities for agriculture and forestry,30,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 030,78,32
+census2012,370,Oil and gas extraction,42,2,Mining,Census crosswalk: 1990 code 042,67,11
+census2012,380,Coal mining,41,2,Mining,Census crosswalk: 1990 code 041,12,0
+census2012,390,Metal ore mining,40,2,Mining,Census crosswalk: 1990 code 040,3,0
+census2012,470,Nonmetallic mineral mining and quarrying,50,2,Mining,Census crosswalk: 1990 code 050,16,0
+census2012,480,Not specified type of mining,,2,Mining,no 1990 equivalent: not specified mining,1,6
+census2012,490,Support activities for mining,,2,Mining,no 1990 equivalent: support activities for mining,29,3
+census2012,570,"Electric power generation, transmission and distribution",450,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 450,143,35
+census2012,580,Natural gas distribution,451,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 451-,22,1
+census2012,590,Electric and gas and other combinations,452,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 452,67,26
+census2012,670,"Water, steam, air-conditioning, and irrigation systems",470,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 470+,54,7
+census2012,680,Sewage treatment facilities,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,36,13
+census2012,690,Not specified utilities,472,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 472,4,1
+census2012,770,Construction,60,3,Construction,Census crosswalk: 1990 code 060+,2370,180
+census2012,1070,"Animal food, grain, and oilseed milling",110,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 110,44,9
+census2012,1080,Sugar and confectionery products,112,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 112,17,13
+census2012,1090,Fruit and vegetable preserving and specialty food manufacturing,102,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 102,46,26
+census2012,1170,Dairy product manufacturing,101,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 101,33,5
+census2012,1180,Animal slaughtering and processing,100,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 100,180,66
+census2012,1190,Retail bakeries,610,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 610*,13,22
+census2012,1270,Bakeries except retail,111,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 111,43,14
+census2012,1280,Seafood and other miscellaneous foods n.e.c.,121,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 121,76,9
+census2012,1290,Not specified food industries,122,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 122,18,4
+census2012,1370,Beverage manufacturing,120,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 120,106,20
+census2012,1390,Tobacco manufacturing,130,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 130,14,0
+census2012,1470,"Fiber, yarn, and thread mills",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,16,0
+census2012,1480,"Fabric mills, except knitting",142,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 142p,14,4
+census2012,1490,Textile and fabric finishing and coating mills,140,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 140,4,0
+census2012,1570,Carpets and rugs manufacturing,141,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 141,0,0
+census2012,1590,Textile product mills except carpets and rugs,150,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 150,10,10
+census2012,1670,Knitting mills,132,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 132,1,0
+census2012,1680,Cut and sew apparel manufacturing,151,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 151,29,22
+census2012,1690,Apparel accessories and other apparel manufacturing,152,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 152,0,7
+census2012,1770,Footwear manufacturing,221,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 221+,7,4
+census2012,1790,"Leather tanning and products, except footwear manufacturing",222,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 222,6,0
+census2012,1870,"Pulp, paper, and paperboard mills",160,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 160,29,7
+census2012,1880,Paperboard containers and boxes,162,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 162,31,5
+census2012,1890,Miscellaneous paper and pulp products,161,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 161,29,9
+census2012,1990,Printing and related support activities,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,93,22
+census2012,2070,Petroleum refining,200,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 200,37,0
+census2012,2090,Miscellaneous petroleum and coal products,201,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 201,9,8
+census2012,2170,"Resin, synthetic rubber and fibers, and filaments manufacturing",180,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 180,15,1
+census2012,2180,Agricultural chemical manufacturing,191,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 191,5,1
+census2012,2190,Pharmaceutical and medicine manufacturing,181,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 181,106,67
+census2012,2270,"Paint, coating, and adhesives manufacturing",190,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 190,23,2
+census2012,2280,"Soap, cleaning compound, and cosmetic manufacturing",182,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 182,38,13
+census2012,2290,Industrial and miscellaneous chemicals,192,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 192,82,11
+census2012,2370,Plastics product manufacturing,212,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 212,101,34
+census2012,2380,Tire manufacturing,210,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 210,44,1
+census2012,2390,"Rubber products, except tires, manufacturing",211,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 211-,34,7
+census2012,2470,"Pottery, ceramics, and related products manufacturing",261,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 261,11,7
+census2012,2480,Structural clay product manufacturing,252,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 252,7,5
+census2012,2490,Glass and glass product manufacturing,250,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 250,18,0
+census2012,2570,"Cement, concrete, lime, and gypsum product manufacturing",251,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 251,52,0
+census2012,2590,Miscellaneous nonmetallic mineral product manufacturing,262,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 262,11,8
+census2012,2600,,,,,not a valid code in this vintage (wild code or NA/DK),1,0
+census2012,2670,Iron and steel mills and steel product manufacturing,270,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 270,75,9
+census2012,2680,Aluminum production and processing,272,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 272+/-,29,1
+census2012,2690,"Nonferrous metal, except aluminum, production and processing",280,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 280-,25,0
+census2012,2770,Foundries,271,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 271+,22,3
+census2012,2780,Metal forgings and stampings,291,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 291,4,2
+census2012,2790,Cutlery and hand tool manufacturing,281,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 281,10,6
+census2012,2870,Structural metals and tank and shipping container manufacturing,282,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 282,80,9
+census2012,2880,Machine shops; turned product; screw nut and bolt activities,290,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 290,45,2
+census2012,2890,"Coating, engraving, heat treating and allied activities",300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,23,3
+census2012,2970,Ordnance,292,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 292,26,0
+census2012,2980,Miscellaneous fabricated metal products manufacturing,300,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 300p,68,23
+census2012,2990,Not specified metal industries,301,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 301,1,2
+census2012,3070,Agricultural implement manufacturing,311,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 311,66,4
+census2012,3080,"Construction, mining and oil field manufacturing",312,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 312,42,6
+census2012,3095,Commercial and service industry machinery manufacturing,321,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 321,25,2
+census2012,3170,Metalworking machinery manufacturing,320,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 320,31,6
+census2012,3180,"Engines, turbines, and power transmission equipment manufacturing",310,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 310,11,0
+census2012,3190,"Machinery manufacturing, n.e.c.",331,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 331+,125,26
+census2012,3290,Not specified machinery manufacturing,332,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 332,5,1
+census2012,3333,,,,,not a valid code in this vintage (wild code or NA/DK),1,0
+census2012,3365,Computer and peripheral equipment manufacturing,322,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 322,43,14
+census2012,3370,"Communications, audio, and video equipment manufacturing",341,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 341,24,10
+census2012,3380,"Navigational, measuring, electromedical, and control instruments manufacturing",371,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 371,42,7
+census2012,3390,"Electronic component and product manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p,65,43
+census2012,3470,Household appliance manufacturing,340,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 340,24,10
+census2012,3490,"Electrical machinery, equipment, and and supplies manufacturing, n.e.c.",342,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 342p+,93,10
+census2012,3570,Motor vehicles and motor vehicle equipment manufacturing,351,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 351+,546,130
+census2012,3580,Aircrafts and parts manufacturing,352,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 352,108,20
+census2012,3590,Aerospace products and parts manufacturing,362,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 362,65,19
+census2012,3670,Railroad rolling stock manufacturing,361,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 361,9,1
+census2012,3680,Ship and boat building,360,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 360,53,8
+census2012,3690,Other transportation equipment manufacturing,370,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 370-,12,2
+census2012,3770,Sawmills and wood preservation,231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,30,2
+census2012,3780,"Veneer, plywood, and engineered wood product manufacturing",231,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 231p,28,1
+census2012,3790,Prefabricated wood buildings and mobile homes manufacturing,232,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 232,8,0
+census2012,3875,Miscellaneous wood product manufacturing,241,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 241,37,3
+census2012,3895,Furniture and fixtures,242,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 242,78,30
+census2012,3960,Medical equipment and supplies manufacturing,372,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 372+,122,71
+census2012,3970,"Toys, amusement and sporting goods manufacturing",390,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 390,33,9
+census2012,3980,"Miscellaneous manufacturing, n.e.c.",391,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 391,82,27
+census2012,3990,Not specified manufacturing,392,4,"Manufacturing, durable goods",Census crosswalk: 1990 code 392,42,11
+census2012,4070,"Motor vehicles, parts and supplies wholesalers",500,7,Wholesale trade,Census crosswalk: 1990 code 500,78,3
+census2012,4080,Furniture and home furnishing wholesalers,501,7,Wholesale trade,Census crosswalk: 1990 code 501,14,0
+census2012,4090,Lumber and other construction materials wholesalers,502,7,Wholesale trade,Census crosswalk: 1990 code 502,27,5
+census2012,4170,Professional and commercial equipment and supplies wholesalers,510,7,Wholesale trade,Census crosswalk: 1990 code 510,78,15
+census2012,4180,"Metals and minerals, except petroleum wholesalers",511,7,Wholesale trade,Census crosswalk: 1990 code 511,8,5
+census2012,4195,Electrical goods wholesalers,512,7,Wholesale trade,Census crosswalk: 1990 code 512,32,7
+census2012,4265,"Hardware, plumbing and heating equipment, and supplies wholesalers",521,7,Wholesale trade,Census crosswalk: 1990 code 521,29,11
+census2012,4270,"Machinery, equipment, and supplies wholesalers",530,7,Wholesale trade,Census crosswalk: 1990 code 530,91,23
+census2012,4280,Recyclable material wholesalers,531,7,Wholesale trade,Census crosswalk: 1990 code 531,31,1
+census2012,4290,Misc durable goods wholesalers,532,7,Wholesale trade,Census crosswalk: 1990 code 532,19,4
+census2012,4370,Paper and paper product wholesalers,540,7,Wholesale trade,Census crosswalk: 1990 code 540,17,3
+census2012,4380,"Drugs, sundries, and chemical and allied product wholesalers",541,7,Wholesale trade,Census crosswalk: 1990 code 541,37,12
+census2012,4390,"Apparel, fabrics, and notions wholesalers",542,7,Wholesale trade,Census crosswalk: 1990 code 542,16,14
+census2012,4470,Groceries and related product wholesalers,550,7,Wholesale trade,Census crosswalk: 1990 code 550,238,54
+census2012,4480,Farm product raw material wholesalers,551,7,Wholesale trade,Census crosswalk: 1990 code 551,4,5
+census2012,4490,Petroleum and petroleum product wholesalers,552,7,Wholesale trade,Census crosswalk: 1990 code 552,11,0
+census2012,4560,Alcoholic beverage wholesalers,560,7,Wholesale trade,Census crosswalk: 1990 code 560,51,3
+census2012,4570,Farm supplies wholesalers,561,7,Wholesale trade,Census crosswalk: 1990 code 561,8,5
+census2012,4580,Misc. nondurable goods wholesalers,562,7,Wholesale trade,Census crosswalk: 1990 code 562,40,12
+census2012,4585,,,7,Wholesale trade,no 1990 equivalent: wholesale electronic markets,4,5
+census2012,4590,Not specified wholesale trade,571,7,Wholesale trade,Census crosswalk: 1990 code 571,10,2
+census2012,4670,Automobile dealers,612,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 612,289,51
+census2012,4680,Other motor vehicle dealers,622,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 622,30,12
+census2012,4690,"Auto parts, accessories, and tire stores",620,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 620,100,17
+census2012,4770,Furniture and home furnishings stores,631,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 631,109,25
+census2012,4780,Household appliance stores,632,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 632,16,1
+census2012,4795,"Radio, TV, and computer stores",633,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 633+,78,24
+census2012,4870,Building material and supplies dealers,580,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 580,178,34
+census2012,4880,Hardware stores,581,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 581,20,5
+census2012,4890,Lawn and garden equipment and supplies stores,582,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 582,47,13
+census2012,4970,Grocery stores,601,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 601,377,161
+census2012,4980,Specialty food stores,611,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 611,25,23
+census2012,4990,"Beer, wine, and liquor stores",650,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 650,12,1
+census2012,5070,Pharmacies and drug stores,642,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 642,126,73
+census2012,5080,"Health and personal care, except drug, stores",682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,33,31
+census2012,5090,Gasoline stations,621,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 621,100,59
+census2012,5170,"Clothing and accessories, except shoe, stores",623,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 623,118,98
+census2012,5180,Shoe stores,630,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 630,25,10
+census2012,5190,"Jewelry, luggage, and leather goods stores",660,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 660+,14,14
+census2012,5275,"Sporting goods, camera, and hobby and toy stores",651,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 651,46,41
+census2012,5280,"Sewing, needlework and piece goods stores",662,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 662,6,7
+census2012,5295,Music stores,640,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 640,19,1
+census2012,5370,Book stores and news dealers,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p+,4,5
+census2012,5380,Department stores,591,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 591,358,178
+census2012,5390,Miscellaneous general merchandise stores,600,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 600+,64,41
+census2012,5470,Retail florists,681,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 681,5,6
+census2012,5480,Office supplies and stationary stores,652,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 652p,11,9
+census2012,5490,Used merchandise stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,50,35
+census2012,5570,"Gift, novelty, and souvenir shops",661,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 661,6,17
+census2012,5580,Miscellaneous retail stores,682,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 682p-,57,35
+census2012,5590,Electronic shopping and mail-order houses,663,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 663+,177,62
+census2012,5591,,,8,Retail trade (incl. eating and drinking places),no 1990 equivalent: electronic auctions (1990 663 mail order),3,3
+census2012,5592,,,8,Retail trade (incl. eating and drinking places),no 1990 equivalent: mail-order houses (1990 663),12,4
+census2012,5670,Vending machine operators,670,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 670,10,1
+census2012,5680,Fuel dealers,672,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 672,15,3
+census2012,5690,Other direct selling establishments,671,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 671-,65,51
+census2012,5790,Not specified retail trade,691,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 691,37,16
+census2012,6070,Air transportation,421,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 421,110,26
+census2012,6080,Rail transportation,400,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 400,45,1
+census2012,6090,Water transportation,420,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 420,22,2
+census2012,6170,Truck transportation,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,719,42
+census2012,6180,Bus service and urban transit,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p-,247,75
+census2012,6190,Taxi and limousine service,402,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 402+,156,31
+census2012,6270,Pipeline transportation,422,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 422+,16,4
+census2012,6280,Scenic and sightseeing transportation,401,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 401p,6,1
+census2012,6290,Services incidental to transportation,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p+,141,35
+census2012,6370,Postal Service,412,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 412,177,63
+census2012,6380,Courier and messengers,410,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 410p,215,21
+census2012,6390,Warehousing and storage,411,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 411,179,22
+census2012,6470,Newspaper publishers,171,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 171,14,12
+census2012,6480,Publishing except newspapers and software,172,5,"Manufacturing, nondurable goods",Census crosswalk: 1990 code 172p,39,14
+census2012,6490,Software publishing,732,10,Business and repair services,Census crosswalk: 1990 code 732p,12,4
+census2012,6570,Motion pictures and video industries,800,12,Entertainment and recreation services,Census crosswalk: 1990 code 800-,67,23
+census2012,6590,Sound recording industries,741,10,Business and repair services,Census crosswalk: 1990 code 741p,22,1
+census2012,6670,Radio and television broadcasting and cable,440,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 440,93,29
+census2012,6672,,,10,Business and repair services,no 1990 equivalent: internet publishing and web search (1990 732),32,6
+census2012,6680,Wired telecommunications carriers,441,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 441,143,37
+census2012,6690,Other telecommunication services,442,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 442,82,30
+census2012,6695,Data processing services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,17,11
+census2012,6770,Libraries and archives,852,14,Educational services,Census crosswalk: 1990 code 852,48,32
+census2012,6780,Other information services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,23,5
+census2012,6870,Banking and related activities,700,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 700,268,210
+census2012,6880,"Savings institutions, including credit unions",701,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 701,74,92
+census2012,6890,Non-depository credit and related activities,702,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 702+,136,78
+census2012,6970,"Securities, commodities, funds, trusts, and other financial investments",710,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 710-,215,84
+census2012,6990,Insurance carriers and related activities,711,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 711,481,325
+census2012,7070,Real estate,712,9,"Finance, insurance, and real estate",Census crosswalk: 1990 code 712,448,242
+census2012,7080,Automotive equipment rental and leasing,742,10,Business and repair services,Census crosswalk: 1990 code 742,65,5
+census2012,7170,Video tape and disk rental,801,12,Entertainment and recreation services,Census crosswalk: 1990 code 801*,2,0
+census2012,7180,Other consumer goods rental,741,10,Business and repair services,Census crosswalk: 1990 code 741p,25,4
+census2012,7190,"Commercial, industrial, and other intangible assets rental and leasing",741,10,Business and repair services,Census crosswalk: 1990 code 741p,39,3
+census2012,7270,Legal services,841,15,Other professional and social services,Census crosswalk: 1990 code 841+,216,138
+census2012,7280,"Accounting, tax preparation, bookkeeping and payroll services",890,15,Other professional and social services,Census crosswalk: 1990 code 890,167,151
+census2012,7290,"Architectural, engineering, and related services",882,15,Other professional and social services,Census crosswalk: 1990 code 882,244,57
+census2012,7370,Specialized design services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,56,56
+census2012,7380,Computer systems design and related services,732,10,Business and repair services,Census crosswalk: 1990 code 732p,502,162
+census2012,7390,"Management, scientific and technical consulting services",892,15,Other professional and social services,Census crosswalk: 1990 code 892,216,91
+census2012,7460,Scientific research and development services,891,15,Other professional and social services,Census crosswalk: 1990 code 891,88,38
+census2012,7470,Advertising and related services,721,10,Business and repair services,Census crosswalk: 1990 code 721,129,63
+census2012,7480,Veterinary services,12,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 012*,21,37
+census2012,7490,"Other professional, scientific and technical services",893,15,Other professional and social services,Census crosswalk: 1990 code 893p,87,59
+census2012,7570,Management of companies and enterprises,,15,Other professional and social services,no 1990 equivalent: management of companies: put with 1990 892 management services,8,6
+census2012,7580,Employment services,731,10,Business and repair services,Census crosswalk: 1990 code 731,136,61
+census2012,7590,Business support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,155,67
+census2012,7670,Travel arrangement and reservation services,432,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 432p,41,40
+census2012,7680,Investigation and security services,740,10,Business and repair services,Census crosswalk: 1990 code 740,324,51
+census2012,7690,Services to buildings and dwellings,722,10,Business and repair services,Census crosswalk: 1990 code 722,344,121
+census2012,7770,Landscaping services,20,1,"Agriculture, forestry, and fisheries",Census crosswalk: 1990 code 020*,481,28
+census2012,7780,Other administrative and other support services,741,10,Business and repair services,Census crosswalk: 1990 code 741p,52,12
+census2012,7790,Waste management and remediation services,471,6,"Transportation, communications, and utilities",Census crosswalk: 1990 code 471p,119,15
+census2012,7860,Elementary and secondary schools,842,14,Educational services,Census crosswalk: 1990 code 842,1083,1380
+census2012,7870,"Colleges and universities, including junior colleges",850,14,Educational services,Census crosswalk: 1990 code 850,514,413
+census2012,7880,"Business, technical, and trade schools and training",851,14,Educational services,Census crosswalk: 1990 code 851,27,25
+census2012,7890,"Other schools, instruction, and educational services",860,14,Educational services,Census crosswalk: 1990 code 860,117,115
+census2012,7970,Offices of physicians,812,13,Health services,Census crosswalk: 1990 code 812p,100,206
+census2012,7980,Offices of dentists,820,13,Health services,Census crosswalk: 1990 code 820,86,194
+census2012,7990,Office of chiropractors,821,13,Health services,Census crosswalk: 1990 code 821,13,23
+census2012,8070,Offices of optometrists,822,13,Health services,Census crosswalk: 1990 code 822,16,29
+census2012,8080,Offices of other health practitioners,830,13,Health services,Census crosswalk: 1990 code 830,41,83
+census2012,8090,Outpatient care centers,812,13,Health services,Census crosswalk: 1990 code 812p,308,367
+census2012,8170,Home health care services,840,13,Health services,Census crosswalk: 1990 code 840p,346,272
+census2012,8180,Other health care services,840,13,Health services,Census crosswalk: 1990 code 840p+,264,232
+census2012,8190,Hospitals,831,13,Health services,Census crosswalk: 1990 code 831,1064,1080
+census2012,8270,Nursing care facilities,832,13,Health services,Census crosswalk: 1990 code 832,353,323
+census2012,8290,"Residential care facilities, without nursing",870,15,Other professional and social services,Census crosswalk: 1990 code 870,157,106
+census2012,8370,Individual and family services,871,15,Other professional and social services,Census crosswalk: 1990 code 871p,310,262
+census2012,8380,"Community food and housing, and emergency services",871,15,Other professional and social services,Census crosswalk: 1990 code 871p,38,11
+census2012,8390,Vocational rehabilitation services,861,15,Other professional and social services,Census crosswalk: 1990 code 861,15,27
+census2012,8470,Child day care services,862,15,Other professional and social services,Census crosswalk: 1990 code 862,267,311
+census2012,8560,"Independent artists, performing arts, spectator sports, and related industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p+,166,90
+census2012,8570,"Museums, art galleries, historical sites, and similar institutions",872,15,Other professional and social services,Census crosswalk: 1990 code 872*,80,30
+census2012,8580,Bowling centers,802,12,Entertainment and recreation services,Census crosswalk: 1990 code 802,12,1
+census2012,8590,"Other amusement, gambling, and recreation industries",810,12,Entertainment and recreation services,Census crosswalk: 1990 code 810p,250,100
+census2012,8660,Traveler accommodation,762,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 762,284,135
+census2012,8670,"Recreational vehicle parks and camps, and rooming and boarding houses",770,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 770,19,4
+census2012,8680,Restaurants and other food services,641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p+,1491,664
+census2012,8690,"Drinking places, alcoholic beverages",641,8,Retail trade (incl. eating and drinking places),Census crosswalk: 1990 code 641p,42,13
+census2012,8770,Automotive repair and maintenance,751,10,Business and repair services,Census crosswalk: 1990 code 751,297,19
+census2012,8780,Car washes,750,10,Business and repair services,Census crosswalk: 1990 code 750-,39,2
+census2012,8790,Electronic and precision equipment repair and maintenance,752,10,Business and repair services,Census crosswalk: 1990 code 752,44,2
+census2012,8870,Commercial and industrial machinery and equipment repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,54,7
+census2012,8880,Personal and household goods repair and maintenance,760,10,Business and repair services,Census crosswalk: 1990 code 760p,40,11
+census2012,8890,Footwear and leather goods repair,782,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 782,4,0
+census2012,8970,Barber shops,780,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 780,64,8
+census2012,8980,Beauty salons,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,191,199
+census2012,8990,Nail salons and other personal care services,772,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 772p,41,43
+census2012,9070,Drycleaning and laundry services,771,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 771,47,33
+census2012,9080,"Funeral homes, cemeteries and crematories",781,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 781+,43,26
+census2012,9090,Other personal services,791,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 791+,86,40
+census2012,9130,,,,,not a valid code in this vintage (wild code or NA/DK),1,0
+census2012,9160,Religious organizations,880,15,Other professional and social services,Census crosswalk: 1990 code 880,176,93
+census2012,9170,"Civic, social, advocacy organizations, and grantmaking and giving services",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,91,82
+census2012,9180,Labor unions,873,15,Other professional and social services,Census crosswalk: 1990 code 873+,9,4
+census2012,9190,"Business, professional, political, and similar organizations",881,15,Other professional and social services,Census crosswalk: 1990 code 881p+,33,20
+census2012,9290,Private households,761,11,"Personal services (incl. private households, hotels)",Census crosswalk: 1990 code 761,260,211
+census2012,9370,Executive offices and legislative bodies,900,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 900,81,38
+census2012,9380,Public finance activities,921,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 921,83,56
+census2012,9390,Other general government and support,901,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 901,86,59
+census2012,9470,"Justice, public order, and safety activities",910,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 910+,758,232
+census2012,9480,Administration of human resource programs,922,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 922,160,159
+census2012,9490,Administration of environmental quality and housing programs,930,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 930,63,26
+census2012,9570,Administration of economic programs and space research,931,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 931,127,55
+census2012,9590,National security and international affairs,932,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 932,147,37
+census2012,9670,U.S. Army,940,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 940; military folded into public administration (no military industry in the 1970 scheme),141,19
+census2012,9680,U. S. Air Force,941,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 941; military folded into public administration (no military industry in the 1970 scheme),54,9
+census2012,9690,U. S. Navy,942,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 942; military folded into public administration (no military industry in the 1970 scheme),67,3
+census2012,9770,U. S. Marines,950,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 950; military folded into public administration (no military industry in the 1970 scheme),18,0
+census2012,9780,U. S. Coast Guard,951,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 951; military folded into public administration (no military industry in the 1970 scheme),4,0
+census2012,9790,"U. S. Armed Forces, branch not specified",952,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 952; military folded into public administration (no military industry in the 1970 scheme),7,1
+census2012,9870,Military Reserves or National Guard,960,16,Public administration (incl. active duty military),Census crosswalk: 1990 code 960; military folded into public administration (no military industry in the 1970 scheme),42,10
+census2012,9920,"Unemployed, no work experience since 1994",992,,,Census crosswalk: 1990 code 992,0,0
+psid_2d,11,,,1,"Agriculture, forestry, and fisheries",PSID 2-digit code,1668,297
+psid_2d,21,,,2,Mining,PSID 2-digit code,344,19
+psid_2d,30,,,4,"Manufacturing, durable goods",PSID 2-digit code,1373,146
+psid_2d,31,,,4,"Manufacturing, durable goods",PSID 2-digit code,1905,548
+psid_2d,32,,,4,"Manufacturing, durable goods",PSID 2-digit code,1759,233
+psid_2d,33,,,4,"Manufacturing, durable goods",PSID 2-digit code,1712,298
+psid_2d,34,,,4,"Manufacturing, durable goods",PSID 2-digit code,119,18
+psid_2d,40,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,910,238
+psid_2d,41,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,59,41
+psid_2d,42,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,974,1446
+psid_2d,43,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,331,88
+psid_2d,44,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,1092,268
+psid_2d,45,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,103,53
+psid_2d,46,,,5,"Manufacturing, nondurable goods",PSID 2-digit code,11,5
+psid_2d,49,,,4,"Manufacturing, durable goods","manufacturing, NA durable or nondurable: put with durable (as 1990 code 392)",159,100
+psid_2d,51,,,3,Construction,PSID 2-digit code,3660,143
+psid_2d,55,,,6,"Transportation, communications, and utilities",PSID 2-digit code,2014,229
+psid_2d,56,,,6,"Transportation, communications, and utilities",PSID 2-digit code,543,337
+psid_2d,57,,,6,"Transportation, communications, and utilities",PSID 2-digit code,828,92
+psid_2d,61,,,8,Retail trade (incl. eating and drinking places),PSID 2-digit code,4342,3063
+psid_2d,62,,,7,Wholesale trade,PSID 2-digit code,1127,225
+psid_2d,69,,,,,"trade, NA wholesale or retail: left unmapped",316,68
+psid_2d,71,,,9,"Finance, insurance, and real estate",PSID 2-digit code,1664,1194
+psid_2d,81,,,10,Business and repair services,PSID 2-digit code,870,45
+psid_2d,82,,,10,Business and repair services,PSID 2-digit code,684,344
+psid_2d,83,,,11,"Personal services (incl. private households, hotels)",PSID 2-digit code,1594,1983
+psid_2d,84,,,12,Entertainment and recreation services,PSID 2-digit code,312,114
+psid_2d,85,,,5,"Manufacturing, nondurable goods",printing and publishing: nondurable manufacturing (SIC 27),599,251
+psid_2d,86,,,13,Health services,PSID 2-digit code,2182,2425
+psid_2d,87,,,14,Educational services,PSID 2-digit code,2751,2685
+psid_2d,88,,,15,Other professional and social services,PSID 2-digit code,1291,630
+psid_2d,91,,,16,Public administration (incl. active duty military),armed services: folded into public administration (the 1970 Census scheme has no military industry),778,65
+psid_2d,92,,,16,Public administration (incl. active duty military),PSID 2-digit code,2619,928
+psid_2d,99,,,,,NA/DK,197,0

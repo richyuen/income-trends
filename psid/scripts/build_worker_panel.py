@@ -51,6 +51,19 @@ def main():
         "occupation_code": sp.occ_w, "occupation_vintage": sp.occ_vint,
         "sample": sp["sample"], "family_weight": sp.fam_weight,
     })
+    # spouse industry from extract 5 (build_spouse_industry.py), when it has been built
+    spf = PANEL / "psid_spouse_industry_family_year.parquet"
+    if spf.exists():
+        si = pd.read_parquet(spf).rename(columns={"year": "survey_year"})
+        w = w.merge(si[["survey_year", "fid", "indus_sp", "indus_sp_vint", "indus_sp_psid2d"]],
+                    on=["survey_year", "fid"], how="left", validate="1:1")
+        w["industry_code_orig"] = w.pop("indus_sp")
+        w["industry_vintage"] = w.pop("indus_sp_vint").where(w.industry_code_orig.notna(),
+                                                             w.survey_year.map(lambda y: "census1970" if y <= 2001 else ("census2000" if y <= 2015 else "census2012")))
+        w["industry_code_psid2d"] = w.pop("indus_sp_psid2d")
+        print("spouse industry merged from", spf.name)
+    else:
+        print("no spouse industry file; spouse industry left missing")
     df = pd.concat([h, w], ignore_index=True)
     df["pid68"] = df.pid68.astype(int)
     df["pn"] = df.pn.astype(int)
@@ -152,6 +165,7 @@ def main():
             "hours_nonmissing": g.annual_hours.notna().mean(),
             "earn_nonmissing": g.labor_earnings.notna().mean(),
             "ind_cov_employed_heads": e.loc[e.role == "head", "industry_code"].notna().mean(),
+            "ind_cov_employed_spouses": e.loc[e.role == "spouse", "industry_code"].notna().mean(),
             "occ_cov_employed_heads": e.loc[e.role == "head", "occupation_code"].notna().mean(),
             "occ_cov_employed_spouses": e.loc[e.role == "spouse", "occupation_code"].notna().mean(),
             "ind_src_psid2d_share": (e.industry_src == "psid_2d").mean(),
@@ -162,8 +176,9 @@ def main():
     chk.to_csv(OUTD / "worker_panel_checks.csv")
     print(chk.to_string())
 
-    e = df[(df.employed == 1) & df.industry_code.notna() & (df.person_weight > 0) & (df.role == "head")]
-    sh = (e.groupby(["year", "industry_code"]).person_weight.sum() / e.groupby("year").person_weight.sum()).unstack().round(4)
+    e = df[(df.employed == 1) & df.industry_code.notna() & (df.person_weight > 0)]
+    sh = (e.groupby(["role", "year", "industry_code"]).person_weight.sum()
+          / e.groupby(["role", "year"]).person_weight.sum()).unstack().round(4)
     sh.columns = [f"ind{int(c)}" for c in sh.columns]
     sh.to_csv(OUTD / "worker_panel_industry_shares.csv")
     print(sh.to_string())

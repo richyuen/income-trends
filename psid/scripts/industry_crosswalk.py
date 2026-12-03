@@ -1,7 +1,7 @@
 """Build psid/crosswalks/industry_crosswalk.csv: every PSID industry code vintage -> one harmonized
 industry scheme (17 groups on the 1990 Census / SIC basis).
 
-Usage: python3 -I psid/scripts/industry_crosswalk.py CENSUS_XWALK_XLS [FAMILY_PARQUET]
+Usage: python3 -I psid/scripts/industry_crosswalk.py CENSUS_XWALK_XLS [FAMILY_PARQUET [SPOUSE_INDUSTRY_PARQUET]]
 
 CENSUS_XWALK_XLS is the Census Bureau's "industry-crosswalk-90-00-02-07-12.xls"
 (https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/). It gives, for every
@@ -147,9 +147,22 @@ def main():
         obs = pd.concat([obs, o2])
         out = out.merge(obs, on=["vintage", "code"], how="outer")
         out["n_psid_heads"] = out.n_psid_heads.fillna(0).astype(int)
+        out["n_psid_spouses"] = 0
+        if len(sys.argv) > 3:
+            sp = pd.read_parquet(sys.argv[3])
+            s1 = (sp.dropna(subset=["indus_sp"]).assign(vintage=lambda d: d.indus_sp_vint, code=lambda d: d.indus_sp.astype(int))
+                  .groupby(["vintage", "code"]).size())
+            s2 = (sp.dropna(subset=["indus_sp_psid2d"]).assign(vintage="psid_2d", code=lambda d: d.indus_sp_psid2d.astype(int))
+                  .groupby(["vintage", "code"]).size())
+            sc = pd.concat([s1, s2]).rename("n_sp").reset_index()
+            out = out.drop(columns="n_psid_spouses").merge(sc, on=["vintage", "code"], how="outer")
+            out["n_psid_spouses"] = out.n_sp.fillna(0).astype(int)
+            out = out.drop(columns="n_sp")
+            out["n_psid_heads"] = out.n_psid_heads.fillna(0).astype(int)
         # keep 1970 rows only where observed (the ranges include unused numbers)
-        out = out[(out.vintage != "census1970") | (out.n_psid_heads > 0)]
-        miss = out[out.harm.isna() & (out.n_psid_heads > 0)]
+        obs_n = out.n_psid_heads + out.n_psid_spouses
+        out = out[(out.vintage != "census1970") | (obs_n > 0)]
+        miss = out[out.harm.isna() & ((out.n_psid_heads + out.n_psid_spouses) > 0)]
         print("observed codes with no harmonized group:\n", miss.to_string())
         out.loc[out.harm.isna() & out.title.isna() & (out.vintage != "psid_2d"), "rule"] = "not a valid code in this vintage (wild code or NA/DK)"
     out["harm_label"] = out.harm.map(GROUPS)
@@ -157,7 +170,7 @@ def main():
     out["ind1990"] = out.ind1990.astype("Int64")
     out = out.sort_values(["vintage", "code"])
     OUT.parent.mkdir(exist_ok=True)
-    out[["vintage", "code", "title", "ind1990", "harm", "harm_label", "rule"] + (["n_psid_heads"] if "n_psid_heads" in out else [])].to_csv(OUT, index=False)
+    out[["vintage", "code", "title", "ind1990", "harm", "harm_label", "rule"] + ([c for c in ["n_psid_heads", "n_psid_spouses"] if c in out])].to_csv(OUT, index=False)
     print(out.groupby("vintage").agg(codes=("code", "size"), mapped=("harm", "count")))
 
 
