@@ -44,12 +44,15 @@ def vint(y):
 
 
 def main():
-    do = (RAW / "J367939.do").read_text()
+    dos = [RAW / "J367939.do"] if (RAW / "J367939.do").exists() else \
+        [f for f in RAW.glob("J*.do") if re.fullmatch(r"J\d+\.do", f.name)]
+    assert len(dos) == 1, f"{RAW}: expected J367939.do or exactly one J*.do, found {dos}"
+    do = dos[0].read_text()
     pos = {m[0]: (int(m[1]) - 1, int(m[2])) for m in re.findall(r"(\w+)\s+(\d+)\s*-\s*(\d+)", do)}
     need = INTERVIEW + list(RETRO.values()) + list(ORIG2D.values()) + list(CURRENT.values())
     missing = [v for v in need if v not in pos]
     assert not missing, missing
-    df = pd.read_fwf(RAW / "J367939.txt", colspecs=[pos[v] for v in need], names=need, header=None)
+    df = pd.read_fwf(dos[0].with_suffix(".txt"), colspecs=[pos[v] for v in need], names=need, header=None)
     print("rows", len(df))
     out = []
     for y, iv in zip(YEARS, INTERVIEW):

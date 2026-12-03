@@ -129,6 +129,26 @@ The codebook gives no annualization rule and the extracts have no months-receive
 - Occupation is missing for most non-workers from 1975 (CGM footnote 8). The retrospective 1968-1980 codes cover selected heads only.
 - Latino families (1990-1995) have zero core weights and missing income in 1994-1995. Use `sample` to drop them.
 
+## Rebuild worker_panel.csv from the repo
+Works on any machine with GitHub and PSID access; nothing else is needed. Needs Python 3 with pandas, numpy and pyarrow (`pip install pandas numpy pyarrow`) and about 3 GB of RAM.
+
+**1. Download the extracts from PSID.** Log in, go to *Data Center* → *Previous Carts*, and for each of the carts 366052, 366057, 366062 and 367939 (366067 is pensions, not needed) click **Select**, then check out with:
+- Data Output Type: **ASCII Data With Stata Statements** (the default is SAS; the scripts read the `.txt` with the `.do`)
+- tick **Create compressed file (.zip format)**
+- All Individuals; subsetting criteria blank; codebook PDF is fine.
+
+Each checkout gets a new job number; that is fine. Download the four zips into one folder, all on the same day (PSID revises releases, and the extracts must line up row for row). If the saved carts are gone, build a new cart from *Data Center* → *Variable List* by pasting the matching file in `extract_varlists/` (one per original job).
+
+**2. Run one command** from the repo root (`python` instead of `python3` on Windows):
+```
+python3 -I psid/scripts/rebuild_worker_panel.py ZIP_FOLDER OUT_FOLDER
+```
+It matches each zip to its role by its variable list (job numbers and file names don't matter), unzips into `OUT_FOLDER/_raw/`, runs `build.py`, `build_spouse_industry.py` and `build_worker_panel.py`, and writes `OUT_FOLDER/worker_panel.csv`. Takes about a minute. Keep `OUT_FOLDER` outside the repo; the script refuses a folder inside it.
+
+The variable map, industry crosswalk and CPI series are committed, so the Census crosswalk file, codebook PDFs and `varmap.py`/`industry_crosswalk.py` are not needed. Checked 2026-12-03: from the original four zips (renamed to new job numbers to mimic a fresh checkout) this reproduces `worker_panel.csv` byte for byte. A fresh download may differ slightly if PSID has revised the data; `build.py` prints a note if the number of individuals is no longer 85,536.
+
+The step-by-step commands are in the next section; `build.py` and `build_spouse_industry.py` accept a folder holding a single `J*.txt`/`.do` pair with any job number.
+
 ## How to rerun
 ```
 python3 -I psid/scripts/varmap.py /tmp/it_psid/raw2/J366057.do /tmp/it_psid/raw/J366052.do /tmp/it_psid/raw3/J366062.do \
