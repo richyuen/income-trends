@@ -37,6 +37,8 @@ The three files have the same 85,536 rows in the same order (checked on ER30001 
 | `scripts/tech_by_group.py [PANEL_DIR]` | After the panel: intensity files at three levels, `tech/tech_intensity_bea.csv`, `_23.csv`, `_16.csv` (merge on `bea_code`, `industry_code23` or `industry_code`, and `year`), and `crosswalks/industry_bea_to_groups.csv` (BEA industry x 23 group x 16 group with PSID worker shares). |
 | `crosswalks/industry_groups_23_to_16.csv` | The 23 finer industry groups (`industry_code23`, CPS A-MJIND 1992-2002 numbering) against the 16 groups (`industry_code`) and the CPS WEMIND recode. Written by `industry_crosswalk.py`. |
 | `scripts/build_spouse_industry.py RAW_DIR5 [OUT_DIR]` | Spouse/partner main-job industry by family-year from extract 5 (J367939, 228 variables: spouse industry 1968-2023 incl. retrospective and original 2-digit codes, plus IDs). Writes `/mnt/project-files/psid/psid_spouse_industry_family_year.parquet`, which `build_worker_panel.py` merges on (`survey_year`, `fid`). |
+| `scripts/build_t2_earnings.py RAW_DIR6 [OUT_DIR]` | Odd-year (2001-2021) head and spouse earnings, weeks and hours from the two-years-back items, extract 6 (J367983, 181 variables). Writes `psid_t2_family_year.parquet`. |
+| `scripts/build_worker_panel_odd.py [PANEL_DIR]` | After the panel: `worker_panel_oddyears.csv` (odd years 2001-2021, same columns) and `checks/worker_panel_oddyears_checks.csv`. See `WORKER_PANEL.md`. |
 | `scripts/compare_cps_industry.py XWALK_XLS XWALK_2022_XLSX [PANEL_CSV]` | Industry-share check of the worker panel against CPS ASEC 1987-2022 in the same 16 groups. Writes `output/cps_industry_compare.csv` and `output/cps_industry_compare_summary.csv`; results in `WORKER_PANEL.md`. |
 | `scripts/build_worker_panel.py [PANEL_DIR]` | Worker panel: one row per head or spouse per earnings year, with person id, real earnings, hours, age, education, harmonized industry, occupation, employment and weights. Codebook: `WORKER_PANEL.md`. Writes `/mnt/project-files/psid/worker_panel.csv` and `output/worker_panel_checks.csv`, `output/worker_panel_industry_shares.csv`. |
 | `/mnt/project-files/psid/psid_family_year.parquet` | 320,456 family-years (one per family and wave, for the head), 164 columns, 20 MB. |
@@ -136,18 +138,18 @@ The codebook gives no annualization rule and the extracts have no months-receive
 ## Rebuild worker_panel.csv from the repo
 Works on any machine with GitHub and PSID access; nothing else is needed. Needs Python 3 with pandas, numpy and pyarrow (`pip install pandas numpy pyarrow`) and about 3 GB of RAM.
 
-**1. Download the extracts from PSID.** Log in, go to *Data Center* → *Previous Carts*, and for each of the carts 366052, 366057, 366062 and 367939 (366067 is pensions, not needed) click **Select**, then check out with:
+**1. Download the extracts from PSID.** Log in, go to *Data Center* → *Previous Carts*, and for each of the carts 366052, 366057, 366062 and 367939, plus 367983 for the odd years 2001-2021 (366067 is pensions, not needed) click **Select**, then check out with:
 - Data Output Type: **ASCII Data With Stata Statements** (the default is SAS; the scripts read the `.txt` with the `.do`)
 - tick **Create compressed file (.zip format)**
 - All Individuals; subsetting criteria blank; codebook PDF is fine.
 
-Each checkout gets a new job number; that is fine. Download the four zips into one folder, all on the same day (PSID revises releases, and the extracts must line up row for row). If the saved carts are gone, build a new cart from *Data Center* → *Variable List* by pasting the matching file in `extract_varlists/` (one per original job).
+Each checkout gets a new job number; that is fine. Download the zips into one folder, all on the same day (PSID revises releases, and the extracts must line up row for row). If the saved carts are gone, build a new cart from *Data Center* → *Variable List* by pasting the matching file in `extract_varlists/` (one per original job).
 
 **2. Run one command** from the repo root (`python` instead of `python3` on Windows):
 ```
 python3 -I psid/scripts/rebuild_worker_panel.py ZIP_FOLDER OUT_FOLDER
 ```
-It matches each zip to its role by its variable list (job numbers and file names don't matter), unzips into `OUT_FOLDER/_raw/`, runs `build.py`, `build_spouse_industry.py` and `build_worker_panel.py`, and writes `OUT_FOLDER/worker_panel.csv`. Takes about a minute. Keep `OUT_FOLDER` outside the repo; the script refuses a folder inside it.
+It matches each zip to its role by its variable list (job numbers and file names don't matter), unzips into `OUT_FOLDER/_raw/`, runs `build.py`, `build_spouse_industry.py` and `build_worker_panel.py`, and writes `OUT_FOLDER/worker_panel.csv`; with the 367983 zip it also runs `build_t2_earnings.py` and `build_worker_panel_odd.py` and writes `OUT_FOLDER/worker_panel_oddyears.csv`. Takes about a minute. Keep `OUT_FOLDER` outside the repo; the script refuses a folder inside it.
 
 The variable map, industry crosswalk and CPI series are committed, so the Census crosswalk file, codebook PDFs and `varmap.py`/`industry_crosswalk.py` are not needed. Checked 2026-12-03: from the original four zips (renamed to new job numbers to mimic a fresh checkout) this reproduces `worker_panel.csv` byte for byte. A fresh download may differ slightly if PSID has revised the data; `build.py` prints a note if the number of individuals is no longer 85,536.
 
@@ -164,5 +166,7 @@ curl -sLO https://www2.census.gov/programs-surveys/demo/guidance/industry-occupa
 python3 -I psid/scripts/build_spouse_industry.py /tmp/it_psid/raw5            # J367939 (tar.gz in /mnt/project-files/psid/raw_extracts/)
 python3 -I psid/scripts/industry_crosswalk.py industry-crosswalk-90-00-02-07-12.xls /mnt/project-files/psid/psid_family_year.parquet /mnt/project-files/psid/psid_spouse_industry_family_year.parquet
 python3 -I psid/scripts/build_worker_panel.py                                 # worker panel (WORKER_PANEL.md)
+python3 -I psid/scripts/build_t2_earnings.py /tmp/it_psid/raw6               # J367983, odd years 2001-2021
+python3 -I psid/scripts/build_worker_panel_odd.py                             # worker_panel_oddyears.csv
 ```
 `cb.txt` is `pdftotext -layout` of each `J3660xx_codebook.pdf`. Run the scripts from outside the raw directories.
