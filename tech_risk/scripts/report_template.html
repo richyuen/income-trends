@@ -27,6 +27,8 @@ p{margin:0 0 12px;max-width:68ch}
 .figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
 .figs em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--mute);margin:2px 0 4px;white-space:nowrap}
 .figs span{font-size:13px;color:var(--mute)}
+.defs{margin-top:12px;display:grid;gap:4px}
+.defs p{font-size:14px;margin:0;max-width:none}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:start}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 section+section{border-top:1px solid var(--rule)}
@@ -38,7 +40,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:80ch}
 .ft{font-weight:600;font-size:15px;margin-bottom:4px}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:4px 0 8px}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;margin:4px 0 14px}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--ink);border-radius:4px;overflow:hidden;margin:4px 0 14px}
 .seg button{font:600 14px "Libre Franklin",sans-serif;background:transparent;color:var(--ink);border:0;padding:9px 14px;min-height:40px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible{outline:2px solid var(--hi);outline-offset:-3px}
@@ -54,6 +56,22 @@ svg .grid{stroke:var(--rule)}
 svg .axis{stroke:var(--ink)}
 ul{margin:0 0 12px;padding-left:20px;max-width:70ch}
 li{margin-bottom:6px}
+.card{background:var(--panel);padding:16px 18px;border-radius:4px}
+.card p{font-size:15px}
+dl{margin:0}
+dt{font-weight:600;font-size:15px}
+dd{margin:0 0 10px;font-size:15px}
+.methgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 32px}
+.methgrid>div{border-top:1px solid var(--rule);padding-top:8px}
+.methgrid p{font-size:15px}
+table.data td,table.data th{white-space:normal;text-align:left;vertical-align:top}
+table.data td:first-child{min-width:12em}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px}
+.gloss div{border-top:1px solid var(--rule);padding-top:8px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.spec{border-top:2px solid var(--ink);padding-top:8px}
+.spec p{font-size:15px;margin-bottom:8px}
+.spec .ex{color:var(--ink);background:var(--panel);padding:10px 12px;border-radius:4px}
 details{margin-top:10px}
 summary{cursor:pointer;font-weight:600}
 @media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
@@ -62,13 +80,18 @@ summary{cursor:pointer;font-weight:600}
 
 <div class="band"><div class="wrap top">
   <div>
-    <h1>Men in R&amp;D-intensive industries face less downside risk, mostly because of which industries those are</h1>
-    <p class="lede">PSID men aged 25-60, 1967-2022. Workers in the most R&amp;D-intensive third of private industries have smaller two-year earnings swings, fewer large losses and less transitory risk. Average growth and permanent risk barely differ, and most of the gap disappears once the comparison is within broad industry groups. ICT intensity shows a weaker version of the same pattern that fades after 2000.</p>
+    <h1>Men in R&amp;D-intensive industries have fewer large earnings losses, mostly because of which industries those are</h1>
+    <p class="lede">PSID men aged 25-60, 1967-2022. Workers in the most R&amp;D-intensive third of private industries have smaller two-year earnings swings, fewer large losses and less transitory risk. Average growth and permanent risk barely differ, and most of the gap disappears once the comparison is within broad industry groups. ICT intensity shows a weaker version of the same pattern that fades after 2000. They also have fewer large <i>gains</i>, so raw earnings changes are compressed at both ends; once each man&rsquo;s own earnings history is controlled for, the protection against losses remains but most of the upside gap goes away.</p>
     <div class="figs">
       <div><b id="k1"></b><em id="k1b"></em><span>chance of losing 30+ log points relative to peers in 2 years</span></div>
       <div><b id="k2"></b><em id="k2b"></em><span>chance earnings halve, incl. job exit</span></div>
       <div><b id="k3"></b><em id="k3b"></em><span>transitory variance</span></div>
       <div><b id="k4"></b><em id="k4b"></em><span>permanent variance (annual)</span></div>
+      <div><b id="k5"></b><em id="k5b"></em><span>chance of gaining 30+ log points relative to peers in 2 years</span></div>
+    </div>
+    <div class="defs">
+      <p><b>R&amp;D intensity</b>: research and development's share of the industry's fixed-asset capital stock (BEA). In 2020 it ranged from 0 in many services to 46% in computers and electronics and 65% in chemicals including pharmaceuticals.</p>
+      <p><b>ICT intensity</b>: information and communication technology, meaning computers and peripherals, communications equipment and software, as a share of the industry's fixed-asset capital stock (BEA). In 2020 it ranged from under 1% in much of manufacturing to 31% in computer systems design. R&amp;D is concentrated in manufacturing and professional services; ICT in information, finance and business services.</p>
     </div>
     <p class="small" style="margin-top:8px">Big figure: high R&amp;D third; below it, the low third. All years pooled. Sample: <span id="nsamp"></span>.</p>
   </div>
@@ -80,6 +103,50 @@ summary{cursor:pointer;font-weight:600}
     <figcaption>Dots are point estimates; lines are 95% intervals from a person-level bootstrap. Terciles are within-year ranks of the worker's origin industry (job two years before the end of the window). The measure buttons switch every tercile chart on the page.</figcaption>
   </figure>
 </div></div>
+
+<section class="band"><div class="wrap">
+  <h2>How the analysis works</h2>
+  <p class="lede">The question: do men who work in more technology-intensive industries have different earnings growth, earnings inequality, risk of large losses and gains, and permanent and transitory earnings shocks? The analysis links each man's industry in the PSID to BEA measures of how much of that industry's capital is R&amp;D or information technology, then compares outcomes across industries, within industry groups, within industries over time, and within the same man.</p>
+  <div class="scroll"><table class="data" style="margin:12px 0 18px">
+    <thead><tr><th>Data set</th><th>What it provides</th><th>Years used</th></tr></thead>
+    <tbody>
+      <tr><td>Panel Study of Income Dynamics (PSID), worker panel built in this project</td><td>Annual labor earnings (wages, salaries, bonuses, overtime, tips, commissions, and the labor part of farm and business income), hours, age, education, and industry of the main job for family heads and spouses, followed over time. Earnings in 2025 dollars (CPI-U).</td><td>Earnings years 1967-1996 annually, 1998-2022 every other year (surveys 1968-2023)</td></tr>
+      <tr><td>BEA detailed fixed-asset tables (investment and net stock by industry and asset type)</td><td>R&amp;D and ICT shares of each industry's capital stock, for 63 BEA industries plus pseudo-industries that split out R&amp;D-heavy parts (software publishers, pharmaceuticals, aerospace, R&amp;D services, universities)</td><td>1947-2025 (release of Sep 2026)</td></tr>
+      <tr><td>BEA gross output by industry; BEA-BLS integrated industry production accounts (KLEMS research data)</td><td>Denominator of R&amp;D over sales (gross output), the robustness measure; KLEMS used to extend gross output back before 1997</td><td>1997-2025 (BEA); 1963-1996 (KLEMS, linked at 1997)</td></tr>
+      <tr><td>Census industry crosswalks (1970, 1990, 2000, 2012 codes); project crosswalk to BEA industries</td><td>Puts PSID industry codes from three classification vintages on one basis and maps them to BEA industries</td><td>All years</td></tr>
+      <tr><td>CPI-U (BLS)</td><td>Deflator to 2025 dollars, and the earnings floor ($2,000 of 1992)</td><td>1967-2025</td></tr>
+    </tbody>
+  </table></div>
+  <div class="methgrid">
+    <div><h3>Sample</h3><p>Men aged 25-60 from the PSID's original nationally representative (SRC) sample, heads and spouses, with annual earnings of at least $2,000 in 1992 dollars (about $4,600 in 2025 dollars), unweighted, following Cocco, Gomes and Maenhout (2005) and the rest of this project. <span id="nsamp3"></span> Women are analysed separately as a robustness check. Government workers and private households have no BEA intensity and are kept as a separate comparison group.</p></div>
+    <div><h3>Ranking industries</h3><p>Each year, private industries are ranked by intensity, weighting by the number of sample men in each, giving every industry a 0-1 rank. Terciles (thirds) and deciles (tenths) of that rank split men into groups of about equal size. Ranking within each year means the groups follow the rise in intensity over time instead of filling up with more industries in later years. R&amp;D and ICT are ranked separately.</p></div>
+    <div><h3>Earnings changes</h3><p>Relative earnings are log earnings minus the average for men of the same age in the same year. Growth is measured over two years (t to t+2) everywhere, because the PSID interviewed every year to 1997 and every other year after. The industry is the job at the interview before the window starts (t-1), so it is fixed before the change being measured.</p></div>
+    <div><h3>Outcomes</h3><p>Mean growth; the spread of growth (standard deviation, percentiles from the 5th to the 95th); shares with large losses or gains (30 or 50 log points over two years); the share whose earnings halve including men who stop working; cross-sectional inequality of earnings levels; and the variance of permanent and transitory shocks.</p></div>
+    <div><h3>Estimators</h3><p>Tercile comparisons with 95% intervals from a bootstrap that resamples men. Shock variances from two methods: a local two-year moment estimator and Carroll-Samwick (the method of the main income-process report). Person-level regressions with standard errors clustered by man. Unconditional quantile (RIF) regressions to see where in the growth distribution the differences are.</p></div>
+    <div><h3>What is held constant</h3><p><b>Common year effects</b>: every regression has a dummy for each year, and relative earnings already remove each year's average, so recessions and economy-wide trends are out. <b>Age and education</b>: in every regression. <b>Industry</b>: broad groups (B) or each BEA industry (C). <b>Persistent worker characteristics</b>: the man's own earnings history before the window (E), or a fixed effect for each man (D). Each is explained with its results below.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Terms used in this report</h2>
+  <dl class="gloss">
+    <div><dt>Relative (residual) earnings</dt><dd>Log annual labor earnings minus the average for men of the same age in the same year (a year-specific cubic in age). Takes out economy-wide growth and normal life-cycle growth.</dd></div>
+    <div><dt>Two-year growth</dt><dd>Change in relative log earnings from year t to t+2. Two-year changes are used throughout because the PSID became biennial after 1997.</dd></div>
+    <div><dt>Origin industry</dt><dd>The industry of the man's job at the interview before the window (year t-1), so it is measured before the change.</dd></div>
+    <div><dt>Intensity</dt><dd>R&amp;D share of the industry's fixed-asset stock (main), ICT share (computers, communications equipment, software), or R&amp;D investment over gross output. From BEA.</dd></div>
+    <div><dt>Terciles and deciles</dt><dd>Industries ranked within each year; the low, middle and high thirds (or tenths) each hold about the same number of private-sector men. Government is a separate group.</dd></div>
+    <div><dt>Large loss</dt><dd>Relative earnings fall 30 log points or more (about 26%) over two years, among men working in both years.</dd></div>
+    <div><dt>Earnings halve, incl. exits</dt><dd>Earnings two years later under half their starting level, counting men who stop working (ages up to 58 at the start).</dd></div>
+    <div><dt>Dispersion</dt><dd>Spread of relative earnings across men in the same year: standard deviation, and gaps between the 90th, 50th and 10th percentiles (P90-P50 is the top half, P50-P10 the bottom half).</dd></div>
+    <div><dt>Permanent and transitory variance</dt><dd>Splits earnings changes into shocks that last (a promotion, a layoff into a worse job) and shocks that fade within a year or two (overtime, a bonus, a short spell out of work). Permanent is per year and accumulates.</dd></div>
+    <div><dt>Log points</dt><dd>100 times a change in logs. Small changes are about equal to percent; 30 log points is a 26% fall, 69 log points a halving.</dd></div>
+    <div><dt>Large gain</dt><dd>Relative earnings rise 30 log points or more (about 35%) over two years. The upside counterpart of a large loss.</dd></div>
+    <div><dt>Quantile (RIF) regression</dt><dd>Estimates how a percentile of the growth distribution (the 5th, 10th, ..., 95th) would shift if every man moved from the least to the most intensive industry. Shows whether technology matters for the biggest losses, the middle, or the biggest gains.</dd></div>
+    <div><dt>Intensity change</dt><dd>How much the industry's R&amp;D or ICT share rose over the 10 years before the window, ranked within each year like the levels.</dd></div>
+    <div><dt>Rank coefficient</dt><dd>In the regressions, the predicted gap in an outcome between a man in the least and the most intensive industry that year (rank 0 vs 1), with the controls held fixed.</dd></div>
+    <div><dt>SE, t and bold</dt><dd>Standard errors allow for the same man appearing in many windows (clustered by person). t = coefficient / SE; bold means |t| of 2 or more, roughly 95% confidence the sign is right.</dd></div>
+  </dl>
+</div></section>
 
 <section class="band"><div class="wrap two">
   <div>
@@ -94,6 +161,42 @@ summary{cursor:pointer;font-weight:600}
     <div class="fig" id="f2"></div>
     <figcaption>All years pooled, men. Decile 1 = least intensive private industries that year.</figcaption>
   </figure>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Upside risk: R&amp;D-intensive industries also have fewer large gains</h2>
+    <p>The same men who are less likely to lose 30+ log points are also less likely to gain that much. Pooled over all years, 11.9% of men in the high R&amp;D tercile gain 30+ log points relative to peers over two years, against 16.1% in the low and 16.3% in the middle tercile. Gains of 50+ log points: 6.0% against 9.3-9.7%. The 95th percentile of two-year growth is +56 log points in the high tercile and +77 to +79 in the others. The gap holds in every period (high tercile 9.9%, 12.2% and 13.9% in the three periods, against 14.8-17.8% in the other two terciles).</p>
+    <p>For ICT the upside gap is small: 14.4% in the high tercile against 15.9% in the low.</p>
+    <p>So in the raw data, R&amp;D-intensive industries mainly <i>compress</i> earnings changes at both ends: fewer big losses and fewer big gains. That reads as more stable jobs rather than pure downside protection. The next section shows that this picture changes once we account for where each man starts.</p>
+  </div>
+  <figure>
+    <div class="ft">Share of men gaining 30+ log points relative to peers over two years</div>
+    <div class="key" id="key9"></div>
+    <div class="fig tall" id="f9"></div>
+    <figcaption>Tercile of the origin industry; 95% bootstrap intervals. Switches with the R&amp;D/ICT buttons at the top.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Across the growth distribution: technology matters most in the tails</h2>
+  <div class="two">
+    <div>
+      <p>Unconditional quantile (RIF) regressions estimate how each percentile of two-year growth would move if every man's industry went from the bottom to the top of the intensity ranking, holding year, age and education fixed. A positive number at the 5th percentile means the worst outcomes are less bad; a negative number at the 95th means the best outcomes are less good.</p>
+      <p><b>With the basic controls (A)</b>, R&amp;D raises the 5th percentile by 23 log points and the 10th by 19, leaves the median unchanged (0.0), and lowers the 90th by 20 and the 95th by 31. Both tails are pulled in; the middle does not move. ICT does the same but a third to a half as strongly (+7 and +10 at the bottom, -9 and -14 at the top).</p>
+      <p><b>Controlling for each man's earnings history (E)</b>, the bottom-tail effects stay (+25 at the 5th, +21 at the 10th percentile, both significant) but the top-tail effects shrink to about -5 log points at the 90th and 95th percentiles (t -2.7 and -1.7). The upside compression in A comes mostly from men in high-R&amp;D industries already earning above their peers, whose earnings then drift back toward the average. The protection against the largest losses does not.</p>
+      <p><b>Within industry groups (B)</b>, all effects are much smaller (+3 to +7 at the bottom, -4 to -8 at the top), again showing that most of the difference is between broad sectors.</p>
+      <p>So the link with technology intensity is mainly at the bottom of the growth distribution, with fewer of the largest losses. The link with the largest gains mostly reflects where those men start.</p>
+    </div>
+    <figure>
+      <div class="ft">Effect of moving from the least to the most intensive industry on each percentile of two-year growth (log points)</div>
+      <div class="key"><span><i style="background:var(--hi)"></i>A: controls</span><span><i style="background:var(--mid)"></i>E: + earnings history</span><span><i style="background:var(--lo)"></i>B: + industry groups</span></div>
+      <div class="fig tall" id="f10"></div>
+      <figcaption>Shaded: 95% intervals (person-clustered). Percentile values of two-year growth for all men: P5 -80, P10 -46, P25 -15, P50 0, P75 +16, P90 +43, P95 +72 log points.</figcaption>
+    </figure>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table id="t12"></table></div>
+  <p class="small">Percentiles of two-year relative growth by tercile, all years, log points; and shares with large losses and gains (%).</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -169,17 +272,104 @@ summary{cursor:pointer;font-weight:600}
 
 <section class="band"><div class="wrap">
   <h2>How much is technology, and how much is industry?</h2>
-  <p>Person-level regressions of each outcome on the within-year intensity rank of the origin industry (0 = least, 1 = most intensive), clustered by person. Coefficients are the bottom-to-top difference.</p>
-  <ul>
-    <li><b>A</b>: controls for year, five-year age band and four education groups. The R&amp;D effect on large losses is -4.7 points (t = -7.5) on a mean of 14.9%.</li>
-    <li><b>B</b>: adds the 16 harmonized industry groups, so only differences among BEA industries within a group count. The large-loss effect halves, to -2.4 (t = -2.7), and the effect on the chance earnings halve is no longer significant.</li>
-    <li><b>C</b>: BEA-industry fixed effects with the intensity level (standardized), so only changes in an industry's intensity over time count. Every coefficient is close to zero. Industries that became more R&amp;D-intensive did not become safer.</li>
-    <li><b>J</b>: R&amp;D and ICT ranks together. R&amp;D carries the effect; ICT adds little.</li>
-  </ul>
-  <p>So the lower risk goes with being in a stable, R&amp;D-heavy industry (a lot of it durable manufacturing and professional services), not with intensity itself rising. That is a correlation across industries, not a causal effect of innovation.</p>
+  <p>The tercile charts compare raw groups. The regressions below ask the same questions with controls, one observation per man and two-year window (60,464 windows from 6,576 men), with standard errors clustered by person so repeated windows of the same man are not treated as independent evidence.</p>
+
+  <div class="pair" style="margin:14px 0 6px">
+    <div class="card">
+      <h3>The intensity variable: a 0-1 rank</h3>
+      <p>Each year, private industries are lined up from least to most intensive, and each industry gets the share of sample men who work in less intensive industries (mid-point of its own block). 0 = least intensive, 0.5 = the industry of the middle man, 1 = most intensive. Ranking within each year keeps the scale fixed while intensity rises over time.</p>
+      <p>So a rank coefficient is the predicted gap between a man at the very bottom and one at the very top. Moving from the middle of the low third to the middle of the high third (rank 1/6 to 5/6) is two-thirds of it.</p>
+      <p>The industry is the man's job at the start of the window (the interview two years before the window ends), so it is fixed before the earnings change it is compared with.</p>
+    </div>
+    <div class="card">
+      <h3>The outcomes and their units</h3>
+      <dl>
+        <dt>Loss of 30+ log pts</dt><dd>1 if relative earnings fall 30 log points or more (about 26%) over two years, 0 otherwise. Coefficients in percentage points of probability. Mean 14.9%.</dd>
+        <dt>Earnings halve, incl. exits</dt><dd>1 if earnings two years later are under half, counting men who stop working. Percentage points. Mean 8.9%.</dd>
+        <dt>Squared growth</dt><dd>The two-year relative change, squared. Its mean (0.25) is about the variance of two-year growth, so this measures volatility.</dd>
+        <dt>Residual growth</dt><dd>Two-year change in relative log earnings, halved, in % a year.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">The five specifications</h3>
+  <div class="specs">
+    <div class="spec"><b>A. Controls only</b><p>Rank plus dummies for year, five-year age band and four education groups. Compares men of the same age, education and year who work in industries of different intensity.</p><p class="ex">Worked example: R&amp;D, large loss = -4.67 (SE 0.62). A man in the most R&amp;D-intensive industry is 4.7 points less likely to have a large loss than one in the least, on a base rate of 14.9%, about a third lower. Tercile middle to tercile middle: about 3.1 points. The raw tercile gap is 2.8 points (15.7% vs 12.9%), so the controls change little.</p></div>
+    <div class="spec"><b>B. Within industry groups</b><p>A plus a dummy for each of the 16 harmonized industry groups (durable manufacturing, retail, construction, business services, ...). The average gap between groups is removed; only differences among BEA industries inside a group count, such as computers and aerospace against primary metals within durable manufacturing, or computer systems design against employment services within business services. Groups that are one BEA industry, like construction, add nothing.</p><p class="ex">R&amp;D, large loss = -2.4 (SE 0.9): about half of A survives. The halving and volatility gaps mostly do not. B can understate the tech link, because if manufacturing is safer partly because it is R&amp;D-heavy, the group dummy absorbs that too. Read A as an upper bound and B as conservative.</p></div>
+    <div class="spec"><b>C. Within one industry over time</b><p>A dummy for each of about 80 BEA industries plus the year, age and education dummies, with the intensity <i>level</i> (standardized: per one standard deviation across worker-years, 10.2 points of R&amp;D share, 8.0 of ICT share, 1.65 of R&amp;D/sales) instead of the rank. Everything fixed about an industry and every shock common to a year is removed. The question: in years when an industry was more intensive than its own average, were its workers safer than usual?</p><p class="ex">R&amp;D, large loss = +0.7 per SD (SE 0.6): no effect, and if anything the wrong sign. Within an industry the R&amp;D share moves by only about 2.4 points (SD), so C can rule out large effects, not small ones. Part of that movement is BEA's allocation of R&amp;D and, for ICT, computer prices. Timing is tested below.</p></div>
+    <div class="spec"><b>J. R&amp;D and ICT together</b><p>A with both ranks in one regression, so each coefficient holds the other fixed. The two ranks correlate at only 0.30 across men's industries.</p><p class="ex">R&amp;D barely moves (large loss -4.7 to -4.1, halving -3.7 to -3.5). ICT's effects shrink by half or more (large loss -3.1 to -1.7; halving and volatility not significant). Part of the ICT effect in A was R&amp;D. On growth they diverge: R&amp;D-heavy industries a bit slower (-0.73% a year), ICT-heavy a bit faster (+0.55%, borderline).</p></div>
+    <div class="spec"><b>P. By period</b><p>One pooled regression in which the rank effect differs by period (1967-85, 1986-99, 2000-22, by the start of the window), with the controls shared across periods. Close to, but not exactly, running A on each period.</p><p class="ex">R&amp;D, large loss: -7.3, -3.2, -3.1 points, all significant. ICT: -6.8, -1.8, -0.1, which is why ICT is described as fading after 2000. For growth, the R&amp;D effect is -2.3% a year in 1986-99 and about zero otherwise.</p></div>
+  </div>
+
+  <p style="margin-top:16px">So the lower risk goes with being in a stable, R&amp;D-heavy industry (a lot of it durable manufacturing and professional services), not with intensity itself rising. That is a correlation across industries, not a causal effect of innovation.</p>
   <div class="seg" role="group" aria-label="Outcome" id="segO"></div>
   <div class="scroll"><table id="t7"></table></div>
-  <p class="small">Bold where |t| &ge; 2. Spec P: separate rank effects by period. R&amp;D/sales = R&amp;D investment over gross output (robustness measure). Growth outcomes in % a year; losses in percentage points.</p>
+  <p class="small">Bold where |t| &ge; 2. A, B, J, P: bottom-to-top rank effect. C: per one standard deviation of the intensity level. R&amp;D/sales = R&amp;D investment over gross output (robustness measure). Growth outcomes in % a year; losses in percentage points.</p>
+
+  <h3 style="margin-top:26px">Does timing matter for C? Intensity from 2 years after to 15 years before</h3>
+  <div class="two">
+    <div>
+      <p>Spec C measures intensity two years before the window starts. An effect of technology could take longer to show up, or be immediate. The table reruns C with the same outcome (growth from t to t+2) and the same origin industry, taking that industry's intensity at the end of the window (t+2), its start (t), and 2, 5, 10 and 15 years before the start. The last two columns use the change in intensity over the 5 or 10 years before t-2 instead of the level.</p>
+      <p>No timing finds lower risk where intensity is higher. Levels 10-15 years back turn the R&amp;D large-loss sign negative (-0.7 per SD at 15 years) but well inside sampling error. The one significant coefficient, R&amp;D's 10-year change and large losses (+0.47 per SD of the change, t = 2.6), points the other way: industries whose R&amp;D share had risen most had slightly more large losses. With 96 coefficients in this table, one at |t| &gt; 2 is about what chance alone gives.</p>
+      <p class="small">Same sample for every timing (R&amp;D and ICT from the 1947 BEA series; R&amp;D/sales starts in 1963, so its rows use windows from 1980). Levels per SD of the baseline level, as in C; changes per SD of the change. BEA-industry, year, age and education dummies; SEs clustered by person.</p>
+    </div>
+    <div>
+      <div class="seg" role="group" aria-label="Lag outcome" id="segL"></div>
+      <div class="scroll"><table id="t10"></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Persistent worker characteristics and common year effects</h2>
+  <p><b>Common year effects</b> are removed everywhere: relative earnings subtract each year's average for each age, and every regression also has a dummy for each year. So recessions, booms and long-run wage trends that hit all industries alike are not what drives these results.</p>
+  <p><b>Persistent worker characteristics</b> (ability, motivation, occupation, family background) could make the men in R&amp;D-heavy industries different. Three checks, each with year, age-band and education dummies:</p>
+  <div class="specs">
+    <div class="spec"><b>E. Earnings history</b><p>A plus the man's relative earnings two years before the window (and its square) and his growth over those two years. Compares men in industries of different intensity who had the same earnings position and recent trajectory going in. This is the cleanest check on persistent traits, since lasting differences between men show up in their earnings level.</p><p class="ex">R&amp;D: large losses -5.5 points (t -8.1, stronger than A's -4.7), halving -2.7 (t -5.3), volatility -0.06 (t -3.6), but large gains only -1.5 (t -2.4, down from -6.4) and growth turns <i>positive</i>, +2.5% a year (t 6.6). Men in high-R&amp;D industries tend to earn above their peers, and high earners' growth is pulled down by mean reversion; compared with men at the same starting point, they grow faster and lose less often.</p></div>
+    <div class="spec"><b>D. Person fixed effects</b><p>A dummy for every man, so the comparison is between the same man's windows that start in industries of different intensity. Only men whose industry rank changes contribute: mostly men who change industry (the rank varies within a man about half as much as across men).</p><p class="ex">R&amp;D: the signs flip. Large losses +3.7 points (t 3.7), large gains -3.9, growth -3.3% a year. Ds, the same among men who stay in their industry, gives the same picture (losses +3.9, growth -3.5).</p></div>
+    <div class="spec"><b>Dr. Person effects plus starting level</b><p>D plus the man's relative earnings at the start of the window. Fixed-effect estimates on growth have a known problem: a man tends to be in his best-ranked industry when his earnings are high relative to his own average, and earnings that are unusually high for him tend to fall back.</p><p class="ex">With the starting level held fixed, D's sign flip disappears: losses +0.4 (t 0.4), gains +1.3 (t 1.4), halving -0.2, growth +1.4% a year (t 1.9). Within the same man, the industry's R&amp;D intensity has no clear effect on risk. The sign flip in D is mean reversion, not technology.</p></div>
+  </div>
+  <p style="margin-top:14px">Taken together: the lower downside risk in R&amp;D-intensive industries survives controls for a man's own earnings history (E), but there is no evidence that the same man becomes safer when he moves into, or stays in, a more intensive industry (D, Dr). This fits the industry-level results (B and C): R&amp;D-heavy industries employ men with more stable earnings, and those industries are more stable places to work, but technology intensity itself does not appear to be the cause.</p>
+  <div class="seg" role="group" aria-label="Outcome" id="segP"></div>
+  <div class="scroll"><table id="t11"></table></div>
+  <p class="small">Rank coefficients (bottom to top of the within-year ranking) for the measure chosen at the top of the page; standard errors clustered by man. Bold where |t| &ge; 2. Means: large loss 14.9%, large gain 14.8%, 50+ loss 9.2%, 50+ gain 8.4%, halving 8.9%, squared growth 0.25, growth -0.5% a year. D and Ds use men seen in at least two windows (D: 59,665 windows, 5,777 men; Ds: 41,063 windows, 4,974 men).</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Who is affected: higher earners, industry switchers, education and age</h2>
+  <div class="two">
+    <div>
+      <p>Spec A estimated separately for groups of men (one regression with the rank interacted with the group, so year, age and education effects are shared). Groups: relative earnings two years before the window (bottom, middle or top third of men that year); whether the man changed BEA industry between the interview before the window and the one inside it; college degree; age at the start of the window.</p>
+      <ul>
+        <li><b>Earnings level.</b> The lower downside risk is largest for the lowest earners (large losses -5.4 points, halving -5.0) and for the top third (-6.1 and -2.6), smaller for the middle third (-1.5, -1.2). The upside compression is strongest for low earners (large gains -7.9). Top earners in R&amp;D-heavy industries also grow faster: +1.1% a year (t 2.2), and +1.3% for ICT (t 2.5).</li>
+        <li><b>Industry switchers.</b> Men who stay in their industry show the larger downside effect (large losses -5.5 vs -3.2 for switchers; halving -4.7 vs -2.5, difference t 2.3). Switchers out of R&amp;D-heavy industries grow 2.0% a year slower (t -2.8), the cost of leaving a well-paid industry. Switching is itself an outcome, so this split describes, rather than explains.</li>
+        <li><b>Education.</b> The effects are concentrated among men without a college degree: large losses -5.8 vs -3.0, halving -5.3 vs -1.4 (difference t 4.0), large gains -9.0 vs -2.4. For non-college men, R&amp;D-heavy (mostly manufacturing) jobs are the stable ones; for college men the industry matters less. College men in ICT-heavy industries grow 1.1% a year faster (t 2.0).</li>
+        <li><b>Age.</b> The R&amp;D effects are the same for men 25-39 and 40-58. The ICT effect on large losses is only for younger men (-4.6 vs -1.3, difference t 2.8).</li>
+      </ul>
+    </div>
+    <div>
+      <div class="scroll"><table id="t13"></table></div>
+      <p class="small">Rank coefficients within each group (spec A), standard errors in parentheses. A &dagger; marks a group whose coefficient differs from the first group listed with |t| &ge; 2. Losses, gains and halving in percentage points; growth in % a year.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Intensity changes instead of levels: rising technology is not safer</h2>
+  <div class="two">
+    <div>
+      <p>Here every analysis uses how much the origin industry's intensity <i>rose</i> over the 10 years before the window (its share at t-2 minus its share at t-12), ranked within each year, instead of how high it is. The terciles become industries where intensity fell, barely changed, and rose most.</p>
+      <p><b>R&amp;D.</b> Industries with the largest R&amp;D increases (on average +2.2 points of their capital stock over 10 years) look like those where it fell (-1.2 points): large losses 14.4% vs 14.3%, gains 13.7% vs 14.2%. The middle tercile, mostly industries with almost no R&amp;D, is the riskiest (16.0% losses). Transitory variance is lowest in the rising tercile (0.075 vs 0.086 and 0.093), permanent variance about the same (0.031-0.035). In the regressions, the change rank has no effect on losses or volatility in A, and a small <i>positive</i> effect on large losses in C and D (+0.5 per SD within industry, t 2.6; +1.6 within person, t 2.6): if anything, industries whose R&amp;D was rising had slightly more large losses. Growth is a little slower where R&amp;D rose (-0.5% a year, t -1.7; within person -0.9, t -2.3).</p>
+      <p><b>ICT.</b> Industries where ICT rose most have somewhat fewer large losses across industries (A: -1.7 points, t -3.1; E: -1.7, t -2.8), but this disappears within industry groups (B, t -1.5), within industries (C) and within men (D). As with the levels, it is a difference between kinds of industries.</p>
+      <p>So switching from levels to changes does not change the conclusion, and it removes most of the cross-industry gap: what goes with lower risk is <i>being</i> an R&amp;D-intensive industry, not <i>becoming</i> one.</p>
+    </div>
+    <div>
+      <div class="scroll"><table id="t14"></table></div>
+      <div class="seg" role="group" aria-label="Outcome" id="segC" style="margin-top:16px"></div>
+      <div class="scroll"><table id="t15"></table></div>
+      <p class="small">Top: terciles of the 10-year change (all years). Change and level in percentage points of the capital stock; losses and gains in %; shock variances from the two-year moment estimator. Bottom: coefficients on the within-year rank of the change (C: per SD of the change, within BEA industry), standard errors clustered by man.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -211,8 +401,10 @@ summary{cursor:pointer;font-weight:600}
     <li><b>Intensity.</b> BEA detailed fixed assets: R&amp;D share of the net stock (main), ICT (computers, communications equipment, software) share of the net stock, and R&amp;D investment over gross output. Government and private households have no value and are shown as a separate reference group.</li>
     <li><b>Timing.</b> PSID codes the job at the interview after the earnings year. For growth from t to t+2 the industry comes from the row of t-2 (the job at the interview in t-1), so it is fixed before the window and measured the same way in both eras.</li>
     <li><b>Downside measures.</b> Kelley skewness of two-year growth is negative in most cells. The high R&amp;D tercile is a little more left-skewed than the middle one pooled (-0.06 vs 0.00), but not consistently by period, so the report uses loss shares as the downside measure. Kurtosis is highest in the high R&amp;D tercile and government (13-18, against 9-10): their changes are mostly small, with rare large ones.</li>
+    <li><b>Quantile regressions.</b> Recentered influence function regressions (Firpo, Fortin and Lemieux 2009): the RIF of each percentile of two-year growth, with a Gaussian kernel density, regressed on the rank and controls by OLS. Coefficients are effects on unconditional percentiles of the whole distribution, in log points.</li>
+    <li><b>Heterogeneity and changes.</b> Earnings groups use relative earnings two years before the window, so they are fixed before it. Switching is measured between the interviews before (t-1) and inside (t+1) the window. Intensity changes are over the 10 years to t-2, from the full 1947-2025 BEA series.</li>
     <li><b>Limits.</b> Industry intensity is not the worker's own exposure: an engineer in a low-tech industry gets the low rank. 1971-1980 two-digit industry codes cannot pick out R&amp;D-heavy sub-industries. The 2000 to 2002 classification change moves some workers between groups. Selection into industries (by skill, union status, firm size) is not modelled.</li>
-    <li><b>Code.</b> <code>tech_risk/scripts/tech_risk.py</code> (estimates, about 1 minute) and <code>build_report.py</code> in richyuen/income-trends; aggregate tables in <code>tech_risk/output/</code>.</li>
+    <li><b>Code.</b> <code>tech_risk/scripts/tech_risk.py</code> (estimates, about 1 minute), <code>lags_c.py</code> (timing of spec C), <code>extensions.py</code> (upside risk, quantile regressions, person effects, heterogeneity, intensity changes) and <code>build_report.py</code> in richyuen/income-trends; aggregate tables in <code>tech_risk/output/</code>.</li>
   </ul>
 </div></section>
 
@@ -252,13 +444,15 @@ function dotRows(el,getRows,bins,fmt,opts={}){mount(el,(el,W,H)=>{
 /* lines */
 function lines(el,getSeries,fmt,opts={}){mount(el,(el,W,H)=>{
   const ser=getSeries();const ml=48,mr=W<480?12:20,mt=10,mb=30;
-  const xs=ser.flatMap(s=>s.pts.map(p=>p[0])),ys=ser.flatMap(s=>s.pts.map(p=>p[1])).filter(v=>v!=null);
+  const xs=ser.flatMap(s=>s.pts.map(p=>p[0])),ys=ser.flatMap(s=>s.pts.map(p=>p[1]).concat(s.band?s.band.flatMap(b=>[b[1],b[2]]):[])).filter(v=>v!=null);
   const x0=opts.x0??Math.min(...xs),x1=opts.x1??Math.max(...xs);let y0=Math.min(...ys),y1=Math.max(...ys);if(opts.zero)y0=Math.min(0,y0);const pd=(y1-y0)*.08;y0-=pd;y1+=pd;
   const yt=ticks(y0,y1,5);y0=Math.min(y0,yt[0]);y1=Math.max(y1,yt[yt.length-1]);
   const X=x=>ml+(x-x0)/(x1-x0)*(W-ml-mr),Y=y=>mt+(1-(y-y0)/(y1-y0))*(H-mt-mb);let s="";
   yt.forEach(t=>{s+=`<line class="grid" x1="${ml}" x2="${W-mr}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${ml-6}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`});
   const xt=opts.xticks||ticks(x0,x1,W<480?4:7);xt.filter(t=>t>=x0&&t<=x1).forEach(t=>{s+=`<text x="${X(t)}" y="${H-mb+18}" text-anchor="middle">${t}</text>`});
   s+=`<line class="axis" x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}"/>`;
+  ser.forEach(sr=>{if(sr.band){const up=sr.band.map(b=>X(b[0]).toFixed(1)+","+Y(b[2]).toFixed(1)),dn=sr.band.slice().reverse().map(b=>X(b[0]).toFixed(1)+","+Y(b[1]).toFixed(1));s+=`<polygon points="${up.concat(dn).join(" ")}" fill="${sr.col}" opacity=".13"/>`}});
+  if(opts.zero&&y0<0)s+=`<line class="axis" x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" opacity=".5"/>`;
   ser.forEach(sr=>{let d="",pen=false;sr.pts.forEach(p=>{if(p[1]==null||(sr.gap&&sr.gap(p[0]))){pen=false;return}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);pen=true});
     s+=`<path d="${d}" fill="none" stroke="${sr.col}" stroke-width="${sr.w||2.25}" ${sr.dash?'stroke-dasharray="4 3"':""} stroke-linejoin="round"/>`;
     if(sr.dots)sr.pts.forEach(p=>{if(p[1]!=null)s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="${sr.col}"><title>${p[0]}: ${fmt(p[1])}</title></circle>`})});
@@ -272,8 +466,10 @@ const rowsOf=(src,field,scale=1)=>PER.map(p=>{const v={},se={};B4.forEach(b=>{co
 /* headline figures */
 function heads(){const a=G("rd","all","high"),b=G("rd","all","low"),c=S("rd","all","high"),d=S("rd","all","low");
   const kv=[[fmtPct(a.loss30),fmtPct(b.loss30)],[fmtPct(a.drop_half),fmtPct(b.drop_half)],[c.s2_trans.toFixed(3),d.s2_trans.toFixed(3)],[c.s2_perm.toFixed(3),d.s2_perm.toFixed(3)]];
+  const e=D.ext.pct.find(r=>r.measure==="rd"&&r.period==="all"&&r.bin==="high"),f=D.ext.pct.find(r=>r.measure==="rd"&&r.period==="all"&&r.bin==="low");
+  kv.push([e.gain30.toFixed(1)+"%",f.gain30.toFixed(1)+"%"]);
   kv.forEach((x,i)=>{$("k"+(i+1)).textContent=x[0];$("k"+(i+1)+"b").textContent="vs "+x[1]+" low third"});
-  const n=`${D.sample.rows.toLocaleString()} person-years, ${D.sample.persons.toLocaleString()} men; ${D.sample.growth_obs.toLocaleString()} two-year changes`;$("nsamp").textContent=n;$("nsamp2").textContent=n+".";}
+  const n=`${D.sample.rows.toLocaleString()} person-years, ${D.sample.persons.toLocaleString()} men; ${D.sample.growth_obs.toLocaleString()} two-year changes`;$("nsamp").textContent=n;$("nsamp2").textContent=n+".";$("nsamp3").textContent="This gives "+n+".";}
 heads();
 key("key1",B4);key("key3",B3);key("key4",B4);key("key5",B4);key("key6",B4);
 dotRows($("f1"),()=>rowsOf(G,"loss30",100),B4,v=>v.toFixed(0)+"%",{aria:"Large loss share by tercile and period"});
@@ -284,6 +480,10 @@ dotRows($("f4"),()=>rowsOf(G,"mean_resid",100),B4,v=>(v>0?"+":"")+v.toFixed(1),{
 lines($("f5"),()=>B4.map(b=>({col:COL[b],dash:b==="gov",w:b==="gov"?1.5:2.25,pts:D.dsmooth.filter(r=>r.measure===M&&r.bin===b).map(r=>[r.t,r.sd])})),v=>v.toFixed(2),{aria:"Cross-sectional SD by year"});
 dotRows($("f6a"),()=>rowsOf(S,"s2_perm"),B4,v=>v.toFixed(3),{aria:"Permanent variance"});
 dotRows($("f6b"),()=>rowsOf(S,"s2_trans"),B4,v=>v.toFixed(3),{aria:"Transitory variance"});
+key("key9",B3);
+dotRows($("f9"),()=>PER.map(p=>{const v={},se={};B3.forEach(b=>{const r=D.ext.pct.find(x=>x.measure===M&&x.period===p&&x.bin===b);if(r){v[b]=r.gain30;se[b]=r.gain30_se}});return{label:PLAB[p],v,se}}),B3,v=>v.toFixed(0)+"%",{aria:"Large gain share by tercile"});
+lines($("f10"),()=>[["B","var(--lo)"],["A","var(--hi)"],["E","var(--mid)"]].map(([sp,c])=>{const rs=D.ext.rif.filter(r=>r.measure===M&&r.spec===sp&&r.q!=="mean").sort((a,b)=>a.q-b.q);
+  return{col:c,dots:true,band:rs.map(r=>[r.q*100,r.coef-1.96*r.se,r.coef+1.96*r.se]),pts:rs.map(r=>[r.q*100,r.coef])}}),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:5,x1:95,xticks:[5,10,25,50,75,90,95],aria:"Quantile regression effects"});
 lines($("f8"),()=>[{col:"var(--hi)",pts:D.intensity.map(r=>[r.year,r.mean_rd*100])},{col:"var(--mid)",pts:D.intensity.map(r=>[r.year,r.mean_ict*100])},
   {col:"var(--hi)",w:1,dash:true,pts:D.intensity.map(r=>[r.year,r.mean_rd_high*100])},{col:"var(--mid)",w:1,dash:true,pts:D.intensity.map(r=>[r.year,r.mean_ict_high*100])}],v=>v.toFixed(0)+"%",{zero:true,aria:"Intensity over time"});
 
@@ -297,7 +497,7 @@ function t6(){const h=`<thead><tr><th>${M==="rd"?"R&amp;D":"ICT"} tercile, perio
 const OUTC=[["loss30","Loss of 30+ log pts"],["drop_half","Earnings halve, incl. exits"],["sq","Squared growth"],["g_ann","Residual growth"]];
 let O="loss30";
 $("segO").innerHTML=OUTC.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===O}">${l}</button>`).join("");
-function t7(){const cols=[["A","rank","A: controls"],["B","rank","B: + industry group"],["C","z","C: within BEA industry"],["J","rank","J: R&amp;D + ICT"],["P","rank_1967-1985","P: 1967-85"],["P","rank_1986-1999","P: 1986-99"],["P","rank_2000-2022","P: 2000-22"]];
+function t7(){const cols=[["A","rank","A: controls"],["B","rank","B: + industry group"],["C","z","C: within BEA industry (per SD)"],["J","rank","J: R&amp;D + ICT"],["P","rank_1967-1985","P: 1967-85"],["P","rank_1986-1999","P: 1986-99"],["P","rank_2000-2022","P: 2000-22"]];
   const h=`<thead><tr><th>Measure</th>${cols.map(c=>`<th>${c[2]}</th>`).join("")}</tr></thead>`;
   const b=[["rd","R&amp;D stock share"],["ict","ICT stock share"],["rdgo","R&amp;D / sales"]].map(([m,l])=>`<tr><td>${l}</td>${cols.map(([sp,t])=>{const r=D.reg.find(x=>x.outcome===O&&x.measure===m&&x.spec===sp&&x.term===t);if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(O==="sq"?3:2)}<br><span class="small">(${r.se.toFixed(O==="sq"?3:2)})</span></td>`}).join("")}</tr>`);
   const r0=D.reg.find(x=>x.outcome===O);
@@ -309,7 +509,44 @@ function t8(){const h=`<thead><tr><th>Biggest in the high third, 2000-22</th><th
 function t9(){const h=`<thead><tr><th>Women, all years, ${M==="rd"?"R&amp;D":"ICT"}</th><th>Large loss</th><th>Halve</th><th>SD growth</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
   const b=B4.map(bn=>{const g=G(M,"all",bn,"women"),s=S(M,"all",bn,"women");return g&&s?`<tr><td>${LAB[bn]}</td><td>${fmtPct(g.loss30)}</td><td>${fmtPct(g.drop_half)}</td><td>${g.sd.toFixed(2)}</td><td>${s.s2_perm.toFixed(3)}</td><td>${s.s2_trans.toFixed(3)}</td></tr>`:""});
   $("t9").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
-function tables(){t5();t6();t7();t8();t9()}
+const LT=[["lead2","t+2"],["lag0","t"],["lag2","t-2 (C)"],["lag5","t-5"],["lag10","t-10"],["lag15","t-15"],["chg5","5-yr change"],["chg10","10-yr change"]];
+let OL="loss30";
+$("segL").innerHTML=OUTC.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===OL}">${l}</button>`).join("");
+function t10(){const h=`<thead><tr><th>Intensity measured at</th><th>R&amp;D share</th><th>ICT share</th><th>R&amp;D / sales</th></tr></thead>`;
+  const b=LT.map(([k,l])=>`<tr><td>${l}</td>${["rd","ict","rdgo"].map(m=>{const r=D.lags.find(x=>x.outcome===OL&&x.measure===m&&x.timing===k);if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se,dg=OL==="sq"?3:2;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(dg)}<br><span class="small">(${r.se.toFixed(dg)})</span></td>`}).join("")}</tr>`);
+  $("t10").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
+$("segL").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;OL=b.dataset.o;$("segL").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t10()});
+const OUT2=[["loss30","Loss 30+"],["loss50","Loss 50+"],["gain30","Gain 30+"],["gain50","Gain 50+"],["drop_half","Halve"],["sq","Squared growth"],["g_ann","Growth"]];
+let OP="loss30",OC="loss30";
+const segInit=(id,get,set,f)=>{$(id).innerHTML=OUT2.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===get()}">${l}</button>`).join("");
+  $(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.o);$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));f()})};
+const cell=(r,dg)=>{if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(dg)}<br><span class="small">(${r.se.toFixed(dg)})</span></td>`};
+const mlab=()=>M==="rd"?"R&amp;D":"ICT";
+function t11(){const sp=[["A","A: controls"],["E","E: + earnings history"],["D","D: person effects"],["Ds","Ds: person effects, stayers"],["Dr","Dr: D + starting level"],["B","B: + industry group"],["C","C: within industry (per SD)"]];
+  const dg=OP==="sq"?3:2;
+  $("t11").innerHTML=`<thead><tr><th>${mlab()} intensity</th>${sp.map(x=>`<th>${x[1]}</th>`).join("")}</tr></thead><tbody>`+
+   [[M,"Level rank"],[M+"chg","10-year change rank"]].map(([m,l])=>`<tr><td>${l}</td>${sp.map(([k])=>cell(D.ext.reg.find(r=>r.outcome===OP&&r.measure===m&&r.spec===k),dg)).join("")}</tr>`).join("")+"</tbody>"}
+const HD={earn_grp:"Earnings two years before",switch:"Industry",college:"Education",age_grp:"Age"};
+const HG={bottom:"Bottom third",middle:"Middle third",top:"Top third",stayer:"Stayed in industry",switcher:"Changed industry","no college":"No college degree",college:"College degree","25-39":"25-39","40-58":"40-58"};
+function t13(){const oc=[["loss30","Loss 30+"],["gain30","Gain 30+"],["drop_half","Halve"],["sq","Sq. growth"],["g_ann","Growth"]];
+  let h=`<thead><tr><th>${mlab()}, spec A by group</th>${oc.map(o=>`<th>${o[1]}</th>`).join("")}</tr></thead><tbody>`;
+  Object.keys(HD).forEach(d=>{h+=`<tr><td colspan="6" style="font-weight:600;padding-top:12px">${HD[d]}</td></tr>`;
+    const gs=[...new Set(D.ext.het.filter(r=>r.dim===d).map(r=>r.group))];
+    gs.forEach(g=>{h+=`<tr><td>${HG[g]||esc(g)}</td>`+oc.map(([o])=>{const r=D.ext.het.find(x=>x.dim===d&&x.group===g&&x.outcome===o&&x.measure===M);if(!r)return"<td></td>";const dg=o==="sq"?3:2;const tt=r.coef/r.se;const dag=r.diff_se&&Math.abs(r.diff_vs_first/r.diff_se)>=2?"&dagger;":"";return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(dg)}${dag}<br><span class="small">(${r.se.toFixed(dg)})</span></td>`}).join("")+"</tr>"})});
+  $("t13").innerHTML=h+"</tbody>"}
+function t12(){const ms=M;const h=`<thead><tr><th>${mlab()} tercile</th><th>P5</th><th>P10</th><th>P25</th><th>P50</th><th>P75</th><th>P90</th><th>P95</th><th>Loss 30+</th><th>Gain 30+</th><th>Gain 50+</th></tr></thead>`;
+  const b=B3.map(bn=>{const r=D.ext.pct.find(x=>x.measure===ms&&x.period==="all"&&x.bin===bn);return`<tr><td>${LAB[bn]}</td>${["p5","p10","p25","p50","p75","p90","p95"].map(k=>`<td>${(Math.round(r[k])>0?"+":"")+Math.round(r[k]).toFixed(0)}</td>`).join("")}<td>${r.loss30.toFixed(1)}</td><td>${r.gain30.toFixed(1)}</td><td>${r.gain50.toFixed(1)}</td></tr>`});
+  $("t12").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
+function t14(){const m=M+"chg";const h=`<thead><tr><th>Tercile of 10-year ${mlab()} change</th><th>Mean change</th><th>Level</th><th>Loss 30+</th><th>Gain 30+</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
+  const nm={low:"Fell most",mid:"Little change",high:"Rose most"};
+  const b=B3.map(bn=>{const s=D.ext.chsum.find(x=>x.measure===M&&x.bin===bn),p=D.ext.pct.find(x=>x.measure===m&&x.period==="all"&&x.bin===bn),k=D.ext.chs.find(x=>x.measure===m&&x.period==="all"&&x.bin===bn);
+    return`<tr><td>${nm[bn]}</td><td>${(s.mean_chg>0?"+":"")+s.mean_chg.toFixed(1)}</td><td>${s.mean_level.toFixed(1)}</td><td>${p.loss30.toFixed(1)}%</td><td>${p.gain30.toFixed(1)}%</td><td>${k.s2_perm.toFixed(3)}</td><td>${k.s2_trans.toFixed(3)}</td></tr>`});
+  $("t14").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
+function t15(){const sp=["A","B","C","D","Dr","E"];const dg=OC==="sq"?3:2;
+  $("t15").innerHTML=`<thead><tr><th>10-year change</th>${sp.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>`+
+   [["rdchg","R&amp;D"],["ictchg","ICT"]].map(([m,l])=>`<tr><td>${l}</td>${sp.map(k=>cell(D.ext.reg.find(r=>r.outcome===OC&&r.measure===m&&r.spec===k),dg)).join("")}</tr>`).join("")+"</tbody>"}
+segInit("segP",()=>OP,v=>OP=v,t11);segInit("segC",()=>OC,v=>OC=v,t15);
+function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));redraw();tables()}));
 }

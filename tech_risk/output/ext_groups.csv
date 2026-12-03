@@ -1,0 +1,10 @@
+dim,group,n_obs
+earn_grp,bottom,18247
+earn_grp,middle,18796
+earn_grp,top,18916
+switch,stayer,42034
+switch,switcher,17406
+college,college,19523
+college,no college,40871
+age_grp,25-39,32708
+age_grp,40-58,27756
