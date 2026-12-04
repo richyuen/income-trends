@@ -6,6 +6,7 @@ Does working in a more technology-intensive industry change average earnings gro
 - Published report: https://claude.ai/artifact/EN1WVTjUEhpHxCGyw6WAkk
 - `scripts/lags_c.py` reruns spec C with intensity at t+2, t, t-2, t-5, t-10, t-15 and 5/10-year changes (`output/regressions_c_lags.csv`, about 20 seconds). No timing shows lower risk with higher within-industry intensity.
 - `scripts/extensions.py` (about 1 minute): upside risk (30+/50+ log point gains, P5-P95 by tercile), unconditional quantile (RIF) regressions, persistent worker traits (E: earnings history before the window; D: person fixed effects; Ds: stayers; Dr: D + starting level), heterogeneity (earnings tercile at t-2, industry switchers, college, age), and every analysis with the 10-year change in intensity instead of the level. Outputs `output/ext_*.csv`.
+- `scripts/oddyears.py` (about 1 minute): adds the odd earnings years 2001-2021 from `/mnt/project-files/psid/worker_panel_oddyears.csv` (single total-earnings question asked two years later; industry from the interview in the odd year). Two-year moments, shocks and regressions for even windows, odd windows and both, plus one-year growth and one-year shock variances 1968-1995 vs 2001-2021. Outputs `output/odd_*.csv`.
 - `scripts/build_report.py` + `scripts/report_template.html` build `tech_risk_report.html` (self-contained page, charts drawn from embedded data).
 
 ## Method in brief
@@ -29,3 +30,9 @@ Does working in a more technology-intensive industry change average earnings gro
 - Persistent traits: E strengthens the loss effect (-5.5 points) and makes growth positive (+2.5% a year). Person fixed effects (D) flip the sign (losses +3.7); adding the starting earnings level (Dr) removes it (+0.4), so D's flip is within-person mean reversion.
 - Heterogeneity: effects concentrated among non-college men and the bottom earnings third; stayers more than switchers; top earners in high R&D grow 1.1% a year faster.
 - Intensity changes: industries whose R&D rose most are no safer than those where it fell; within industries and persons, rising R&D goes with slightly more large losses. ICT changes: a cross-industry link to fewer losses that vanishes within industry groups.
+
+## Odd years 2001-2021 (2026-12-04)
+- Odd-to-odd windows (one source) are less volatile than even windows (large losses 13.1% vs 15.9%), but the R&D gradient is the same: high vs low third losses -1.6 vs -2.2 points, gains -2.6 in both, transitory variance 35% vs 20% lower. Permanent variance similar across thirds.
+- Pooling raises post-2000 two-year changes from 22,381 to 41,417; spec A loss coefficient -2.9 (0.79) vs -3.0 (0.92). 1967-2022 spec A -4.2 vs -4.7; B smaller, C near zero, E larger, as before.
+- One-year moments: transitory variance about 40% lower in the high R&D third in both 1968-95 (0.038 vs 0.066) and 2001-21 (0.057 vs 0.089); permanent 30% lower before 1996 (0.038 vs 0.054), equal after 2000 (0.053 vs 0.056). ICT gradient present before 1996, gone after 2000.
+- Caveat: every post-2000 one-year change crosses the two earnings sources, inflating transitory variance; compare thirds within an era, not levels across eras. 1997 and 1999 unavailable.
