@@ -11,7 +11,7 @@ Sample (main): SRC men aged 25-60, earnings at or above $2,000 in 1992 dollars (
 
 Technology intensity: R&D share of the industry's fixed-asset net stock (rd_stock_share; R&D, mostly manufacturing,
 pharma, software, professional services) and ICT share (ict_stock_share; computers, communications equipment,
-software; information, finance, business services). rd_go (R&D / gross output) is a robustness measure. Because
+software; information, finance, business services). rd_go (R&D / gross output) is the main measure in the report; the stock share is the robustness check. Because
 intensity rises over time, industries are ranked within each year: each BEA industry gets the mid-point percentile of
 its sample workers in that year's intensity distribution (0 = least intensive, 1 = most), and terciles of that rank
 (low / mid / high, about a third of private-sector workers each). Government and private households have no

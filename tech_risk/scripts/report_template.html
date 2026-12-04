@@ -469,6 +469,104 @@ summary{cursor:pointer;font-weight:600}
   </div>
 </div></section>
 
+<section class="band"><div class="wrap">
+  <h2>Is the protection cyclical? No: R&amp;D-intensive industries are safer in booms and busts alike</h2>
+  <p class="lede">Macroeconomic models of earnings risk care most about risk that rises in recessions, because that is when losses hurt most. This section asks whether the R&amp;D gap widens when unemployment rises. It was one of the checks suggested in a review of this report from a macroeconomic practitioner&rsquo;s perspective, as were the next three sections.</p>
+  <div class="two">
+    <div>
+      <p><b>How.</b> Each two-year window is matched to the change in the national unemployment rate over the same two years (BLS via FRED, annual averages; standard deviation 1.9 points across windows). Spec A (and E) is re-run with the rank interacted with that change. The year dummies already absorb the cycle&rsquo;s effect on everyone, so the interaction measures only whether the <i>gap</i> between R&amp;D-intensive and other industries moves with the cycle. Separately, windows in which unemployment rose by 0.5 points or more (about a third of windows: those starting in 1968-70, 1973-74, 1978-81, 1989-90, 1999-2001, 2006-08 and 2018-19) are compared with the rest.</p>
+      <p><b>The large-loss gap does not change with the cycle.</b> In windows with rising unemployment, 12.8% of men in the high R&amp;D/sales third have a large loss against 17.3% in the low third; in other windows 12.0% against 16.6%. The gap is 4.5 and 4.6 points. In the regression, each extra point of unemployment growth moves the large-loss rank effect (-6.2) by +0.17 (t 0.6), and the halving effect (-4.6) by +0.33 (t 1.2), so if anything the gap narrows slightly in downturns.</p>
+      <p><b>The volatility gap narrows in downturns.</b> For squared growth the interaction is +0.015 per point (t 2.6): a rise in unemployment of about 2 points shrinks the volatility gap (-0.14) by about a fifth. The large-gain gap, by contrast, widens slightly in downturns (-0.27 per point, t -1.2; t -1.9 without the 2018-20 pandemic window).</p>
+      <p><b>Skewness turns negative everywhere.</b> Kelley skewness of two-year growth is about zero in normal windows and negative in windows with rising unemployment in every third (-0.11 low, -0.13 middle, -0.15 high). So the left tail fattens in downturns as much in R&amp;D-intensive industries as elsewhere. The R&amp;D advantage is a lower <i>level</i> of risk, not a smaller cyclical swing. The stock share gives the same answer; ICT&rsquo;s gap does not move with the cycle either.</p>
+    </div>
+    <div>
+      <div class="scroll"><table id="t21"></table></div>
+      <p class="small">Top: shares (%) and Kelley skewness of two-year growth by third, windows where unemployment rose 0.5 points or more vs the rest; bootstrap SEs (men and industries) in brackets. Bottom: spec A and E rank coefficient and its interaction with the change in the unemployment rate over the window (per percentage point, demeaned), two-way clustered SEs. Switches with the measure buttons.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Is R&amp;D intensity just manufacturing, unions or well-paid industries?</h2>
+  <div class="two">
+    <div>
+      <p>Two-thirds of men in the high R&amp;D/sales third work in manufacturing, against 12% in the middle and almost none in the low third, and the high third&rsquo;s industries pay 17 log points above age-year peers. If the lower risk comes from &ldquo;good manufacturing jobs&rdquo; or from union protection rather than from R&amp;D, controlling for those should remove it. Three controls, each measured for the origin industry two years before the window ends:</p>
+      <ul>
+        <li><b>Manufacturing</b>: a dummy for BEA manufacturing industries.</li>
+        <li><b>Union density</b>: the share of the industry&rsquo;s wage and salary workers who are union members, from the Union Membership and Coverage Database (Hirsch, Macpherson and Even, from the CPS), by BEA industry and year from 1983 (1983 values before that). It is almost uncorrelated with the R&amp;D/sales rank across men (0.05): R&amp;D-heavy industries are no more unionized than the zero-R&amp;D ones, which include construction and trucking.</li>
+        <li><b>Industry wage premium</b>: the average relative earnings of the <i>other</i> sample men in the same industry and year (correlation with the R&amp;D/sales rank 0.43).</li>
+      </ul>
+      <p><b>The large-loss effect of R&amp;D/sales survives all three.</b> On the sample where all controls are available, spec A gives -6.4 (t -2.5). Adding manufacturing: -5.3 (t -1.5); union density: -6.1 (t -3.0); the wage premium: -4.9 (t -1.9); all three together: -5.2 (t -2.05), about 80% of A. Within industry groups with all three (B): -4.7 (t -3.6); with earnings history and all three (E): -5.7 (t -2.4). <b>Within manufacturing alone</b> the effect is as large as overall (-7.5, t -2.45): an R&amp;D-intensive manufacturer is safer than a low-R&amp;D one. Outside manufacturing it is -5.0 (t -1.3), similar in size but imprecise.</p>
+      <p><b>Other outcomes overlap more with the controls.</b> With all three, halving falls from -4.6 to -2.5 (t -1.6), volatility from -0.14 to -0.10 (t -1.9) and large gains from -7.6 to -3.8 (t -1.5). Union density itself matters: 10 points more goes with 1.4 points fewer large losses (t -3.5), fewer large gains and lower volatility, but because it is unrelated to R&amp;D it does not explain the R&amp;D gap.</p>
+      <p><b>The stock share is mostly manufacturing.</b> With the original measure, the large-loss effect falls from -4.8 to -2.4 (t -0.7) once manufacturing is controlled for, and to -2.5 (t -1.0) with all three; it is strong within manufacturing (-7.9, t -3.8) and absent outside it (-1.9). This is a further reason for using R&amp;D/sales as the main measure: it carries information about risk beyond the manufacturing/non-manufacturing split.</p>
+    </div>
+    <div>
+      <div class="seg" role="group" aria-label="Outcome" id="segConf"></div>
+      <div class="scroll"><table id="t22"></table></div>
+      <p class="small">Rank coefficient of the measure chosen at the top under each set of controls, two-way clustered SEs in brackets, bold if |t| &ge; 2. Sample: windows with union density and wage premium available (the premium needs at least 5 other sample men in the industry-year). Union density per 10 percentage points; premium per 10 log points; both at t-2. Union data: unionstats.com (CPS outgoing rotation groups), 1983-2024, mapped from Census industry codes to BEA industries with this project&rsquo;s crosswalks (code <code>union_density.py</code>).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How much of the rise in earnings risk comes from men moving out of R&amp;D-intensive industries? About a tenth to a quarter</h2>
+  <div class="two">
+    <div>
+      <p>Earnings risk rose over the period: among private-sector men, the large-loss share went from 14.0% in 1967-1985 to 15.9% in 2000-2022, mean squared two-year growth from 0.19 to 0.31, and the halving share from 7.4% to 10.3%. Over the same years the share of men working in R&amp;D-intensive industries fell. A shift-share decomposition splits the change in each risk measure into a part from changing risk <i>within</i> industries (holding 1967-85 employment shares fixed), a part from employment moving <i>between</i> industries (holding 1967-85 risk fixed), and a small interaction.</p>
+      <p>The report&rsquo;s thirds are re-ranked every year and always hold a third of men, so they cannot shrink. Here each BEA industry is placed once into a <b>fixed</b> third by its average R&amp;D/sales rank over 1967-2022. The fixed high third held 36.6% of private-sector men in 1967-1985 and 30.2% in 2000-2022, while the fixed low third grew from 30.6% to 36.7% (chart).</p>
+      <p><b>Results.</b> Of the 1.9-point rise in the large-loss share, the move out of the high third accounts for 0.44 points (SE 0.27), about a quarter; across all 75 industries the between part is 0.18 (SE 0.49), about a tenth, because some moves between industries within a third went toward safer industries. For volatility the between part is 4-6% of the rise, and for halving at most 9%. <b>Most of the rise in risk happened within industries</b>, and it was fastest inside the high R&amp;D third: its large-loss share rose from 10.4% to 13.7% and its mean squared growth nearly doubled (0.145 to 0.270), against 17.4% to 18.2% and 0.25 to 0.38 in the low third. So the R&amp;D advantage narrowed mostly because risk rose in R&amp;D-intensive industries, not because men left them.</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft">Share of private-sector men in each fixed R&amp;D/sales third</div>
+        <div class="key" id="key11"></div>
+        <div class="fig" id="f11"></div>
+        <figcaption>Thirds fixed once over 1967-2022 by each BEA industry&rsquo;s average within-year R&amp;D/sales rank (men-weighted). Share of two-year windows by origin industry; centred 5-year averages.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:18px"><table id="t23"></table></div>
+      <p class="small">Change from 1967-1985 to the later period, private-sector men. Within = sum of base shares x change in risk; between = change in shares x base risk; interaction = the product of the changes. Fixed thirds: 3 groups; industries: 75 BEA industries (industries seen in only one period pooled). SEs from 200 two-way bootstrap draws (men and industries). Code: <code>shiftshare.py</code>.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Model-ready numbers, and what the risk differences are worth</h2>
+  <div class="two">
+    <div>
+      <p>The table collects, by third, what a life-cycle or heterogeneous-agent model needs: annual permanent and transitory variances from three estimators, the shape of one-year growth from the annual PSID years (1968-1995), the shape of two-year growth from all years, and tail shares. The same numbers are in <code>tech_risk/output/model_ready.csv</code>.</p>
+      <p><b>Shape.</b> The high R&amp;D/sales third has the smallest variance but the most non-normal changes. One-year growth has skewness -1.15 and kurtosis 18 in the high third against 0.01 and 10 in the low third. Changes are mostly small, with rare large falls. Robust (Kelley) skewness differs much less (-0.03 vs -0.01), so the difference is in the extreme tail. A model with normal shocks matched to the variance alone would understate how fat that tail is in R&amp;D-intensive industries.</p>
+      <p><b>Welfare.</b> To put the variances in consumption terms, they are fed into a standard life-cycle consumption-savings model: work from 25 to 64 and retirement to 90, the project&rsquo;s pooled PSID age profile (the same for every third), a random-walk permanent shock and an iid transitory shock (mean-one, lognormal), retirement income 69% of permanent income at 64, CRRA utility, discount factor 0.96, interest 2%, no borrowing and no initial wealth. The cost of risk is the share of consumption, in every year and state, that a man would give up to receive his expected income with certainty.</p>
+      <ul>
+        <li><b>Transitory risk.</b> The R&amp;D/sales advantage is worth something but not much: with risk aversion 2, transitory risk costs 3.3% of consumption in the low third and 1.9% in the high third; with risk aversion 5, 10.9% and 5.9%. Savings buffer most transitory shocks.</li>
+        <li><b>Permanent risk dominates.</b> Total costs are 39-43% of consumption at risk aversion 2 for every private third, almost all from permanent risk, where the thirds differ little. With the two-year moment estimator a man in the low third would give up 2.5% of consumption to have the high third&rsquo;s risk; with Carroll-Samwick, which puts slightly more permanent risk in the high third, he would not (-5.2%). So the overall welfare ranking of the thirds is not robust; only the transitory advantage is.</li>
+        <li><b>Level of the costs.</b> These are individual male earnings, including measurement error and with no spouse, taxes or transfers, so the variances are larger than the household values of the main income-process report (permanent 0.011-0.025), and the total costs are far above what households bear. At risk aversion 5 the permanent-risk costs are extreme (over 80%) and should not be used. For a model, the useful numbers are the <i>ratios</i> across thirds applied to a household process.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="scroll"><table id="t24"></table></div>
+      <p class="small">Men, by third of the measure chosen at the top. Variances in log points squared, annual. 2-yr moments: the report&rsquo;s two-year moment estimator, all years. CS: Carroll-Samwick, all years. 1-yr: classic one-year moment estimator, 1968-1995. Welfare: life-cycle model described in the text (code <code>welfare.py</code>), consumption-equivalent cost of risk vs certain income; &ldquo;pays for high-third risk&rdquo; = share of consumption a man would give up to swap his third&rsquo;s variances for the high third&rsquo;s (negative: he would not swap).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Innovation levels vs innovation shocks: how this fits with Kogan, Papanikolaou, Schmidt and Song</h2>
+  <div class="two">
+    <div style="grid-column:1/-1;max-width:780px">
+      <p>The closest study is Kogan, Papanikolaou, Schmidt and Song, <a href="https://www.nber.org/papers/w26964">&ldquo;Technological Innovation and Labor Income Risk&rdquo; (NBER Working Paper 26964, 2020)</a>. Using US administrative earnings data and patent-based measures of innovation, they find that higher industry innovation goes with higher earnings for top workers; that innovation by a worker&rsquo;s own firm raises both the mean and the variance of earnings growth; and that innovation by competing firms goes with lower and more negatively skewed earnings growth. In their model innovation displaces incumbent firms and makes workers&rsquo; skills obsolete, with left-tail effects concentrated among workers who move.</p>
+      <p>At first sight that is the opposite of this report&rsquo;s headline. It is not, because the two measure different things. Kogan and coauthors measure innovation <i>shocks</i>: bursts of new patents relative to normal, which arrive unevenly across firms and years. This report&rsquo;s headline measures innovation <i>levels</i>: how much an industry normally spends on R&amp;D relative to its sales. The parts of this report that come closest to shocks agree with them:</p>
+      <ul>
+        <li>Within an industry over time (spec C), years of higher R&amp;D/sales go with slightly <i>more</i> large losses (+0.46 per SD, t 2.5), slightly slower growth, and more volatility when intensity rises two years ahead (t 2.7).</li>
+        <li>Industries whose R&amp;D share rose most over the previous decade are not safer, and if anything have more large losses within industry and within person.</li>
+        <li>The R&amp;D effect on growth is negative for men who switch industry (-1.9% a year, t -2.2) and the loss protection is weaker for switchers than for stayers, in line with their finding that the left-tail effects fall on movers.</li>
+        <li>Top earners in R&amp;D-intensive industries grow faster (+1.4% a year, t 2.6), in line with their gains for top workers.</li>
+      </ul>
+      <p>Put together: industries that do a lot of R&amp;D are stable places to work, with fewer large losses, while changes in innovation within an industry create winners and losers. Both can hold at once, and a model can carry both: a lower level of risk in R&amp;D-intensive industries and a risk component that moves with innovation shocks.</p>
+      <p><b>A direct test is not possible yet.</b> Their innovation measures are based on firm-level patent values (Kogan, Papanikolaou, Seru and Stoffman 2017) aggregated by industry, which needs firms&rsquo; industry codes from licensed CRSP/Compustat data, and the replication package on openICPSR (project 119043) refused an automated download here. With either of those, their innovation shocks could be added to spec C by BEA industry and year.</p>
+    </div>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap two">
   <div>
     <h2>What the terciles contain, and how intensity changed</h2>
@@ -503,7 +601,7 @@ summary{cursor:pointer;font-weight:600}
     <li><b>Odd years.</b> Odd-year earnings 2001-2021 come from a single total-earnings question asked two years later; don't-knows are left missing; industry is taken from the interview in that year. They are used only in the odd-year section: odd-to-odd two-year windows (one source) and one-year changes (which always mix sources, inflating transitory variance after 2000). 1997 and 1999 are not available. Code: <code>oddyears.py</code>.</li>
     <li><b>Standard errors.</b> Regressions: two-way clustered by person and origin industry (Cameron, Gelbach and Miller 2011). Tercile intervals and shock-variance SEs from the two-moment estimator: a two-way (pigeonhole) Poisson bootstrap weighting each window by independent draws for its man and its industry; government and private households (too few industry codes) resample men only. Carroll-Samwick SEs (Table of shocks) still resample men only. Person-only, industry and industry-year versions are compared in the section on precision.</li>
     <li><b>Limits.</b> Industry intensity is not the worker's own exposure: an engineer in a low-tech industry gets the low rank. 1971-1980 two-digit industry codes cannot pick out R&amp;D-heavy sub-industries. The 2000 to 2002 classification change moves some workers between groups. Selection into industries (by skill, union status, firm size) is not modelled.</li>
-    <li><b>Code.</b> <code>tech_risk/scripts/tech_risk.py</code> (estimates, about 1 minute), <code>lags_c.py</code> (timing of spec C), <code>extensions.py</code> (upside risk, quantile regressions, person effects, heterogeneity, intensity changes) and <code>build_report.py</code> in richyuen/income-trends; aggregate tables in <code>tech_risk/output/</code>.</li>
+    <li><b>Code.</b> <code>tech_risk/scripts/tech_risk.py</code> (estimates, about 1 minute), <code>lags_c.py</code> (timing of spec C), <code>clustering.py</code>, <code>oddyears.py</code>, <code>shiftshare.py</code>, <code>macro_checks.py</code> (cyclicality, confounders, one-year moments), <code>union_density.py</code>, <code>welfare.py</code>, <code>extensions.py</code> (upside risk, quantile regressions, person effects, heterogeneity, intensity changes) and <code>build_report.py</code> in richyuen/income-trends; aggregate tables in <code>tech_risk/output/</code>.</li>
   </ul>
 </div></section>
 
@@ -688,7 +786,45 @@ function t20(){const ms=[["rdgo","R&amp;D / sales (main)"],["rd","R&amp;D share 
   const rg=(m,sp)=>{const r=D.ext.reg.find(x=>x.outcome==="loss30"&&x.measure===m&&x.spec===sp);const t=r.coef/r.se;return`<td class="${Math.abs(t)>=2?"sig":""}">${r.coef.toFixed(1)}<br><span class="small">(t ${t.toFixed(1)})</span></td>`};
   $("t20").innerHTML=`<thead><tr><th>Measure</th><th>Large loss, high vs low third (%)</th><th>Halve (%)</th><th>Transitory</th><th>Permanent</th><th>A</th><th>B</th><th>C</th><th>E</th></tr></thead><tbody>`+
    ms.map(([m,l])=>`<tr><td>${l}</td><td>${hl(G,m,"loss30",100,1)}</td><td>${hl(G,m,"drop_half",100,1)}</td><td>${hl(S,m,"s2_trans",1,3)}</td><td>${hl(S,m,"s2_perm",1,3)}</td>${["A","B","C","E"].map(sp=>rg(m,sp)).join("")}</tr>`).join("")+"</tbody>"}
-function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19();t20()}
+const MC=D.macro;
+function t21(){const f1=(v,se,dg)=>`${v.toFixed(dg)}<br><span class="small">(${se.toFixed(dg)})</span>`;
+  let h=`<thead><tr><th>${mlab()} third</th><th>Loss 30+ (%)</th><th>Gain 30+ (%)</th><th>Kelley skewness</th></tr></thead><tbody>`;
+  [["rising unemployment","Unemployment rose 0.5+ points"],["other windows","Other windows"]].forEach(([st,l])=>{h+=`<tr><td colspan="4" style="font-weight:600;padding-top:12px">${l}</td></tr>`;
+    B3.forEach(bn=>{const r=MC.cyct.find(x=>x.measure===M&&x.state===st&&x.bin===bn);if(!r)return;h+=`<tr><td>${LAB[bn]}</td><td>${f1(r.loss30,r.loss30_se,1)}</td><td>${f1(r.gain30,r.gain30_se,1)}</td><td>${f1(r.kelley,r.kelley_se,3)}</td></tr>`})});
+  h+=`<tr><td colspan="4" style="font-weight:600;padding-top:16px">Rank effect and its change per point of unemployment growth</td></tr><tr><td></td><td>Spec</td><td>Rank</td><td>Rank x &Delta;unemployment</td></tr>`;
+  [["loss30","Loss 30+"],["drop_half","Halve"],["sq","Squared growth"],["gain30","Gain 30+"],["g_ann","Growth"]].forEach(([o,l])=>["A","E"].forEach(sp=>{const r=MC.cyc.find(x=>x.sample==="all windows"&&x.outcome===o&&x.measure===M&&x.spec===sp);if(!r)return;const dg=o==="sq"?3:2;
+    const c=(b,se)=>`<td class="${Math.abs(b/se)>=2?"sig":""}">${b.toFixed(dg)}<br><span class="small">(${se.toFixed(dg)})</span></td>`;
+    h+=`<tr><td>${sp==="A"?l:""}</td><td>${sp}</td>${c(r.rank,r.rank_se)}${c(r.rank_x_dU,r.rank_x_dU_se)}</tr>`}));
+  $("t21").innerHTML=h+"</tbody>"}
+const OCF=[["loss30","Loss 30+"],["drop_half","Halve"],["sq","Squared growth"],["gain30","Gain 30+"],["g_ann","Growth"]];let OF="loss30";
+$("segConf").innerHTML=OCF.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===OF}">${l}</button>`).join("");
+$("segConf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;OF=b.dataset.o;$("segConf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t22()});
+function t22(){const dg=OF==="sq"?3:2;const sp=["A","A + manufacturing","A + union","A + wage premium","A + all three","B + all three","E + all three","A, manufacturing only","A, outside manufacturing"];
+  let h=`<thead><tr><th>Controls</th><th>${mlab()} rank</th><th>Windows</th></tr></thead><tbody>`;
+  sp.forEach(k=>{const r=MC.conf.find(x=>x.outcome===OF&&x.measure===M&&x.spec===k);if(!r)return;h+=`<tr><td>${k}</td>${cell(r,dg)}<td>${r.n_obs.toLocaleString()}</td></tr>`});
+  const a=MC.conf.find(x=>x.outcome===OF&&x.measure===M&&x.spec==="A + all three");
+  if(a){h+=`<tr><td colspan="3" style="font-weight:600;padding-top:12px">The controls themselves (A + all three)</td></tr>`;
+    [["manuf","Manufacturing (0/1)"],["union10","Union density, per 10 points"],["prem10","Wage premium, per 10 log points"]].forEach(([k,l])=>{h+=`<tr><td>${l}</td>${cell({coef:a[k],se:a[k+"_se"]},dg)}<td></td></tr>`})}
+  $("t22").innerHTML=h+"</tbody>"}
+function t23(){const OL3={loss30:["Loss 30+ (points)",2],sq:["Squared growth",4],drop_half:["Halve (points)",2]};
+  let h=`<thead><tr><th>Outcome, period</th><th>1967-85</th><th>Later</th><th>Change</th><th>Within</th><th>Between, fixed thirds</th><th>Between, 75 industries</th></tr></thead><tbody>`;
+  Object.keys(OL3).forEach(o=>["1986-1999","2000-2022"].forEach(pk=>{const a=MC.ss.find(x=>x.level==="thirds"&&x.outcome===o&&x.period===pk),b=MC.ss.find(x=>x.level==="industry"&&x.outcome===o&&x.period===pk);const dg=OL3[o][1];
+    const c=(v,se)=>`${v.toFixed(dg)}<br><span class="small">(${se.toFixed(dg)})</span>`;
+    h+=`<tr><td>${OL3[o][0]}, ${pk}</td><td>${a.R0.toFixed(dg)}</td><td>${a.R1.toFixed(dg)}</td><td>${a.dR.toFixed(dg)}</td><td>${c(a.within,a.within_se)}</td><td>${c(a.between,a.between_se)}</td><td>${c(b.between,b.between_se)}</td></tr>`}));
+  $("t23").innerHTML=h+"</tbody>"}
+function t24(){const rs=B4.map(bn=>MC.model.find(x=>x.measure===M&&x.bin===bn));
+  const R=[["Annual variances",null],["Permanent, 2-yr moments","perm_2yr",3],["Transitory, 2-yr moments","trans_2yr",3],["Permanent, CS","perm_cs",3],["Transitory, CS","trans_cs",3],["Permanent, 1-yr (1968-95)","perm_1yr",3],["Transitory, 1-yr (1968-95)","trans_1yr",3],
+    ["One-year growth, 1968-95",null],["SD","sd_1yr",2],["Skewness","skew_1yr",2],["Kurtosis","kurt_1yr",1],["Kelley skewness","kelley_1yr",3],
+    ["Two-year growth, all years",null],["SD","sd_2yr",2],["Skewness","skew_2yr",2],["Kurtosis","kurt_2yr",1],["Kelley skewness","kelley_2yr",3],["Loss 30+ (%)","loss30",1],["Gain 30+ (%)","gain30",1],["Halve (%)","drop_half",1],
+    ["Welfare cost of risk (% of consumption)",null],["Total, risk aversion 2","cost_g2",1,100],["Transitory only, risk aversion 2","cost_trans_g2",1,100],["Transitory only, risk aversion 5","cost_trans_g5",1,100],["Pays for high-third risk, risk aversion 2","pay_high_g2",1,100],
+    ["Total, risk aversion 2 (CS variances)","cost_g2_cs",1,100],["Pays for high-third risk (CS)","pay_high_g2_cs",1,100]];
+  let h=`<thead><tr><th>${mlab()}</th>${B4.map(b=>`<th>${LAB[b]}</th>`).join("")}</tr></thead><tbody>`;
+  R.forEach(([l,k,dg,sc])=>{if(!k){h+=`<tr><td colspan="5" style="font-weight:600;padding-top:12px">${l}</td></tr>`;return}
+    h+=`<tr><td>${l}</td>${rs.map(r=>{const v=r?r[k]:null;return`<td>${v==null?"&ndash;":(v*(sc||1)).toFixed(dg)}</td>`}).join("")}</tr>`});
+  $("t24").innerHTML=h+"</tbody>"}
+key("key11",B3);
+lines($("f11"),()=>B3.map(b=>{const pts=MC.ssc.map(r=>[r.t,r[b]*100]);const sm=pts.map((p,i)=>{const w=pts.filter(q=>Math.abs(q[0]-p[0])<=2);return[p[0],w.reduce((a,q)=>a+q[1],0)/w.length]});return{col:COL[b],pts:sm}}),v=>v.toFixed(0)+"%",{aria:"Share of men in fixed R&D/sales thirds"});
+function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19();t20();t21();t22();t23();t24()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));redraw();tables()}));
 }
