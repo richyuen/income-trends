@@ -1,5 +1,5 @@
-"""Build the change-framed report "When technology intensity rises" (rising industry technology intensity, earnings
-risk and the AI question) from tech_risk/output/ai_*.csv and a few existing tables. Separate from build_report.py:
+"""Build the report "When technology intensity rises" (rising industry technology intensity, earnings risk and the
+AI question) from tech_risk/output/ai_est_*.csv (one long table of estimates, see ai_changes.py) and a few list tables. Separate from build_report.py:
 the main report and its template are not touched.
 
 Charts are static inline SVG written here (colours from CSS variables, so light and dark themes both work; hover
@@ -8,6 +8,7 @@ cannot drift apart. Sections, figures and tables are numbered with build_report.
 
 Usage: python3 -I tech_risk/scripts/build_ai_report.py   -> tech_risk/ai_change_report.html
 """
+import glob
 import html as H
 import os
 import re
@@ -78,7 +79,7 @@ def dotwhisker(rows, label, xlab, w=640, series=None, ref=0.0, lw=230):
     hi = max([r["est"] + 1.96 * r["se"] for k, r in items if k == "r"] + [ref])
     pad = (hi - lo) * 0.06
     lo, hi = lo - pad, hi + pad
-    x0, x1 = lw, w - 16
+    x0, x1 = lw, w - 58
     X = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
     s = [svg_open(w, h, label)]
     for t in ticks(lo, hi):
@@ -88,6 +89,8 @@ def dotwhisker(rows, label, xlab, w=640, series=None, ref=0.0, lw=230):
     s.append(f'<text x="{(x0 + x1) / 2:.0f}" y="{h - 8}" text-anchor="middle">{xlab}</text>')
     for i, (k, r) in enumerate(items):
         y = top + rowh * i + rowh / 2
+        if k == "r" and r.get("se") == 0 and r.get("est") == 0:
+            s.append(f'<rect class="shade" x="0" y="{y - rowh / 2 + 2:.1f}" width="{w}" height="{rowh - 4}"/>')
         if k == "h":
             s.append(f'<text class="lab" x="0" y="{y + 5:.1f}" style="font-weight:800">{H.escape(r["label"])}</text>')
             continue
@@ -99,7 +102,7 @@ def dotwhisker(rows, label, xlab, w=640, series=None, ref=0.0, lw=230):
                  f'<text x="{lw - 12}" y="{y + 4:.1f}" text-anchor="end" class="{"lab" if r.get("bold") else ""}">{H.escape(r["label"])}</text>'
                  f'<line class="wh {cls}" x1="{X(a):.1f}" x2="{X(b):.1f}" y1="{y:.1f}" y2="{y:.1f}"/>'
                  f'<circle class="dot {cls}" cx="{X(r["est"]):.1f}" cy="{y:.1f}" r="5.5"/>'
-                 f'<text x="{X(b) + 6:.1f}" y="{y + 4:.1f}" class="val">{f(r["est"], 1, True)}</text></g>')
+                 f'<text x="{w - 2}" y="{y + 4:.1f}" text-anchor="end" class="val">{f(r["est"], 1, True)}</text></g>')
     s.append("</svg>")
     return "".join(s)
 
@@ -138,7 +141,7 @@ def linechart(series, label, ylab, w=640, h=300, shade=None, ann=()):
     return "".join(s)
 
 
-def barchart(points, label, ylab, w=640, h=260, cls="s1", shade=None):
+def barchart(points, label, ylab, w=640, h=260, cls="s1", shade=None, hline=None):
     left, right, top, bot = 46, 16, 18, 34
     xs = [x for x, _ in points]
     xlo, xhi = min(xs) - 0.5, max(xs) + 0.5
@@ -160,6 +163,9 @@ def barchart(points, label, ylab, w=640, h=260, cls="s1", shade=None):
         hh = max(Y(0) - Y(y), 0.5)
         s.append(f'<rect class="bar {cls}" x="{X(x) - bw / 2:.1f}" y="{Y(y):.1f}" width="{bw:.1f}" height="{hh:.1f}" rx="1.5">'
                  f'<title>{x}: {y:.0f}%</title></rect>')
+    if hline:
+        s.append(f'<line class="axis" stroke-dasharray="4 3" x1="{left}" x2="{w - right}" y1="{Y(hline[0]):.1f}" y2="{Y(hline[0]):.1f}"/>'
+                 f'<text class="lab" x="{left + 4}" y="{Y(hline[0]) - 5:.1f}" style="font-size:12px">{hline[1]}: {hline[0]:.0f}%</text>')
     s.append(f'<line class="axis" x1="{left}" x2="{w - right}" y1="{Y(0):.1f}" y2="{Y(0):.1f}"/>')
     s.append(f'<text x="{left}" y="{top - 6}" style="font-size:12px">{ylab}</text>')
     s.append("</svg>")
@@ -181,7 +187,7 @@ def hbars(rows, label, xlab, w=640, lw=280):
         a, b = sorted([X(0), X(v)])
         s.append(f'<g><title>{H.escape(lab)}: {v:+.2f}</title><text x="{lw - 8}" y="{y + 16}" text-anchor="end">{H.escape(lab)}</text>'
                  f'<rect class="bar {cls}" x="{a:.1f}" y="{y + 4}" width="{max(b - a, 1):.1f}" height="{rowh - 8}" rx="1.5"/>'
-                 f'<text class="val" x="{(b if v >= 0 else a) + (6 if v >= 0 else -6):.1f}" y="{y + 16}" text-anchor="{"start" if v >= 0 else "end"}">{f(v, 2, True)}</text></g>')
+                 f'<text class="val" x="{b + 6:.1f}" y="{y + 16}" text-anchor="start">{f(v, 2, True)}</text></g>')
     s.append(f'<line class="axis" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="{top}" y2="{h - bot}"/>')
     s.append(f'<text x="{(lw + w) / 2:.0f}" y="{h - 6}" text-anchor="middle">{xlab}</text>')
     s.append("</svg>")
@@ -189,358 +195,326 @@ def hbars(rows, label, xlab, w=640, lw=280):
 
 
 # ------------------------------------------------------------------ build
+SHORT = {"5230": "Securities and investments", "5140": "Information and data processing", "3340": "Computer and electronic products",
+         "5415": "Computer systems design", "5130": "Broadcasting and telecommunications", "5412X": "Professional and technical services",
+         "5412": "Professional and technical services", "6100X": "Educational services", "6100": "Educational services",
+         "336OX": "Other transportation equipment except aerospace", "336O": "Other transportation equipment",
+         "5243": "Insurance agencies and brokers", "336M": "Motor vehicles and parts", "5110": "Publishing incl. software",
+         "4210": "Wholesale: durable goods", "4220": "Wholesale: nondurable goods", "442R": "Other retail stores",
+         "5221": "Banks and credit intermediation", "5223": "Banks and credit intermediation", "5229": "Banks and credit intermediation",
+         "5610": "Administrative and support services", "8100": "Other services", "3250": "Chemical products"}
+
+
+def short(code, title):
+    return SHORT.get(code, re.sub(r"\s*\(.*?\)", "", str(title)))
+
+
+def pf(p):
+    return "&lt;0.001" if p < 0.001 else f"{p:.3f}"
+
+
 def main():
-    M, dose, per, who = rd("ai_main.csv"), rd("ai_dose.csv"), rd("ai_persist.csv"), rd("ai_who.csv")
-    hrs, tim, rob, scen = rd("ai_hours.csv"), rd("ai_timing.csv"), rd("ai_robust.csv"), rd("ai_scenario.csv")
-    trend, chg, rec = rd("ai_bea_trend.csv"), rd("ai_bea_changes.csv"), rd("ai_bea_recent.csv")
-    loo, ev, ict, smp = rd("review_loo.csv"), rd("ic_event.csv"), rd("ic_terciles.csv"), rd("sample.csv").iloc[0]
-    gaps = rd("review_gaps.csv")
+    E = pd.concat([pd.read_csv(fn) for fn in sorted(glob.glob(os.path.join(OUT, "ai_est_*.csv")))])
+    assert E["key"].is_unique, E[E["key"].duplicated()]["key"].tolist()
+    E = E.set_index("key")
     V, B = {}, {}
+    fin = lambda x: isinstance(x, (int, float, np.floating)) and np.isfinite(x)
+    for key, r in E.iterrows():
+        b, k = key.replace(".", "_"), int(r["k"])
+        has_se = fin(r["se"])
+        V[b], V[b + "_s"], V[b + "_abs"] = f(r["coef"], k, has_se), f(r["coef"], k, True), f(abs(r["coef"]), k)
+        V[b + "_1"], V[b + "_abs1"] = f(r["coef"], 1, has_se), f(abs(r["coef"]), 1)
+        if has_se:
+            V[b + "_se"], V[b + "_t"] = f(r["se"], k), f(r["coef"] / r["se"], 1, True)
+            V[b + "_se1"] = f(r["se"], 1)
+        if fin(r["p_wild"]):
+            V[b + "_p"] = pf(r["p_wild"])
+        if fin(r["n"]) and key + ".n" not in E.index:
+            V[b + "_n"] = f"{int(r['n']):,}"
+        if not has_se and k == 0 and abs(r["coef"]) >= 1000 and not key.endswith("year"):
+            V[b] = f"{int(round(r['coef'])):,}"
+        if fin(r["mean_y"]):
+            V[b + "_mean"] = f(r["mean_y"], 3 if k >= 3 else (2 if ".cut." in key else 1))
+    e = lambda key: E.loc[key, "coef"]
+    se = lambda key: E.loc[key, "se"]
 
-    def mget(m, oc, model, term):
-        x = M[(M["measure"] == m) & (M["outcome"] == oc) & (M["model"] == model) & (M["term"] == term)].iloc[0]
-        return x["coef"], x["se"], x["mean_y_post"]
+    def cc(key, k=None):
+        r = E.loc[key]
+        return coef_cell(r["coef"], r["se"], int(r["k"]) if k is None else k)
 
-    # headline values
+    def pcell(key):
+        p = E.loc[key, "p_wild"] if key in E.index else np.nan
+        return f"<td>{pf(p)}</td>" if fin(p) else "<td>&ndash;</td>"
+
+    # ---- derived values
+    V["d_typ"] = f(e("sw.loss30.rise") * e("sw.mean_rise"), 1)
+    V["d_band_men"] = f(e("sw.loss30.band.rise30.n") / e("sw.n_post") * 100, 0)
+    V["d_last6_share"] = f(e("sw.same.last6") / e("sw.same.l2") * 100, 0)
+    V["d_last4_share"] = f(e("sw.same.last4") / e("sw.same.l2") * 100, 0)
+    V["d_rec6_share"] = f(e("sw.same.rec6") / e("sw.same.l2") * 100, 0)
+    V["d_pctpt"] = f(e("sw.share_1pt"), 1)
+    V["d_sd_units"] = f(1 / e("sw.sd"), 1)
+    boot = E[E["p_wild"].notna()]
+    V["d_tests"], V["d_tests_sig"] = str(len(boot)), str(int((boot["p_wild"] < 0.05).sum()))
+    V["d_tests_chance"] = f(len(boot) * 0.05, 1)
+    V["d_tests_sw_loss"] = str(int((boot[boot.index.str.contains("loss30|same|rif|chk.four")]["p_wild"] < 0.05).sum()))
+    V["d_lc_band"] = f(e("sw.loss30.band.rise30") / 100 * 1000, 0)                  # extra losers per 1,000 men
+    V["d_lc_last"] = f(e("sw.same.last6") / e("sw.same.l2") * e("sw.loss30.band.rise30") / 100 * 1000, 0)
+    V["d_women_minus_men"] = f(e("sw.women.loss30") - e("sw.loss30.rise"), 2, True)
+    V["d_women_minus_men_se"] = f(np.hypot(se("sw.women.loss30"), se("sw.loss30.rise")), 2)
+    lev = rd("ai_leverage.csv")
     for m in ["sw", "rdgo"]:
-        for oc in [o for o in OUTLAB if o != "loss20"]:
-            b, se, my = mget(m, oc, "linear", "from 1990")
-            V[f"{m}_{oc}_lin"], V[f"{m}_{oc}_lin_se"], V[f"{m}_{oc}_lin_t"] = f(b, 2, True), f(se, 2), f(b / se, 1, True)
-            V[f"{m}_{oc}_mean"] = f(my, 1)
-            b, se, _ = mget(m, oc, "rise/fall", "rise from 1990")
-            V[f"{m}_{oc}_rise"], V[f"{m}_{oc}_rise_se"], V[f"{m}_{oc}_rise_t"] = f(b, 2, True), f(se, 2), f(b / se, 1, True)
-            b, se, _ = mget(m, oc, "rise/fall", "fall from 1990")
-            V[f"{m}_{oc}_fall"], V[f"{m}_{oc}_fall_se"] = f(b, 2, True), f(se, 2)
-            b, se, _ = mget(m, oc, "rise/fall", "rise minus fall")
-            V[f"{m}_{oc}_rmf"], V[f"{m}_{oc}_rmf_se"] = f(b, 2, True), f(se, 2)
-            b, se, _ = mget(m, oc, "linear", "before 1990")
-            V[f"{m}_{oc}_pre"], V[f"{m}_{oc}_pre_se"] = f(b, 2, True), f(se, 2)
-            b, se, _ = mget(m, oc, "linear + sales growth", "from 1990")
-            V[f"{m}_{oc}_sales"], V[f"{m}_{oc}_sales_se"] = f(b, 2, True), f(se, 2)
-            b, se, _ = mget(m, oc, "rise/fall + sales growth", "rise from 1990")
-            V[f"{m}_{oc}_rsales"], V[f"{m}_{oc}_rsales_se"] = f(b, 2, True), f(se, 2)
-        sd = M[(M["measure"] == m) & (M["model"] == "scale")]["coef"].iloc[0]
-        V[f"{m}_sd"] = f(sd, 2)
-        b = mget(m, "loss30", "linear", "from 1990")[0]
-        V[f"{m}_loss30_per_sd"] = f(b * sd, 1)
-    for r in rob.itertuples():
-        if isinstance(r.sample, str):
-            V[f"w_{r.measure}_{r.outcome}"], V[f"w_{r.measure}_{r.outcome}_se"] = f(r.coef, 2, True), f(r.se_twoway, 2)
-        else:
-            V[f"p_{r.measure}_{r.outcome}"] = f(r.p_wild, 3)
-            V[f"top3_{r.measure}_{r.outcome}"], V[f"top3_{r.measure}_{r.outcome}_se"] = f(r.coef_wo_top3, 2, True), f(r.se_wo_top3, 2)
-            V[f"effn_{r.measure}"] = f(r.eff_n, 0)
-            V[f"top3share_{r.measure}"] = f(r.top3_share * 100, 0)
-    L = loo.set_index(["analysis", "variant"])
-    sw_l = "Software/sales change from 1990, per point"
-    V["loo_lo"], V["loo_hi"] = f(L.loc[(sw_l, "leave-one-out range"), "coef"], 1), f(L.loc[(sw_l, "leave-one-out range"), "se_twoway"], 1)
-    V["p_sw_old"] = f(L.loc[(sw_l, "all industries"), "p_wild"], 3)
-    for yr in (1985, 1995, 2000):
-        r = L.loc[("Software/sales change, split year", f"from {yr}")]
-        V[f"split{yr}"], V[f"split{yr}_se"] = f(r["coef"], 2, True), f(r["se_twoway"], 2)
-    r = L.loc[("Four-year rise in R&D/sales, per point", "all industries")]
-    V["rd_rise_all"], V["rd_rise_all_p"] = f(r["coef"], 2, True), f(r["p_wild"], 2)
-    V["rd_rise_all_top3"] = f(L.loc[("Four-year rise in R&D/sales, per point", "without the top three"), "coef"], 2, True)
-    # dose
-    for r in dose.itertuples():
-        k = f"dose_{r.measure}_{r.outcome}_{r.band.replace(' ', '').replace('.', '').replace('+', 'p').replace('-', '_')}"
-        V[k], V[k + "_se"], V[k + "_n"], V[k + "_chg"] = f(r.coef, 2, True), f(r.se, 2), f"{r.n_band:,}", f(r.mean_change, 2)
-        if r.band == "ref":
-            V[f"dose_{r.measure}_{r.outcome}_refmean"] = f(r.mean_y_ref, 1)
-    dd = dose[(dose.measure == "sw") & (dose.outcome == "loss30")]
-    V["men05_hist"] = f(dd[dd.band == "rise 0.5+"].n_band.iloc[0] / dd.n_band.sum() * 100, 0)
-    V["sw_mean_peaks"] = f(chg[(chg.measure == "sw") & chg.end_year.isin([1999, 2000, 2001, 2018, 2019, 2020])].mean_change.mean(), 2)
-    # persistence
-    for r in per.itertuples():
-        for c in ["rise", "fall", "linear"]:
-            V[f"per_{r.measure}_{r.outcome}_{c}"] = f(getattr(r, c), 2, True)
-            V[f"per_{r.measure}_{r.outcome}_{c}_se"] = f(getattr(r, c + "_se"), 2)
-            V[f"per_{r.measure}_{r.outcome}_{c}_t"] = f(getattr(r, c) / getattr(r, c + "_se"), 1, True)
-        V[f"per_{r.measure}_{r.outcome}_mean"] = f(r.mean_y_post, 1)
-    for r in hrs.itertuples():
-        V[f"h_{r.measure}_{r.outcome}"], V[f"h_{r.measure}_{r.outcome}_se"] = f(r.rise, 2, True), f(r.rise_se, 2)
-        V[f"h_{r.measure}_{r.outcome}_t"] = f(r.rise / r.rise_se, 1, True)
-        V[f"h_{r.measure}_{r.outcome}_fall"], V[f"h_{r.measure}_{r.outcome}_fall_se"] = f(r.fall, 2, True), f(r.fall_se, 2)
-        V[f"h_{r.measure}_{r.outcome}_mean"] = f(r.mean_y_post, 1)
-    for r in tim.itertuples():
-        k = {"t-4 to t-2": "L2", "t-2 to t": "L0", "t to t+2 (window)": "D", "t+2 to t+4 (after)": "F"}[r.change]
-        V[f"tim_{r.measure}_{r.outcome}_{k}"], V[f"tim_{r.measure}_{r.outcome}_{k}_se"] = f(r.coef, 2, True), f(r.se, 2)
-        V[f"tim_{r.measure}_{r.outcome}_{k}_t"] = f(r.coef / r.se, 1, True)
-    for r in who.itertuples():
-        g = str(r.group).replace(" ", "_").replace("-", "_")
-        V[f"who_{r.measure}_{r.outcome}_{g}"], V[f"who_{r.measure}_{r.outcome}_{g}_se"] = f(r.coef, 2, True), f(r.se, 2)
-        V[f"who_{r.measure}_{r.outcome}_{g}_t"] = f(r.coef / r.se, 1, True)
-        V[f"who_{r.measure}_{r.outcome}_{g}_mean"] = f(r.mean_y, 1)
-    for r in scen.itertuples():
-        k = f"sc_{r.measure}_{r.outcome}_{r.period.replace('-', '_')}"
-        V[k], V[k + "_se"], V[k + "_rise"] = f(r.implied, 2), f(r.implied_se, 2), f(r.mean_rise, 2)
-        V[k + "_big"] = f(0.5 * r.slope, 1)
-        V[k + "_m05"], V[k + "_m1"] = f(r.share_men_rise05 * 100, 0), f(r.share_men_rise1 * 100, 1)
-    # BEA trend values
+        t3 = lev[(lev.measure == m) & (lev["rank"] == 0)]["bea_code"].iloc[0].split(";")
+        tt = lev[(lev.measure == m) & (lev["rank"] > 0)].set_index("bea_code")["bea_title"]
+        V[f"top3names_{m}"] = ", ".join(short(c, tt.get(c, c)).lower() for c in t3)
+    trend, chg, rec = rd("ai_bea_trend.csv"), rd("ai_bea_changes.csv"), rd("ai_bea_recent.csv")
     T = trend.set_index("year")
-    for y in (1980, 1990, 2000, 2010, 2019, 2021, 2022, 2025):
+    for y in (1980, 1990, 2000, 2010, 2021, 2022, 2023, 2025):
         V[f"sw_go_{y}"], V[f"rd_go_{y}"] = f(T.loc[y, "sw_go"], 2), f(T.loc[y, "rd_go"], 2)
     C = chg[chg["measure"] == "sw"].set_index("end_year")
-    V["sw_share05_2025"] = f(C.loc[2025, "share_rise05"] * 100, 0)
-    V["sw_share05_9022"] = f(C.loc[1990:2022, "share_rise05"].mean() * 100, 0)
-    V["sw_share05_9901"] = f(C.loc[1999:2001, "share_rise05"].mean() * 100, 0)
-    V["sw_share05_1820"] = f(C.loc[2018:2020, "share_rise05"].mean() * 100, 0)
-    V["sw_mean_2025"], V["sw_mean_9022"] = f(C.loc[2025, "mean_change"], 2), f(C.loc[1990:2022, "mean_change"].mean(), 2)
-    V["n_rows"], V["n_persons"] = f"{int(smp['rows']):,}", f"{int(smp['persons']):,}"
-    V["n_windows"] = f"{int(M[(M.measure == 'sw') & (M.outcome == 'loss30') & (M.model == 'linear')]['n_obs'].iloc[0]):,}"
-    V["n_post"] = f"{int(M[(M.measure == 'sw') & (M.model == 'scale')]['n_obs'].iloc[0]):,}"
-    g = gaps[(gaps["measure"] == "rdgo") & (gaps["period"] == "all")].set_index("outcome")
-    V["lvl_gap"], V["lvl_lo"], V["lvl_hi"] = f(g.loc["loss30", "gap"], 1), f(g.loc["loss30", "lo"], 1), f(g.loc["loss30", "hi"], 1)
-    e = ev[(ev["outcome"] == "loss30")].set_index(["measure", "bin"])
-    for m in ["rdgo", "sw"]:
-        for bn, k in [("-3..-1", "dur"), ("0..2", "after"), ("3..5", "a35"), ("k>=13", "a13")]:
-            V[f"ev_{m}_{k}"], V[f"ev_{m}_{k}_se"] = f(e.loc[(m, bn), "coef"], 1, True), f(e.loc[(m, bn), "se"], 1)
-
-    # ---- event study around the 20 largest four-year surges (from intensity_changes.py)
-    BINS = [("k<=-11", "11+ years before"), ("-10..-7", "7-10 years before"), (None, "4-6 years before (baseline)"),
-            ("-3..-1", "During the surge (1-3 before end)"), ("0..2", "0-2 years after"), ("3..5", "3-5 years after"),
-            ("6..8", "6-8 years after"), ("9..12", "9-12 years after"), ("k>=13", "13+ years after")]
-    er = []
-    for m, oc, hd in [("rdgo", "loss30", "R&D/sales surges: large-loss share, points"), ("rdgo", "g_ann", "R&D/sales surges: growth, % a year"),
-                      ("sw", "loss30", "Software/sales surges: large-loss share, points")]:
-        e2 = ev[(ev.measure == m) & (ev.outcome == oc)].set_index("bin")
-        er.append(dict(header=True, label=hd))
-        for bn, lab in BINS:
-            if bn is None:
-                er.append(dict(label=lab, est=0.0, se=0.0, series="s1" if m == "sw" else "s2"))
-            else:
-                er.append(dict(label=f"{lab} (n={int(e2.loc[bn, 'n_bin']):,})", est=e2.loc[bn, "coef"], se=e2.loc[bn, "se"], series="s1" if m == "sw" else "s2"))
-    B["fig_event"] = dotwhisker(er, "Outcomes around the 20 largest four-year surges, relative to 4-6 years before",
-                                "difference from the baseline years", lw=290)
+    V["big_9022"] = f(C.loc[1990:2022, "share_big"].mean() * 100, 0)
+    V["big_2025"], V["big_2023"] = f(C.loc[2025, "share_big"] * 100, 0), f(C.loc[2023, "share_big"] * 100, 0)
+    V["big_2000"], V["big_2020"] = f(C.loc[2000, "share_big"] * 100, 0), f(C.loc[2020, "share_big"] * 100, 0)
+    V["big_9701"], V["big_1520"] = f(C.loc[1997:2001, "share_big"].mean() * 100, 0), f(C.loc[2015:2020, "share_big"].mean() * 100, 0)
+    V["big_8892"] = f(C.loc[1988:1992, "share_big"].mean() * 100, 0)
+    V["chg_2025"], V["chg_2020"], V["chg_2000"] = f(C.loc[2025, "mean_change"], 2), f(C.loc[2020, "mean_change"], 2), f(C.loc[2000, "mean_change"], 2)
+    smp = rd("sample.csv").iloc[0]
+    V["n_persons"] = f"{int(smp['persons']):,}"
+    V["BIG"] = "0.3"
 
     # ---- figures
-    def drow(m, oc, band, lab):
-        x = dose[(dose.measure == m) & (dose.outcome == oc) & (dose.band == band)].iloc[0]
-        return dict(label=f"{lab} (n={x.n_band:,})", est=x.coef, se=x.se, series="s1" if m == "sw" else "s2",
-                    bold=band == "rise 0.5+")
-    bands = [("fall 0.2+", "Fell 0.2+ pts"), ("fall 0.05-0.2", "Fell 0.05-0.2"), ("ref", "Flat, -0.05 to 0.05 (base)"),
-             ("rise 0.05-0.2", "Rose 0.05-0.2"), ("rise 0.2-0.5", "Rose 0.2-0.5"), ("rise 0.5+", "Rose 0.5+ pts")]
-    B["fig_dose"] = dotwhisker([drow("sw", "loss30", b, l) for b, l in bands],
-                               "Extra share of men with a large loss by size of the software/sales change, from 1990",
-                               "points more men with a large loss than in the flat group")
-    B["fig_dose_g"] = dotwhisker([drow("sw", "g_ann", b, l) for b, l in bands],
-                                 "Difference in average growth by size of the software/sales change, from 1990",
-                                 "difference in relative earnings growth, % a year")
     B["fig_trend"] = linechart([("Software", "s1", list(zip(trend.year, trend.sw_go))), ("R&D", "s2", list(zip(trend.year, trend.rd_go)))],
                                "Software and R&D investment as a percentage of gross output, private industries, 1963-2025",
                                "% of gross output (sales)", shade=(2022, 2025, "after the PSID data"))
     cs = chg[(chg.measure == "sw") & (chg.end_year >= 1967)]
-    B["fig_share"] = barchart(list(zip(cs.end_year, cs.share_rise05 * 100)),
-                              "Share of private output in industries whose software/sales rose 0.5 points or more over four years",
-                              "% of private gross output", shade=(2023, 2025, "after the PSID data"))
-    prow = []
+    B["fig_share"] = barchart(list(zip(cs.end_year, cs.share_big * 100)),
+                              "Share of private output in industries whose software/sales rose 0.3 points or more over two years",
+                              "% of private gross output", shade=(2023, 2025, "after the PSID data"),
+                              hline=(C.loc[1990:2022, "share_big"].mean() * 100, "1990-2022 average"))
+
+    def row(key, lab, series="s1", bold=False):
+        return dict(label=lab, est=e(key), se=se(key), series=series, bold=bold)
+    hdr = lambda t: dict(header=True, label=t)
+    bl = [("fall10", "Fell 0.1+ pts"), ("fall03", "Fell 0.03-0.1"), ("ref", "Flat, within 0.03 (base)"), ("rise03", "Rose 0.03-0.1"),
+          ("rise10", "Rose 0.1-0.3"), ("rise30", "Rose 0.3+ pts")]
+
+    def dose_rows(oc):
+        rows = []
+        for b_, lab in bl:
+            n, c = int(e(f"sw.{oc}.band.{b_}.n")), e(f"sw.{oc}.band.{b_}.chg")
+            lab2 = f"{lab}: average {c:+.2f}, n={n:,}"
+            rows.append(dict(label=lab2, est=0.0, se=0.0, series="s1") if b_ == "ref" else row(f"sw.{oc}.band.{b_}", lab2, bold=b_ == "rise30"))
+        return rows
+    B["fig_dose"] = dotwhisker([hdr("Large losses (30+ log points)")] + dose_rows("loss30") + [hdr("Large gains (30+ log points)")] + dose_rows("gain30"),
+                               "Extra share of men with a large loss or gain by size of the two-year software/sales change, from 1990",
+                               "percentage points of men, compared with the flat group", lw=300)
+    B["fig_hours"] = dotwhisker([row("sw.hrs.eloss", "Annual earnings fall 30+"), row("sw.hrs.hloss", "Annual hours fall 30+"),
+                                 row("sw.hrs.wloss", "Hourly earnings fall 30+")],
+                                "Effect of a one-point software/sales rise on 30+ log point falls in earnings, hours and hourly earnings",
+                                "percentage points of men, per 1-point rise")
+    rr = []
     for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
-        prow.append(dict(header=True, label=nm))
-        for oc, lab in [("pre_loss30", "Before: t-4 to t-2 (placebo)"), ("loss30", "Two years: t to t+2"),
-                        ("loss30_4", "Four years: t to t+4"), ("loss30_6", "Six years: t to t+6")]:
-            x = per[(per.measure == m) & (per.outcome == oc)].iloc[0]
-            prow.append(dict(label=lab, est=x.rise, se=x.rise_se, series="s1" if m == "sw" else "s2"))
-    B["fig_persist"] = dotwhisker(prow, "Effect of a one-point rise on the share with a 30+ log point loss, by horizon",
-                                  "points more men with a large loss, per 1-point rise")
-    wrow = []
-    for dim, nm, gs in [("earn_grp", "Earnings third before the window", [("bottom", "Bottom third"), ("middle", "Middle third"), ("top", "Top third")]),
-                        ("college", "Education", [("no college", "No college degree"), ("college", "College degree")]),
-                        ("age_grp", "Age at the start", [("25-39", "25-39"), ("40-58", "40-58")]),
-                        ("switch", "Industry at the end of the window", [("stayer", "Same industry"), ("switcher", "Changed industry")]),
-                        ("level", "Industry's R&D/sales third", [("low", "Low (little or no R&D)"), ("mid", "Middle"), ("high", "High")])]:
-        wrow.append(dict(header=True, label=nm))
-        for gv, lab in gs:
-            x = who[(who.measure == "sw") & (who.outcome == "loss30") & (who.dim == dim) & (who.group == gv)].iloc[0]
-            wrow.append(dict(label=lab, est=x.coef, se=x.se, series="s1"))
-    B["fig_who"] = dotwhisker(wrow, "Effect of a one-point rise in software/sales on large losses, by group, from 1990",
-                              "points more men with a large loss, per 1-point rise", lw=250)
-    hrow = []
-    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
-        hrow.append(dict(header=True, label=nm))
-        for oc, lab in [("eloss", "Annual earnings fall 30+"), ("hloss", "Annual hours fall 30+"), ("wloss", "Hourly earnings fall 30+")]:
-            x = hrs[(hrs.measure == m) & (hrs.outcome == oc)].iloc[0]
-            hrow.append(dict(label=lab, est=x.rise, se=x.rise_se, series="s1" if m == "sw" else "s2"))
-    B["fig_hours"] = dotwhisker(hrow, "Effect of a one-point rise on 30+ log point falls in earnings, hours and hourly earnings",
-                                "percentage points more men, per 1-point rise")
-    R = rec[rec.men_share > 0].sort_values("men_share", ascending=False).head(16)
-    NAMES = {"5230": "Securities and investments", "5140": "Information and data processing", "3340": "Computer and electronic products",
-             "5415": "Computer systems design", "5130": "Broadcasting and telecommunications", "5412X": "Professional and technical services",
-             "6100X": "Educational services except colleges", "336OX": "Other transportation equipment except aerospace",
-             "5243": "Insurance agencies and brokers", "336M": "Motor vehicles and parts", "5110": "Publishing incl. software"}
-    titles0 = pd.read_csv(os.path.join(os.path.dirname(TR), "psid", "tech", "bea_tech_intensity.csv"),
-                          usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code").set_index("bea_code")["bea_title"]
-    code_of = {v: k for k, v in titles0.items()}
-    short = lambda t: NAMES.get(code_of.get(t, t), NAMES.get(t, re.sub(r"\s*\(.*?\)", "", str(t))))
-    B["fig_recent"] = hbars([(short(r.bea_title), r.sw_c_2021_25, "s1") for r in R.itertuples()],
-                            "Change in software/sales 2021-2025 in the 16 industries employing most sample men",
-                            "change 2021 to 2025, points of sales")
+        rr.append(hdr(nm))
+        for st, lab in [("p5", "5th percentile"), ("p10", "10th"), ("p25", "25th"), ("p50", "Median"), ("p75", "75th"), ("p90", "90th"), ("p95", "95th")]:
+            rr.append(row(f"{m}.rif.{st}", f"{lab} ({e(f'{m}.rif.{st}.q'):+.0f})", "s1" if m == "sw" else "s2"))
+    B["fig_rif"] = dotwhisker(rr, "Effect of a 1-point rise on percentiles of the two-year earnings change, from 1990",
+                              "log points per 1-point rise (negative = that percentile is lower)")
+    B["fig_persist"] = dotwhisker(
+        [hdr("All men in the window"), row("sw.per.pre_loss30", "Before the rise: loss over t-4 to t-2 (placebo)"),
+         row("sw.per.loss30", "Loss over two years, t to t+2"),
+         hdr("The same men followed to t+6"), row("sw.same.l2", "Large loss at two years"),
+         row("sw.same.last4", "... and still 30+ down at four years"), row("sw.same.rec4", "... recovered by four years"),
+         row("sw.same.last6", "... and still 30+ down at six years", bold=True), row("sw.same.rec6", "... recovered by six years"),
+         row("sw.same.new6", "No loss at two years, large loss by six")],
+        "Extra large losses per one-point software/sales rise: before the rise, and lasting or recovered afterwards",
+        "percentage points of men, per 1-point rise", lw=330)
+    wr = []
+    for oc, nm in [("loss30", "Large losses"), ("gain30", "Large gains")]:
+        wr.append(hdr(f"{nm}, by earnings third before the window"))
+        for g_, lab in [("bottom", "Bottom third"), ("middle", "Middle third"), ("top", "Top third")]:
+            wr.append(row(f"sw.who.{oc}.earn3.{g_}", lab))
+    for dim, nm, gs in [("college", "Large losses, by education", [("no_college", "No college degree"), ("college", "College degree")]),
+                        ("age_grp", "Large losses, by age at the start", [("25_39", "25-39"), ("40_58", "40-58")]),
+                        ("level", "Large losses, by the industry's R&D/sales third", [("low", "Low (little or no R&D)"), ("mid", "Middle"), ("high", "High")])]:
+        wr.append(hdr(nm))
+        for g_, lab in gs:
+            wr.append(row(f"sw.who.loss30.{dim}.{g_}", lab))
+    B["fig_who"] = dotwhisker(wr, "Effect of a one-point rise in software/sales by group of men, from 1990",
+                              "percentage points of men, per 1-point rise", lw=250)
+    ir = []
+    for nm, lab in [("during", "While software/sales rises (t-2 to t)"), ("next2", "The next two years (t to t+2)"), ("next4", "The next four years (t to t+4)")]:
+        ir.append(hdr(lab))
+        for c, cl in [("l_hrs", "Hours worked"), ("l_q", "Real output"), ("l_prod", "Output per hour"), ("l_pay", "Pay per hour")]:
+            ir.append(row(f"ind.w.{c}.{nm}.rise", cl))
+    B["fig_industry"] = dotwhisker(ir, "Industry growth per one-point rise in the industry's software/sales, 1990-2016",
+                                   "% a year, per 1-point rise in software/sales", lw=250)
+    ev = rd("ic_event.csv")
+    BINS = [("k<=-11", "11+ years before"), ("-10..-7", "7-10 years before"), (None, "4-6 years before (baseline)"),
+            ("-3..-1", "During the surge"), ("0..2", "0-2 years after"), ("3..5", "3-5 years after"),
+            ("6..8", "6-8 years after"), ("9..12", "9-12 years after"), ("k>=13", "13+ years after")]
+    er = []
+    for m, hd in [("rdgo", "R&D/sales surges"), ("sw", "Software/sales surges")]:
+        e2 = ev[(ev.measure == m) & (ev.outcome == "loss30")].set_index("bin")
+        er.append(hdr(hd))
+        for bn, lab in BINS:
+            s_ = "s1" if m == "sw" else "s2"
+            er.append(dict(label=lab, est=0.0, se=0.0, series=s_, bold=True) if bn is None else
+                      dict(label=f"{lab} (n={int(e2.loc[bn, 'n_bin']):,})", est=e2.loc[bn, "coef"], se=e2.loc[bn, "se"], series=s_))
+        for bn, k in [("-3..-1", "dur"), ("0..2", "after"), ("3..5", "a35"), ("k>=13", "a13")]:
+            V[f"ev_{m}_{k}"], V[f"ev_{m}_{k}_se"] = f(e2.loc[bn, "coef"], 1, True), f(e2.loc[bn, "se"], 1)
+    B["fig_event"] = dotwhisker(er, "Large-loss share around the 20 largest four-year surges, relative to 4-6 years before",
+                                "percentage points of men, difference from the baseline years", lw=250)
+    R = rec.copy()
+    R["name"] = [short(c, t) for c, t in zip(R.bea_code, R.bea_title)]
+    Rm = R.groupby("name").agg(men_share=("men_share", "sum"), c=("sw_c_2023_25", "mean"), c0=("sw_c_2021_23", "mean"),
+                               a=("sw_2023", "mean"), z=("sw_2025", "mean"), pct=("sw_c_2023_25_pct", "mean")).reset_index()
+    top = Rm.sort_values("men_share", ascending=False).head(16)
+    B["fig_recent"] = hbars([(f"{r.name} ({r.men_share * 100:.0f}% of men)", r.c, "s1") for r in top.itertuples()],
+                            "Change in software/sales 2023-2025 in the 16 industries employing most sample men",
+                            "change 2023 to 2025, points of sales", lw=330)
+    V["top16_share"] = f(top.men_share.sum() * 100, 0)
+    V["top16_maxrise"] = f(top.c.max(), 2)
 
     # ---- tables
+    def table(head, rows, cls=""):
+        return (f'<table{cls}><thead><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>"
+                + "".join("<tr>" + "".join(r) + "</tr>" for r in rows) + "</tbody></table>")
+    td = lambda s: f"<td>{s}</td>"
+
     def main_table(m):
         rows = []
         for oc in ["g_ann", "sq", "loss30", "gain30", "drop_half", "exit", "switched"]:
-            c = lambda model, term: mget(m, oc, model, term)
-            b1, s1, my = c("linear", "from 1990")
-            b2, s2, _ = c("rise/fall", "rise from 1990")
-            b3, s3, _ = c("rise/fall", "fall from 1990")
-            b4, s4, _ = c("linear + sales growth", "from 1990")
-            b5, s5, _ = c("linear", "before 1990")
-            rr = rob[(rob.measure == m) & (rob.outcome == oc) & rob["sample"].isna()]
-            p = f(rr.p_wild.iloc[0], 3) if len(rr) else "&ndash;"
             k = 3 if oc == "sq" else 2
-            rows.append(f'<tr><td>{OUTLAB[oc]}</td><td>{f(my, 3 if oc == "sq" else 1)}</td>{coef_cell(b1, s1, k)}<td>{p}</td>'
-                        f'{coef_cell(b2, s2, k)}{coef_cell(b3, s3, k)}{coef_cell(b4, s4, k)}{coef_cell(b5, s5, k)}</tr>')
-        return ('<table><thead><tr><th>Outcome (two-year window)</th><th>Average from 1990</th><th>Per 1-point change, from 1990</th>'
-                '<th>Wild bootstrap p</th><th>Rise</th><th>Fall</th><th>Sales growth held fixed</th><th>Before 1990</th></tr></thead><tbody>'
-                + "".join(rows) + "</tbody></table>")
+            rows.append([td(OUTLAB[oc]), td(f(E.loc[f"{m}.{oc}.rise", "mean_y"], 3 if oc == "sq" else 1)), cc(f"{m}.{oc}.rise", k),
+                         pcell(f"{m}.{oc}.rise"), cc(f"{m}.{oc}.fall", k), cc(f"{m}.{oc}.rmf", k), cc(f"{m}.{oc}.any", k),
+                         cc(f"{m}.{oc}.rise_sales", k), cc(f"{m}.{oc}.pre", k)])
+        return table(["Outcome (two-year window)", "Average from 1990", "Per 1-point rise", "Bootstrap p (rise)", "Per 1-point fall",
+                      "Rise minus fall", "Any change (one slope)", "Rise, sales growth held fixed", "Before 1990 (any change)"], rows)
     B["tab_main_sw"], B["tab_main_rd"] = main_table("sw"), main_table("rdgo")
 
-    def who_table(m):
-        rows = []
-        for dim, gs in [("earn_grp", ["bottom", "middle", "top"]), ("college", ["no college", "college"]), ("age_grp", ["25-39", "40-58"]),
-                        ("switch", ["stayer", "switcher"]), ("level", ["low", "mid", "high"])]:
-            for gv in gs:
-                cells = []
-                for oc in ["loss30", "drop_half", "exit", "gain30", "g_ann"]:
-                    x = who[(who.measure == m) & (who.outcome == oc) & (who.dim == dim) & (who.group == gv)]
-                    cells.append(coef_cell(x.coef.iloc[0], x.se.iloc[0]) if len(x) else "<td>&ndash;</td>")
-                x = who[(who.measure == m) & (who.outcome == "loss30") & (who.dim == dim) & (who.group == gv)].iloc[0]
-                lab = {"bottom": "Bottom earnings third", "middle": "Middle earnings third", "top": "Top earnings third",
-                       "no college": "No college degree", "college": "College degree", "25-39": "Aged 25-39", "40-58": "Aged 40-58",
-                       "stayer": "Same industry at the end", "switcher": "Changed industry", "low": "Industry R&D third: low",
-                       "mid": "Industry R&D third: middle", "high": "Industry R&D third: high"}[gv]
-                rows.append(f"<tr><td>{lab}</td><td>{x.n_group_post:,}</td><td>{f(x.mean_y, 1)}</td>{''.join(cells)}</tr>")
-        return ('<table><thead><tr><th>Group</th><th>Windows from 1990</th><th>Large-loss share, %</th><th>Large loss</th><th>Halving incl. exits</th>'
-                '<th>Exit</th><th>Large gain</th><th>Growth, % a year</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
-    B["tab_who_sw"], B["tab_who_rd"] = who_table("sw"), who_table("rdgo")
+    rows = []
+    L = lev[(lev.measure == "sw") & (lev["rank"] > 0)]
+    for r in L.head(8).itertuples():
+        rows.append([td(H.escape(short(r.bea_code, r.bea_title))), td(f(r.share * 100, 0)), td(f"{int(r.n_post):,}"),
+                     td(f(r.sd_dx, 2)), td(f(r.band_share * 100, 0))])
+    B["tab_lev"] = table(["Industry", "Share of the variation behind the estimate, %", "Windows from 1990",
+                          "Typical two-year change (SD), pts of sales", "Share of the large-rise windows, %"], rows)
+    comp = rd("ai_bandcomp.csv")
+    cb = comp[(comp.measure == "sw") & (comp.kind == "industry")].copy()
+    cb["name"] = [short(c, t) for c, t in zip(cb.bea_code, cb.label)]
+    cb = cb.groupby("name", sort=False)["share"].sum().sort_values(ascending=False)
+    V["band_top_list"] = ", ".join(f"{n.lower()} ({s * 100:.0f}%)" for n, s in cb.head(6).items())
+    cy = comp[(comp.measure == "sw") & (comp.kind == "year")].assign(y=lambda d: d.label.astype(int)).set_index("y")["share"]
+    V["band_9800"] = f(cy.loc[1998:2000].sum() * 100, 0)
+    V["band_1620"] = f(cy.loc[2016:2020].sum() * 100, 0)
+
+    rows = [[td(f"{c / 100:.2f}+ points"), td(V[f"sw_cut_{c}_n"]), td(V[f"sw_cut_{c}_mean"]), cc(f"sw.cut.{c}")] for c in (20, 25, 30, 40, 50)]
+    B["tab_cut"] = table(["A large rise defined as", "Windows from 1990", "Average rise, pts of sales",
+                          "Extra large losses, pp of men"], rows)
 
     rows = []
-    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
-        for oc in ["loss30", "drop_half", "g_ann", "gain30"]:
-            cells = [coef_cell(*tim[(tim.measure == m) & (tim.outcome == oc) & (tim.change == ch)][["coef", "se"]].iloc[0])
-                     for ch in ["t-4 to t-2", "t-2 to t", "t to t+2 (window)", "t+2 to t+4 (after)"]]
-            rows.append(f"<tr><td>{nm}: {OUTLAB[oc].lower()}</td>{''.join(cells)}</tr>")
-    B["tab_timing"] = ('<table><thead><tr><th>Measure and outcome</th><th>Change t-4 to t-2</th><th>t-2 to t (just before)</th>'
-                       '<th>t to t+2 (during)</th><th>t+2 to t+4 (after: placebo)</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+    for c, cl, unit in [("l_hrs", "Hours worked", "% a year"), ("l_q", "Real output", "% a year"), ("l_prod", "Output per hour", "% a year"),
+                        ("l_pay", "Pay per hour (relative to all industries)", "% a year"),
+                        ("labshare", "Labour share of value added", "points over the span"),
+                        ("colshare", "College graduates' share of pay", "points over the span")]:
+        rows.append([td(cl), td(unit)] + [cc(f"ind.w.{c}.{nm}.rise") for nm in ["during", "next2", "next4"]]
+                    + [cc(f"ind.u.{c}.next2.rise"), cc(f"ind.w.{c}.next2.big")])
+    B["tab_industry"] = table(["Industry outcome", "Unit", "While software/sales rises (t-2 to t)", "Next two years (t to t+2)",
+                               "Next four years (t to t+4)", "Next two years, industries weighted equally",
+                               "Next two years, after a rise of 0.3+ points"], rows)
 
     rows = []
-    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
-        for oc in ["g_ann", "sq", "loss30", "gain30", "drop_half", "exit"]:
-            x = rob[(rob.measure == m) & (rob.outcome == oc) & rob["sample"].isna()].iloc[0]
-            w = rob[(rob.measure == m) & (rob.outcome == oc) & (rob["sample"] == "women")]
-            k = 3 if oc == "sq" else 2
-            rows.append(f'<tr><td>{nm}: {OUTLAB[oc].lower()}</td>{coef_cell(x.coef, x.se_twoway, k)}<td>{f(x.p_wild, 3)}</td>'
-                        f'{coef_cell(x.coef_wo_top3, x.se_wo_top3, k)}'
-                        + (coef_cell(w.coef.iloc[0], w.se_twoway.iloc[0], k) if len(w) else "<td>&ndash;</td>") + "</tr>")
-    titles = pd.read_csv(os.path.join(os.path.dirname(TR), "psid", "tech", "bea_tech_intensity.csv"),
-                         usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code").set_index("bea_code")["bea_title"]
-    for m in ["sw", "rdgo"]:
-        x = rob[(rob.measure == m) & rob["sample"].isna()].iloc[0]
-        V[f"top3names_{m}"] = ", ".join(NAMES.get(c, titles.get(c, c)).lower() for c in x.top3.split(";"))
-    B["tab_robust"] = ('<table><thead><tr><th>Measure and outcome (from 1990, per 1-point change)</th><th>Men, all industries</th>'
-                       '<th>Wild bootstrap p</th><th>Without the 3 most influential industries</th><th>Women</th></tr></thead><tbody>'
-                       + "".join(rows) + "</tbody></table>")
+    for m, nm in [("rdgo", "R&amp;D/sales"), ("sw", "Software/sales")]:
+        for th, tl in [("low", "low"), ("mid", "middle"), ("high", "high")]:
+            g_ = lambda oc: V[f"lvl_{m}_{oc}_{th}"]
+            rows.append([td(f"{nm}: {tl} third"), td(g_("g_ann")), td(g_("loss30")), td(g_("gain30")), td(g_("drop_half")), td(g_("tr")), td(g_("pm"))])
+        rows.append([td(f"<b>{nm}: high minus low</b>")] + [cc(f"lvl.{m}.{oc}.gap") for oc in ["g_ann", "loss30", "gain30", "drop_half", "tr", "pm"]])
+    B["tab_level"] = table(["Third of the industry's level", "Growth, % a year", "Large loss, %", "Large gain, %", "Halving incl. exits, %",
+                            "Transitory variance", "Permanent variance (annual)"], rows)
 
-    R2 = rec[rec.men_share > 0].copy()
-    top = R2.sort_values("sw_c_2021_25", ascending=False).head(10)
-    rows = [f"<tr><td>{H.escape(short(r.bea_title))}</td><td>{f(r.men_share * 100, 1) if r.men_share >= 0.0005 else '&lt;0.1'}</td><td>{f(r.sw_2021, 2)}</td><td>{f(r.sw_2025, 2)}</td>"
-            f"<td>{f(r.sw_c_2021_25, 2, True)}</td><td>{f(r.sw_c_2021_25_pct, 0)}</td><td>{f(r.sw_c_2017_21, 2, True)}</td></tr>" for r in top.itertuples()]
-    B["tab_recent"] = ('<table><thead><tr><th>Industry (10 largest software/sales rises, 2021-2025)</th><th>Share of sample men, %</th>'
-                       '<th>Software/sales 2021, %</th><th>2025, %</th><th>Change 2021-25, pts</th><th>Percentile among 1990-2022 changes</th>'
-                       '<th>Change 2017-21, pts</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
-    rows = []
-    for r in scen.itertuples():
-        rows.append(f"<tr><td>{'Software/sales' if r.measure == 'sw' else 'R&amp;D/sales'}</td><td>{'Large loss' if r.outcome == 'loss30' else 'Halving incl. exits'}</td><td>{r.period}</td>"
-                    f"<td>{f(r.mean_rise, 2)}</td><td>{f(r.share_men_rise05 * 100, 0)}</td>{coef_cell(r.slope, r.slope_se)}<td>{f(r.base_rate, 1)}</td>"
-                    f"<td>{f(r.implied, 2, True)} <span class='small'>({f(r.implied_se, 2)})</span></td></tr>")
-    B["tab_scen"] = ('<table><thead><tr><th>Measure</th><th>Outcome</th><th>Four years</th><th>Average rise (men-weighted, falls = 0), pts</th>'
-                     '<th>Men in industries rising 0.5+ pts, %</th><th>Slope per 1-point rise, 1990-2022</th><th>Base rate, %</th>'
-                     '<th>Implied extra share, pts</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
-    rows = []
-    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
-        for basis, bl in [("raw", "ranked across industries"), ("within industry", "ranked within each industry's own history")]:
-            for bn in ["falling", "flat", "rising"]:
-                x = ict[(ict.measure == m) & (ict.basis == basis) & (ict.period == "all") & (ict.bin == bn)].iloc[0]
-                rows.append(f"<tr><td>{nm}, {bl}: {bn}</td><td>{x.n_obs:,}</td><td>{f(x.chg, 2, True)}</td><td>{f(x.loss30 * 100, 1)} "
-                            f"<span class='small'>({f(x.loss30_se * 100, 1)})</span></td><td>{f(x.drop_half * 100, 1)}</td></tr>")
-    B["tab_terc"] = ('<table><thead><tr><th>Third of the four-year change (all years)</th><th>Windows</th><th>Average change, pts</th>'
-                     '<th>Large losses, %</th><th>Halving incl. exits, %</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
-
-    # ---- stage 4 (quantiles), stage 5 (permanent / transitory), robustness variants, level background
-    rif, pt, alt = rd("ai_rif.csv"), rd("ai_pt.csv"), rd("ai_alt.csv")
-    for r in rif.itertuples():
-        k = f"rif_{r.measure}_{r.stat.replace('-', '_')}"
-        V[k], V[k + "_se"], V[k + "_t"] = f(r.coef, 1, True), f(r.se, 1), f(r.coef / r.se, 1, True)
-        if np.isfinite(r.quantile_value):
-            V[k + "_q"] = f(r.quantile_value, 0)
-    ptk = {"transitory": "tr", "transitory, rise": "tr_rise", "permanent (annual)": "pm", "permanent (annual), rise": "pm_rise"}
-    for r in pt.itertuples():
-        k = f"pt_{r.measure}_{'two' if r.era.startswith('two') else 'one'}_{ptk[r.component]}"
-        V[k], V[k + "_se"], V[k + "_t"] = f(r.coef, 4, True), f(r.se, 4), f(r.coef / r.se, 1, True)
-        if isinstance(r.mean_all, float) and np.isfinite(r.mean_all):
-            V[k + "_mean"], V[k + "_meanpost"] = f(r.mean_all, 3), f(r.mean_post, 3)
-            V[k + "_pre"], V[k + "_pre_se"] = f(r.coef_pre, 4, True), f(r.se_pre, 4)
-    vk = {"four-year change t-2 to t+2": "base", "lagged change t-6 to t-2": "lag", "plus earnings history": "hist",
-          "plus person fixed effects": "pfe"}
-    for r in alt.itertuples():
-        k = f"alt_{r.measure}_{r.outcome}_{vk[r.variant]}"
-        V[k], V[k + "_se"], V[k + "_t"] = f(r.coef, 3 if r.outcome == "sq" else 2, True), f(r.se, 3 if r.outcome == "sq" else 2), f(r.coef / r.se, 1, True)
-    gm, sm = rd("growth_moments.csv"), rd("shocks_moments.csv")
-    gm = gm[(gm.sex == "men") & (gm.measure == "rdgo") & (gm.period == "all")].set_index("bin")
-    sm = sm[(sm.sex == "men") & (sm.measure == "rdgo") & (sm.period == "all")].set_index("bin")
-    pc = rd("ext_percentiles.csv")
-    pc = pc[(pc.measure == "rdgo") & (pc.period == "all")].set_index("bin")
-    for bn in ["low", "mid", "high"]:
-        V[f"lv_{bn}_loss"], V[f"lv_{bn}_gain"] = f(gm.loc[bn, "loss30"] * 100, 1), f(pc.loc[bn, "gain30"], 1)
-        V[f"lv_{bn}_tr"], V[f"lv_{bn}_pm"] = f(sm.loc[bn, "s2_trans"], 3), f(sm.loc[bn, "s2_perm"], 3)
-        V[f"lv_{bn}_sd"] = f(gm.loc[bn, "sd"], 2)
-    for oc in ["gain30", "drop_half", "s2_trans", "s2_perm"]:
-        k = 3 if oc.startswith("s2") else 1
-        V[f"lvl_{oc}"], V[f"lvl_{oc}_lo"], V[f"lvl_{oc}_hi"] = f(g.loc[oc, "gap"], k), f(g.loc[oc, "lo"], k), f(g.loc[oc, "hi"], k)
-    rows = []
-    labs = {"low": "Low (little R&amp;D)", "mid": "Middle", "high": "High", "gov": "Government"}
-    for bn in ["low", "mid", "high", "gov"]:
-        x, y = gm.loc[bn], sm.loc[bn]
-        gn = f(pc.loc[bn, "gain30"], 1) if bn in pc.index else "&ndash;"
-        rows.append(f"<tr><td>{labs[bn]}</td><td>{f(x.mean_resid * 50, 2, True)}</td><td>{f(x.sd, 2)}</td>"
-                    f"<td>{f(x.loss30 * 100, 1)}</td><td>{gn}</td><td>{f(x.drop_half * 100, 1)}</td><td>{f(y.s2_trans, 3)}</td><td>{f(y.s2_perm, 3)}</td></tr>")
-    B["tab_level"] = ('<table><thead><tr><th>R&amp;D third</th>'
-                      '<th>Growth, %/yr</th><th>SD</th><th>Loss, %</th><th>Gain, %</th><th>Halving, %</th>'
-                      '<th>Trans. var.</th><th>Perm. var.</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
-    rr = []
-    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
-        rr.append(dict(header=True, label=nm))
-        for st, lab in [("p5", "5th percentile"), ("p10", "10th"), ("p25", "25th"), ("p50", "Median"), ("p75", "75th"), ("p90", "90th"), ("p95", "95th")]:
-            x = rif[(rif.measure == m) & (rif.stat == st)].iloc[0]
-            rr.append(dict(label=f"{lab} ({x.quantile_value:+.0f})", est=x.coef, se=x.se, series="s1" if m == "sw" else "s2"))
-    B["fig_rif"] = dotwhisker(rr, "Effect of a 1-point rise on percentiles of the two-year earnings change, from 1990",
-                              "log points per 1-point change (negative = that percentile is lower)")
     rows = []
     for m, nm in [("sw", "Software/sales"), ("rdgo", "R&amp;D/sales")]:
-        for era, el in [("two", "Two-year steps, 1990-2022"), ("one", "One-year steps, 1968-1996")]:
+        for era, el in [("two", "two-year steps, 1990-2022"), ("one", "one-year steps, 1968-1996")]:
             for c, cl in [("tr", "Transitory variance"), ("pm", "Permanent variance (annual)")]:
-                k = f"pt_{m}_{era}_{c}"
-                x = pt[(pt.measure == m) & (pt.era.str.startswith(era)) & (pt.component == ("transitory" if c == "tr" else "permanent (annual)"))].iloc[0]
-                xr = pt[(pt.measure == m) & (pt.era.str.startswith(era)) & (pt.component == ("transitory, rise" if c == "tr" else "permanent (annual), rise"))].iloc[0]
-                base_ = x.mean_post if era == "two" else x.mean_all
-                rows.append(f"<tr><td>{nm}: {el}</td><td>{cl}</td><td>{f(base_, 3)}</td>{coef_cell(x.coef, x.se, 4)}{coef_cell(xr.coef, xr.se, 4)}</tr>")
-    B["tab_pt"] = ('<table><thead><tr><th>Measure and steps</th><th>Component</th><th>Average level</th><th>Per 1-point change</th>'
-                   '<th>Per 1-point rise (falls separate)</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+                rows.append([td(f"{nm}, {el}"), td(cl), td(f(E.loc[f"{m}.pt.{era}.{c}", "mean_y"], 3)), cc(f"{m}.pt.{era}.{c}", 4)])
+    B["tab_pt"] = table(["Measure and steps", "Component", "Average level", "Per 1-point rise"], rows)
+
     rows = []
     for m, nm in [("sw", "Software/sales"), ("rdgo", "R&amp;D/sales")]:
-        for oc in ["g_ann", "sq", "loss30", "gain30"]:
-            cells = []
-            for v in ["base", "lag", "hist", "pfe"]:
-                x = alt[(alt.measure == m) & (alt.outcome == oc) & (alt.variant.map(vk) == v)]
-                cells.append(coef_cell(x.coef.iloc[0], x.se.iloc[0], 3 if oc == "sq" else 2) if len(x) else "<td>&ndash;</td>")
-            rows.append(f"<tr><td>{nm}: {OUTLAB[oc].lower()}</td>{''.join(cells)}</tr>")
-    for m, nm in [("rd", "R&amp;D share of capital"), ("ict", "ICT share of capital")]:
-        for oc in ["g_ann", "sq", "loss30", "gain30"]:
-            x = alt[(alt.measure == m) & (alt.outcome == oc)].iloc[0]
-            rows.append(f"<tr><td>{nm}: {OUTLAB[oc].lower()}</td>{coef_cell(x.coef, x.se, 3 if oc == 'sq' else 2)}<td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>")
-    B["tab_alt"] = ('<table><thead><tr><th>Measure and outcome (from 1990, per 1-point change)</th><th>Baseline: change t-2 to t+2</th>'
-                    '<th>Lagged: change t-6 to t-2</th><th>Plus earnings history</th><th>Plus person fixed effects</th></tr></thead><tbody>'
-                    + "".join(rows) + "</tbody></table>")
+        for oc in ["loss30", "gain30", "g_ann", "drop_half"]:
+            rows.append([td(f"{nm}: {OUTLAB[oc].lower()}")] + [cc(f"{m}.tim.{oc}.{k}") for k in ["L2", "L0", "D", "F"]])
+    B["tab_timing"] = table(["Measure and outcome", "Rise t-4 to t-2 (earlier)", "Rise t-2 to t (the exposure)",
+                             "Rise t to t+2 (during the window)", "Rise t+2 to t+4 (after: placebo)"], rows)
+
+    def who_table():
+        rows = []
+        labs = {"bottom": "Bottom earnings third", "middle": "Middle earnings third", "top": "Top earnings third",
+                "no_college": "No college degree", "college": "College degree", "25_39": "Aged 25-39", "40_58": "Aged 40-58",
+                "stayer": "Same industry at the end", "switcher": "Changed industry (part of the outcome)",
+                "low": "Industry R&amp;D third: low", "mid": "Industry R&amp;D third: middle", "high": "Industry R&amp;D third: high"}
+        for dim, gs, extra in [("earn3", ["bottom", "middle", "top"], ""), ("earn_grp", ["bottom", "middle", "top"], " (one year of earnings)"),
+                               ("college", ["no_college", "college"], ""), ("age_grp", ["25_39", "40_58"], ""),
+                               ("switch", ["stayer", "switcher"], ""), ("level", ["low", "mid", "high"], "")]:
+            for gv in gs:
+                k0 = f"sw.who.loss30.{dim}.{gv}"
+                cells = [cc(f"sw.who.{oc}.{dim}.{gv}") if f"sw.who.{oc}.{dim}.{gv}" in E.index else "<td>&ndash;</td>"
+                         for oc in ["loss30", "gain30", "g_ann", "drop_half", "exit"]]
+                rows.append([td(labs[gv] + extra), td(V[k0.replace(".", "_") + "_n"]), td(V[k0.replace(".", "_") + "_mean"])] + cells)
+        return table(["Group", "Windows from 1990", "Large-loss share, %", "Large loss", "Large gain", "Growth, % a year",
+                      "Halving incl. exits", "Exit"], rows)
+    B["tab_who"] = who_table()
+
+    CH = [("sw.loss30.rise", "Main estimate", "Rise over t-2 to t; industry, year, age and education dummies"),
+          ("sw.loss30.rise.notop3", "Without the three most influential industries", V["top3names_sw"].capitalize()),
+          ("chk.sectoryear", "Sector-by-year dummies added", "Ten sectors; absorbs a bust that hits all of finance or all of information"),
+          ("chk.nodot", "Without windows starting 1998-2002", "The dot-com boom and bust"),
+          ("chk.nocrisis", "Without windows starting 2006 and 2008", "The financial crisis"),
+          ("chk.noboth", "Without both periods", ""),
+          ("chk.nofin", "Without finance and insurance", ""),
+          ("chk.nofininfo", "Without finance and information", ""),
+          ("chk.noeduadmin", "Without education and administrative support", "The largest contributors to the large-rise windows"),
+          ("chk.h1", "Windows starting 1990-2005 only", "First half of the period"),
+          ("chk.h2", "Windows starting 2006-2022 only", "Second half of the period"),
+          ("chk.split1985", "Slope from 1985", "Other start years for the software era"),
+          ("chk.split1995", "Slope from 1995", ""), ("chk.split2000", "Slope from 2000", ""),
+          ("sw.loss30.rise_sales", "Industry sales growth held fixed", "Log gross output growth over the same two years"),
+          ("chk.num", "Part of the change due to software spending", "Per point; sales held at their end level"),
+          ("chk.den", "Part of the change due to sales moving", "Per point; spending held at its start level"),
+          ("chk.pfe.loss30", "Fixed effect for each man", "Compares the same man across windows"),
+          ("chk.hist", "His earnings history held fixed", "Relative earnings at t-2, its square, growth t-2 to t"),
+          ("chk.weighted", "PSID sample weights", "Windows with a positive weight"),
+          ("chk.four", "Four-year change, t-2 to t+2", "The measure used in the first version of this analysis; overlaps the window"),
+          ("chk.lag4", "Four-year change, t-6 to t-2", "A long lag")]
+    rows = [[td(lab), cc(k), pcell(k), td(V[k.replace(".", "_") + "_n"] if k.replace(".", "_") + "_n" in V else "&ndash;"), td(note)] for k, lab, note in CH]
+    B["tab_checks"] = table(["Check", "Extra large losses per 1-point rise", "Bootstrap p", "Windows in the regression", "What it does"], rows, ' class="ev2"')
+    V["chk_lo"] = f(min(e(k) for k, _, _ in CH[1:15]), 1)
+    V["chk_hi"] = f(max(e(k) for k, _, _ in CH[1:15]), 1)
+
+    rows = []
+    for k, lab in [("sw.women.loss30", "Women: all"), ("sw.women.fulltime", "Women working 1,500+ hours at the start"),
+                   ("sw.women.clerical", "Women in office and administrative support jobs"), ("sw.women.nonclerical", "Women in other jobs"),
+                   ("sw.loss30.rise", "Men: all"), ("sw.men.clerical", "Men in office and administrative support jobs"),
+                   ("sw.men.nonclerical", "Men in other jobs")]:
+        rows.append([td(lab), td(V[k.replace(".", "_") + "_n"]), cc(k)])
+    B["tab_women"] = table(["Group", "Windows", "Extra large losses per 1-point rise"], rows)
+
+    rows = []
+    for m, nm in [("rdgo", "R&amp;D/sales"), ("rd", "R&amp;D share of capital"), ("ict", "ICT share of capital")]:
+        rows.append([td(nm)] + [cc(f"{m}.{oc}.rise", 3 if oc == "sq" else 2) for oc in ["g_ann", "sq", "loss30", "gain30"]])
+    B["tab_alt"] = table(["Measure (two-year rise before the window)", "Growth, % a year", "Volatility (squared change)", "Large loss", "Large gain"], rows)
+
+    topr = Rm.sort_values("c", ascending=False).head(10)
+    rows = [[td(H.escape(r.name)), td(f(r.men_share * 100, 1) if r.men_share >= 0.0005 else "&lt;0.1"), td(f(r.a, 2)), td(f(r.z, 2)),
+             td(f(r.c, 2, True)), td(f(r.pct, 0)), td(f(r.c0, 2, True))] for r in topr.itertuples()]
+    B["tab_recent"] = table(["Industry (10 largest rises, 2023-2025)", "Share of sample men, %", "Software/sales 2023, %", "2025, %",
+                             "Change 2023-25, pts", "Percentile among 1990-2022 two-year changes", "Change 2021-23, pts"], rows)
+    rows = []
+    for per, lab in [("2019_21", "2019-2021"), ("2021_23", "2021-2023"), ("2023_25", "2023-2025")]:
+        g_ = lambda k: V[f"sc_{per}_{k}"]
+        rows.append([f'<td style="white-space:nowrap">{lab}</td>', td(g_("share_big")), td(f"{g_('band_abs')} <span class='small'>({g_('band_se')})</span>"),
+                     td(g_("mean_rise")), td(f"{g_('slope_abs')} <span class='small'>({g_('slope_se')})</span>")])
+    B["tab_scen"] = table(["Two years", "Men in industries with a rise of 0.3+ points, %", "Implied extra large losses, large-rise method, pp of all men",
+                           "Average rise (falls = 0), pts", "Implied, straight-line method, pp of all men"], rows)
 
     html = open(TEMPLATE).read()
     html = re.sub(r"\{block:(\w+)\}", lambda m: B[m.group(1)], html)
