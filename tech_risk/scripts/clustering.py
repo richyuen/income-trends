@@ -19,7 +19,7 @@ sys.path.insert(0, HERE)
 import extensions as ex  # noqa: E402
 import tech_risk as tr  # noqa: E402
 
-OUTCOMES = {"loss30": 100, "gain30": 100, "drop_half": 100, "sq": 1, "g_ann": 1}
+OUTCOMES = {"loss20": 100, "gain20": 100, "loss30": 100, "gain30": 100, "drop_half": 100, "sq": 1, "g_ann": 1}
 SPECS = ["A", "B", "C", "E"]
 
 
