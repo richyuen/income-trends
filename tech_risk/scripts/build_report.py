@@ -67,7 +67,7 @@ def main():
     dsm = pd.DataFrame(dsm)
 
     top = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for pk in ["1967-1985", "2000-2022"]:
             x = bi[(bi["measure"] == m) & (bi["period"] == pk) & (bi["bin"] == "high")].sort_values("n", ascending=False).head(6)
             top.append(dict(measure=m, period=pk, rows=records(x, ["bea_title", "share_of_bin", "mean_intensity"], 3)))

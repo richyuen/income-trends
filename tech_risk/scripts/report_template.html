@@ -94,14 +94,15 @@ summary{cursor:pointer;font-weight:600}
       <div><b id="k5"></b><em id="k5b"></em><span>chance of gaining 30+ log points relative to peers in 2 years</span></div>
     </div>
     <div class="defs">
-      <p><b>R&amp;D intensity</b>: research and development's share of the industry's fixed-asset capital stock (BEA). In 2020 it ranged from 0 in many services to 46% in computers and electronics and 65% in chemicals including pharmaceuticals.</p>
+      <p><b>R&amp;D intensity</b>: research and development's share of the industry's fixed-asset capital stock (BEA). In 2020 it ranged from 0 in many services to 46% in computers and electronics and 65% in chemicals including pharmaceuticals. In most of this report "R&amp;D" means this stock share.</p>
+      <p><b>R&amp;D / sales</b>: the industry's R&amp;D investment in a year divided by its gross output (sales), BEA, with 1963-1996 from BEA-BLS industry accounts. It measures current R&amp;D effort rather than the accumulated stock. Every chart and table can be switched to it with the third button.</p>
       <p><b>ICT intensity</b>: information and communication technology, meaning computers and peripherals, communications equipment and software, as a share of the industry's fixed-asset capital stock (BEA). In 2020 it ranged from under 1% in much of manufacturing to 31% in computer systems design. R&amp;D is concentrated in manufacturing and professional services; ICT in information, finance and business services.</p>
     </div>
     <p class="small" style="margin-top:8px">Big figure: high R&amp;D third; below it, the low third. All years pooled. Sample: <span id="nsamp"></span>.</p>
   </div>
   <figure>
     <div class="ft">Share of men losing 30+ log points relative to peers over two years</div>
-    <p class="small" style="margin:0 0 4px">This switch sets the measure for every chart and table on the page; the same switch stays in the bottom corner as you scroll.</p><div class="seg" role="group" aria-label="Technology measure"><button data-m="rd" aria-pressed="true">R&amp;D intensity</button><button data-m="ict" aria-pressed="false">ICT intensity</button></div>
+    <p class="small" style="margin:0 0 4px">This switch sets the measure for every chart and table on the page; the same switch stays in the bottom corner as you scroll.</p><div class="seg" role="group" aria-label="Technology measure"><button data-m="rd" aria-pressed="true">R&amp;D intensity</button><button data-m="ict" aria-pressed="false">ICT intensity</button><button data-m="rdgo" aria-pressed="false">R&amp;D / sales</button></div>
     <div class="key" id="key1"></div>
     <div class="fig tall" id="f1"></div>
     <figcaption>Dots are point estimates; lines are 95% intervals from a bootstrap that resamples both men and industries. Terciles are within-year ranks of the worker's origin industry (job two years before the end of the window). The measure buttons switch every tercile chart on the page.</figcaption>
@@ -163,7 +164,7 @@ summary{cursor:pointer;font-weight:600}
   <div>
   <figure>
     <div class="ft">Share losing 30+ log points over two years, by decile of industry intensity</div>
-    <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D intensity</span><span><i style="background:var(--mid)"></i>ICT intensity</span></div>
+    <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D share</span><span><i style="background:var(--mid)"></i>ICT share</span><span>Dashed: R&amp;D / sales</span></div>
     <div class="fig" id="f2"></div>
     <figcaption>All years pooled, men. Decile 1 = least intensive private industries that year.</figcaption>
   </figure>
@@ -188,7 +189,7 @@ summary{cursor:pointer;font-weight:600}
   <div>
   <figure>
     <div class="ft">Share gaining 30+ log points over two years, by decile of industry intensity</div>
-    <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D intensity</span><span><i style="background:var(--mid)"></i>ICT intensity</span></div>
+    <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D share</span><span><i style="background:var(--mid)"></i>ICT share</span><span>Dashed: R&amp;D / sales</span></div>
     <div class="fig" id="f9b"></div>
     <figcaption>All years pooled, men. Decile 1 = least intensive private industries that year.</figcaption>
   </figure>
@@ -344,6 +345,23 @@ summary{cursor:pointer;font-weight:600}
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2>R&amp;D measured by spending relative to sales: the same pattern, a little stronger</h2>
+  <div class="two">
+    <div style="grid-column:1/-1;max-width:780px">
+      <p>Most of this report measures R&amp;D intensity by R&amp;D's share of an industry's capital stock: the accumulated, depreciated value of its past R&amp;D investment, relative to all its fixed assets. An alternative is current R&amp;D effort: the industry's R&amp;D investment in the year divided by its gross output (sales). The two rank industries similarly but not identically. The stock share is high for industries with a long R&amp;D history and modest other capital; R&amp;D/sales is high for industries spending heavily now relative to their size, and is less affected by how much buildings and equipment an industry needs. Use the third button on the switch to see every chart and table with R&amp;D/sales (intensity changes are not computed for it).</p>
+      <p><b>The gradient is cleaner.</b> With R&amp;D/sales the risk falls steadily from the low to the high third instead of the middle third being the riskiest: large losses 16.8%, 15.6%, 12.3%; halving 10.5%, 9.1%, 7.1%; transitory variance 0.113, 0.078, 0.063 (the stock share gives 0.099, 0.089, 0.067). Permanent variance is again similar (0.031-0.036), lower in the high third only in 1967-85 (0.022 vs 0.035).</p>
+      <p><b>It holds after 2000.</b> The high-low large-loss gap is 6.1, 3.4 and 3.7 points in the three periods. In the regressions the post-2000 effect is -4.6 points; with the odd years added it is significant (t -2.1 on two-year changes; -5.8, t -2.8, on one-year changes in 2001-2021), where the stock share's post-2000 estimate was not.</p>
+      <p><b>It survives within industry groups (B)</b> for losses, halving and volatility (t -2.4 to -3.1), and controlling for earnings history (E) strengthens it (large losses -7.3, t -2.9; halving -3.5, t -2.5). In the quantile regressions it raises the 5th and 10th percentiles by 29 and 24 log points (A) and by 12 even within industry groups (B, t 2.3-2.9), while the top-tail compression is not significant within groups or with earnings history. The upside gap (fewer large gains) behaves as with the stock share: significant in A (t -2.5) but gone in B and E.</p>
+      <p><b>What does not change.</b> Within an industry over time (C) more R&amp;D/sales goes with slightly <i>more</i> large losses (+0.46 per SD, t 2.5), within the same man the sign flips (D), and the flip disappears once the starting earnings level is held fixed (Dr). The effect is concentrated among men without a college degree (-7.4, t -4.0, against -4.2, t -1.1, for college men) and in the bottom and top earnings thirds. So with either measure, R&amp;D-heavy industries are safer places to work, but an industry raising its R&amp;D does not make its workers safer.</p>
+    </div>
+  </div>
+    <div>
+      <div class="scroll" style="margin-top:18px"><table id="t20"></table></div>
+      <p class="small">Men, all years. Thirds: high vs low third of the within-year rank of each measure. Variances from the two-year moment estimator. Regression coefficients: large loss (30+ log points) on the bottom-to-top rank (C: per SD within industry), standard errors clustered by person and industry, t in brackets.</p>
+    </div>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2>How precise are these estimates? Clustering by industry, and overlapping windows</h2>
   <div class="two">
     <div>
@@ -487,7 +505,7 @@ summary{cursor:pointer;font-weight:600}
   </ul>
 </div></section>
 
-<div class="seg float-m" role="group" aria-label="Technology measure for the whole page"><span>Showing</span><button data-m="rd" aria-pressed="true">R&amp;D</button><button data-m="ict" aria-pressed="false">ICT</button></div>
+<div class="seg float-m" role="group" aria-label="Technology measure for the whole page"><span>Showing</span><button data-m="rd" aria-pressed="true">R&amp;D</button><button data-m="ict" aria-pressed="false">ICT</button><button data-m="rdgo" aria-pressed="false">R&amp;D/sales</button></div>
 
 <script>
 {
@@ -497,6 +515,7 @@ const COL={low:"var(--lo)",mid:"var(--mid)",high:"var(--hi)",gov:"var(--gov)"};
 const PER=["1967-1985","1986-1999","2000-2022","all"];
 const PLAB={"1967-1985":"1967-1985","1986-1999":"1986-1999","2000-2022":"2000-2022","all":"All years"};
 let M="rd";
+const mlab=()=>({rd:"R&amp;D",ict:"ICT",rdgo:"R&amp;D/sales"})[M];
 const fmtPct=x=>(x*100).toFixed(1)+"%";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -555,7 +574,7 @@ heads();
 $("noddn").textContent=`${D.odd.n.rows_odd.toLocaleString()} odd-year person-years added to ${D.odd.n.rows_even.toLocaleString()} even-year ones (${D.odd.n.persons.toLocaleString()} men). Two-year changes in 2000-2022: ${D.odd.n.windows_even_2000.toLocaleString()} even windows and ${D.odd.n.windows_odd_2000.toLocaleString()} odd windows.`;
 key("key1",B4);key("key3",B3);key("key4",B4);key("key5",B4);key("key6",B4);
 dotRows($("f1"),()=>rowsOf(G,"loss30",100),B4,v=>v.toFixed(0)+"%",{aria:"Large loss share by tercile and period"});
-lines($("f2"),()=>["rd","ict"].map(m=>({col:m==="rd"?"var(--hi)":"var(--mid)",dots:true,pts:D.dec.filter(r=>r.measure===m).map(r=>[r.decile,r.loss30*100])})),v=>v.toFixed(0)+"%",{x0:1,x1:10,xticks:[1,2,3,4,5,6,7,8,9,10],aria:"Large loss share by decile"});
+lines($("f2"),()=>["rd","ict","rdgo"].map(m=>({col:m==="ict"?"var(--mid)":"var(--hi)",dash:m==="rdgo",w:m==="rdgo"?1.75:2.25,dots:m!=="rdgo",pts:D.dec.filter(r=>r.measure===m).map(r=>[r.decile,r.loss30*100])})),v=>v.toFixed(0)+"%",{x0:1,x1:10,xticks:[1,2,3,4,5,6,7,8,9,10],aria:"Large loss share by decile"});
 const gap=x=>false;
 lines($("f3"),()=>B3.map(b=>({col:COL[b],pts:D.smooth.filter(r=>r.measure===M&&r.bin===b).map(r=>[r.t,r.sd])})),v=>v.toFixed(2),{aria:"SD of growth by year"});
 dotRows($("f4"),()=>rowsOf(G,"mean_resid",100),B4,v=>(v>0?"+":"")+v.toFixed(1),{zero:true,aria:"Mean residual growth"});
@@ -564,7 +583,7 @@ dotRows($("f6a"),()=>rowsOf(S,"s2_perm"),B4,v=>v.toFixed(3),{aria:"Permanent var
 dotRows($("f6b"),()=>rowsOf(S,"s2_trans"),B4,v=>v.toFixed(3),{aria:"Transitory variance"});
 key("key9",B3);key("key2b",B4);
 dotRows($("f2b"),()=>rowsOf(G,"loss30",100),B4,v=>v.toFixed(0)+"%",{aria:"Large loss share by tercile and period"});
-lines($("f9b"),()=>["rd","ict"].map(m=>({col:m==="rd"?"var(--hi)":"var(--mid)",dots:true,pts:D.dec.filter(r=>r.measure===m).map(r=>[r.decile,r.gain30*100])})),v=>v.toFixed(0)+"%",{x0:1,x1:10,xticks:[1,2,3,4,5,6,7,8,9,10],aria:"Large gain share by decile"});
+lines($("f9b"),()=>["rd","ict","rdgo"].map(m=>({col:m==="ict"?"var(--mid)":"var(--hi)",dash:m==="rdgo",w:m==="rdgo"?1.75:2.25,dots:m!=="rdgo",pts:D.dec.filter(r=>r.measure===m).map(r=>[r.decile,r.gain30*100])})),v=>v.toFixed(0)+"%",{x0:1,x1:10,xticks:[1,2,3,4,5,6,7,8,9,10],aria:"Large gain share by decile"});
 dotRows($("f9"),()=>PER.map(p=>{const v={},se={};B3.forEach(b=>{const r=D.ext.pct.find(x=>x.measure===M&&x.period===p&&x.bin===b);if(r){v[b]=r.gain30;se[b]=r.gain30_se}});return{label:PLAB[p],v,se}}),B3,v=>v.toFixed(0)+"%",{aria:"Large gain share by tercile"});
 lines($("f10"),()=>[["B","var(--lo)"],["A","var(--hi)"],["E","var(--mid)"]].map(([sp,c])=>{const rs=D.ext.rif.filter(r=>r.measure===M&&r.spec===sp&&r.q!=="mean").sort((a,b)=>a.q-b.q);
   return{col:c,dots:true,band:rs.map(r=>[r.q*100,r.coef-1.96*r.se,r.coef+1.96*r.se]),pts:rs.map(r=>[r.q*100,r.coef])}}),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:5,x1:95,xticks:[5,10,25,50,75,90,95],aria:"Quantile regression effects"});
@@ -572,10 +591,10 @@ lines($("f8"),()=>[{col:"var(--hi)",pts:D.intensity.map(r=>[r.year,r.mean_rd*100
   {col:"var(--hi)",w:1,dash:true,pts:D.intensity.map(r=>[r.year,r.mean_rd_high*100])},{col:"var(--mid)",w:1,dash:true,pts:D.intensity.map(r=>[r.year,r.mean_ict_high*100])}],v=>v.toFixed(0)+"%",{zero:true,aria:"Intensity over time"});
 
 /* tables */
-function t5(){const h=`<thead><tr><th>${M==="rd"?"R&amp;D":"ICT"} tercile, period</th><th>SD</th><th>P90-P10</th><th>P50-P10</th><th>P90-P50</th><th>Mean level vs peers</th></tr></thead>`;
+function t5(){const h=`<thead><tr><th>${mlab()} tercile, period</th><th>SD</th><th>P90-P10</th><th>P50-P10</th><th>P90-P50</th><th>Mean level vs peers</th></tr></thead>`;
   const b=PER.flatMap(p=>B4.map(bn=>{const r=D.disp.find(x=>x.sex==="men"&&x.measure===M&&x.period===p&&x.bin===bn);return r?`<tr><td>${LAB[bn]}, ${PLAB[p]}</td><td>${r.sd.toFixed(2)}</td><td>${r.p90_p10.toFixed(2)}</td><td>${r.p50_p10.toFixed(2)}</td><td>${r.p90_p50.toFixed(2)}</td><td>${(r.rel_level>0?"+":"")+r.rel_level.toFixed(2)}</td></tr>`:""}));
   $("t5").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
-function t6(){const h=`<thead><tr><th>${M==="rd"?"R&amp;D":"ICT"} tercile, period</th><th>Men</th><th>Permanent</th><th>SE</th><th>Transitory</th><th>SE</th></tr></thead>`;
+function t6(){const h=`<thead><tr><th>${mlab()} tercile, period</th><th>Men</th><th>Permanent</th><th>SE</th><th>Transitory</th><th>SE</th></tr></thead>`;
   const b=PER.flatMap(p=>B4.map(bn=>{const r=D.cs.find(x=>x.measure===M&&x.period===p&&x.bin===bn);return r?`<tr><td>${LAB[bn]}, ${PLAB[p]}</td><td>${r.n_persons.toLocaleString()}</td><td>${r.s2_perm.toFixed(4)}</td><td>${r.s2_perm_se.toFixed(4)}</td><td>${r.s2_trans.toFixed(4)}</td><td>${r.s2_trans_se.toFixed(4)}</td></tr>`:""}));
   $("t6").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
 const OUTC=[["loss30","Loss of 30+ log pts"],["drop_half","Earnings halve, incl. exits"],["sq","Squared growth"],["g_ann","Residual growth"]];
@@ -590,7 +609,7 @@ $("segO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 function t8(){const h=`<thead><tr><th>Biggest in the high third, 2000-22</th><th>Share</th><th>Intensity</th></tr></thead>`;
   const tp=D.top.find(x=>x.measure===M&&x.period==="2000-2022");
   $("t8").innerHTML=h+"<tbody>"+tp.rows.map(r=>`<tr><td>${esc(r.bea_title)}</td><td>${(r.share_of_bin*100).toFixed(0)}%</td><td>${(r.mean_intensity*100).toFixed(1)}%</td></tr>`).join("")+"</tbody>"}
-function t9(){const h=`<thead><tr><th>Women, all years, ${M==="rd"?"R&amp;D":"ICT"}</th><th>Large loss</th><th>Halve</th><th>SD growth</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
+function t9(){const h=`<thead><tr><th>Women, all years, ${mlab()}</th><th>Large loss</th><th>Halve</th><th>SD growth</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
   const b=B4.map(bn=>{const g=G(M,"all",bn,"women"),s=S(M,"all",bn,"women");return g&&s?`<tr><td>${LAB[bn]}</td><td>${fmtPct(g.loss30)}</td><td>${fmtPct(g.drop_half)}</td><td>${g.sd.toFixed(2)}</td><td>${s.s2_perm.toFixed(3)}</td><td>${s.s2_trans.toFixed(3)}</td></tr>`:""});
   $("t9").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
 const LT=[["lead2","t+2"],["lag0","t"],["lag2","t-2 (C)"],["lag5","t-5"],["lag10","t-10"],["lag15","t-15"],["chg5","5-yr change"],["chg10","10-yr change"]];
@@ -605,7 +624,7 @@ let OP="loss30",OC="loss30";
 const segInit=(id,get,set,f)=>{$(id).innerHTML=OUT2.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===get()}">${l}</button>`).join("");
   $(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.o);$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));f()})};
 const cell=(r,dg)=>{if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(dg)}<br><span class="small">(${r.se.toFixed(dg)})</span></td>`};
-const mlab=()=>M==="rd"?"R&amp;D":"ICT";
+
 function t11(){const sp=[["A","A: controls"],["E","E: + earnings history"],["D","D: person effects"],["Ds","Ds: person effects, stayers"],["Dr","Dr: D + starting level"],["B","B: + industry group"],["C","C: within industry (per SD)"]];
   const dg=OP==="sq"?3:2;
   $("t11").innerHTML=`<thead><tr><th>${mlab()} intensity</th>${sp.map(x=>`<th>${x[1]}</th>`).join("")}</tr></thead><tbody>`+
@@ -621,7 +640,7 @@ function t13(){const oc=[["loss30","Loss 30+"],["gain30","Gain 30+"],["drop_half
 function t12(){const ms=M;const h=`<thead><tr><th>${mlab()} tercile</th><th>P5</th><th>P10</th><th>P25</th><th>P50</th><th>P75</th><th>P90</th><th>P95</th><th>Loss 30+</th><th>Gain 30+</th><th>Gain 50+</th></tr></thead>`;
   const b=B3.map(bn=>{const r=D.ext.pct.find(x=>x.measure===ms&&x.period==="all"&&x.bin===bn);return`<tr><td>${LAB[bn]}</td>${["p5","p10","p25","p50","p75","p90","p95"].map(k=>`<td>${(Math.round(r[k])>0?"+":"")+Math.round(r[k]).toFixed(0)}</td>`).join("")}<td>${r.loss30.toFixed(1)}</td><td>${r.gain30.toFixed(1)}</td><td>${r.gain50.toFixed(1)}</td></tr>`});
   $("t12").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
-function t14(){const m=M+"chg";const h=`<thead><tr><th>Tercile of 10-year ${mlab()} change</th><th>Mean change</th><th>Level</th><th>Loss 30+</th><th>Gain 30+</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
+function t14(){if(M==="rdgo"){$("t14").innerHTML=`<tbody><tr><td>Intensity changes are computed for the R&amp;D and ICT capital shares only; switch to one of those to see this table.</td></tr></tbody>`;return}const m=M+"chg";const h=`<thead><tr><th>Tercile of 10-year ${mlab()} change</th><th>Mean change</th><th>Level</th><th>Loss 30+</th><th>Gain 30+</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
   const nm={low:"Fell most",mid:"Little change",high:"Rose most"};
   const b=B3.map(bn=>{const s=D.ext.chsum.find(x=>x.measure===M&&x.bin===bn),p=D.ext.pct.find(x=>x.measure===m&&x.period==="all"&&x.bin===bn),k=D.ext.chs.find(x=>x.measure===m&&x.period==="all"&&x.bin===bn);
     return`<tr><td>${nm[bn]}</td><td>${(s.mean_chg>0?"+":"")+s.mean_chg.toFixed(1)}</td><td>${s.mean_level.toFixed(1)}</td><td>${p.loss30.toFixed(1)}%</td><td>${p.gain30.toFixed(1)}%</td><td>${k.s2_perm.toFixed(3)}</td><td>${k.s2_trans.toFixed(3)}</td></tr>`});
@@ -662,7 +681,12 @@ function t19(){const dg=OS==="sq"?3:2,cl=[["person","Person"],["industry","Indus
     ["A","B","C","E"].forEach(sp=>{const r=D.se.find(x=>x.sample===st&&x.outcome===OS&&x.measure===M&&x.spec===sp);if(!r)return;
       h+=`<tr><td>${sp}</td><td>${r.coef.toFixed(dg)}</td>${cl.map(([k])=>{const se=r["se_"+k],t=r.coef/se;return`<td class="${Math.abs(t)>=2?"sig":""}">${se.toFixed(dg)}<br><span class="small">t ${t.toFixed(1)}</span></td>`}).join("")}</tr>`})});
   $("t19").innerHTML=h+"</tbody>"}
-function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19()}
+function t20(){const ms=[["rd","R&amp;D share of capital"],["ict","ICT share of capital"],["rdgo","R&amp;D / sales"]];
+  const hl=(src,m,k,sc,dg)=>{const h=src(m,"all","high"),l=src(m,"all","low");return`${(h[k]*sc).toFixed(dg)} vs ${(l[k]*sc).toFixed(dg)}`};
+  const rg=(m,sp)=>{const r=D.ext.reg.find(x=>x.outcome==="loss30"&&x.measure===m&&x.spec===sp);const t=r.coef/r.se;return`<td class="${Math.abs(t)>=2?"sig":""}">${r.coef.toFixed(1)}<br><span class="small">(t ${t.toFixed(1)})</span></td>`};
+  $("t20").innerHTML=`<thead><tr><th>Measure</th><th>Large loss, high vs low third (%)</th><th>Halve (%)</th><th>Transitory</th><th>Permanent</th><th>A</th><th>B</th><th>C</th><th>E</th></tr></thead><tbody>`+
+   ms.map(([m,l])=>`<tr><td>${l}</td><td>${hl(G,m,"loss30",100,1)}</td><td>${hl(G,m,"drop_half",100,1)}</td><td>${hl(S,m,"s2_trans",1,3)}</td><td>${hl(S,m,"s2_perm",1,3)}</td>${["A","B","C","E"].map(sp=>rg(m,sp)).join("")}</tr>`).join("")+"</tbody>"}
+function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19();t20()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));redraw();tables()}));
 }

@@ -71,7 +71,7 @@ def main():
             D0 = Gx if oc == "drop_half" else H
             D = D0[keep(D0)].reset_index(drop=True)
             y = D[oc].to_numpy(float) * sc
-            for m in ["rd", "ict"]:
+            for m in ["rd", "ict", "rdgo"]:
                 rk, z = ex.XVARS[m]
                 for spec in SPECS:
                     x = D[z if spec == "C" else rk].to_numpy(float)

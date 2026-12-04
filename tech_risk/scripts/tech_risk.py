@@ -359,7 +359,7 @@ def run_sex(sex, full=True):
     intensive = G["g"].notna()
     ext = G["drop_half"].notna()
     shock = G["g"].notna() & G["d1"].notna()
-    meas = ["rd", "ict", "rdgo"] if full else ["rd", "ict"]
+    meas = ["rd", "ict", "rdgo"]
     gm, sm = [], []
     for m in meas:
         rows = by_bins(G, m, tag, intensive, growth_stats)
@@ -387,7 +387,7 @@ def run_sex(sex, full=True):
                                  p50_p10=np.quantile(rr, 0.5) - np.quantile(rr, 0.1),
                                  p90_p50=np.quantile(rr, 0.9) - np.quantile(rr, 0.5),
                                  rel_level=D["r"].mean()))
-        if m in ("rd", "ict"):
+        if m in ("rd", "ict", "rdgo"):
             for (yr, bn), D in S.groupby(["year", f"bin_{m}"]):
                 disp.append(dict(sex=tag, measure=m, period=f"y{yr}", bin=bn, n_obs=len(D), sd=D["r"].std(),
                                  p90_p10=np.quantile(D["r"], 0.9) - np.quantile(D["r"], 0.1), rel_level=D["r"].mean()))
@@ -398,7 +398,7 @@ def run_sex(sex, full=True):
 
     # headline growth moments by year (no bootstrap)
     gy = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for (t, bn), D in G[intensive].groupby(["t", f"bin_{m}_m2"]):
             if len(D) >= 40:
                 gy.append(dict(sex=tag, measure=m, t=t, bin=bn, n_obs=len(D), **growth_stats(D)))
@@ -406,7 +406,7 @@ def run_sex(sex, full=True):
 
     # binned by within-year rank decile (pooled 1967-2022), private sector
     dec = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         H = G[intensive & G[f"rank_{m}_m2"].notna()]
         Hx = G[ext & G[f"rank_{m}_m2"].notna()]
         for d in range(10):
@@ -419,7 +419,7 @@ def run_sex(sex, full=True):
 
     # CGM / Carroll-Samwick by modal tercile
     cs = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for pk, (a, b) in PERIODS.items():
             P = S[S["year"].between(a, b) & S[f"bin_{m}"].notna()]
             mode = P.groupby(["person_id", f"bin_{m}"]).size().rename("n").reset_index() \
@@ -449,7 +449,7 @@ def run_sex(sex, full=True):
     out["intensity_by_year"] = pd.DataFrame(iy)
     T = pd.read_csv(TECH, usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code").set_index("bea_code")["bea_title"]
     bi = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for pk, (a, b) in PERIODS.items():
             P = S[S["year"].between(a, b) & ~S["gov"]]
             c = P.groupby(["bea_code", f"bin_{m}"]).size().rename("n").reset_index()
