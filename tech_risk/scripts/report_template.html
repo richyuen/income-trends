@@ -44,6 +44,10 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:80ch}
 .seg button{font:600 14px "Libre Franklin",sans-serif;background:transparent;color:var(--ink);border:0;padding:9px 14px;min-height:40px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible{outline:2px solid var(--hi);outline-offset:-3px}
+.float-m{position:fixed;right:16px;bottom:16px;z-index:20;margin:0;background:var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.float-m span{font:600 12px "Libre Franklin",sans-serif;padding:0 10px;align-self:center;color:var(--mute)}
+@media (max-width:600px){.float-m{left:16px;right:auto;bottom:12px}.float-m button{padding:8px 10px}}
+@media print{.float-m{display:none}}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
@@ -97,7 +101,7 @@ summary{cursor:pointer;font-weight:600}
   </div>
   <figure>
     <div class="ft">Share of men losing 30+ log points relative to peers over two years</div>
-    <div class="seg" role="group" aria-label="Technology measure"><button data-m="rd" aria-pressed="true">R&amp;D intensity</button><button data-m="ict" aria-pressed="false">ICT intensity</button></div>
+    <p class="small" style="margin:0 0 4px">This switch sets the measure for every chart and table on the page; the same switch stays in the bottom corner as you scroll.</p><div class="seg" role="group" aria-label="Technology measure"><button data-m="rd" aria-pressed="true">R&amp;D intensity</button><button data-m="ict" aria-pressed="false">ICT intensity</button></div>
     <div class="key" id="key1"></div>
     <div class="fig tall" id="f1"></div>
     <figcaption>Dots are point estimates; lines are 95% intervals from a person-level bootstrap. Terciles are within-year ranks of the worker's origin industry (job two years before the end of the window). The measure buttons switch every tercile chart on the page.</figcaption>
@@ -122,7 +126,7 @@ summary{cursor:pointer;font-weight:600}
     <div><h3>Ranking industries</h3><p>Each year, private industries are ranked by intensity, weighting by the number of sample men in each, giving every industry a 0-1 rank. Terciles (thirds) and deciles (tenths) of that rank split men into groups of about equal size. Ranking within each year means the groups follow the rise in intensity over time instead of filling up with more industries in later years. R&amp;D and ICT are ranked separately.</p></div>
     <div><h3>Earnings changes</h3><p>Relative earnings are log earnings minus the average for men of the same age in the same year. Growth is measured over two years (t to t+2) everywhere, because the PSID interviewed every year to 1997 and every other year after. The industry is the job at the interview before the window starts (t-1), so it is fixed before the change being measured. A later section adds the odd years 2001-2021, which allow one-year changes after 2000.</p></div>
     <div><h3>Outcomes</h3><p>Mean growth; the spread of growth (standard deviation, percentiles from the 5th to the 95th); shares with large losses or gains (30 or 50 log points over two years); the share whose earnings halve including men who stop working; cross-sectional inequality of earnings levels; and the variance of permanent and transitory shocks.</p></div>
-    <div><h3>Estimators</h3><p>Tercile comparisons with 95% intervals from a bootstrap that resamples men. Shock variances from two methods: a local two-year moment estimator and Carroll-Samwick (the method of the main income-process report). Person-level regressions with standard errors clustered by man. Unconditional quantile (RIF) regressions to see where in the growth distribution the differences are.</p></div>
+    <div><h3>Estimators</h3><p>Tercile comparisons with 95% intervals from a bootstrap that resamples men (these, like the person-clustered standard errors, do not allow for shocks shared by men in the same industry; see the section on precision). Shock variances from two methods: a local two-year moment estimator and Carroll-Samwick (the method of the main income-process report). Person-level regressions with standard errors clustered by man. Unconditional quantile (RIF) regressions to see where in the growth distribution the differences are.</p></div>
     <div><h3>What is held constant</h3><p><b>Common year effects</b>: every regression has a dummy for each year, and relative earnings already remove each year's average, so recessions and economy-wide trends are out. <b>Age and education</b>: in every regression. <b>Industry</b>: broad groups (B) or each BEA industry (C). <b>Persistent worker characteristics</b>: the man's own earnings history before the window (E), or a fixed effect for each man (D). Each is explained with its results below.</p></div>
   </div>
 </div></section>
@@ -144,7 +148,7 @@ summary{cursor:pointer;font-weight:600}
     <div><dt>Quantile (RIF) regression</dt><dd>Estimates how a percentile of the growth distribution (the 5th, 10th, ..., 95th) would shift if every man moved from the least to the most intensive industry. Shows whether technology matters for the biggest losses, the middle, or the biggest gains.</dd></div>
     <div><dt>Intensity change</dt><dd>How much the industry's R&amp;D or ICT share rose over the 10 years before the window, ranked within each year like the levels.</dd></div>
     <div><dt>Rank coefficient</dt><dd>In the regressions, the predicted gap in an outcome between a man in the least and the most intensive industry that year (rank 0 vs 1), with the controls held fixed.</dd></div>
-    <div><dt>SE, t and bold</dt><dd>Standard errors allow for the same man appearing in many windows (clustered by person). t = coefficient / SE; bold means |t| of 2 or more, roughly 95% confidence the sign is right.</dd></div>
+    <div><dt>SE, t and bold</dt><dd>Standard errors allow for the same man appearing in many windows (clustered by person). Because intensity is measured by industry, clustering by industry gives much wider intervals: see "How precise are these estimates?" below. t = coefficient / SE; bold means |t| of 2 or more, roughly 95% confidence the sign is right.</dd></div>
   </dl>
 </div></section>
 
@@ -321,6 +325,23 @@ summary{cursor:pointer;font-weight:600}
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2>How precise are these estimates? Clustering by industry, and overlapping windows</h2>
+  <div class="two">
+    <div>
+      <p><b>Why clustering matters here.</b> Standard errors in this report are clustered by person: each man counts as one independent observation, however many two-year windows he contributes, so the correlation between his windows (including the overlap of pre-1997 windows such as 1970-72 and 1971-73) is allowed for. What person clustering does <i>not</i> allow for is correlation <i>across</i> men in the same industry. Technology intensity is an industry-level variable, and men in the same industry share shocks (a plant closure wave, an industry downturn) that year dummies do not remove. Then the effective number of independent observations for comparing industries is closer to the number of industries (78 BEA industries and pseudo-industries) than to the number of men (6,576). This is the Moulton problem.</p>
+      <p><b>What changes.</b> Clustering by origin industry raises the standard errors of the cross-industry specs about fourfold. For R&amp;D large losses, spec A goes from -4.7 (SE 0.62, t -7.5) to SE 2.40 (t -1.95); spec E (earnings history) to t -2.2; spec B to t -1.75. Large gains in A: t -10.0 to -2.05. Halving in A: t -7.5 to -2.4; squared growth in A: t -6.9 to -2.2. The coefficients do not change, only how sure we can be of them. ICT's cross-industry effects on risk all fall below |t| = 2 except large losses in B (t -2.5). The faster growth in spec E stays clearly significant (t 3.3 for R&amp;D). Spec C (within industry over time) was already insignificant and stays so. Two-way clustering by person and industry gives almost exactly the industry-clustered numbers, and clustering by industry-year gives about the person-clustered numbers, so the shared component is persistent industry differences, not one-year industry shocks.</p>
+      <p><b>How to read it.</b> The direction of the R&amp;D results is consistent across outcomes, periods, measures and samples, but the formal evidence that R&amp;D-intensive industries are less risky rests on about 78 industries, and individually each headline difference is at the edge of conventional significance once industry-level correlation is allowed for. The tercile intervals in the charts (which resample men) are too narrow in the same way. With 78 clusters the cluster-robust formula is reliable enough, though a wild cluster bootstrap would be a further check.</p>
+      <p><b>Overlapping windows.</b> Before 1997 every year t starts a window (overlapping two-year changes); after 1996 only even years do. Restricting the whole period to even-year windows (non-overlapping, the same grid in every era) gives nearly the same coefficients (large losses in A -4.4 vs -4.7; E -5.3 vs -5.5) with person-clustered standard errors only about 5% larger, despite dropping 30% of the windows: the extra overlapping windows add little information, and person clustering already counts them correctly. Under industry clustering the two samples are equally precise.</p>
+    </div>
+    <div>
+      <div class="seg" role="group" aria-label="Outcome" id="segSE"></div>
+      <div class="scroll"><table id="t19"></table></div>
+      <p class="small">Coefficient on the within-year rank of the measure chosen at the top (C: per SD within BEA industry), men 1967-2022, with standard errors under four clusterings: person (as in the rest of the report; 6,576 men), origin BEA industry (78), industry x start year (2,811), and two-way person and industry (Cameron, Gelbach and Miller 2011). Bold where |t| &ge; 2 under that clustering. Even windows only: the same regressions on windows starting in even years (6,149 men, 1,884 industry-years). Code: <code>clustering.py</code>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2>Persistent worker characteristics and common year effects</h2>
   <p><b>Common year effects</b> are removed everywhere: relative earnings subtract each year's average for each age, and every regression also has a dummy for each year. So recessions, booms and long-run wage trends that hit all industries alike are not what drives these results.</p>
   <p><b>Persistent worker characteristics</b> (ability, motivation, occupation, family background) could make the men in R&amp;D-heavy industries different. Three checks, each with year, age-band and education dummies:</p>
@@ -440,10 +461,13 @@ summary{cursor:pointer;font-weight:600}
     <li><b>Quantile regressions.</b> Recentered influence function regressions (Firpo, Fortin and Lemieux 2009): the RIF of each percentile of two-year growth, with a Gaussian kernel density, regressed on the rank and controls by OLS. Coefficients are effects on unconditional percentiles of the whole distribution, in log points.</li>
     <li><b>Heterogeneity and changes.</b> Earnings groups use relative earnings two years before the window, so they are fixed before it. Switching is measured between the interviews before (t-1) and inside (t+1) the window. Intensity changes are over the 10 years to t-2, from the full 1947-2025 BEA series.</li>
     <li><b>Odd years.</b> Odd-year earnings 2001-2021 come from a single total-earnings question asked two years later; don't-knows are left missing; industry is taken from the interview in that year. They are used only in the odd-year section: odd-to-odd two-year windows (one source) and one-year changes (which always mix sources, inflating transitory variance after 2000). 1997 and 1999 are not available. Code: <code>oddyears.py</code>.</li>
+    <li><b>Standard errors.</b> Clustered by person throughout, which allows for a man's repeated and overlapping windows but not for shocks shared by men in the same industry. Industry-clustered (and two-way) standard errors for the main specs are about four times larger for the cross-industry comparisons; see the section on precision. Tercile bootstrap intervals resample men and are too narrow in the same way.</li>
     <li><b>Limits.</b> Industry intensity is not the worker's own exposure: an engineer in a low-tech industry gets the low rank. 1971-1980 two-digit industry codes cannot pick out R&amp;D-heavy sub-industries. The 2000 to 2002 classification change moves some workers between groups. Selection into industries (by skill, union status, firm size) is not modelled.</li>
     <li><b>Code.</b> <code>tech_risk/scripts/tech_risk.py</code> (estimates, about 1 minute), <code>lags_c.py</code> (timing of spec C), <code>extensions.py</code> (upside risk, quantile regressions, person effects, heterogeneity, intensity changes) and <code>build_report.py</code> in richyuen/income-trends; aggregate tables in <code>tech_risk/output/</code>.</li>
   </ul>
 </div></section>
+
+<div class="seg float-m" role="group" aria-label="Technology measure for the whole page"><span>Showing</span><button data-m="rd" aria-pressed="true">R&amp;D</button><button data-m="ict" aria-pressed="false">ICT</button></div>
 
 <script>
 {
@@ -607,7 +631,16 @@ function t18(){const sp=["A","B","C","E"],dg=OO==="sq"?3:2;
   const oc=st=>st.includes("one-year")?one:OO;
   $("t18").innerHTML=`<thead><tr><th>${mlab()} rank</th>${sp.map(k=>`<th>${k}</th>`).join("")}<th>Mean</th></tr></thead><tbody>`+
     sets.map(([st,l])=>{const r0=D.odd.r.find(r=>r.set===st&&r.outcome===oc(st)&&r.measure===M);return`<tr><td>${l}</td>${sp.map(k=>cell(D.odd.r.find(r=>r.set===st&&r.outcome===oc(st)&&r.measure===M&&r.spec===k),dg)).join("")}<td>${r0?r0.mean_y.toFixed(dg):""}</td></tr>`}).join("")+"</tbody>"}
-function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18()}
+const SEO=[["loss30","Loss 30+"],["gain30","Gain 30+"],["drop_half","Halve"],["sq","Squared growth"],["g_ann","Growth"]];let OS="loss30";
+$("segSE").innerHTML=SEO.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===OS}">${l}</button>`).join("");
+$("segSE").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;OS=b.dataset.o;$("segSE").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t19()});
+function t19(){const dg=OS==="sq"?3:2,cl=[["person","Person"],["industry","Industry"],["industry_year","Industry-year"],["twoway","Two-way"]];
+  const sl={"all windows":"All windows","even windows only":"Even windows only"};let h=`<thead><tr><th>${mlab()} rank</th><th>Coef.</th>${cl.map(c=>`<th>SE: ${c[1]}</th>`).join("")}</tr></thead><tbody>`;
+  ["all windows","even windows only"].forEach(st=>{h+=`<tr><td colspan="6" style="font-weight:600;padding-top:12px">${sl[st]}</td></tr>`;
+    ["A","B","C","E"].forEach(sp=>{const r=D.se.find(x=>x.sample===st&&x.outcome===OS&&x.measure===M&&x.spec===sp);if(!r)return;
+      h+=`<tr><td>${sp}</td><td>${r.coef.toFixed(dg)}</td>${cl.map(([k])=>{const se=r["se_"+k],t=r.coef/se;return`<td class="${Math.abs(t)>=2?"sig":""}">${se.toFixed(dg)}<br><span class="small">t ${t.toFixed(1)}</span></td>`}).join("")}</tr>`})});
+  $("t19").innerHTML=h+"</tbody>"}
+function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));redraw();tables()}));
 }

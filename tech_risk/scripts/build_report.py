@@ -103,6 +103,9 @@ def main():
                                            "s2_perm_se", "s2_trans", "s2_trans_se"]),
                  r=records(odd["regressions"], ["set", "outcome", "measure", "spec", "coef", "se", "n_obs", "mean_y"]),
                  n={k: int(v) for k, v in odd["sample"].iloc[0].items()}),
+        se=records(pd.read_csv(os.path.join(OUT, "se_clustering.csv")),
+                   ["sample", "outcome", "measure", "spec", "coef", "se_person", "se_industry", "se_industry_year",
+                    "se_twoway"]),
         lags=records(lags, ["measure", "outcome", "timing", "coef", "se", "n_obs", "mean_y", "scale_sd", "within_sd"]),
     )
     html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))

@@ -36,3 +36,9 @@ Does working in a more technology-intensive industry change average earnings gro
 - Pooling raises post-2000 two-year changes from 22,381 to 41,417; spec A loss coefficient -2.9 (0.79) vs -3.0 (0.92). 1967-2022 spec A -4.2 vs -4.7; B smaller, C near zero, E larger, as before.
 - One-year moments: transitory variance about 40% lower in the high R&D third in both 1968-95 (0.038 vs 0.066) and 2001-21 (0.057 vs 0.089); permanent 30% lower before 1996 (0.038 vs 0.054), equal after 2000 (0.053 vs 0.056). ICT gradient present before 1996, gone after 2000.
 - Caveat: every post-2000 one-year change crosses the two earnings sources, inflating transitory variance; compare thirds within an era, not levels across eras. 1997 and 1999 unavailable.
+
+## Standard errors and overlapping windows (2026-12-04)
+- `scripts/clustering.py` (about 25 seconds) reruns specs A, B, C, E with SEs clustered by person, origin BEA industry (78), industry-year, and two-way person+industry; all windows and even-year windows only. Output `output/se_clustering.csv`.
+- Industry clustering raises cross-industry SEs about fourfold (R&D large losses, A: t -7.5 by person, -1.95 by industry; E -2.2; gains A -2.05; halving A -2.4). Two-way equals industry; industry-year is close to person. Spec E growth effect stays significant (t 3.3). Tercile bootstrap intervals (resampling men) are too narrow in the same way.
+- Even-year windows only (non-overlapping; 42,262 vs 60,464 windows): same coefficients, person SEs about 5% larger.
+- Report: new section "How precise are these estimates?", floating R&D/ICT switch.
