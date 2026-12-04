@@ -25,6 +25,49 @@ def records(df, cols, k=4):
              for c in cols} for _, r in df.iterrows()]
 
 
+def number(html):
+    """Number sections, figures and tables in page order, resolve {sec:id} / {fig:id} / {tab:id} references and
+    build the table of contents (<!--TOC-->) from the part labels and section headings."""
+    import re
+    secs, figs, tabs, toc = {}, {}, {}, []
+
+    out, pos = [], 0
+    for m in re.finditer(r'<p class="part">(.*?)</p>|<section class="band" id="([\w-]+)" data-toc="([^"]*)"(.*?)<h2>', html, re.S):
+        out.append(html[pos:m.start()])
+        if m.group(1) is not None:
+            toc.append(("p", None, None, m.group(1)))
+            out.append(m.group(0))
+        else:
+            n = len(secs) + 1
+            secs[m.group(2)] = n
+            toc.append(("s", m.group(2), n, m.group(3)))
+            out.append(f'<section class="band" id="{m.group(2)}"{m.group(4)}<h2><span class="num">{n}</span> ')
+        pos = m.end()
+    html = "".join(out) + html[pos:]
+
+    def fig(m):
+        figs[m.group(1)] = len(figs) + 1
+        return f'<div class="ft" id="fig-{m.group(1)}"><span class="num">Figure {figs[m.group(1)]}.</span> '
+    html = re.sub(r'<div class="ft" data-f="([\w-]+)">', fig, html)
+
+    def tab(m):
+        tabs[m.group(1)] = len(tabs) + 1
+        return f'<div class="tt" id="tab-{m.group(1)}"><span class="num">Table {tabs[m.group(1)]}.</span> '
+    html = re.sub(r'<div class="tt" data-t="([\w-]+)">', tab, html)
+    items, open_ = [], False
+    for kind, i, n, title in toc:
+        if kind == "p":
+            items.append(("</ol>" if open_ else "") + f'<p class="tocpart">{title}</p><ol>')
+            open_ = True
+        else:
+            items.append(f'<li value="{n}"><a href="#{i}">{title}</a></li>')
+    html = html.replace("<!--TOC-->", "".join(items) + ("</ol>" if open_ else ""))
+    html = re.sub(r"\{sec:([\w-]+)\}", lambda m: f'<a href="#{m.group(1)}">Section {secs[m.group(1)]}</a>', html)
+    html = re.sub(r"\{fig:([\w-]+)\}", lambda m: f'<a href="#fig-{m.group(1)}">Figure {figs[m.group(1)]}</a>', html)
+    html = re.sub(r"\{tab:([\w-]+)\}", lambda m: f'<a href="#tab-{m.group(1)}">Table {tabs[m.group(1)]}</a>', html)
+    return html
+
+
 def main():
     g = pd.read_csv(os.path.join(OUT, "growth_moments.csv"))
     s = pd.read_csv(os.path.join(OUT, "shocks_moments.csv"))
@@ -165,7 +208,17 @@ def main():
                                [["bea_code", "bea_title"]].drop_duplicates("bea_code"), on="bea_code", how="left")
     data["ic"]["surges"] = records(sv.sort_values(["measure", "size"], ascending=[True, False]),
                                    ["measure", "bea_code", "bea_title", "J", "size"])
-    html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
+    # ---- checks added after the quantitative-analyst review (review_checks.py)
+    loo = rd_("review_loo.csv")
+    data["rev"] = dict(
+        gaps=records(rd_("review_gaps.csv"), ["measure", "period", "outcome", "gap", "se", "lo", "hi"]),
+        dec=records(rd_("review_deciles.csv"), list(rd_("review_deciles.csv").columns)),
+        doers=records(rd_("review_doers.csv"), list(rd_("review_doers.csv").columns)),
+        cuts=records(rd_("review_cuts.csv"), list(rd_("review_cuts.csv").columns), 5),
+        lev=records(rd_("review_leverage.csv"), list(rd_("review_leverage.csv").columns)),
+        loo=records(loo[~loo["variant"].str.startswith("loo:")], list(loo.columns)),
+        hours=records(rd_("review_hours.csv"), list(rd_("review_hours.csv").columns)))
+    html = number(open(TEMPLATE).read()).replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     with open(PAGE, "w") as f:
         f.write(html)
     print(f"wrote {PAGE} ({len(html) / 1e3:.0f} KB)")
