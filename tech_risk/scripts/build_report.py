@@ -41,6 +41,8 @@ def main():
     q = ext["quantile_regs"]
     q = q[q["q"] != "mean"].assign(q=lambda d: d["q"].astype(float))
     smp = pd.read_csv(os.path.join(OUT, "sample.csv")).iloc[0]
+    odd = {k: pd.read_csv(os.path.join(OUT, f"odd_{k}.csv")) for k in
+           ["growth_moments", "shocks2", "annual", "regressions", "sample"]}
 
     # smoothed yearly SD of growth and loss share: centred 5-year window of available years (+-2 years)
     sm = []
@@ -94,6 +96,13 @@ def main():
                                                     "diff_se", "n_obs"]),
                  chs=records(ext["change_shocks"], ["measure", "period", "bin", "s2_perm", "s2_trans"]),
                  chsum=records(ext["change_summary"], list(ext["change_summary"].columns))),
+        odd=dict(g=records(odd["growth_moments"], ["set", "measure", "bin", "n_obs", "sd", "loss30", "gain30", "drop_half",
+                                                   "loss30_se", "gain30_se", "drop_half_se"]),
+                 s=records(odd["shocks2"], ["set", "measure", "bin", "s2_perm", "s2_perm_se", "s2_trans", "s2_trans_se"]),
+                 a=records(odd["annual"], ["set", "measure", "bin", "n_obs", "sd1", "loss30_1", "gain30_1", "s2_perm",
+                                           "s2_perm_se", "s2_trans", "s2_trans_se"]),
+                 r=records(odd["regressions"], ["set", "outcome", "measure", "spec", "coef", "se", "n_obs", "mean_y"]),
+                 n={k: int(v) for k, v in odd["sample"].iloc[0].items()}),
         lags=records(lags, ["measure", "outcome", "timing", "coef", "se", "n_obs", "mean_y", "scale_sd", "within_sd"]),
     )
     html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))

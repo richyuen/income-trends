@@ -110,7 +110,7 @@ summary{cursor:pointer;font-weight:600}
   <div class="scroll"><table class="data" style="margin:12px 0 18px">
     <thead><tr><th>Data set</th><th>What it provides</th><th>Years used</th></tr></thead>
     <tbody>
-      <tr><td>Panel Study of Income Dynamics (PSID), worker panel built in this project</td><td>Annual labor earnings (wages, salaries, bonuses, overtime, tips, commissions, and the labor part of farm and business income), hours, age, education, and industry of the main job for family heads and spouses, followed over time. Earnings in 2025 dollars (CPI-U).</td><td>Earnings years 1967-1996 annually, 1998-2022 every other year (surveys 1968-2023)</td></tr>
+      <tr><td>Panel Study of Income Dynamics (PSID), worker panel built in this project</td><td>Annual labor earnings (wages, salaries, bonuses, overtime, tips, commissions, and the labor part of farm and business income), hours, age, education, and industry of the main job for family heads and spouses, followed over time. Earnings in 2025 dollars (CPI-U).</td><td>Earnings years 1967-1996 annually, 1998-2022 every other year (surveys 1968-2023); odd years 2001-2021 from the "two years back" question, used in a separate section</td></tr>
       <tr><td>BEA detailed fixed-asset tables (investment and net stock by industry and asset type)</td><td>R&amp;D and ICT shares of each industry's capital stock, for 63 BEA industries plus pseudo-industries that split out R&amp;D-heavy parts (software publishers, pharmaceuticals, aerospace, R&amp;D services, universities)</td><td>1947-2025 (release of Sep 2026)</td></tr>
       <tr><td>BEA gross output by industry; BEA-BLS integrated industry production accounts (KLEMS research data)</td><td>Denominator of R&amp;D over sales (gross output), the robustness measure; KLEMS used to extend gross output back before 1997</td><td>1997-2025 (BEA); 1963-1996 (KLEMS, linked at 1997)</td></tr>
       <tr><td>Census industry crosswalks (1970, 1990, 2000, 2012 codes); project crosswalk to BEA industries</td><td>Puts PSID industry codes from three classification vintages on one basis and maps them to BEA industries</td><td>All years</td></tr>
@@ -120,7 +120,7 @@ summary{cursor:pointer;font-weight:600}
   <div class="methgrid">
     <div><h3>Sample</h3><p>Men aged 25-60 from the PSID's original nationally representative (SRC) sample, heads and spouses, with annual earnings of at least $2,000 in 1992 dollars (about $4,600 in 2025 dollars), unweighted, following Cocco, Gomes and Maenhout (2005) and the rest of this project. <span id="nsamp3"></span> Women are analysed separately as a robustness check. Government workers and private households have no BEA intensity and are kept as a separate comparison group.</p></div>
     <div><h3>Ranking industries</h3><p>Each year, private industries are ranked by intensity, weighting by the number of sample men in each, giving every industry a 0-1 rank. Terciles (thirds) and deciles (tenths) of that rank split men into groups of about equal size. Ranking within each year means the groups follow the rise in intensity over time instead of filling up with more industries in later years. R&amp;D and ICT are ranked separately.</p></div>
-    <div><h3>Earnings changes</h3><p>Relative earnings are log earnings minus the average for men of the same age in the same year. Growth is measured over two years (t to t+2) everywhere, because the PSID interviewed every year to 1997 and every other year after. The industry is the job at the interview before the window starts (t-1), so it is fixed before the change being measured.</p></div>
+    <div><h3>Earnings changes</h3><p>Relative earnings are log earnings minus the average for men of the same age in the same year. Growth is measured over two years (t to t+2) everywhere, because the PSID interviewed every year to 1997 and every other year after. The industry is the job at the interview before the window starts (t-1), so it is fixed before the change being measured. A later section adds the odd years 2001-2021, which allow one-year changes after 2000.</p></div>
     <div><h3>Outcomes</h3><p>Mean growth; the spread of growth (standard deviation, percentiles from the 5th to the 95th); shares with large losses or gains (30 or 50 log points over two years); the share whose earnings halve including men who stop working; cross-sectional inequality of earnings levels; and the variance of permanent and transitory shocks.</p></div>
     <div><h3>Estimators</h3><p>Tercile comparisons with 95% intervals from a bootstrap that resamples men. Shock variances from two methods: a local two-year moment estimator and Carroll-Samwick (the method of the main income-process report). Person-level regressions with standard errors clustered by man. Unconditional quantile (RIF) regressions to see where in the growth distribution the differences are.</p></div>
     <div><h3>What is held constant</h3><p><b>Common year effects</b>: every regression has a dummy for each year, and relative earnings already remove each year's average, so recessions and economy-wide trends are out. <b>Age and education</b>: in every regression. <b>Industry</b>: broad groups (B) or each BEA industry (C). <b>Persistent worker characteristics</b>: the man's own earnings history before the window (E), or a fixed effect for each man (D). Each is explained with its results below.</p></div>
@@ -372,6 +372,42 @@ summary{cursor:pointer;font-weight:600}
   </div>
 </div></section>
 
+<section class="band"><div class="wrap">
+  <h2>Adding the odd years, 2001-2021: the results hold</h2>
+  <p class="lede">Since 1997 the PSID has interviewed every other year, so the main analysis has earnings only for even years after 1996. Later surveys also ask about earnings two years back, which gives the odd years 2001-2021 (1997 and 1999 cannot be recovered). Adding them roughly doubles the post-2000 two-year changes and makes one-year changes possible again. The main estimates above are unchanged; this section reports what the odd years add.</p>
+  <div class="two">
+    <div>
+      <h3>What the odd years are, and why they are kept separate</h3>
+      <p>The odd-year figure comes from a <b>single question</b> on total labor earnings asked two years later, while the even-year figure is the project's full construction (wages, bonuses, overtime, tips, commissions and the labor part of farm and business income, asked item by item). "Don't know" answers are left missing (about 5% of men), hours are 2-7% higher than in the even-year series, and 2021 is the noisiest year. The PSID records no industry for the odd years, so a man's industry in an odd year is taken from the interview held that year (which describes the job in the spring of that year), consistent with fixing the industry before each window starts.</p>
+      <p>Two kinds of new changes are used. <b>Odd windows</b> run from one odd year to the next (2001 to 2003, ..., 2019 to 2021): both ends come from the single question, so these are clean two-year changes on their own source. <b>One-year changes</b> (2000 to 2001, 2001 to 2002, ...) always link an odd year to an even year, so each one crosses sources. Differences in how the two sources measure earnings then show up as extra transitory variation. Relative earnings remove each year's average, which absorbs a level difference between sources but not differences in noise.</p>
+      <p><b>Sample.</b> <span id="noddn"></span></p>
+      <h3>Two-year changes, 2000-2022: even windows, odd windows, both</h3>
+      <p>The single-question odd windows are less volatile overall (large losses 13.1% against 15.9% in the even windows, SD 0.43-0.50 against 0.52-0.58), probably because one total is less noisy than a sum of separately reported items. But the technology gradient is the same. In the high R&amp;D third, large losses are 2.2 points below the low third in even windows and 1.6 points below in odd windows; large gains are 2.6 points lower in both; halving 2.4 and 2.0 points lower. Transitory variance is about 20% lower in the high third in even windows (0.094 vs 0.118) and 35% lower in odd windows (0.055 vs 0.085). Permanent variance is similar across thirds in both (0.035-0.040 in even windows; 0.024-0.037 in odd windows, where the estimate is noisier), as in the main analysis after 1985.</p>
+      <p>Pooling both window types gives 41,417 post-2000 changes instead of 22,381. In spec A, the large-loss coefficient is -2.9 (SE 0.79) pooled, against -3.0 (0.92) in the even windows alone: the same answer with standard errors about 14% smaller (standard errors shrink less than the count grows because the new windows overlap the old ones for the same men). Over 1967-2022 pooling moves spec A from -4.7 to -4.2 and leaves the pattern across specs intact: B smaller, C near zero, E (earnings history) larger. Person fixed-effect specs were not re-run. ICT stays flat after 2000 in every version.</p>
+    </div>
+    <div>
+      <div class="scroll"><table id="t16"></table></div>
+      <p class="small">Thirds by within-year rank of the origin industry's intensity. Losses, gains and halving in %, 95% intervals from 200 bootstrap draws resampling men in brackets. Shock variances from the two-year moment estimator (needs two consecutive non-overlapping windows of the same type).</p>
+      <div class="seg" role="group" aria-label="Outcome" id="segOdd" style="margin-top:16px"></div>
+      <div class="scroll"><table id="t18"></table></div>
+      <p class="small">Coefficient on the within-year intensity rank (C: per SD of intensity within BEA industry), person-clustered standard errors in brackets, bold if |t| &ge; 2. One-year rows: growth t to t+1 and its large-loss/gain share (30 log points in one year); squared one-year growth under "Squared growth"; only A and B are run. Outcome means differ across rows because the odd windows are less volatile.</p>
+    </div>
+  </div>
+  <h3>One-year changes and annual shocks: 1968-1995 against 2001-2021</h3>
+  <div class="two">
+    <div>
+      <p>With odd years, the post-2000 period can be measured the way the PSID was used before 1997: one-year growth and the classic one-year permanent-transitory split (transitory = minus the covariance of consecutive one-year changes; permanent = variance plus twice that covariance). This gives a like-for-like comparison of the two eras.</p>
+      <p><b>R&amp;D.</b> The high R&amp;D third has less transitory risk in both eras: 0.038 vs 0.066 in 1968-1995 and 0.057 vs 0.089 in 2001-2021, about 40% lower each time. Permanent risk was 30% lower before 1996 (0.038 vs 0.054) but is the same after 2000 (0.053 vs 0.056). This matches the two-year results: the permanent-risk advantage of R&amp;D-intensive industries has gone, the transitory one remains. One-year large losses are 3 points less common in the high third in both eras (9.2% vs 13.0%; 10.0% vs 12.7%), and spec A shrinks from -6.5 to -3.8 points.</p>
+      <p><b>ICT.</b> In 1968-1995 the high ICT third had lower one-year losses and shocks (-4.3 points in spec A); in 2001-2021 it has none (+0.8, not significant) and slightly <i>higher</i> transitory variance (0.082 vs 0.072). This confirms the fading ICT gradient with a second, independent set of changes.</p>
+      <p><b>Caution on levels.</b> Every post-2000 one-year change crosses the two earnings sources, so transitory variance in 2001-2021 is inflated relative to 1968-1995 by the measurement difference. Compare thirds within an era, not levels across eras. The same applies to the apparent rise in permanent variance between the eras.</p>
+    </div>
+    <div>
+      <div class="scroll"><table id="t17"></table></div>
+      <p class="small">One-year growth of relative earnings, men 25-60. Losses and gains: share with a one-year change of 30+ log points. Shock variances from the one-year moment estimator, bootstrap standard errors in brackets.</p>
+    </div>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap two">
   <div>
     <h2>What the terciles contain, and how intensity changed</h2>
@@ -403,6 +439,7 @@ summary{cursor:pointer;font-weight:600}
     <li><b>Downside measures.</b> Kelley skewness of two-year growth is negative in most cells. The high R&amp;D tercile is a little more left-skewed than the middle one pooled (-0.06 vs 0.00), but not consistently by period, so the report uses loss shares as the downside measure. Kurtosis is highest in the high R&amp;D tercile and government (13-18, against 9-10): their changes are mostly small, with rare large ones.</li>
     <li><b>Quantile regressions.</b> Recentered influence function regressions (Firpo, Fortin and Lemieux 2009): the RIF of each percentile of two-year growth, with a Gaussian kernel density, regressed on the rank and controls by OLS. Coefficients are effects on unconditional percentiles of the whole distribution, in log points.</li>
     <li><b>Heterogeneity and changes.</b> Earnings groups use relative earnings two years before the window, so they are fixed before it. Switching is measured between the interviews before (t-1) and inside (t+1) the window. Intensity changes are over the 10 years to t-2, from the full 1947-2025 BEA series.</li>
+    <li><b>Odd years.</b> Odd-year earnings 2001-2021 come from a single total-earnings question asked two years later; don't-knows are left missing; industry is taken from the interview in that year. They are used only in the odd-year section: odd-to-odd two-year windows (one source) and one-year changes (which always mix sources, inflating transitory variance after 2000). 1997 and 1999 are not available. Code: <code>oddyears.py</code>.</li>
     <li><b>Limits.</b> Industry intensity is not the worker's own exposure: an engineer in a low-tech industry gets the low rank. 1971-1980 two-digit industry codes cannot pick out R&amp;D-heavy sub-industries. The 2000 to 2002 classification change moves some workers between groups. Selection into industries (by skill, union status, firm size) is not modelled.</li>
     <li><b>Code.</b> <code>tech_risk/scripts/tech_risk.py</code> (estimates, about 1 minute), <code>lags_c.py</code> (timing of spec C), <code>extensions.py</code> (upside risk, quantile regressions, person effects, heterogeneity, intensity changes) and <code>build_report.py</code> in richyuen/income-trends; aggregate tables in <code>tech_risk/output/</code>.</li>
   </ul>
@@ -471,6 +508,7 @@ function heads(){const a=G("rd","all","high"),b=G("rd","all","low"),c=S("rd","al
   kv.forEach((x,i)=>{$("k"+(i+1)).textContent=x[0];$("k"+(i+1)+"b").textContent="vs "+x[1]+" low third"});
   const n=`${D.sample.rows.toLocaleString()} person-years, ${D.sample.persons.toLocaleString()} men; ${D.sample.growth_obs.toLocaleString()} two-year changes`;$("nsamp").textContent=n;$("nsamp2").textContent=n+".";$("nsamp3").textContent="This gives "+n+".";}
 heads();
+$("noddn").textContent=`${D.odd.n.rows_odd.toLocaleString()} odd-year person-years added to ${D.odd.n.rows_even.toLocaleString()} even-year ones (${D.odd.n.persons.toLocaleString()} men). Two-year changes in 2000-2022: ${D.odd.n.windows_even_2000.toLocaleString()} even windows and ${D.odd.n.windows_odd_2000.toLocaleString()} odd windows.`;
 key("key1",B4);key("key3",B3);key("key4",B4);key("key5",B4);key("key6",B4);
 dotRows($("f1"),()=>rowsOf(G,"loss30",100),B4,v=>v.toFixed(0)+"%",{aria:"Large loss share by tercile and period"});
 lines($("f2"),()=>["rd","ict"].map(m=>({col:m==="rd"?"var(--hi)":"var(--mid)",dots:true,pts:D.dec.filter(r=>r.measure===m).map(r=>[r.decile,r.loss30*100])})),v=>v.toFixed(0)+"%",{x0:1,x1:10,xticks:[1,2,3,4,5,6,7,8,9,10],aria:"Large loss share by decile"});
@@ -546,7 +584,30 @@ function t15(){const sp=["A","B","C","D","Dr","E"];const dg=OC==="sq"?3:2;
   $("t15").innerHTML=`<thead><tr><th>10-year change</th>${sp.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>`+
    [["rdchg","R&amp;D"],["ictchg","ICT"]].map(([m,l])=>`<tr><td>${l}</td>${sp.map(k=>cell(D.ext.reg.find(r=>r.outcome===OC&&r.measure===m&&r.spec===k),dg)).join("")}</tr>`).join("")+"</tbody>"}
 segInit("segP",()=>OP,v=>OP=v,t11);segInit("segC",()=>OC,v=>OC=v,t15);
-function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15()}
+function t16(){const sets=["2000-2022 even windows","2000-2022 odd windows","2000-2022 both"],sl={"2000-2022 even windows":"Even windows","2000-2022 odd windows":"Odd windows","2000-2022 both":"Both"};
+  const ci=(r,k)=>`${(r[k]*100).toFixed(1)}<br><span class="small">(${((r[k]-1.96*r[k+"_se"])*100).toFixed(1)}-${((r[k]+1.96*r[k+"_se"])*100).toFixed(1)})</span>`;
+  let h=`<thead><tr><th>${mlab()} third, 2000-22</th><th>Changes</th><th>Loss 30+</th><th>Gain 30+</th><th>Halve</th><th>SD</th><th>Perm.</th><th>Trans.</th></tr></thead><tbody>`;
+  sets.forEach(st=>{h+=`<tr><td colspan="8" style="font-weight:600;padding-top:12px">${sl[st]}</td></tr>`;
+    B4.forEach(bn=>{const g=D.odd.g.find(x=>x.set===st&&x.measure===M&&x.bin===bn),s=D.odd.s.find(x=>x.set===st&&x.measure===M&&x.bin===bn);if(!g)return;
+      h+=`<tr><td>${LAB[bn]}</td><td>${g.n_obs.toLocaleString()}</td><td>${ci(g,"loss30")}</td><td>${ci(g,"gain30")}</td><td>${ci(g,"drop_half")}</td><td>${g.sd.toFixed(2)}</td><td>${s.s2_perm.toFixed(3)}</td><td>${s.s2_trans.toFixed(3)}</td></tr>`})});
+  $("t16").innerHTML=h+"</tbody>"}
+function t17(){const sets=["1968-1995 (annual PSID)","2001-2021 (with odd years)"];
+  let h=`<thead><tr><th>${mlab()} third</th><th>Changes</th><th>SD</th><th>Loss 30+</th><th>Gain 30+</th><th>Permanent</th><th>Transitory</th></tr></thead><tbody>`;
+  sets.forEach(st=>{h+=`<tr><td colspan="7" style="font-weight:600;padding-top:12px">${st}</td></tr>`;
+    B4.forEach(bn=>{const r=D.odd.a.find(x=>x.set===st&&x.measure===M&&x.bin===bn);if(!r)return;
+      h+=`<tr><td>${LAB[bn]}</td><td>${r.n_obs.toLocaleString()}</td><td>${r.sd1.toFixed(2)}</td><td>${(r.loss30_1*100).toFixed(1)}%</td><td>${(r.gain30_1*100).toFixed(1)}%</td><td>${r.s2_perm.toFixed(3)}<br><span class="small">(${r.s2_perm_se.toFixed(3)})</span></td><td>${r.s2_trans.toFixed(3)}<br><span class="small">(${r.s2_trans_se.toFixed(3)})</span></td></tr>`})});
+  $("t17").innerHTML=h+"</tbody>"}
+const ODO=[["loss30","Loss 30+"],["gain30","Gain 30+"],["drop_half","Halve"],["sq","Squared growth"],["g_ann","Growth"]];let OO="loss30";
+$("segOdd").innerHTML=ODO.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===OO}">${l}</button>`).join("");
+$("segOdd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;OO=b.dataset.o;$("segOdd").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t18()});
+function t18(){const sp=["A","B","C","E"],dg=OO==="sq"?3:2;
+  const sets=[["2000-2022 even windows","2000-22, even windows"],["2000-2022 odd windows","2000-22, odd windows"],["2000-2022 both","2000-22, both"],["1967-2022 even windows","1967-2022, even windows"],["1967-2022 both","1967-2022, both"]];
+  const one={loss30:"loss30_1",gain30:"gain30_1",sq:"sq1"}[OO];
+  if(one)sets.push(["1968-1995 one-year","1968-95, one-year"],["2001-2021 one-year","2001-21, one-year"]);
+  const oc=st=>st.includes("one-year")?one:OO;
+  $("t18").innerHTML=`<thead><tr><th>${mlab()} rank</th>${sp.map(k=>`<th>${k}</th>`).join("")}<th>Mean</th></tr></thead><tbody>`+
+    sets.map(([st,l])=>{const r0=D.odd.r.find(r=>r.set===st&&r.outcome===oc(st)&&r.measure===M);return`<tr><td>${l}</td>${sp.map(k=>cell(D.odd.r.find(r=>r.set===st&&r.outcome===oc(st)&&r.measure===M&&r.spec===k),dg)).join("")}<td>${r0?r0.mean_y.toFixed(dg):""}</td></tr>`}).join("")+"</tbody>"}
+function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));redraw();tables()}));
 }
