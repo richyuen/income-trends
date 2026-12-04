@@ -12,19 +12,6 @@ sw,loss30,linear + sales growth,sales growth before 1990 (per 10 log pts),-1.054
 sw,loss30,rise/fall + sales growth,rise from 1990,1.94624,0.877489,60464,15.658
 sw,loss30,rise/fall + sales growth,fall from 1990,0.824252,0.472057,60464,15.658
 sw,loss30,scale,sd of change from 1990,0.420731,,31741,15.658
-sw,loss20,linear,from 1990,1.1544,0.777353,60464,21.0422
-sw,loss20,linear,before 1990,-1.44999,0.891291,60464,21.0422
-sw,loss20,rise/fall,rise from 1990,2.99988,1.08053,60464,21.0422
-sw,loss20,rise/fall,fall from 1990,-0.570752,0.621365,60464,21.0422
-sw,loss20,rise/fall,before 1990,-1.1961,0.949201,60464,21.0422
-sw,loss20,rise/fall,rise minus fall,3.57063,1.2783,60464,21.0422
-sw,loss20,linear + sales growth,from 1990,1.14294,0.805963,60464,21.0422
-sw,loss20,linear + sales growth,before 1990,-1.57848,0.849907,60464,21.0422
-sw,loss20,linear + sales growth,sales growth from 1990 (per 10 log pts),-0.51873,0.257234,60464,21.0422
-sw,loss20,linear + sales growth,sales growth before 1990 (per 10 log pts),-1.09534,0.232178,60464,21.0422
-sw,loss20,rise/fall + sales growth,rise from 1990,2.77977,1.07553,60464,21.0422
-sw,loss20,rise/fall + sales growth,fall from 1990,-0.38615,0.647989,60464,21.0422
-sw,loss20,scale,sd of change from 1990,0.420731,,31741,21.0422
 sw,drop_half,linear,from 1990,0.187652,0.361851,62468,10.1271
 sw,drop_half,linear,before 1990,-0.840194,0.417154,62468,10.1271
 sw,drop_half,rise/fall,rise from 1990,0.830973,0.533738,62468,10.1271
@@ -116,19 +103,6 @@ rdgo,loss30,linear + sales growth,sales growth before 1990 (per 10 log pts),-1.0
 rdgo,loss30,rise/fall + sales growth,rise from 1990,0.838971,0.425012,60464,15.658
 rdgo,loss30,rise/fall + sales growth,fall from 1990,-1.22082,1.06076,60464,15.658
 rdgo,loss30,scale,sd of change from 1990,0.508741,,31741,15.658
-rdgo,loss20,linear,from 1990,0.979129,0.598102,60464,21.0422
-rdgo,loss20,linear,before 1990,0.974061,1.48321,60464,21.0422
-rdgo,loss20,rise/fall,rise from 1990,1.83644,0.518439,60464,21.0422
-rdgo,loss20,rise/fall,fall from 1990,-1.38412,0.963478,60464,21.0422
-rdgo,loss20,rise/fall,before 1990,1.20402,1.47521,60464,21.0422
-rdgo,loss20,rise/fall,rise minus fall,3.22055,1.25004,60464,21.0422
-rdgo,loss20,linear + sales growth,from 1990,0.705287,0.641632,60464,21.0422
-rdgo,loss20,linear + sales growth,before 1990,-0.0379947,1.11815,60464,21.0422
-rdgo,loss20,linear + sales growth,sales growth from 1990 (per 10 log pts),-0.438255,0.2666,60464,21.0422
-rdgo,loss20,linear + sales growth,sales growth before 1990 (per 10 log pts),-1.09039,0.224392,60464,21.0422
-rdgo,loss20,rise/fall + sales growth,rise from 1990,1.48864,0.584332,60464,21.0422
-rdgo,loss20,rise/fall + sales growth,fall from 1990,-1.45931,0.962581,60464,21.0422
-rdgo,loss20,scale,sd of change from 1990,0.508741,,31741,21.0422
 rdgo,drop_half,linear,from 1990,0.193861,0.293232,62468,10.1271
 rdgo,drop_half,linear,before 1990,1.00651,0.744549,62468,10.1271
 rdgo,drop_half,rise/fall,rise from 1990,-0.00990317,0.280805,62468,10.1271

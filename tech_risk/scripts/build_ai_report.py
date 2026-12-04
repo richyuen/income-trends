@@ -203,7 +203,7 @@ def main():
 
     # headline values
     for m in ["sw", "rdgo"]:
-        for oc in OUTLAB:
+        for oc in [o for o in OUTLAB if o != "loss20"]:
             b, se, my = mget(m, oc, "linear", "from 1990")
             V[f"{m}_{oc}_lin"], V[f"{m}_{oc}_lin_se"], V[f"{m}_{oc}_lin_t"] = f(b, 2, True), f(se, 2), f(b / se, 1, True)
             V[f"{m}_{oc}_mean"] = f(my, 1)
@@ -361,7 +361,7 @@ def main():
     # ---- tables
     def main_table(m):
         rows = []
-        for oc in ["loss30", "loss20", "drop_half", "exit", "gain30", "sq", "g_ann", "switched"]:
+        for oc in ["g_ann", "sq", "loss30", "gain30", "drop_half", "exit", "switched"]:
             c = lambda model, term: mget(m, oc, model, term)
             b1, s1, my = c("linear", "from 1990")
             b2, s2, _ = c("rise/fall", "rise from 1990")
@@ -408,7 +408,7 @@ def main():
 
     rows = []
     for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
-        for oc in ["loss30", "loss20", "drop_half", "exit", "sq", "g_ann", "gain30"]:
+        for oc in ["g_ann", "sq", "loss30", "gain30", "drop_half", "exit"]:
             x = rob[(rob.measure == m) & (rob.outcome == oc) & rob["sample"].isna()].iloc[0]
             w = rob[(rob.measure == m) & (rob.outcome == oc) & (rob["sample"] == "women")]
             k = 3 if oc == "sq" else 2
@@ -448,6 +448,82 @@ def main():
                             f"<span class='small'>({f(x.loss30_se * 100, 1)})</span></td><td>{f(x.drop_half * 100, 1)}</td></tr>")
     B["tab_terc"] = ('<table><thead><tr><th>Third of the four-year change (all years)</th><th>Windows</th><th>Average change, pts</th>'
                      '<th>Large losses, %</th><th>Halving incl. exits, %</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+
+    # ---- stage 4 (quantiles), stage 5 (permanent / transitory), robustness variants, level background
+    rif, pt, alt = rd("ai_rif.csv"), rd("ai_pt.csv"), rd("ai_alt.csv")
+    for r in rif.itertuples():
+        k = f"rif_{r.measure}_{r.stat.replace('-', '_')}"
+        V[k], V[k + "_se"], V[k + "_t"] = f(r.coef, 1, True), f(r.se, 1), f(r.coef / r.se, 1, True)
+        if np.isfinite(r.quantile_value):
+            V[k + "_q"] = f(r.quantile_value, 0)
+    ptk = {"transitory": "tr", "transitory, rise": "tr_rise", "permanent (annual)": "pm", "permanent (annual), rise": "pm_rise"}
+    for r in pt.itertuples():
+        k = f"pt_{r.measure}_{'two' if r.era.startswith('two') else 'one'}_{ptk[r.component]}"
+        V[k], V[k + "_se"], V[k + "_t"] = f(r.coef, 4, True), f(r.se, 4), f(r.coef / r.se, 1, True)
+        if isinstance(r.mean_all, float) and np.isfinite(r.mean_all):
+            V[k + "_mean"], V[k + "_meanpost"] = f(r.mean_all, 3), f(r.mean_post, 3)
+            V[k + "_pre"], V[k + "_pre_se"] = f(r.coef_pre, 4, True), f(r.se_pre, 4)
+    vk = {"four-year change t-2 to t+2": "base", "lagged change t-6 to t-2": "lag", "plus earnings history": "hist",
+          "plus person fixed effects": "pfe"}
+    for r in alt.itertuples():
+        k = f"alt_{r.measure}_{r.outcome}_{vk[r.variant]}"
+        V[k], V[k + "_se"], V[k + "_t"] = f(r.coef, 3 if r.outcome == "sq" else 2, True), f(r.se, 3 if r.outcome == "sq" else 2), f(r.coef / r.se, 1, True)
+    gm, sm = rd("growth_moments.csv"), rd("shocks_moments.csv")
+    gm = gm[(gm.sex == "men") & (gm.measure == "rdgo") & (gm.period == "all")].set_index("bin")
+    sm = sm[(sm.sex == "men") & (sm.measure == "rdgo") & (sm.period == "all")].set_index("bin")
+    pc = rd("ext_percentiles.csv")
+    pc = pc[(pc.measure == "rdgo") & (pc.period == "all")].set_index("bin")
+    for bn in ["low", "mid", "high"]:
+        V[f"lv_{bn}_loss"], V[f"lv_{bn}_gain"] = f(gm.loc[bn, "loss30"] * 100, 1), f(pc.loc[bn, "gain30"], 1)
+        V[f"lv_{bn}_tr"], V[f"lv_{bn}_pm"] = f(sm.loc[bn, "s2_trans"], 3), f(sm.loc[bn, "s2_perm"], 3)
+        V[f"lv_{bn}_sd"] = f(gm.loc[bn, "sd"], 2)
+    for oc in ["gain30", "drop_half", "s2_trans", "s2_perm"]:
+        k = 3 if oc.startswith("s2") else 1
+        V[f"lvl_{oc}"], V[f"lvl_{oc}_lo"], V[f"lvl_{oc}_hi"] = f(g.loc[oc, "gap"], k), f(g.loc[oc, "lo"], k), f(g.loc[oc, "hi"], k)
+    rows = []
+    labs = {"low": "Low (little R&amp;D)", "mid": "Middle", "high": "High", "gov": "Government"}
+    for bn in ["low", "mid", "high", "gov"]:
+        x, y = gm.loc[bn], sm.loc[bn]
+        gn = f(pc.loc[bn, "gain30"], 1) if bn in pc.index else "&ndash;"
+        rows.append(f"<tr><td>{labs[bn]}</td><td>{f(x.mean_resid * 50, 2, True)}</td><td>{f(x.sd, 2)}</td>"
+                    f"<td>{f(x.loss30 * 100, 1)}</td><td>{gn}</td><td>{f(x.drop_half * 100, 1)}</td><td>{f(y.s2_trans, 3)}</td><td>{f(y.s2_perm, 3)}</td></tr>")
+    B["tab_level"] = ('<table><thead><tr><th>R&amp;D third</th>'
+                      '<th>Growth, %/yr</th><th>SD</th><th>Loss, %</th><th>Gain, %</th><th>Halving, %</th>'
+                      '<th>Trans. var.</th><th>Perm. var.</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+    rr = []
+    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&D/sales")]:
+        rr.append(dict(header=True, label=nm))
+        for st, lab in [("p5", "5th percentile"), ("p10", "10th"), ("p25", "25th"), ("p50", "Median"), ("p75", "75th"), ("p90", "90th"), ("p95", "95th")]:
+            x = rif[(rif.measure == m) & (rif.stat == st)].iloc[0]
+            rr.append(dict(label=f"{lab} ({x.quantile_value:+.0f})", est=x.coef, se=x.se, series="s1" if m == "sw" else "s2"))
+    B["fig_rif"] = dotwhisker(rr, "Effect of a 1-point rise on percentiles of the two-year earnings change, from 1990",
+                              "log points per 1-point change (negative = that percentile is lower)")
+    rows = []
+    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&amp;D/sales")]:
+        for era, el in [("two", "Two-year steps, 1990-2022"), ("one", "One-year steps, 1968-1996")]:
+            for c, cl in [("tr", "Transitory variance"), ("pm", "Permanent variance (annual)")]:
+                k = f"pt_{m}_{era}_{c}"
+                x = pt[(pt.measure == m) & (pt.era.str.startswith(era)) & (pt.component == ("transitory" if c == "tr" else "permanent (annual)"))].iloc[0]
+                xr = pt[(pt.measure == m) & (pt.era.str.startswith(era)) & (pt.component == ("transitory, rise" if c == "tr" else "permanent (annual), rise"))].iloc[0]
+                base_ = x.mean_post if era == "two" else x.mean_all
+                rows.append(f"<tr><td>{nm}: {el}</td><td>{cl}</td><td>{f(base_, 3)}</td>{coef_cell(x.coef, x.se, 4)}{coef_cell(xr.coef, xr.se, 4)}</tr>")
+    B["tab_pt"] = ('<table><thead><tr><th>Measure and steps</th><th>Component</th><th>Average level</th><th>Per 1-point change</th>'
+                   '<th>Per 1-point rise (falls separate)</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+    rows = []
+    for m, nm in [("sw", "Software/sales"), ("rdgo", "R&amp;D/sales")]:
+        for oc in ["g_ann", "sq", "loss30", "gain30"]:
+            cells = []
+            for v in ["base", "lag", "hist", "pfe"]:
+                x = alt[(alt.measure == m) & (alt.outcome == oc) & (alt.variant.map(vk) == v)]
+                cells.append(coef_cell(x.coef.iloc[0], x.se.iloc[0], 3 if oc == "sq" else 2) if len(x) else "<td>&ndash;</td>")
+            rows.append(f"<tr><td>{nm}: {OUTLAB[oc].lower()}</td>{''.join(cells)}</tr>")
+    for m, nm in [("rd", "R&amp;D share of capital"), ("ict", "ICT share of capital")]:
+        for oc in ["g_ann", "sq", "loss30", "gain30"]:
+            x = alt[(alt.measure == m) & (alt.outcome == oc)].iloc[0]
+            rows.append(f"<tr><td>{nm}: {OUTLAB[oc].lower()}</td>{coef_cell(x.coef, x.se, 3 if oc == 'sq' else 2)}<td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>")
+    B["tab_alt"] = ('<table><thead><tr><th>Measure and outcome (from 1990, per 1-point change)</th><th>Baseline: change t-2 to t+2</th>'
+                    '<th>Lagged: change t-6 to t-2</th><th>Plus earnings history</th><th>Plus person fixed effects</th></tr></thead><tbody>'
+                    + "".join(rows) + "</tbody></table>")
 
     html = open(TEMPLATE).read()
     html = re.sub(r"\{block:(\w+)\}", lambda m: B[m.group(1)], html)

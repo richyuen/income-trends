@@ -12,6 +12,9 @@ change is the origin industry's four-year change, x(t+2) - x(t-2), in percentage
 earnings window t to t+2 (origin industry = job at the interview before the window). Every model lets the slope
 differ before and from 1990 (the change is interacted with t < 1990 and t >= 1990), as in the existing report.
 
+Stages of Richard's research plan: (1) average growth, (2) dispersion, (3) large losses and gains (30 log points),
+(4) quantiles, (5) permanent vs transitory, (6) heterogeneity (high earners, industry switchers).
+
 Outputs (aggregate tables only, tech_risk/output/ai_*.csv):
   ai_bea_trend.csv     economy-wide software/sales and R&D/sales by year 1963-2025 (sum of spending / sum of gross
                        output over the 74 private BEA industries) and the PSID men's average (origin industries)
@@ -31,9 +34,14 @@ Outputs (aggregate tables only, tech_risk/output/ai_*.csv):
   ai_timing.csv        two-year changes before, during and after the window, from 1990
   ai_robust.csv        wild cluster bootstrap p-values (by industry, null imposed), each outcome; the estimate
                        without the three industries that carry most of the variation; women
+  ai_rif.csv           stage 4: unconditional quantile (RIF) effects P5-P95 and the P75-P25 / P90-P10 spreads
+  ai_pt.csv            stage 5: transitory and permanent variances as conditional moments, two-year steps
+                       (1967-2022) and one-year steps (annual era, 1968-1996)
+  ai_alt.csv           lagged exposure x(t-2)-x(t-6), person fixed effects, earnings history, and the R&D / ICT
+                       capital-share changes
   ai_scenario.csv      the 1990-2022 slope applied to each industry's actual software/sales change 2021-2025
 
-Usage: python3 -I tech_risk/scripts/ai_changes.py [PANEL_CSV]   (about 3 minutes; ONLY=bea,main,... runs some blocks)
+Usage: python3 -I tech_risk/scripts/ai_changes.py [PANEL_CSV]   (about 3 minutes; ONLY=bea,main,dose,persist,who,hours,timing,robust,rif,pt,alt,scenario)
 """
 import os
 import sys
@@ -50,7 +58,7 @@ import tech_risk as tr  # noqa: E402
 
 SPLIT = 1990
 MEAS = ["sw", "rdgo"]
-OUTC = {"loss30": 100, "loss20": 100, "drop_half": 100, "exit": 100, "switched": 100, "gain30": 100, "sq": 1,
+OUTC = {"loss30": 100, "drop_half": 100, "exit": 100, "switched": 100, "gain30": 100, "sq": 1,
         "g_ann": 1}
 BANDS = [(-99, -0.2, "fall 0.2+"), (-0.2, -0.05, "fall 0.05-0.2"), (-0.05, 0.05, "ref"), (0.05, 0.2, "rise 0.05-0.2"),
          (0.2, 0.5, "rise 0.2-0.5"), (0.5, 99, "rise 0.5+")]
@@ -92,6 +100,16 @@ def prepare_all(sex=1):
     H, Gx = ic.attach_parts(ic.attach(H, S), P), ic.attach_parts(ic.attach(Gx, S), P)
     # exits: earnings at t+2 known but below the floor (incl. zero); on the drop_half sample
     Gx["exit"] = (~Gx["ok_p2"].fillna(False).astype(bool)).astype(float).where(Gx["drop_half"].notna())
+    # lagged exposure: the four-year change ending when the window's origin industry is observed, x(t-2) - x(t-6)
+    S, _ = ic.series()
+    for m in ["sw", "rdgo", "rd", "ict"]:
+        a = pd.Series(list(zip(H["bea_code_m2"], H["t"] - 2)), index=H.index).map(S[m])
+        b = pd.Series(list(zip(H["bea_code_m2"], H["t"] - 6)), index=H.index).map(S[m])
+        H[f"{m}_lag4"] = a - b
+    # one-year changes for the annual era (to 1996): d1a = r(t) - r(t-1), d2a = r(t+1) - r(t)
+    r = W.set_index(["person_id", "year"])["r"]
+    at1 = lambda k: pd.Series(list(zip(H["person_id"], H["t"] + k)), index=H.index).map(r)
+    H["d1a"], H["d2a"] = H["r_0"] - at1(-1), at1(1) - H["r_0"]
     H["switched"] = (H["switch"] == "switcher").astype(float).where(H["switch"].notna())
     # persistence: residual earnings at t+4, t+6 and t-4 for the same man
     r = W.set_index(["person_id", "year"])["r"]
@@ -248,7 +266,7 @@ def who_block(H, Gx):
     H = H.assign(level=H["bin_rdgo_m2"].where(H["bin_rdgo_m2"].isin(tr.BINS)))
     Gx = Gx.assign(level=Gx["bin_rdgo_m2"].where(Gx["bin_rdgo_m2"].isin(tr.BINS)))
     for m in MEAS:
-        for oc in ["loss30", "drop_half", "g_ann", "gain30", "exit"]:
+        for oc in ["loss30", "drop_half", "g_ann", "gain30", "exit", "sq"]:
             for dim in ["college", "earn_grp", "age_grp", "switch", "level"]:
                 if dim == "switch" and oc in ("drop_half", "exit"):
                     continue
@@ -314,7 +332,7 @@ def robust_block(H, Gx, Hf, Gxf):
     rows = []
     for m in MEAS:
         top3 = None
-        for oc in ["loss30", "loss20", "drop_half", "exit", "sq", "g_ann", "gain30"]:
+        for oc in ["loss30", "drop_half", "exit", "sq", "g_ann", "gain30"]:
             D, c4, post = base(data_for(oc, H, Gx), m)
             y = D[oc].to_numpy(float) * OUTC[oc]
             full, share = rc.one_coef(y, c4 * post, [c4 * (1 - post)], D, "bea")
@@ -329,13 +347,115 @@ def robust_block(H, Gx, Hf, Gxf):
                              coef_wo_top3=b[0], se_wo_top3=np.sqrt(V[0, 0]), n_obs=full["n_obs"]))
             print("  robust", m, oc, round(full["coef"], 2), round(full["p_wild"], 3), flush=True)
         # women
-        for oc in ["loss30", "drop_half", "g_ann", "gain30"]:
+        for oc in ["loss30", "drop_half", "g_ann", "gain30", "sq"]:
             D, c4, post = base(data_for(oc, Hf, Gxf), m)
             y = D[oc].to_numpy(float) * OUTC[oc]
             b, V, n = reg(D, y, [c4 * post, c4 * (1 - post)])
             rows.append(dict(measure=m, outcome=oc, sample="women", coef=b[0], se_twoway=np.sqrt(V[0, 0]), n_obs=n,
                              mean_y_post=float(np.nanmean(y[post == 1]))))
     out(rows, "ai_robust.csv")
+
+
+QS = [0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95]
+
+
+def rif_block(H):
+    """Stage 4: unconditional quantile (RIF) regressions of two-year residual growth on the four-year change, from
+    1990 and before, plus the P90-P10 and P75-P25 spreads (RIF of the difference). Log points per 1-point change."""
+    rows = []
+    for m in MEAS:
+        D, c4, post = base(H, m)
+        g = D["g"].to_numpy(float)
+        R = {q: ex.rif(g, q) for q in QS}
+        Y = {f"p{int(q * 100)}": R[q][0] for q in QS}
+        Y["p90-p10"], Y["p75-p25"] = R[0.9][0] - R[0.1][0], R[0.75][0] - R[0.25][0]
+        Y["mean"] = g
+        for k, y in Y.items():
+            b, V, n = reg(D, y * 100, [c4 * post, c4 * (1 - post)])
+            qv = {f"p{int(q * 100)}": R[q][1] for q in QS}.get(k, np.nan)
+            rows.append(dict(measure=m, stat=k, coef=b[0], se=np.sqrt(V[0, 0]), coef_pre=b[1], se_pre=np.sqrt(V[1, 1]),
+                             quantile_value=qv * 100 if np.isfinite(qv) else np.nan, n_obs=n))
+        print("  rif", m, flush=True)
+    out(rows, "ai_rif.csv")
+
+
+def pt_block(H):
+    """Stage 5: permanent and transitory variances as conditional moments. With r = p + e (p random walk, e iid),
+    for consecutive changes d1 = r(t) - r(t-k), d2 = r(t+k) - r(t): E[-d1 d2] = transitory variance and
+    E[d2^2 + 2 d1 d2] = k x annual permanent variance. Regressing -d1 d2 and (d2^2 + 2 d1 d2) / k on the industry's
+    intensity change (with the usual dummies) gives the change in each variance per 1-point change.
+    Two-year steps (k = 2) over all years with the before/from-1990 split; one-year steps (k = 1) for the annual
+    era, windows starting 1968-1996 (t+1 <= 1997)."""
+    rows = []
+    for m in MEAS:
+        for era, k in [("two-year, 1967-2022", 2), ("one-year, 1968-1996", 1)]:
+            a, b = ("d1", "g") if k == 2 else ("d1a", "d2a")
+            D0 = H if k == 2 else H[H["t"] <= 1996]
+            D, c4, post = base(D0, m, [a, b])
+            d1, d2 = D[a].to_numpy(float), D[b].to_numpy(float)
+            # centre each change on its year mean so products are covariances
+            d1 = d1 - pd.Series(d1).groupby(D["t"].to_numpy()).transform("mean").to_numpy()
+            d2 = d2 - pd.Series(d2).groupby(D["t"].to_numpy()).transform("mean").to_numpy()
+            ys = {"transitory": -d1 * d2, "permanent (annual)": (d2 ** 2 + 2 * d1 * d2) / k}
+            for nm, y in ys.items():
+                cols = [c4 * post, c4 * (1 - post)] if k == 2 else [c4]
+                bb, V, n = reg(D, y, cols)
+                rows.append(dict(measure=m, era=era, component=nm, coef=bb[0], se=np.sqrt(V[0, 0]),
+                                 coef_pre=bb[1] if k == 2 else np.nan, se_pre=np.sqrt(V[1, 1]) if k == 2 else np.nan,
+                                 mean_post=float(np.mean(y[post == 1])) if k == 2 else float(np.mean(y)),
+                                 mean_all=float(np.mean(y)), n_obs=n))
+                # rises only (falls entered separately), from 1990 / all annual years
+                cols = ([np.maximum(c4, 0) * post, np.minimum(c4, 0) * post, c4 * (1 - post)] if k == 2
+                        else [np.maximum(c4, 0), np.minimum(c4, 0)])
+                bb, V, n = reg(D, y, cols)
+                rows.append(dict(measure=m, era=era, component=nm + ", rise", coef=bb[0], se=np.sqrt(V[0, 0]), n_obs=n))
+        print("  pt", m, flush=True)
+    out(rows, "ai_pt.csv")
+
+
+def alt_block(H, Gx):
+    """Robustness of the from-1990 slope: lagged exposure x(t-2) - x(t-6) (fully before the window); person fixed
+    effects added to the industry, year, age and education dummies; earnings history before the window (relative
+    earnings at t-2, its square, growth t-2 to t); and the two capital-share measures (R&D and ICT share of the net
+    stock, per point of capital)."""
+    rows = []
+    outs = ["loss30", "gain30", "sq", "g_ann", "drop_half"]
+    for m in ["sw", "rdgo", "rd", "ict"]:
+        for oc in outs:
+            D0 = data_for(oc, H, Gx)
+            y_of = lambda D: D[oc].to_numpy(float) * OUTC[oc]
+            # baseline
+            D, c4, post = base(D0, m)
+            b, V, n = reg(D, y_of(D), [c4 * post, c4 * (1 - post)])
+            rows.append(dict(measure=m, outcome=oc, variant="four-year change t-2 to t+2", coef=b[0], se=np.sqrt(V[0, 0]), n_obs=n))
+            if m not in MEAS:
+                continue
+            if oc != "drop_half":
+                # lagged exposure
+                D = D0[D0[f"{m}_lag4"].notna()].reset_index(drop=True)
+                x, post = D[f"{m}_lag4"].to_numpy(float), (D["t"] >= SPLIT).to_numpy(float)
+                b, V, n = reg(D, y_of(D), [x * post, x * (1 - post)])
+                rows.append(dict(measure=m, outcome=oc, variant="lagged change t-6 to t-2", coef=b[0], se=np.sqrt(V[0, 0]), n_obs=n))
+                # earnings history
+                D, c4, post = base(D0, m, ["r_m2", "d1"])
+                hist = [D["r_m2"].to_numpy(float), D["r_m2"].to_numpy(float) ** 2, D["d1"].to_numpy(float)]
+                b, V, n = reg(D, y_of(D), [c4 * post, c4 * (1 - post)] + hist)
+                rows.append(dict(measure=m, outcome=oc, variant="plus earnings history", coef=b[0], se=np.sqrt(V[0, 0]), n_obs=n))
+            # person fixed effects
+            D, c4, post = base(D0, m)
+            y = y_of(D)
+            C = np.column_stack([c4 * post, c4 * (1 - post), ex.controls(D, "bea")])
+            ok = np.isfinite(y) & np.isfinite(C).all(axis=1)
+            pid = pd.factorize(D["person_id"].to_numpy()[ok])[0]
+            multi = np.bincount(pid)[pid] > 1
+            Dk = D[ok].reset_index(drop=True)[multi].reset_index(drop=True)
+            g = pd.factorize(Dk["person_id"])[0]
+            Yd = ex.demean(y[ok][multi][:, None], g)[:, 0]
+            Cd = ex.demean(C[ok][multi], g)
+            bb, V, n, _ = ex.ols_v(Yd, Cd, tr.clusters(Dk))
+            rows.append(dict(measure=m, outcome=oc, variant="plus person fixed effects", coef=bb[0], se=np.sqrt(V[0, 0]), n_obs=n))
+        print("  alt", m, flush=True)
+    out(rows, "ai_alt.csv")
 
 
 def scenario_block():
@@ -382,6 +502,12 @@ def main():
     if run("robust"):
         _, Gxf, Hf = prepare_all(2)
         robust_block(H, Gx, Hf, Gxf)
+    if run("rif"):
+        rif_block(H)
+    if run("pt"):
+        pt_block(H)
+    if run("alt"):
+        alt_block(H, Gx)
     if run("scenario"):
         scenario_block()
 
