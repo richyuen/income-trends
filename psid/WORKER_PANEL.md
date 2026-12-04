@@ -13,7 +13,7 @@ PSID asks labor earnings, hours, occupation and industry only of the head and th
 | Field | Definition |
 |---|---|
 | `person_id` | `ER30001 × 1000 + ER30002` (1968 interview number × 1000 + person number). These are PSID's permanent individual identifiers, the same in every wave. Checks: no person has two rows in a year, and no person has two sex codes. |
-| `year` | Calendar year that earnings and hours refer to = survey year − 1. PSID asks about the previous calendar year. Interviews were annual to 1997 and every two years after, so earnings years are 1967-1996, then 1998, 2000, …, 2022. There are no odd earnings years after 1996. |
+| `year` | Calendar year that earnings and hours refer to = survey year − 1. PSID asks about the previous calendar year. Interviews were annual to 1997 and every two years after, so earnings years are 1967-1996, then 1998, 2000, …, 2022. Odd years 2001-2021 are in a separate file, `worker_panel_oddyears.csv` (see below). |
 | `labor_earnings` | Annual labor earnings in **2025 dollars** (CPI-U annual average, `cpi_u_2025` in `cpi/`, the deflator used elsewhere in this project), for the earnings year. It is PSID's labor income (wages and salaries, bonuses, overtime, tips, commissions, professional practice, market gardening, roomers and boarders) plus, from the 1994 survey on, the labor part of farm and business income, so the definition is the same in every year (`labinc_h_cons` / `labinc_w_cons`, see `README.md`). 0 means no earnings. Missing for the 1994-1995 Latino families and, for 1996 earnings, the 1997 immigrant families' business items. |
 | `annual_hours` | Total annual hours worked on all jobs in the earnings year, including overtime (head: `hours_h`, spouse: `hours_w`). |
 | `age` | Age reached during the earnings year = `year − birth_year`. `birth_year` is the person's most common value of (survey year − age at interview) across all their waves, so `age` rises by exactly one a year and does not jump when a reported age is inconsistent. It equals age at interview − 1 for 85% of rows and is within one year for 99%. The reported age is kept in `age_interview`. |
@@ -101,7 +101,30 @@ For spouses:
 
 ## What is missing, and the PSID variables to request
 - **Spouse industry** was added from extract 5 (J367939, downloaded 2026-12-02; the variable list is in `scripts/build_spouse_industry.py` and `/mnt/project-files/notes/psid-extract5-guide.md`). The raw bundle is kept at `/mnt/project-files/psid/raw_extracts/J367939_spouse_industry.tar.gz`.
-- **Odd earnings years after 1996 (1997, 1999, ... 2021):** PSID was not fielded in even years, so the panel has no rows for them. Since the biennial switch PSID also asks a reduced set of income items about the calendar year two years before the interview ("t-2"; Andreski, Stafford and Yeung 2008, PSID Technical Series 08-06), which could fill these years for earnings. They are not in the extracts so far, and the variable numbers have not been looked up yet.
+- **1997 and 1999 earnings:** not available. The 1999 survey asks only total family income for 1997, and the 2001 survey asks nothing about 1999.
+
+## Odd years 2001-2021: `worker_panel_oddyears.csv`
+Since 2003, every survey asks head and spouse a short block about the calendar year two years before the interview: whether they worked for money, weeks worked, usual hours per week, and "about how much did you earn altogether" from all work including self-employment, with a time unit. These come from extract 6 (J367983, 181 variables, downloaded 2026-12-03; list in `extract_varlists/`), processed by `scripts/build_t2_earnings.py` and `scripts/build_worker_panel_odd.py`.
+
+`worker_panel_oddyears.csv` has the same columns as `worker_panel.csv`, one row per head or spouse of surveys 2003-2023 for `year` = survey year − 2 (148,149 rows), plus:
+| Field | Description |
+|---|---|
+| `earnings_source` | `t2_report` for every row (the even-year file has no such column; it is the regular income section). |
+| `t2_unit` | Time unit of the reported amount: 6 year (most), 5 month, 4 two weeks, 3 week, 2 day, 1 hour. |
+| `t2_imputed` | PSID imputed the amount (almost never). |
+
+Concatenate with `worker_panel.csv` for an annual panel 1967-2022 without 1997 and 1999.
+
+**How rows are built.** Each odd-year row copies the person's row for `year` + 1 from the same survey (identity, role, sex, birth year, education, weights, family id); `age` = `year` − birth year. The person is whoever was head or spouse at the interview, two years after the earnings year. Industry and occupation are blank: they are not asked about that year.
+- `labor_earnings`: the amount annualized by its unit (month × weeks/52 × 12; two weeks × weeks/2; week × weeks; day × 5 × weeks; hour × hours/week × weeks), in 2025 CPI-U dollars. Did not work for money → 0. Don't know or refused → missing (5-11% of employed male heads, against 0% in the even years, where PSID imputes). Losses stay negative.
+- `annual_hours` = weeks worked × usual hours per week; `employed` = worked for money that year.
+
+**How it compares with the regular even-year reports** (male heads 25-60, weighted; `checks/worker_panel_oddyears_checks.csv`):
+- Medians line up with the neighboring even years (2001: $76.4k against $74.8k in 2000 and $71.6k in 2002; 2021: $71.3k against $72.1k and $71.5k, 2025 dollars). The person-level mean of log odd-year earnings minus the average of the two neighbors is between −0.03 and +0.04.
+- The 10th percentile is higher in odd years ($19.5-29.4k against $17.9-28.7k): a single "earned altogether" question with DK left missing gives fewer very low values than the detailed even-year income section.
+- Hours are 2-7% higher (usual hours × weeks rather than the even years' annual hours).
+- A person's log odd-year earnings correlate 0.70-0.86 with the neighboring even years, against 0.64-0.77 between the two even years themselves, so the odd years are consistent with the person's history. 2021 is the weakest (0.62 and 0.70) and has the most missing amounts (11%); 2019 and 2021 also have more amounts given per hour or month (6-10% against 1-2% earlier), which are annualized and noisier.
+- Use the odd years for annual changes and timing with care: the definition differs from the even years (one question, no imputation, usual rather than actual hours), so a one-year change across sources mixes years and measures. Two-year changes within each source (odd to odd, even to even) are clean.
 
 ## Other caveats
 - Imputation mass points in head labor income in the 1997-2005 surveys (see `README.md`) carry over to `labor_earnings`.
