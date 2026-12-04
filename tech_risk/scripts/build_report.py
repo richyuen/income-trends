@@ -150,6 +150,14 @@ def main():
         ssc=records(rd_("shiftshare_composition.csv"), ["t", "low", "mid", "high"]),
         ssg=records(rd_("shiftshare_thirds.csv"), list(rd_("shiftshare_thirds.csv").columns)),
         model=records(mr, list(mr.columns)))
+    # ---- changes in R&D/sales and software/sales (intensity_changes.py)
+    data["ic"] = {k: records(rd_(f"ic_{k}.csv"), list(rd_(f"ic_{k}.csv").columns))
+                  for k in ["timing", "rise_fall", "period", "heterogeneity", "event", "scale", "sales_check"]}
+    sv = rd_("ic_surges.csv")
+    sv = sv[sv["surge"]].merge(pd.read_csv(os.path.join(os.path.dirname(TR), "psid", "tech", "bea_tech_intensity.csv"))
+                               [["bea_code", "bea_title"]].drop_duplicates("bea_code"), on="bea_code", how="left")
+    data["ic"]["surges"] = records(sv.sort_values(["measure", "size"], ascending=[True, False]),
+                                   ["measure", "bea_code", "bea_title", "J", "size"])
     html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     with open(PAGE, "w") as f:
         f.write(html)
