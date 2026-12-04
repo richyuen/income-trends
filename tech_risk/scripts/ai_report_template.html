@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When Technology Intensity Rises: Earnings Risk and the AI Question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Companion to the tech intensity and earnings risk report, framed around CHANGES in intensity (the AI question).
+   Paper ground, ink, blue = software/sales, claret = R&D/sales (palette validated: light and dark, CVD). */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#16181b);--panel:light-dark(#e9e5dc,#23262b);--ink:light-dark(#1a1a1a,#eeece8);--mute:light-dark(#5a5853,#aaa7a0);--rule:light-dark(#d8d2c4,#3a3d43);--hi:light-dark(#00799e,#3ea6e0);--mid:light-dark(#990f3d,#e0668f)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.58 "Libre Franklin",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;max-width:24ch}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;max-width:36ch}
+h3{font-size:17px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;max-width:66ch}
+.small{font-size:13px;color:var(--mute)}
+.kick{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hi);margin:0 0 8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-top:2px solid var(--ink);margin:10px 0 6px}
+.figs div{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.1}
+.figs em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin:2px 0 4px}
+.figs span{font-size:13.5px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:start}
+section+section{border-top:1px solid var(--rule)}
+figure{margin:6px 0 18px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:82ch}
+.ft{font-weight:600;font-size:15px;margin-bottom:6px}
+.tt{font-weight:600;font-size:15px;margin:14px 0 4px}
+.num{color:var(--mute);font-weight:600}
+h2 .num{margin-right:4px}
+.partband{padding-block:22px 0}
+.partband+section{border-top:0}
+.part{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hi);margin:0;border-top:3px solid var(--ink);padding-top:10px;max-width:none}
+.toc ol{margin:0 0 8px;padding-left:28px;font-size:15px}
+.toc li{margin-bottom:2px}
+.tocpart{font-weight:600;font-size:13px;color:var(--mute);margin:10px 0 2px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--hi);text-underline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font-weight:600;vertical-align:bottom}
+td.sig{font-weight:700}
+table.ev td,table.ev th{text-align:left}
+table.ev td:nth-child(3){white-space:nowrap;font-weight:600}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:72ch}
+li{margin-bottom:7px}
+.card{background:var(--panel);padding:16px 18px;border-radius:4px;margin:14px 0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.note{border-left:4px solid var(--hi)}
+.warn{border-left:4px solid var(--mid)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
+.gloss div{border-top:1px solid var(--rule);padding-top:8px}
+.gloss p{font-size:15px}
+.timeline{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:12px 14px;border-radius:4px;overflow-x:auto;white-space:pre;max-width:none}
+svg text{font:13px "Libre Franklin",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lab,svg .val{fill:var(--ink)}
+svg .lab{font-weight:600}
+svg .val{font-size:12px}
+svg .grid{stroke:var(--rule);stroke-width:1}
+svg .axis{stroke:var(--ink);stroke-width:1.2}
+svg .wh{stroke-width:2.2;stroke-linecap:round}
+svg .wh.s1,svg .ln.s1{stroke:var(--hi)}svg .wh.s2,svg .ln.s2{stroke:var(--mid)}
+svg .dot{stroke:var(--bg);stroke-width:2}
+svg .dot.s1,svg .bar.s1{fill:var(--hi)}svg .dot.s2,svg .bar.s2{fill:var(--mid)}
+svg .ln{fill:none;stroke-width:2.2}
+svg .shade{fill:var(--panel)}
+svg g:hover .dot{r:7}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:2px 0 6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:12.5px}th,td{padding:5px 4px}}
+@media print{.band{padding-block:14px}section{break-inside:avoid-page}}
+</style></head><body>
+
+<div class="band"><div class="wrap">
+  <p class="kick">Companion report &middot; tech intensity and earnings risk</p>
+  <h1>When an industry&rsquo;s technology intensity rises, what happens to its workers&rsquo; earnings risk?</h1>
+  <p class="lede">The question behind this report is how AI adoption will affect workers&rsquo; earnings risk. AI is too recent to appear in the earnings data used here, which end in 2022. So the report looks at what happened to men&rsquo;s earnings in the past when their industry&rsquo;s spending on software or R&amp;D <i>rose</i> relative to its sales. It uses the PSID worker panel (men aged 25-60, 1967-2022) and BEA industry accounts, and it compares each industry with itself over time.</p>
+  <p class="lede">The short answer: since 1990, when an industry&rsquo;s software investment rose, more of its men had large two-year earnings losses relative to their peers. The effect is moderate, it comes mostly from the largest rises, it falls on the lowest-paid men and on men who leave the industry, and it shows up in only some measures of risk. R&amp;D rises give a weaker signal that cannot be trusted. None of this is a measurement of AI itself.</p>
+  <div class="figs">
+    <div><b>{v:sw_loss30_lin}</b><em>points, bootstrap p {v:p_sw_loss30}</em><span>more men with a large two-year loss per 1-point rise in software/sales, 1990-2022 (base {v:sw_loss30_mean}%)</span></div>
+    <div><b>{v:dose_sw_loss30_rise05p}</b><em>points (SE {v:dose_sw_loss30_rise05p_se})</em><span>more large losses after the biggest rises (0.5+ points in four years) than in flat years</span></div>
+    <div><b>{v:who_sw_loss30_bottom}</b><em>points (SE {v:who_sw_loss30_bottom_se})</em><span>the same effect for men in the bottom third of earnings, per 1-point rise</span></div>
+    <div><b>{v:sw_drop_half_lin}</b><em>points (SE {v:sw_drop_half_lin_se})</em><span>change in the chance earnings halve including job exits: no clear effect</span></div>
+    <div><b>{v:sc_sw_loss30_2021_25}</b><em>points (SE {v:sc_sw_loss30_2021_25_se})</em><span>extra large losses implied by the industries&rsquo; actual software rises in 2021-2025, if the past slope held</span></div>
+  </div>
+  <p class="small">&ldquo;Points&rdquo; are percentage points of men. A large loss is a fall of 30 log points or more (about 26%) in earnings relative to men of the same age, over two years. Standard errors (SE) are clustered by person and by industry. The wild bootstrap p-value is a stricter test suited to having about 78 industries.</p>
+
+  <div class="two" style="margin-top:26px">
+    <div>
+      <h3 style="margin-top:0">What the report finds</h3>
+      <ol>
+        <li><b>Software rises since 1990 go with more large losses.</b> A rise of 1 percentage point of sales in an industry&rsquo;s software investment over four years goes with {v:sw_loss30_lin} percentage points more of its men losing 30+ log points over two years, on a base of {v:sw_loss30_mean}%. This passes a wild cluster bootstrap test (p {v:p_sw_loss30}) and does not depend on any one industry. {sec:main}.</li>
+        <li><b>It is driven by large rises.</b> Rises under half a point of sales show little. Rises of 0.5 points or more, which 8% of men experienced, go with {v:dose_sw_loss30_rise05p} points more large losses and a difference in growth of {v:dose_sw_g_ann_rise05p}% a year. {sec:dose}.</li>
+        <li><b>It is a narrow result.</b> The rise in 30-point losses does not come with a clear rise in halving of earnings, in leaving work, or in overall volatility. Average growth is lower, though not significantly. It looks more like a downward shift for some workers than a wave of job loss. {sec:kind}.</li>
+        <li><b>It lasts, and it was not there before.</b> The extra large losses are still visible over four and six years, and men in these industries were not already doing worse before the rise. {sec:persist}.</li>
+        <li><b>It falls on the lowest-paid men and on men who leave the industry.</b> Bottom-third earners: {v:who_sw_loss30_bottom} points per 1-point rise, with more exits and halving too, but also more large gains, so for them it is more churn. Men who change industry: {v:who_sw_loss30_switcher}. Education makes no difference for software. {sec:who}.</li>
+        <li><b>Women show no effect</b> ({v:w_sw_loss30} points, SE {v:w_sw_loss30_se}). {sec:robust}.</li>
+        <li><b>R&amp;D rises are not reliable evidence.</b> The R&amp;D/sales estimates depend on computers and electronics, fail the bootstrap test, and show losses already rising <i>before</i> the R&amp;D rise, which points to industry decline rather than technology. {sec:rd}.</li>
+        <li><b>The first AI years look like earlier software waves, not beyond them.</b> Through 2025, BEA data show large software rises in about as much of the economy as in the 1999-2001 and 2018-2020 peaks, concentrated in finance, publishing, retail and administrative services, and little change in the industries that employ most men. Applying the 1990-2022 slope to the 2021-2025 changes implies about {v:sc_sw_loss30_2021_25} points more large losses. {sec:now}.</li>
+        <li><b>How far this goes for AI:</b> it gives a direction and a rough size from a related past technology, not a forecast. {sec:ai}.</li>
+      </ol>
+    </div>
+    <nav class="toc" aria-label="Contents">
+      <h3 style="margin-top:0">Contents</h3>
+      <!--TOC-->
+      <p class="small" style="margin-top:12px">The main report, on <i>levels</i> of technology intensity, is separate: <a href="https://claude.ai/artifact/EN1WVTjUEhpHxCGyw6WAkk">Tech intensity and earnings risk</a>. This report repeats only what it needs from it.</p>
+    </nav>
+  </div>
+</div></div>
+
+<div class="band partband"><div class="wrap"><p class="part">Part 1. The question, the data and how to read the results</p></div></div>
+
+<section class="band" id="why" data-toc="Why look at changes"><div class="wrap">
+  <h2>Why this report looks at changes in technology intensity, not levels</h2>
+  <div class="two">
+    <div>
+      <p><b>The AI question is about change.</b> When firms adopt AI, their industry becomes more technology-intensive than it was. What matters for a worker is what happens to his earnings risk as his own industry goes through that change. That is a different question from whether industries that are <i>already</i> technology-intensive are riskier or safer places to work.</p>
+      <p><b>The two questions have different answers.</b> The main report finds that men in industries that spend a lot on R&amp;D relative to sales have fewer large earnings losses: the share is {v:lvl_gap} percentage points lower in the top third of industries than in the bottom third (95% interval {v:lvl_lo} to {v:lvl_hi}, written as top minus bottom). But that is a contrast between kinds of industries, such as pharmaceuticals and aerospace against construction and retail. It does not mean that an industry becomes safer as it raises its R&amp;D, and the main report finds it does not. What goes with low risk is <i>being</i> a technology-intensive industry, not <i>becoming</i> one.</p>
+      <p><b>So this report compares each industry with itself.</b> Every estimate here asks: in the years when this industry&rsquo;s technology intensity rose faster than usual, compared with years when it rose more slowly or fell, and compared with what happened in all other industries in the same years, did more of its workers have large earnings losses? This removes the permanent differences between industries that drive the level result.</p>
+    </div>
+    <div>
+      <div class="card note">
+        <p><b>What this design can and cannot show.</b> It can show whether past rises in an industry&rsquo;s technology spending were followed by more earnings risk for the men working there, net of economy-wide years and of the industry&rsquo;s usual risk. It cannot show that technology <i>caused</i> the change: industries raise technology spending when their markets, competition or costs change, and those can affect earnings directly. The report uses several checks to narrow this down (sales growth held fixed, a test for losses before the rise, leaving out influential industries), but it remains a correlation within industries over time.</p>
+        <p><b>It also cannot measure AI.</b> The earnings data end in 2022 and generative AI spread from late 2022. The report uses past rises in software investment as the closest available stand-in. Whether AI behaves like past software is an assumption, discussed in {sec:ai}.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="data" data-toc="Data, measures and terms"><div class="wrap">
+  <h2>Data, measures and the terms used in this report</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Workers and earnings</h3>
+      <p>Men aged 25-60 in the Panel Study of Income Dynamics (PSID), from its original nationally representative sample, heads and spouses, with annual earnings of at least $2,000 in 1992 dollars, 1967-2022 ({v:n_persons} men). This is the same sample as the main report and the rest of the project, unweighted. Women are analysed separately as a check. Government workers and private households have no BEA technology measure and are left out of the change analysis.</p>
+      <p>The PSID interviewed every year until 1997 and every other year since, so everything uses <b>two-year changes</b> in earnings. There are {v:n_windows} two-year windows with a known industry change, {v:n_post} of them starting in 1990 or later.</p>
+      <h3>Technology intensity</h3>
+      <p>From BEA industry accounts, for 74 private industries (plus a few sub-industries, see the main report), 1963-2025:</p>
+      <ul>
+        <li><b>Software/sales</b>: the industry&rsquo;s investment in software (prepackaged, custom and written in-house) divided by its gross output, in percent. This is the report&rsquo;s main measure, because software is the investment category closest to adopting a general-purpose digital technology, which is what AI is expected to be.</li>
+        <li><b>R&amp;D/sales</b>: the industry&rsquo;s R&amp;D investment divided by its gross output, in percent. The main measure of the level report. It is shown here as a second measure, and {sec:rd} explains why its change results are less trustworthy.</li>
+      </ul>
+      <p>&ldquo;Sales&rdquo; means gross output, BEA&rsquo;s closest measure (for wholesale and retail trade it is the trade margin). Gross output before 1997 is extended back with the BEA-BLS industry accounts, which BEA calls experimental.</p>
+      <h3>Timing</h3>
+      <p>The man&rsquo;s industry is his job at the interview just before the earnings window, so it is fixed before the change in earnings being measured. The intensity change is that industry&rsquo;s change over four years, from two years before the window starts to its end:</p>
+      <div class="timeline">year:       t-2 ...... t ...... t+2
+industry:   job at the t-1 interview
+intensity:  x(t-2) ----------&gt; x(t+2)
+earnings:            y(t) --&gt; y(t+2)</div>
+      <p class="small" style="margin-top:6px">{sec:timing} splits the four years into separate two-year pieces and adds the two years after the window as a check.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Terms</h3>
+      <div class="gloss">
+        <div><p><b>Log points.</b> 100 times the change in the natural log of earnings. A fall of 30 log points is a fall of about 26%; 20 log points about 18%; small changes are close to percent.</p></div>
+        <div><p><b>Relative earnings.</b> Log earnings minus the average for men of the same age in the same year. A man can lose 30 log points relative to his peers while his own pay is flat, if his peers&rsquo; pay rose.</p></div>
+        <div><p><b>Large loss.</b> A fall of 30 log points or more in relative earnings over two years, among men working at both ends. About {v:sw_loss30_mean}% of windows from 1990.</p></div>
+        <div><p><b>Halving, incl. exits.</b> Earnings at the end of the window below half their level at the start, counting men who stopped working (zero earnings). Captures job loss that the large-loss measure misses.</p></div>
+        <div><p><b>Exit.</b> Earnings at the end of the window below the $2,000 (1992 dollars) floor, including zero.</p></div>
+        <div><p><b>Large gain.</b> A rise of 30 log points or more in relative earnings over two years.</p></div>
+        <div><p><b>Volatility.</b> The squared two-year change in relative earnings; its average is the variance of earnings changes.</p></div>
+        <div><p><b>Four-year change (rise, fall).</b> The origin industry&rsquo;s software/sales (or R&amp;D/sales) at t+2 minus at t-2, in percentage points of sales. A rise is a positive change, a fall a negative one. Since 1990 the typical size (standard deviation) is {v:sw_sd} points for software and {v:rdgo_sd} for R&amp;D.</p></div>
+        <div><p><b>Per 1-point change.</b> Coefficients are per 1 percentage point of sales. That is a large change, about 2.4 standard deviations for software, and only about 2% of men experienced a software rise that big. Smaller rises have proportionally smaller predicted effects.</p></div>
+        <div><p><b>Within-industry comparison.</b> Every regression has a dummy for each industry and each year, plus age and education. It compares an industry with itself in faster and slower years, after removing what happened to all industries that year.</p></div>
+        <div><p><b>Two-way clustered standard errors.</b> Allow for the same man appearing in many windows and for shocks shared by everyone in an industry. Bold estimates in tables are at least twice their standard error.</p></div>
+        <div><p><b>Wild cluster bootstrap p-value.</b> A stricter test for when the effective number of independent units (here industries) is small; it re-randomizes industry-level residuals 999 times. Values below 0.05 are conventionally called significant.</p></div>
+        <div><p><b>Effective number of industries.</b> How many industries the estimate effectively rests on (one over the sum of squared shares of the identifying variation). A low number means a few industries drive the result.</p></div>
+        <div><p><b>Placebo.</b> A test where no effect should appear. Here: earnings changes <i>before</i> the industry&rsquo;s rise, and the industry&rsquo;s rise <i>after</i> the window.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="size" data-toc="How big are changes in technology intensity"><div class="wrap">
+  <h2>How big are changes in technology intensity? Steady growth, with peaks around 1990, 2000 and in the late 2010s</h2>
+  <div class="two">
+    <div>
+      <p>Across private industries, software investment rose from {v:sw_go_1980}% of sales in 1980 to {v:sw_go_2000}% in 2000 and {v:sw_go_2022}% in 2022, the last year of the earnings data. R&amp;D rose from {v:rd_go_1980}% to {v:rd_go_2022}% over the same years ({fig:trend}). Software is still smaller than R&amp;D, but it grew faster and spread to almost every industry, while R&amp;D stays concentrated in manufacturing, information and professional services.</p>
+      <p><b>Most four-year changes are small.</b> For the men in the sample since 1990, the typical four-year change in their industry&rsquo;s software/sales is a fraction of a point (standard deviation {v:sw_sd}). Rises of 0.5 points or more were rare before the late 1980s and have come in waves since ({fig:share}): around 1990, led by banking and insurance; around 1999-2001, the dot-com and Y2K investment peak, when industries covering {v:sw_share05_9901}% of private output had such rises, led by data processing, telecommunications and publishing; and through the late 2010s, peaking in 2018-2020 ({v:sw_share05_1820}%), led by banking, securities and data processing. On average over 1990-2022 the share was {v:sw_share05_9022}%.</p>
+      <p><b>The first AI years resemble earlier peaks.</b> The BEA data run to 2025, three years beyond the earnings data. In the four years to 2025, industries covering {v:sw_share05_2025}% of private output had software rises of 0.5 points or more: well above the 1990-2022 average of {v:sw_share05_9022}% and about the same as the 1999-2001 and 2018-2020 peaks. The average rise across all industries was smaller than in those peaks ({v:sw_mean_2025} points against {v:sw_mean_peaks}), and software/sales for all private industries went from {v:sw_go_2021}% in 2021 to {v:sw_go_2025}% in 2025. {sec:now} looks at which industries rose.</p>
+      <p class="small">These are national-accounts investment figures. Software bought as a cloud subscription or through an AI service counts as a purchase of services, not as software investment, so AI adoption may show up only partly in this measure (see {sec:ai}).</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft" data-f="trend">Software and R&amp;D investment as a percentage of sales, all private industries, 1963-2025</div>
+        <div class="key"><span><i style="background:var(--hi)"></i>Software</span><span><i style="background:var(--mid)"></i>R&amp;D</span></div>
+        {block:fig_trend}
+        <figcaption>Sum of investment over the sum of gross output, 74 private BEA industries. Shaded: years after the last PSID earnings year. Source: BEA fixed-asset and GDP-by-industry accounts (release of 30 September 2026); gross output before 1997 extended with the BEA-BLS industry-level production account.</figcaption>
+      </figure>
+      <figure>
+        <div class="ft" data-f="share">Share of private output in industries whose software/sales rose by 0.5 points or more over the previous four years</div>
+        {block:fig_share}
+        <figcaption>By the last year of the four-year change; industries weighted by gross output. Hover for values.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<div class="band partband"><div class="wrap"><p class="part">Part 2. Software rises and earnings risk, 1990-2022</p></div></div>
+
+<section class="band" id="main" data-toc="The main result"><div class="wrap">
+  <h2>The main result: since 1990, rises in software intensity go with more large earnings losses</h2>
+  <div class="two">
+    <div>
+      <p><b>The estimate.</b> From 1990, a rise of 1 percentage point of sales in the origin industry&rsquo;s software investment over four years goes with {v:sw_loss30_lin} percentage points more men having a large two-year loss (standard error {v:sw_loss30_lin_se}), on a base of {v:sw_loss30_mean}%. Per typical (one standard deviation) change it is {v:sw_loss30_per_sd} points.</p>
+      <p><b>How sure.</b> The standard t-statistic is {v:sw_loss30_lin_t}. Because industries are the real units of variation, a wild cluster bootstrap by industry is the stricter test: p = {v:p_sw_loss30} in this run (p = {v:p_sw_old} in an earlier run of the same test with different random draws; both well under 0.05). The estimate rests on about {v:effn_sw} industries. The three most influential (securities and investments, information and data processing, computers and electronics) supply {v:top3share_sw}% of the variation; without them the estimate is {v:top3_sw_loss30} (SE {v:top3_sw_loss30_se}). Dropping any single industry leaves it between {v:loo_lo} and {v:loo_hi}.</p>
+      <p><b>Why from 1990.</b> Before 1990 software changes go the other way ({v:sw_loss30_pre}, SE {v:sw_loss30_pre_se}). The split at 1990 is a choice, not fixed in advance. It matches the period when software spread from back offices to most jobs, which makes it the closer historical parallel for AI. With other split years the later-period estimate is {v:split1985} from 1985, {v:split1995} from 1995 and {v:split2000} from 2000, each more than twice its standard error, so the result does not hinge on 1990 exactly; the opposite sign before 1990 appears only with the 1990 split.</p>
+      <p><b>Is it more software, or falling sales?</b> A ratio rises when spending grows or when sales fall, and falling sales by themselves mean job losses. Holding the industry&rsquo;s sales growth over the same four years fixed leaves the estimate unchanged ({v:sw_loss30_sales}, SE {v:sw_loss30_sales_se}). So it is not a sales effect.</p>
+      <p><b>Rises and falls.</b> Splitting the change into its positive and negative parts, a 1-point rise goes with {v:sw_loss30_rise} points more large losses (SE {v:sw_loss30_rise_se}) and the coefficient on falls is {v:sw_loss30_fall} (SE {v:sw_loss30_fall_se}), meaning slightly fewer losses when software falls, not significantly. Most of the effect comes from rises, but the two slopes are not statistically different (difference {v:sw_loss30_rmf}, SE {v:sw_loss30_rmf_se}), so the data cannot rule out a symmetric relation. For losses of 20+ log points, rises matter ({v:sw_loss20_rise}, SE {v:sw_loss20_rise_se}) and falls do not, and the difference is significant ({v:sw_loss20_rmf}, SE {v:sw_loss20_rmf_se}).</p>
+    </div>
+    <div>
+      <div class="tt" data-t="main">Four-year change in software/sales and men&rsquo;s two-year earnings outcomes, within industries</div>
+      <div class="scroll">{block:tab_main_sw}</div>
+      <p class="small">Percentage points per 1 percentage point of sales change in the origin industry&rsquo;s software investment over four years (t-2 to t+2); growth in % a year; volatility in squared log units. BEA-industry, year, age-band and education dummies. Standard errors clustered by person and industry in brackets; bold where the estimate is at least twice its SE. &ldquo;Rise&rdquo; and &ldquo;fall&rdquo;: the change split into its positive and negative parts, one regression; a positive fall coefficient means fewer losses when software falls. &ldquo;Sales growth held fixed&rdquo; adds the industry&rsquo;s log gross output growth over the same years. Before 1990 is estimated in the same regression. Wild bootstrap p for the from-1990 slope.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="dose" data-toc="Small and large rises"><div class="wrap">
+  <h2>The effect comes from large rises: under half a point of sales shows little</h2>
+  <div class="two">
+    <div>
+      <p>A single slope per point of sales assumes that a small rise has a proportionally small effect. To check, the four-year change is split into bands, and each band is compared with industries whose software/sales barely moved (within 0.05 points either way), again within industries and net of year effects. In the flat group {v:dose_sw_loss30_refmean}% of men had a large loss.</p>
+      <ul>
+        <li>Falls of any size, and rises of up to 0.5 points, have large-loss shares within about a point of the flat group, none clearly different from it. Rises of 0.2-0.5 points: {v:dose_sw_loss30_rise02_05} (SE {v:dose_sw_loss30_rise02_05_se}).</li>
+        <li>Rises of 0.5 points or more ({v:dose_sw_loss30_rise05p_n} windows, average rise {v:dose_sw_loss30_rise05p_chg} points) go with {v:dose_sw_loss30_rise05p} points more large losses (SE {v:dose_sw_loss30_rise05p_se}) and a difference in relative earnings growth of {v:dose_sw_g_ann_rise05p}% a year (SE {v:dose_sw_g_ann_rise05p_se}).</li>
+      </ul>
+      <p>So the evidence is about big jumps in software spending, the kind that happened in a minority of industries in any period. That matters for AI: if AI adoption shows up as large, fast rises in some industries, the past record points to more large losses there; if it spreads gradually, the past record suggests little measurable change in risk.</p>
+      <p class="small">The bands are not independent tests: each is compared with the same flat group, and their intervals are wide. The pattern (flat, then a step up above 0.5) is suggestive, not a precise shape.</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft" data-f="dose">Extra share of men with a large loss, by size of the four-year change in software/sales, 1990-2022</div>
+        {block:fig_dose}
+        <figcaption>Each dot: percentage points more (right of 0) or fewer men with a 30+ log point loss over two years than in windows where the industry&rsquo;s software/sales changed by less than 0.05 points. Lines: 95% intervals (person and industry clustered). n = windows from 1990 in each band. BEA-industry, year, age and education dummies; pre-1990 changes enter linearly.</figcaption>
+      </figure>
+      <figure>
+        <div class="ft" data-f="doseg">Difference in average relative earnings growth, by the same bands</div>
+        {block:fig_dose_g}
+        <figcaption>% a year, compared with the flat group. Same model as above.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="kind" data-toc="What kind of loss"><div class="wrap">
+  <h2>What kind of loss? More 30-point falls, but not more job exits or halving, and partly fewer hours</h2>
+  <div class="two">
+    <div>
+      <p>{tab:main} shows which measures of risk move with software rises, and the answer is narrower than &ldquo;more risk&rdquo;:</p>
+      <ul>
+        <li><b>Large losses rise</b> ({v:sw_loss30_lin} points per point), and so do losses of 20+ log points from rises ({v:sw_loss20_rise}).</li>
+        <li><b>Halving of earnings including exits does not clearly rise</b> ({v:sw_drop_half_lin}, SE {v:sw_drop_half_lin_se}; from rises {v:sw_drop_half_rise}, SE {v:sw_drop_half_rise_se}), and <b>exits</b> from work do not rise ({v:sw_exit_lin}, SE {v:sw_exit_lin_se}). So for men as a whole, software rises did not go with more men losing their jobs and not working.</li>
+        <li><b>Large gains do not change</b> ({v:sw_gain30_lin}, SE {v:sw_gain30_lin_se}), and <b>overall volatility does not rise</b> ({v:sw_sq_lin}, SE {v:sw_sq_lin_se}).</li>
+        <li><b>Average growth is slower</b>: {v:sw_g_ann_lin}% a year per point (SE {v:sw_g_ann_lin_se}, bootstrap p {v:p_sw_g_ann}), which is borderline.</li>
+      </ul>
+      <p>Put together, the typical pattern is a shift down: more men end up 30 log points behind their peers and fewer move ahead, without the spread of outcomes widening and without more men dropping out of work. That is consistent with displacement into lower-paid work or fewer hours rather than with job destruction. The exception is the bottom third of earners, where exits and halving do rise ({sec:who}).</p>
+      <h3>Hours or pay?</h3>
+      <p>Splitting the two-year change in annual earnings into annual hours and hourly earnings, a 1-point software rise goes with {v:h_sw_hloss} points more men whose hours fall by 30+ log points (SE {v:h_sw_hloss_se}, on a base of {v:h_sw_hloss_mean}%) and {v:h_sw_wloss} points more whose hourly earnings fall that much (SE {v:h_sw_wloss_se}). So part of the loss is lost hours: weeks out of work, short-time or part-time spells. Large software <i>falls</i> also go with more hours losses (coefficient on falls {v:h_sw_hloss_fall}, SE {v:h_sw_hloss_fall_se}; negative here means more losses as software falls), so hours disruption comes with large changes in either direction, while the large-loss result in annual earnings comes mainly from rises. In the level comparison of the main report the gap was mostly in hourly earnings, so the change effect works differently.</p>
+      <p class="small">Hours are reported separately from earnings, and hourly earnings are earnings divided by hours, so errors in hours move both parts in opposite directions. The hours and pay results each pass the usual threshold, but treat the split as indicative.</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft" data-f="hours">Effect of a 1-point rise on 30+ log point falls in annual earnings, hours and hourly earnings, 1990-2022</div>
+        <div class="key"><span><i style="background:var(--hi)"></i>Software/sales</span><span><i style="background:var(--mid)"></i>R&amp;D/sales</span></div>
+        {block:fig_hours}
+        <figcaption>Percentage points more men per 1-point four-year rise (falls entered separately). Changes are relative to the year&rsquo;s average; men working at least 100 hours at both ends. Same controls and clustering as {tab:main}.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="persist" data-toc="Does the loss last"><div class="wrap">
+  <h2>Does the loss last, and was it there before? It lasts at least six years, and there is no earlier decline</h2>
+  <div class="two">
+    <div>
+      <p><b>Persistence.</b> If the extra losses were temporary dips, they would fade when earnings are measured over longer spans. They do not. For the same men, a 1-point software rise goes with {v:per_sw_loss30_rise} points more large losses over two years, {v:per_sw_loss30_4_rise} over four years (SE {v:per_sw_loss30_4_rise_se}) and {v:per_sw_loss30_6_rise} over six (SE {v:per_sw_loss30_6_rise_se}) ({fig:persist}). The change in average growth over six years is {v:per_sw_g6_ann_linear}% a year per point (SE {v:per_sw_g6_ann_linear_se}). The longer spans lose men who leave the sample and, after 1997, rely on biennial interviews, so they are noisier, but the losses look persistent rather than temporary.</p>
+      <p><b>Placebo: earnings before the rise.</b> If industries raised software spending because they were already in trouble, their workers would show losses before the rise. They do not: a 1-point rise goes with {v:per_sw_pre_loss30_rise} points (SE {v:per_sw_pre_loss30_rise_se}) in large losses over the two years before the window, and no slower growth ({v:per_sw_pre_ann_rise}% a year, SE {v:per_sw_pre_ann_rise_se}). This is the most important check on the software result, and it passes.</p>
+      <p><b>R&amp;D fails the same check.</b> A 1-point R&amp;D/sales rise goes with {v:per_rdgo_pre_loss30_rise} points more large losses <i>before</i> the window (SE {v:per_rdgo_pre_loss30_rise_se}), about as large as in the window itself ({v:per_rdgo_loss30_rise}). R&amp;D/sales rises come where earnings were already falling, which fits industries in decline (where falling sales push the ratio up) better than a technology effect. {sec:rd} has more.</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft" data-f="persist">Effect of a 1-point four-year rise on the share of men with a 30+ log point loss, before and after, 1990-2022</div>
+        <div class="key"><span><i style="background:var(--hi)"></i>Software/sales</span><span><i style="background:var(--mid)"></i>R&amp;D/sales</span></div>
+        {block:fig_persist}
+        <figcaption>The same rise (origin industry&rsquo;s change from t-2 to t+2), with the man&rsquo;s relative earnings change measured over different spans. Placebo: the two years before the rise begins. Base rates from 1990: {v:per_sw_pre_loss30_mean}% (placebo), {v:per_sw_loss30_mean}% (2 years), {v:per_sw_loss30_4_mean}% (4 years), {v:per_sw_loss30_6_mean}% (6 years). Falls entered separately. Lines: 95% intervals.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="timing" data-toc="Timing"><div class="wrap">
+  <h2>Timing: losses follow the first half of the rise; growth recovers when software keeps rising</h2>
+  <div class="two">
+    <div>
+      <p>The four-year change can be split into two-year pieces and estimated together, with the two years after the window added. For software, nearly all the effect on large losses comes from the rise in the two years just before the window, t-2 to t ({v:tim_sw_loss30_L0} points per point, SE {v:tim_sw_loss30_L0_se}). The rise during the window adds little ({v:tim_sw_loss30_D}). That fits a sequence where an industry invests in software and its workers&rsquo; earnings fall over the following years.</p>
+      <p>Average growth is slower when software rises during the window ({v:tim_sw_g_ann_D}% a year, SE {v:tim_sw_g_ann_D_se}) and <i>faster</i> when it rises in the two years after ({v:tim_sw_g_ann_F}, SE {v:tim_sw_g_ann_F_se}). A rise that has not happened yet cannot cause earnings growth, so the second result is a warning: industries tend to invest more after good years, and these within-industry regressions pick up some of that industry cycle. The large-loss result does not show this pattern (after the window: {v:tim_sw_loss30_F}, SE {v:tim_sw_loss30_F_se}), and with the placebo in {sec:persist} that is why it is the result this report leans on.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="timing">Two-year changes before, during and after the earnings window, 1990-2022</div>
+      <div class="scroll">{block:tab_timing}</div>
+      <p class="small">One regression per row with all four two-year changes of the origin industry&rsquo;s intensity (window = t to t+2), each interacted with before/from 1990; from-1990 coefficients shown. Percentage points (growth: % a year) per 1-point change. Same controls and clustering.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="who" data-toc="Who bears it"><div class="wrap">
+  <h2>Who bears it: the lowest-paid men, and men who leave the industry</h2>
+  <div class="two">
+    <div>
+      <p>The effect of a software rise is estimated separately for groups of men defined before the window (one regression per split, falls and pre-1990 changes entered as before).</p>
+      <ul>
+        <li><b>Earnings before the window.</b> Men in the bottom third of relative earnings two years before the window carry the largest effect: {v:who_sw_loss30_bottom} points more large losses per point (SE {v:who_sw_loss30_bottom_se}; base {v:who_sw_loss30_bottom_mean}%), {v:who_sw_drop_half_bottom} more halving including exits (SE {v:who_sw_drop_half_bottom_se}) and {v:who_sw_exit_bottom} more exits from work (SE {v:who_sw_exit_bottom_se}). But they also have {v:who_sw_gain30_bottom} points more large <i>gains</i> (SE {v:who_sw_gain30_bottom_se}). For low earners, a software rise means more churn in both directions, and more leaving work altogether. The top third has {v:who_sw_loss30_top} points more large losses (SE {v:who_sw_loss30_top_se}) and slower growth ({v:who_sw_g_ann_top}% a year, SE {v:who_sw_g_ann_top_se}), with fewer gains; the middle third shows nothing clear.</li>
+        <li><b>Industry switchers.</b> Men who are in a different industry at the end of the window have {v:who_sw_loss30_switcher} points more large losses per point (SE {v:who_sw_loss30_switcher_se}), and also more large gains ({v:who_sw_gain30_switcher}); men who stay have {v:who_sw_loss30_stayer} (SE {v:who_sw_loss30_stayer_se}). Switching happens during the window, so it is part of the outcome. Read it as &ldquo;the losses come with leaving the industry&rdquo;, not as switchers being a group at risk beforehand. A software rise does not clearly raise the share who switch ({v:sw_switched_lin} points, SE {v:sw_switched_lin_se}).</li>
+        <li><b>Education does not split it.</b> College graduates {v:who_sw_loss30_college} (SE {v:who_sw_loss30_college_se}) and men without a degree {v:who_sw_loss30_no_college} (SE {v:who_sw_loss30_no_college_se}). This differs from the R&amp;D rise result in the main report, which fell on men without a degree.</li>
+        <li><b>Age.</b> 25-39: {v:who_sw_loss30_25_39}; 40-58: {v:who_sw_loss30_40_58}. Not clearly different.</li>
+        <li><b>Kind of industry.</b> Rises matter in industries with high R&amp;D ({v:who_sw_loss30_high}, SE {v:who_sw_loss30_high_se}) and in those with little or none ({v:who_sw_loss30_low}, SE {v:who_sw_loss30_low_se}), where they also raise halving ({v:who_sw_drop_half_low}, SE {v:who_sw_drop_half_low_se}) and, less clearly, exits. Software rises are not only a story of the technology sector.</li>
+      </ul>
+      <p class="small">The groups are many and the intervals wide, so differences between groups are less certain than the overall result. The bottom third differs clearly from the middle third (middle {v:who_sw_loss30_middle}, SE {v:who_sw_loss30_middle_se}) but less clearly from the top; see {tab:who} for each estimate.</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft" data-f="who">Effect of a 1-point rise in software/sales on the share of men with a large loss, by group, 1990-2022</div>
+        {block:fig_who}
+        <figcaption>Percentage points per 1-point four-year rise. Earnings thirds are the man&rsquo;s relative earnings two years before the window, within each year. Industry R&amp;D third is the origin industry&rsquo;s R&amp;D/sales rank (the low third does almost no R&amp;D). Lines: 95% intervals.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="tt" data-t="who">A 1-point rise in software/sales by group of men, 1990-2022, all outcomes</div>
+  <div class="scroll">{block:tab_who_sw}</div>
+  <p class="small">Percentage points per 1-point four-year rise (growth: % a year); standard errors clustered by person and industry; bold where |t| &ge; 2. One regression per outcome and split, with falls and pre-1990 changes entered separately. The switching split is not available for halving and exits (men who stop working have no end industry).</p>
+</div></section>
+
+<section class="band" id="robust" data-toc="How sure, and women"><div class="wrap">
+  <h2>How sure is this? One outcome passes the strict test; women show nothing</h2>
+  <div class="two">
+    <div>
+      <p>The report runs many tests, so it is worth being explicit about which pass the strict one. {tab:robust} gives, for each outcome, the from-1990 slope, its wild cluster bootstrap p-value, the estimate without the three industries that carry most of the variation, and the same estimate for women.</p>
+      <ul>
+        <li><b>Large losses</b> are the only software outcome with a bootstrap p-value below 0.05 ({v:p_sw_loss30}). Losses of 20+ points ({v:p_sw_loss20}) and slower growth ({v:p_sw_g_ann}) point the same way but do not pass. Halving, exits, gains and volatility show nothing.</li>
+        <li><b>Without the three most influential industries</b> ({v:top3names_sw}) the large-loss estimate is {v:top3_sw_loss30} (SE {v:top3_sw_loss30_se}): a little smaller and less precise, but the same.</li>
+        <li><b>Women</b>: a 1-point software rise goes with {v:w_sw_loss30} points in large losses (SE {v:w_sw_loss30_se}) and {v:w_sw_drop_half} in halving (SE {v:w_sw_drop_half_se}). No sign of the effect. Women&rsquo;s earnings change more for reasons unrelated to industry (hours, childbirth, moving in and out of work), and the main report also finds weaker industry gradients for women. Women are also concentrated in different industries and jobs within them. The software result is a result for men.</li>
+      </ul>
+      <p><b>Overall.</b> The software large-loss result is the one finding in this area that survives every check the project has: within-industry comparison, sales growth held fixed, no earlier decline, persistence, leaving out influential industries, other split years and the stricter bootstrap. It is still one outcome among several, for one sex, from about ten effective industries, so it is evidence of a direction and a rough size, not a precise estimate.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="robust">Strict tests for the from-1990 slopes, and women</div>
+      <div class="scroll">{block:tab_robust}</div>
+      <p class="small">Per 1 percentage point four-year change from 1990. Two-way clustered SEs in brackets. Wild cluster bootstrap: Rademacher weights by origin industry, null imposed, 999 draws. The three most influential industries are those with the largest shares of the identifying variation of the change (the same for every outcome): for software {v:top3names_sw} ({v:top3share_sw}% of the variation); for R&amp;D {v:top3names_rdgo} ({v:top3share_rdgo}%). Women: the same sample rules, women aged 25-60.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="band partband"><div class="wrap"><p class="part">Part 3. R&amp;D rises: a weaker and less trustworthy signal</p></div></div>
+
+<section class="band" id="rd" data-toc="R&amp;D/sales rises"><div class="wrap">
+  <h2>R&amp;D/sales rises point the same way, but the evidence does not hold up</h2>
+  <div class="two">
+    <div>
+      <p>R&amp;D is the other technology investment in the data and the measure the main report is built on. Its change results look at first like the software ones, and the main report&rsquo;s earlier AI section leaned on them. On closer inspection they are not reliable evidence of a technology effect.</p>
+      <ul>
+        <li><b>A positive estimate.</b> Since 1990 a 1-point rise in R&amp;D/sales goes with {v:rdgo_loss30_rise} points more large losses (SE {v:rdgo_loss30_rise_se}) and {v:rdgo_loss20_rise} more losses of 20+ (SE {v:rdgo_loss20_rise_se}); falls do not matter. The rise-minus-fall difference for 20+ losses is {v:rdgo_loss20_rmf} (SE {v:rdgo_loss20_rmf_se}). Over all years the rise effect is {v:rd_rise_all}.</li>
+        <li><b>It rests on very few industries.</b> The effective number of industries is about {v:effn_rdgo}; computers and electronics, computer systems design and telecommunications supply {v:top3share_rdgo}% of the variation. Without them the from-1990 estimate turns negative ({v:top3_rdgo_loss30}, SE {v:top3_rdgo_loss30_se}). The wild bootstrap p-value is {v:p_rdgo_loss30} (all-years rise: {v:rd_rise_all_p}).</li>
+        <li><b>Losses come before the rise.</b> A 1-point rise goes with {v:per_rdgo_pre_loss30_rise} points more large losses in the two years <i>before</i> the window (SE {v:per_rdgo_pre_loss30_rise_se}). The software result has no such pre-trend.</li>
+        <li><b>Part of it is falling sales.</b> With sales growth held fixed the rise effect shrinks to {v:rdgo_loss30_rsales} (SE {v:rdgo_loss30_rsales_se}).</li>
+        <li><b>The event study is inconclusive.</b> Around the 20 largest four-year R&amp;D/sales surges, the large-loss share is {v:ev_rdgo_dur} points higher during the surge (SE {v:ev_rdgo_dur_se}), back to baseline in the three windows right after ({v:ev_rdgo_after}), and higher again later ({v:ev_rdgo_a35} at 3-5 years, {v:ev_rdgo_a13} at 13+ years). A pattern that vanishes and returns, and is still there 13 years on, looks more like a slow rise in risk in these industries than the mark of the surge. For software surges every point from the surge onward is between about +1.4 and +3.8, none clearly different from zero ({v:ev_sw_dur} during the surge, SE {v:ev_sw_dur_se}).</li>
+        <li><b>Men who switch industry</b> carry what effect there is, as with software, and R&amp;D rises do go with more switching ({v:rdgo_switched_rise} points per point, SE {v:rdgo_switched_rise_se}).</li>
+      </ul>
+      <p>The R&amp;D results are kept for completeness. They should not be cited as evidence that rising R&amp;D intensity raises earnings risk.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="maind">Four-year change in R&amp;D/sales and men&rsquo;s two-year earnings outcomes, within industries</div>
+      <div class="scroll">{block:tab_main_rd}</div>
+      <p class="small">As {tab:main}, for R&amp;D investment / gross output.</p>
+      <details><summary>R&amp;D rises by group of men</summary>
+        <div class="scroll">{block:tab_who_rd}</div>
+        <p class="small">As {tab:who}. The low and middle R&amp;D thirds have almost no R&amp;D and hence almost no R&amp;D rises, so their estimates are meaningless.</p>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="terc" data-toc="Why not compare thirds of the change"><div class="wrap">
+  <h2>Why the report uses regressions on the change, not thirds of the change</h2>
+  <div class="two">
+    <div>
+      <p>The main report compares thirds of industries by intensity <i>level</i>. The obvious equivalent here would compare men in industries where intensity fell, stayed flat and rose most. {tab:terc} shows that this gives almost nothing, for two reasons.</p>
+      <ul>
+        <li><b>Raw thirds of the change mostly re-sort industries by level.</b> Industries with the largest rises are the technology-heavy ones, so the rising third looks safer for the same reason the high level third does. Ranking each industry&rsquo;s windows within its own history removes that, and the thirds then differ by about a point at most, with no consistent direction.</li>
+        <li><b>The effect is too small to see in thirds.</b> The rising and falling thirds differ by under half a point of sales in their average change. At the estimated slope, that predicts a difference in large losses of well under a point, smaller than the standard errors of the thirds. And {sec:dose} shows the effect is concentrated in the largest rises, which the rising third mixes with many small ones.</li>
+      </ul>
+      <p>The regressions use every window and the exact size of each change, and compare an industry with itself net of year effects. That is why they can detect an effect that tercile tables cannot.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="terc">Outcomes by third of the four-year change, all years</div>
+      <div class="scroll">{block:tab_terc}</div>
+      <p class="small">Thirds of the origin industry&rsquo;s four-year change, ranked across industries each year (worker-weighted) or within each industry&rsquo;s own windows. Large losses in %, two-way bootstrap SEs in brackets. Code: <code>change_terciles.py</code>.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="band partband"><div class="wrap"><p class="part">Part 4. What this means for AI</p></div></div>
+
+<section class="band" id="now" data-toc="What has happened since 2021"><div class="wrap">
+  <h2>What has happened since 2021? Software rises as widespread as in earlier peaks, mostly outside the industries that employ most men</h2>
+  <div class="two">
+    <div>
+      <p>The BEA investment data reach 2025, three years beyond the earnings data, which gives a first look at whether AI-era investment shows up in software/sales. So far it looks like another software wave of the size seen before, not something beyond past experience:</p>
+      <ul>
+        <li>Software/sales for all private industries rose from {v:sw_go_2021}% in 2021 to {v:sw_go_2025}% in 2025, a little faster than its average pace since 2010 (2021 itself was a dip after the 2020 jump). Industries covering {v:sw_share05_2025}% of private output had rises of 0.5 points or more, as in the 1999-2001 and 2018-2020 peaks.</li>
+        <li>The largest rises are in publishing including software publishers, general merchandise stores, administrative and support services, banking and securities, computers and electronics, and telecommunications ({tab:recent}). Several are among the largest four-year changes since 1990.</li>
+        <li>In the industries that employ most men, such as construction, retail, manufacturing, transport and health care, software/sales barely moved ({fig:recent}). Weighted by the sample men rather than by output, {v:sc_sw_loss30_2021_25_m05}% of men were in industries with rises of 0.5 points or more, compared with {v:men05_hist}% of windows in 1990-2022. Some industries fell back after the 2018-2021 rises, including computer systems design and professional services.</li>
+      </ul>
+      <h3>A rough what-if</h3>
+      <p>Suppose the 1990-2022 slope still held. Weighting each industry by its share of the sample men (2016-2020), and counting only rises, the actual 2021-2025 software changes average {v:sc_sw_loss30_2021_25_rise} points. Multiplied by the slope for rises ({v:sw_loss30_rise} per point), that implies about {v:sc_sw_loss30_2021_25} percentage points more men with a large two-year loss across the private economy (standard error {v:sc_sw_loss30_2021_25_se}), on a base of {v:sw_loss30_mean}%. For 2017-2021 the same calculation gives {v:sc_sw_loss30_2017_21}. For the {v:sc_sw_loss30_2021_25_m05}% of men in industries with rises of 0.5 points or more, the implied increase is at least {v:sc_sw_loss30_2021_25_big} points.</p>
+      <p>This is an illustration of scale, not a forecast. It assumes the past relation holds for AI, uses a slope estimated mostly from other kinds of software, and depends on BEA&rsquo;s still-preliminary recent data. Its main message is that, as measured by software investment, the AI years up to 2025 look like a software wave of a size seen before, and most men work in industries where it has been small.</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft" data-f="recent">Change in software/sales, 2021-2025, in the 16 industries employing most sample men</div>
+        {block:fig_recent}
+        <figcaption>Percentage points of sales. Industries ordered by their share of sample men (origin industries 2016-2020), largest first. Professional services and educational services exclude scientific R&amp;D services and universities (see the main report).</figcaption>
+      </figure>
+</div>
+  </div>
+  <div style="margin-top:8px"><div>
+      <div class="tt" data-t="recent">The ten industries with the largest software/sales rises, 2021-2025</div>
+      <div class="scroll">{block:tab_recent}</div>
+      <p class="small">Among industries with sample men. Percentile: where the 2021-2025 change ranks among all four-year changes men experienced in 1990-2022. Banking lines share one gross-output total in BEA, so they have the same value.</p>
+    </div><div style="max-width:900px">
+      <div class="tt" data-t="scen">The 1990-2022 slope applied to actual changes</div>
+      <div class="scroll">{block:tab_scen}</div>
+      <p class="small">Average rise: men-weighted mean of each industry&rsquo;s positive change (falls set to zero). Implied extra share = average rise &times; slope for rises (from {tab:main}); its SE reflects only the slope&rsquo;s uncertainty.</p>
+        </div></div>
+</div></section>
+
+<section class="band" id="lit" data-toc="How this fits other research"><div class="wrap">
+  <h2>How this fits other research on innovation, AI and workers</h2>
+  <div class="two">
+    <div style="grid-column:1/-1;max-width:820px">
+      <p><b>Innovation shocks and earnings risk.</b> The closest study is Kogan, Papanikolaou, Schmidt and Song, <a href="https://www.nber.org/papers/w26964">&ldquo;Technological Innovation and Labor Income Risk&rdquo; (NBER Working Paper 26964)</a>. With Social Security earnings records for men in 1980-2013 and patent-based measures of innovation, they find that innovation by competing firms goes with lower, more negatively skewed earnings growth for incumbent workers, and that the losses are concentrated among the <i>highest-paid</i> workers, whose skills become obsolete. This report agrees on direction: rises in technology spending go with more large losses, and the losses come with leaving the industry. It differs on who: here the clearest losses fall on the <i>lowest-paid</i> men. The measures differ. Patent shocks capture new inventions that make incumbent skills obsolete; broad increases in software spending are closer to adopting a technology that substitutes for routine work. Both can be true, and which applies to AI is open. A direct comparison needs firm-level patent values matched to industries, which needs licensed CRSP/Compustat data.</p>
+      <p><b>AI so far.</b> Acemoglu, Autor, Hazell and Restrepo, <a href="https://doi.org/10.1086/718327">&ldquo;Artificial Intelligence and Jobs: Evidence from Online Vacancies&rdquo; (Journal of Labor Economics, 2022)</a>, find that establishments exposed to AI cut hiring in non-AI jobs and changed skill requirements in 2010-2018, but that effects at the industry or occupation level were too small to detect. Brynjolfsson, Chandar and Chen, <a href="https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/">&ldquo;Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence&rdquo;</a>, use payroll data and find employment falling since late 2022 for workers aged 22-25 in the occupations most exposed to AI, mostly where AI automates rather than augments work; they describe their results as early descriptive evidence. Both measure exposure by occupation and task, which industry averages cannot see. Industry-level data like those used here will register AI only once adoption is large enough to move whole industries&rsquo; spending.</p>
+      <p><b>Software investment and cloud services.</b> In the national accounts, software bought outright or developed in-house is investment, while software used as a service (cloud subscriptions, many AI tools) is a purchase of services by the user and investment only for the provider (see Byrne, Corrado and Sichel, <a href="https://www.nber.org/papers/w25188">&ldquo;The Rise of Cloud Computing: Minding Your P&rsquo;s, Q&rsquo;s and K&rsquo;s&rdquo;, NBER Working Paper 25188</a>). So AI adoption by user industries may show up weakly in software/sales, and strongly in the investment of the information industry that supplies it.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="ai" data-toc="How far the evidence goes for AI"><div class="wrap">
+  <h2>How far does this evidence go for AI?</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">What the evidence supports</h3>
+      <ul>
+        <li>In the last three decades of US data, men in industries that raised software investment sharply had more large earnings losses relative to their peers, not fewer. Industries becoming more technology-intensive did not make their workers safer.</li>
+        <li>The extra losses were moderate: about {v:sw_loss30_per_sd} percentage points per typical change, and around {v:dose_sw_loss30_rise05p} points for the largest rises, on a base of about 15-17%. They lasted at least six years.</li>
+        <li>They fell on lower-paid men and on men who left the industry, and partly took the form of fewer hours.</li>
+        <li>They did not show up as more men leaving work overall, or as wider spread of earnings changes.</li>
+      </ul>
+      <h3>What it does not support</h3>
+      <ul>
+        <li><b>A causal effect.</b> The checks rule out some alternatives (falling sales, earlier decline), not all. Industries raise software spending in response to competition, demand or reorganisation, which can affect earnings directly.</li>
+        <li><b>A forecast for AI.</b> AI may differ from past software in what it substitutes for (cognitive and non-routine tasks, which past software largely complemented), in who uses it (higher-paid, college-educated workers are more exposed by most measures, unlike the losers here), in speed, and in how it is bought (as a service rather than investment). Each of these could change who loses, and how much.</li>
+        <li><b>Anything about women</b>, where no effect appears, or about workers outside the PSID sample (later immigrants, the self-employed, government).</li>
+        <li><b>Effects on occupations within industries.</b> Industry averages blur the occupation and task exposure that the AI literature emphasises.</li>
+        <li><b>The R&amp;D rise results</b>, which fail the checks.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tt" data-t="ev">Strength of evidence, claim by claim</div>
+      <div class="scroll"><table class="ev">
+        <thead><tr><th>Claim</th><th>Evidence</th><th>Strength</th></tr></thead>
+        <tbody>
+          <tr><td>Software rises since 1990 go with more large losses</td><td>{v:sw_loss30_lin} per point, bootstrap p {v:p_sw_loss30}, ~{v:effn_sw} industries, robust to sales growth, split year, influential industries</td><td>Moderate</td></tr>
+          <tr><td>No pre-existing decline before software rises</td><td>Placebo {v:per_sw_pre_loss30_rise} (SE {v:per_sw_pre_loss30_rise_se})</td><td>Moderate</td></tr>
+          <tr><td>The losses persist</td><td>{v:per_sw_loss30_4_rise} at 4 years, {v:per_sw_loss30_6_rise} at 6, wider intervals</td><td>Moderate to weak</td></tr>
+          <tr><td>Concentrated in the largest rises</td><td>0.5+ point rises {v:dose_sw_loss30_rise05p}; smaller bands near 0</td><td>Suggestive</td></tr>
+          <tr><td>Falls on bottom-third earners</td><td>{v:who_sw_loss30_bottom} (SE {v:who_sw_loss30_bottom_se}), with more gains too</td><td>Moderate</td></tr>
+          <tr><td>Rises matter more than falls</td><td>Difference {v:sw_loss30_rmf} (SE {v:sw_loss30_rmf_se}) for 30+; significant for 20+</td><td>Weak</td></tr>
+          <tr><td>More job exits or halving</td><td>{v:sw_drop_half_lin} and {v:sw_exit_lin}, not significant (except bottom third)</td><td>No evidence</td></tr>
+          <tr><td>Higher volatility</td><td>{v:sw_sq_lin}, not significant</td><td>No evidence</td></tr>
+          <tr><td>Effect for women</td><td>{v:w_sw_loss30} (SE {v:w_sw_loss30_se})</td><td>No evidence</td></tr>
+          <tr><td>R&amp;D rises raise risk</td><td>Depends on 3 industries, pre-trend, p {v:p_rdgo_loss30}</td><td>Not reliable</td></tr>
+          <tr><td>AI-era software rises are beyond past experience</td><td>2021-25 share of output with 0.5+ rises {v:sw_share05_2025}%: above the {v:sw_share05_9022}% average, equal to earlier peaks; {v:sc_sw_loss30_2021_25_m05}% of men vs {v:men05_hist}%</td><td>Not yet</td></tr>
+        </tbody>
+      </table></div>
+      <div class="card note" style="margin-top:16px">
+        <p><b>For a life-cycle model.</b> The level results (main report) support a lower baseline of transitory risk in R&amp;D-intensive industries. This report supports adding, as a scenario rather than an estimate, a risk component tied to <i>rises</i> in an industry&rsquo;s technology intensity: about {v:sw_loss30_rise} percentage points more 30+ log point losses per point of sales of rise, mostly from rises above half a point, persistent rather than transitory, and borne mainly by workers in the bottom third of earnings. Whether to give AI a larger or smaller version of that component is a judgement the data cannot make.</p>
+      </div>
+      <div class="card warn">
+        <p><b>What would sharpen this.</b> (1) An occupation-level AI-exposure measure from published research mapped to PSID occupation codes, to compare exposed and unexposed men within the same industry. (2) The same analysis in a larger data set with industry codes, such as the matched Current Population Survey, including women and recent years. (3) New PSID waves (2024 earnings onward) and BEA data as they are released, for a first direct look at the AI period. (4) Firm-level innovation measures for a direct comparison with Kogan and coauthors.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="band partband"><div class="wrap"><p class="part">Part 5. Method and code</p></div></div>
+
+<section class="band" id="method" data-toc="Method, limits and code"><div class="wrap">
+  <h2>Method, limits and code</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Estimating equation</h3>
+      <p>For man <i>i</i> in origin industry <i>j</i> and window starting in year <i>t</i>: outcome = b<sub>post</sub> &times; &Delta;x<sub>j</sub> &times; 1[t &ge; 1990] + b<sub>pre</sub> &times; &Delta;x<sub>j</sub> &times; 1[t &lt; 1990] + industry dummies + year dummies + five-year age bands + four education groups + error, where &Delta;x<sub>j</sub> = x<sub>j,t+2</sub> &minus; x<sub>j,t-2</sub> in percentage points of sales. Rises and falls replace &Delta;x by its positive and negative parts; bands replace it by dummies. Linear probability models for the 0/1 outcomes. Two-way clustered standard errors (Cameron, Gelbach and Miller 2011) by person and origin industry; wild cluster bootstrap (Rademacher weights by industry, null imposed, 999 draws) for the main slopes.</p>
+      <h3>Limits</h3>
+      <ul>
+        <li>Correlations within industries over time, not causal effects; the placebo and sales checks narrow but do not close this.</li>
+        <li>About 78 industries; the software result rests on about {v:effn_sw} effectively, the R&amp;D result on about {v:effn_rdgo}.</li>
+        <li>BEA allocates software and R&amp;D investment to industries partly by modelling; gross output before 1997 is extended with experimental data; industries mapped from PSID codes, some split equally across BEA industries.</li>
+        <li>Men only for the main results; unweighted original PSID sample, which leaves out later immigrants; no self-employment flag, firm size or tenure.</li>
+        <li>Two-year earnings windows, biennial after 1997; the 4- and 6-year spans lose men who leave the sample.</li>
+        <li>Many outcomes and groups are tested; individual group results should be read with that in mind.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Code and data</h3>
+      <p>Repository <code>richyuen/income-trends</code>, folder <code>tech_risk/</code>:</p>
+      <ul>
+        <li><code>scripts/ai_changes.py</code> (about 3 minutes): every table and figure in this report except where noted; writes <code>output/ai_*.csv</code>.</li>
+        <li><code>scripts/intensity_changes.py</code>, <code>review_checks.py</code>, <code>change_terciles.py</code>: event study, leave-one-out and split years, change thirds (shared with the main report).</li>
+        <li><code>scripts/build_ai_report.py</code> + <code>scripts/ai_report_template.html</code>: builds this page; every number in the text is filled in from the output tables.</li>
+        <li>Data: PSID worker panel (project files), BEA intensity by industry <code>psid/tech/bea_tech_intensity.csv</code>.</li>
+      </ul>
+      <p class="small">Built 2026-12-04. Companion to <a href="https://claude.ai/artifact/EN1WVTjUEhpHxCGyw6WAkk">Tech intensity and earnings risk</a>.</p>
+    </div>
+  </div>
+</div></section>
+</body></html>
