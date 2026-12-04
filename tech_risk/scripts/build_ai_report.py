@@ -296,6 +296,23 @@ def main():
         for bn, k in [("-3..-1", "dur"), ("0..2", "after"), ("3..5", "a35"), ("k>=13", "a13")]:
             V[f"ev_{m}_{k}"], V[f"ev_{m}_{k}_se"] = f(e.loc[(m, bn), "coef"], 1, True), f(e.loc[(m, bn), "se"], 1)
 
+    # ---- event study around the 20 largest four-year surges (from intensity_changes.py)
+    BINS = [("k<=-11", "11+ years before"), ("-10..-7", "7-10 years before"), (None, "4-6 years before (baseline)"),
+            ("-3..-1", "During the surge (1-3 before end)"), ("0..2", "0-2 years after"), ("3..5", "3-5 years after"),
+            ("6..8", "6-8 years after"), ("9..12", "9-12 years after"), ("k>=13", "13+ years after")]
+    er = []
+    for m, oc, hd in [("rdgo", "loss30", "R&D/sales surges: large-loss share, points"), ("rdgo", "g_ann", "R&D/sales surges: growth, % a year"),
+                      ("sw", "loss30", "Software/sales surges: large-loss share, points")]:
+        e2 = ev[(ev.measure == m) & (ev.outcome == oc)].set_index("bin")
+        er.append(dict(header=True, label=hd))
+        for bn, lab in BINS:
+            if bn is None:
+                er.append(dict(label=lab, est=0.0, se=0.0, series="s1" if m == "sw" else "s2"))
+            else:
+                er.append(dict(label=f"{lab} (n={int(e2.loc[bn, 'n_bin']):,})", est=e2.loc[bn, "coef"], se=e2.loc[bn, "se"], series="s1" if m == "sw" else "s2"))
+    B["fig_event"] = dotwhisker(er, "Outcomes around the 20 largest four-year surges, relative to 4-6 years before",
+                                "difference from the baseline years", lw=290)
+
     # ---- figures
     def drow(m, oc, band, lab):
         x = dose[(dose.measure == m) & (dose.outcome == oc) & (dose.band == band)].iloc[0]

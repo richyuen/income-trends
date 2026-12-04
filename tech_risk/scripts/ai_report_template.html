@@ -489,7 +489,7 @@ earnings:            y(t) --&gt; y(t+2)</div>
         <li><b>It rests on very few industries.</b> About {v:effn_rdgo} effective industries; computers and electronics, computer systems design and telecommunications supply {v:top3share_rdgo}% of the variation. Without them the from-1990 estimate is {v:top3_rdgo_loss30} (SE {v:top3_rdgo_loss30_se}). Wild bootstrap p {v:p_rdgo_loss30}.</li>
         <li><b>Losses come before the rise</b>: {v:per_rdgo_pre_loss30_rise} points (SE {v:per_rdgo_pre_loss30_rise_se}) in the two years before the window. The software result has no such pre-trend.</li>
         <li><b>Part of it is falling sales</b>: with sales growth held fixed the rise effect shrinks to {v:rdgo_loss30_rsales} (SE {v:rdgo_loss30_rsales_se}).</li>
-        <li><b>The event study is inconclusive.</b> Around the 20 largest four-year R&amp;D/sales surges, the large-loss share is {v:ev_rdgo_dur} points higher during the surge (SE {v:ev_rdgo_dur_se}), back to baseline right after ({v:ev_rdgo_after}), and higher again later ({v:ev_rdgo_a35} at 3-5 years, {v:ev_rdgo_a13} at 13+ years): more like a slow rise in risk in these industries than the mark of the surge. For software surges every point from the surge onward is between about +1.4 and +3.8, none clearly different from zero.</li>
+        <li><b>The event study is inconclusive.</b> Around the 20 largest four-year R&amp;D/sales surges, the large-loss share is {v:ev_rdgo_dur} points higher during the surge (SE {v:ev_rdgo_dur_se}), back to baseline right after ({v:ev_rdgo_after}), and higher again later ({v:ev_rdgo_a35} at 3-5 years, {v:ev_rdgo_a13} at 13+ years): more like a slow rise in risk in these industries than the mark of the surge ({fig:event}). The baseline years are also the lowest of the three bins before the surge. For software surges every point from the surge onward is between about +1.4 and +3.8, none clearly different from zero.</li>
         <li><b>Men who switch industry</b> carry what effect there is, and R&amp;D rises go with more switching ({v:rdgo_switched_rise} points per point, SE {v:rdgo_switched_rise_se}).</li>
       </ul>
       <p>The R&amp;D results are kept for completeness. They should not be cited as evidence that rising R&amp;D intensity raises earnings risk.</p>
@@ -502,6 +502,11 @@ earnings:            y(t) --&gt; y(t+2)</div>
         <div class="scroll">{block:tab_who_rd}</div>
         <p class="small">As {tab:who}. The low and middle R&amp;D thirds have almost no R&amp;D and hence almost no R&amp;D rises, so their estimates are meaningless.</p>
       </details>
+      <figure style="margin-top:18px">
+        <div class="ft" data-f="event">Event study: outcomes around the 20 largest four-year surges in R&amp;D/sales and in software/sales</div>
+        {block:fig_event}
+        <figcaption>Each dot is how much higher (or lower) the outcome was in the surge industries, by start of the two-year earnings window in years from the end of the industry&rsquo;s largest four-year rise, compared with the same industries 4-6 years before the surge ended (fixed at 0), net of what happened in all industries that year. Industry, year, age and education dummies; lines are 95% intervals, probably too narrow with only 20 surge industries; n = windows in each bin. The surges are a mixed set (the largest R&amp;D surge is information and data processing ending in 2000; three are oil, gas and mining in 1999, when sales collapsed), and surges ending after 2012 add nothing to the later bins. Code: <code>intensity_changes.py</code>.</figcaption>
+      </figure>
     </div>
   </div>
 </div></section>
