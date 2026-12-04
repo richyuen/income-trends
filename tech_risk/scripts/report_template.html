@@ -151,7 +151,7 @@ summary{cursor:pointer;font-weight:600}
     <div><dt>Two-year growth</dt><dd>Change in relative log earnings from year t to t+2. Two-year changes are used throughout because the PSID became biennial after 1997.</dd></div>
     <div><dt>Origin industry</dt><dd>The industry of the man's job at the interview before the window (year t-1), so it is measured before the change.</dd></div>
     <div><dt>Intensity</dt><dd>R&amp;D investment over gross output (main), R&amp;D share of the industry's fixed-asset stock (robustness check), or ICT share (computers, communications equipment, software). From BEA.</dd></div>
-    <div><dt>Terciles and deciles</dt><dd>Industries ranked within each year; the low, middle and high thirds (or tenths) each hold about the same number of private-sector men. Government is a separate group.</dd></div>
+    <div><dt>Terciles and deciles</dt><dd>Industries ranked within each year; the low, middle and high thirds (or tenths) each hold about the same number of private-sector men. &ldquo;Public administration&rdquo; (called government in the text) is a separate reference group: public administration at every level (executive and legislative offices, police, courts, programs, national security), the armed forces, the Postal Service and the very small group of private-household workers, none of which has BEA technology data. Public employees in industries that also have private employers (public school teachers, public hospital staff, municipal utilities and transit) are classified by their industry and sit in the private thirds, because the PSID records industry, not whether the employer is public.</dd></div>
     <div><dt>Large loss</dt><dd>Relative earnings fall 30 log points or more (about 26%) over two years, among men working in both years.</dd></div>
     <div><dt>Earnings halve, incl. exits</dt><dd>Earnings two years later under half their starting level, counting men who stop working (ages up to 58 at the start).</dd></div>
     <div><dt>Dispersion</dt><dd>Spread of relative earnings across men in the same year: standard deviation, and gaps between the 90th, 50th and 10th percentiles (P90-P50 is the top half, P50-P10 the bottom half).</dd></div>
@@ -692,7 +692,7 @@ summary{cursor:pointer;font-weight:600}
 <script>
 {
 const D=/*__DATA__*/null;
-const LAB={low:"Low third",mid:"Middle third",high:"High third",gov:"Government"};
+const LAB={low:"Low third",mid:"Middle third",high:"High third",gov:"Public administration"};
 const COL={low:"var(--lo)",mid:"var(--mid)",high:"var(--hi)",gov:"var(--gov)"};
 const PER=["1967-1985","1986-1999","2000-2022","all"];
 const PLAB={"1967-1985":"1967-1985","1986-1999":"1986-1999","2000-2022":"2000-2022","all":"All years"};
