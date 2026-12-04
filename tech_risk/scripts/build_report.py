@@ -114,7 +114,7 @@ def main():
     smm = s[(s["sex"] == "men") & (s["period"] == "all")]
     csm = cs[(cs["sex"] == "men") & (cs["period"] == "all")]
     oa = odd["annual"][odd["annual"]["set"].str.startswith("1968")]
-    oy, wf = rd_("oneyear_moments.csv"), rd_("welfare.csv")
+    oy, wf, wh = rd_("oneyear_moments.csv"), rd_("welfare.csv"), rd_("welfare_household.csv")
     pc = ext["percentiles"][ext["percentiles"]["period"] == "all"]
     mrows = []
     for m in ["rdgo", "rd", "ict"]:
@@ -124,6 +124,8 @@ def main():
                 return float(x[col].iloc[0]) if len(x) else None
             w2 = wf[(wf["measure"] == m) & (wf["bin"] == bn) & (wf["estimator"] == "two-year moments")]
             wc = wf[(wf["measure"] == m) & (wf["bin"] == bn) & (wf["estimator"] == "Carroll-Samwick")]
+            h2 = wh[(wh["measure"] == m) & (wh["bin"] == bn) & (wh["estimator"] == "two-year moments")]
+            hc = wh[(wh["measure"] == m) & (wh["bin"] == bn) & (wh["estimator"] == "Carroll-Samwick")]
             wv = lambda D, gm, col: float(D[D["gamma"] == gm][col].iloc[0]) if len(D) else None
             mrows.append(dict(
                 measure=m, bin=bn,
@@ -137,7 +139,12 @@ def main():
                 cost_g2=wv(w2, 2, "cost_total"), cost_trans_g2=wv(w2, 2, "cost_trans_only"),
                 cost_trans_g5=wv(w2, 5, "cost_trans_only"), pay_high_g2=wv(w2, 2, "pay_for_high"),
                 cost_g2_cs=wv(wc, 2, "cost_total"), cost_trans_g2_cs=wv(wc, 2, "cost_trans_only"),
-                pay_high_g2_cs=wv(wc, 2, "pay_for_high")))
+                pay_high_g2_cs=wv(wc, 2, "pay_for_high"),
+                hh_perm=wv(h2, 2, "s2_perm_hh"), hh_trans=wv(h2, 2, "s2_trans_hh"),
+                hh_cost_g2=wv(h2, 2, "cost_total"), hh_cost_trans_g2=wv(h2, 2, "cost_trans_only"),
+                hh_cost_g5=wv(h2, 5, "cost_total"), hh_cost_trans_g5=wv(h2, 5, "cost_trans_only"),
+                hh_pay_high_g2=wv(h2, 2, "pay_for_high"), hh_pay_high_g5=wv(h2, 5, "pay_for_high"),
+                hh_pay_high_g2_cs=wv(hc, 2, "pay_for_high"), hh_pay_high_g5_cs=wv(hc, 5, "pay_for_high")))
     mr = pd.DataFrame(mrows)
     mr.to_csv(os.path.join(OUT, "model_ready.csv"), index=False, float_format="%.5g")
     data["macro"] = dict(
