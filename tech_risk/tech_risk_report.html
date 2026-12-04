@@ -459,12 +459,14 @@ summary{cursor:pointer;font-weight:600}
     </div>
     <div>
       <figure>
-        <div class="ft">Large losses around the 20 largest R&amp;D/sales surges, points vs 4-6 years before</div>
+        <div class="ft">Extra share of men with a large loss, around the 20 largest R&amp;D/sales surges</div>
+        <p class="small" style="margin:0 0 4px"><b>How to read:</b> each dot is how much higher (above 0) or lower the share of men losing 30+ log points over two years was in surge industries, in percentage points, compared with the same industries 4-6 years before the surge ended (the baseline, fixed at 0) and net of what happened in all industries that year. The shaded band is the surge itself. Example: +6 at -2 means that during the surge about 6 more men in 100 had a large loss than in the baseline years (roughly 15 becomes 21).</p>
         <div class="fig" id="f12a"></div>
-        <figcaption>Change in the share of men losing 30+ log points over two years, by years from the end of the industry&rsquo;s largest four-year rise in R&amp;D/sales (the rise covers years -4 to 0). Industry, year, age and education dummies; reference years -6 to -4 (plotted at zero). Shaded: 95% interval.</figcaption>
+        <figcaption>Horizontal axis: start of the two-year earnings window, in years from the end of the industry&rsquo;s largest four-year rise in R&amp;D/sales (the rise covers years -4 to 0). Dots are grouped years: the points at -12 and 14 cover 11+ years before and 13+ after. Grey band: 95% interval; where it includes 0, the difference could be chance. With 20 industries the path is noisy, so read the level of the dots after the surge, not the zig-zag. Industry, year, age and education dummies.</figcaption>
       </figure>
       <figure style="margin-top:18px">
-        <div class="ft">Growth around the same surges, % a year vs 4-6 years before</div>
+        <div class="ft">Change in earnings growth around the same surges</div>
+        <p class="small" style="margin:0 0 4px">Same layout. Each dot is how much faster (above 0) or slower men&rsquo;s relative earnings grew, in % a year, than in the baseline years. Example: -5 at -2 means about 5% a year slower growth during the surge.</p>
         <div class="fig" id="f12b"></div>
       </figure>
       <div class="seg" role="group" aria-label="Outcome" id="segI" style="margin-top:18px"></div>
@@ -699,7 +701,7 @@ function dotRows(el,getRows,bins,fmt,opts={}){mount(el,(el,W,H)=>{
 
 /* lines */
 function lines(el,getSeries,fmt,opts={}){mount(el,(el,W,H)=>{
-  const ser=getSeries();const ml=48,mr=W<480?12:20,mt=10,mb=30;
+  const ser=getSeries();const ml=48,mr=W<480?12:20,mt=opts.shade?22:10,mb=opts.xlab?48:30;
   const xs=ser.flatMap(s=>s.pts.map(p=>p[0])),ys=ser.flatMap(s=>s.pts.map(p=>p[1]).concat(s.band?s.band.flatMap(b=>[b[1],b[2]]):[])).filter(v=>v!=null);
   const x0=opts.x0??Math.min(...xs),x1=opts.x1??Math.max(...xs);let y0=Math.min(...ys),y1=Math.max(...ys);if(opts.zero)y0=Math.min(0,y0);const pd=(y1-y0)*.08;y0-=pd;y1+=pd;
   const yt=ticks(y0,y1,5);y0=Math.min(y0,yt[0]);y1=Math.max(y1,yt[yt.length-1]);
@@ -707,6 +709,9 @@ function lines(el,getSeries,fmt,opts={}){mount(el,(el,W,H)=>{
   yt.forEach(t=>{s+=`<line class="grid" x1="${ml}" x2="${W-mr}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${ml-6}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`});
   const xt=opts.xticks||ticks(x0,x1,W<480?4:7);xt.filter(t=>t>=x0&&t<=x1).forEach(t=>{s+=`<text x="${X(t)}" y="${H-mb+18}" text-anchor="middle">${t}</text>`});
   s+=`<line class="axis" x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}"/>`;
+  if(opts.shade){const[a,b,l]=opts.shade;s=`<rect x="${X(a)}" y="${mt}" width="${X(b)-X(a)}" height="${H-mt-mb}" fill="var(--hi)" opacity=".08"/><text x="${(X(a)+X(b))/2}" y="${mt-8}" text-anchor="middle">${l}</text>`+s}
+  if(opts.ref){const[x,l]=opts.ref;s+=`<text x="${X(x)}" y="${Y(0)+16}" text-anchor="middle">${l}</text>`}
+  if(opts.xlab)s+=`<text x="${(ml+W-mr)/2}" y="${H-6}" text-anchor="middle">${opts.xlab}</text>`;
   ser.forEach(sr=>{if(sr.band){const up=sr.band.map(b=>X(b[0]).toFixed(1)+","+Y(b[2]).toFixed(1)),dn=sr.band.slice().reverse().map(b=>X(b[0]).toFixed(1)+","+Y(b[1]).toFixed(1));s+=`<polygon points="${up.concat(dn).join(" ")}" fill="${sr.col}" opacity=".13"/>`}});
   if(opts.zero&&y0<0)s+=`<line class="axis" x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" opacity=".5"/>`;
   ser.forEach(sr=>{let d="",pen=false;sr.pts.forEach(p=>{if(p[1]==null||(sr.gap&&sr.gap(p[0]))){pen=false;return}d+=(pen?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);pen=true});
@@ -913,8 +918,8 @@ function t27(){const dg=OI==="sq"?3:2;const G3=[["college","college","College"],
 const EVX={"k<=-11":-12,"-10..-7":-8.5,"-3..-1":-2,"0..2":1,"3..5":4,"6..8":7,"9..12":10.5,"k>=13":14};
 const evSer=(o)=>{const rs=IC.event.filter(r=>r.measure==="rdgo"&&r.outcome===o).map(r=>({x:EVX[r.bin],c:r.coef,se:r.se})).concat([{x:-5,c:0,se:0}]).sort((a,b)=>a.x-b.x);
   return[{col:"var(--hi)",dots:true,band:rs.map(r=>[r.x,r.c-1.96*r.se,r.c+1.96*r.se]),pts:rs.map(r=>[r.x,r.c])}]};
-lines($("f12a"),()=>evSer("loss30"),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:-12,x1:14,xticks:[-12,-8,-4,0,4,8,12],aria:"Large losses around R&D surges"});
-lines($("f12b"),()=>evSer("g_ann"),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:-12,x1:14,xticks:[-12,-8,-4,0,4,8,12],aria:"Growth around R&D surges"});
+lines($("f12a"),()=>evSer("loss30"),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:-12,x1:14,xticks:[-12,-8,-4,0,4,8,12],shade:[-4,0,"R&amp;D surge"],ref:[-5,"baseline"],xlab:"Years from the end of the surge",aria:"Large losses around R&D surges"});
+lines($("f12b"),()=>evSer("g_ann"),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:-12,x1:14,xticks:[-12,-8,-4,0,4,8,12],shade:[-4,0,"R&amp;D surge"],ref:[-5,"baseline"],xlab:"Years from the end of the surge",aria:"Growth around R&D surges"});
 function tables(){t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19();t20();t21();t22();t23();t24();t25();t26();t27()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));redraw();tables()}));
