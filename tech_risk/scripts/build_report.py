@@ -152,7 +152,7 @@ def main():
         model=records(mr, list(mr.columns)))
     # ---- changes in R&D/sales and software/sales (intensity_changes.py)
     data["ic"] = {k: records(rd_(f"ic_{k}.csv"), list(rd_(f"ic_{k}.csv").columns))
-                  for k in ["timing", "rise_fall", "period", "heterogeneity", "event", "scale", "sales_check"]}
+                  for k in ["timing", "rise_fall", "period", "heterogeneity", "event", "scale", "sales_check", "terciles"]}
     sv = rd_("ic_surges.csv")
     sv = sv[sv["surge"]].merge(pd.read_csv(os.path.join(os.path.dirname(TR), "psid", "tech", "bea_tech_intensity.csv"))
                                [["bea_code", "bea_title"]].drop_duplicates("bea_code"), on="bea_code", how="left")
