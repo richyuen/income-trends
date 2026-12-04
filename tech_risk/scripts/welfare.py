@@ -13,8 +13,15 @@ Cost of risk = the share of consumption in every period and state that the agent
 riskless income path with the same mean: 1 - (V_risk / V_none)^(1 / (1 - gamma)). The difference between two
 thirds is the consumption a man would pay to have the other third's risk.
 
-Usage: python3 -I tech_risk/scripts/welfare.py -> tech_risk/output/welfare.csv
+Household-scaled version: individual men's variances include measurement error and leave out the spouse, taxes and
+transfers, so their levels overstate what households bear. The project's household process (dataset/
+income_process_model.json, baseline 1969-2022, 'all', Carroll-Samwick: permanent 0.0146, transitory 0.0931) is scaled
+for each third by that third's variance relative to the mean of the three private thirds (same estimator for the
+ratio), so the thirds keep their relative risk at a household level of risk.
+
+Usage: python3 -I tech_risk/scripts/welfare.py -> tech_risk/output/welfare.csv, welfare_household.csv
 """
+import json
 import os
 
 import numpy as np
@@ -123,6 +130,34 @@ def main():
         out.loc[D.index, "pay_for_high"] = ce(D["v"], vh, g)
     out.to_csv(os.path.join(OUT, "welfare.csv"), index=False, float_format="%.6g")
     print(out[out["measure"] == "rdgo"].round(4).to_string())
+    household(f, sets)
+
+
+def household(f, sets):
+    hh = json.load(open(os.path.join(ROOT, "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
+    hp, ht = hh["s2_perm"], hh["s2_trans"]
+    S = pd.DataFrame(sets)
+    priv = S[S["bin"] != "gov"].groupby(["estimator", "measure"])[["s2_perm", "s2_trans"]].mean()
+    rows = []
+    for gamma in [2, 5]:
+        v0 = lifetime(0.0, 0.0, gamma, f)
+        vbase = lifetime(hp, ht, gamma, f)
+        for _, s in S.iterrows():
+            m = priv.loc[(s["estimator"], s["measure"])]
+            rp, rt = s["s2_perm"] / m["s2_perm"], s["s2_trans"] / m["s2_trans"]
+            p2, t2 = hp * rp, ht * rt
+            vb, vt = lifetime(p2, t2, gamma, f), lifetime(0.0, t2, gamma, f)
+            rows.append(dict(estimator=s["estimator"], measure=s["measure"], bin=s["bin"], gamma=gamma, ratio_perm=rp,
+                             ratio_trans=rt, s2_perm_hh=p2, s2_trans_hh=t2, cost_total=ce(vb, v0, gamma),
+                             cost_trans_only=ce(vt, v0, gamma), cost_avg_household=ce(vbase, v0, gamma), v=vb))
+        print(f"  household gamma {gamma}", flush=True)
+    out = pd.DataFrame(rows)
+    out["pay_for_high"] = np.nan
+    for (e, m, g), D in out.groupby(["estimator", "measure", "gamma"]):
+        vh = D.loc[D["bin"] == "high", "v"].iloc[0]
+        out.loc[D.index, "pay_for_high"] = ce(D["v"], vh, g)
+    out.to_csv(os.path.join(OUT, "welfare_household.csv"), index=False, float_format="%.6g")
+    print(out[out["measure"] == "rdgo"].drop(columns="v").round(4).to_string())
 
 
 if __name__ == "__main__":

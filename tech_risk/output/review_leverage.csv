@@ -1,0 +1,33 @@
+analysis,rank,bea_code,bea_title,share,eff_n
+"C: R&D/sales level within industry, per SD",1,3340,Computer and electronic products,0.660645,2.21795
+"C: R&D/sales level within industry, per SD",2,5415,Computer systems design and related services,0.0894381,2.21795
+"C: R&D/sales level within industry, per SD",3,3250,Chemical products,0.0527766,2.21795
+"C: R&D/sales level within industry, per SD",4,5130,Broadcasting and telecommunications,0.0447205,2.21795
+"C: R&D/sales level within industry, per SD",5,336O,Other transportation equipment,0.025606,2.21795
+"C: R&D/sales level within industry, per SD",6,3350,"Electrical equipment, appliances, and components",0.0162786,2.21795
+"C: R&D/sales level within industry, per SD",7,3250X,Chemical products except pharmaceuticals (excl. RD11),0.0137429,2.21795
+"C: R&D/sales level within industry, per SD",8,336M,"Motor vehicles, bodies and trailers, and parts",0.0105779,2.21795
+A: R&D/sales rank across industries,1,6100X,Educational services except colleges (excl. RD91),0.0946064,24.5511
+A: R&D/sales rank across industries,2,2300,Construction,0.0701246,24.5511
+A: R&D/sales rank across industries,3,110C,Farms,0.0629572,24.5511
+A: R&D/sales rank across industries,4,336M,"Motor vehicles, bodies and trailers, and parts",0.0615331,24.5511
+A: R&D/sales rank across industries,5,3340,Computer and electronic products,0.0529273,24.5511
+A: R&D/sales rank across industries,6,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.0520687,24.5511
+A: R&D/sales rank across industries,7,5610,Administrative and support services,0.0448275,24.5511
+A: R&D/sales rank across industries,8,3330,Machinery,0.0436976,24.5511
+"Four-year rise in R&D/sales, per point",1,3340,Computer and electronic products,0.44921,4.03261
+"Four-year rise in R&D/sales, per point",2,5415,Computer systems design and related services,0.184846,4.03261
+"Four-year rise in R&D/sales, per point",3,3250,Chemical products,0.0586801,4.03261
+"Four-year rise in R&D/sales, per point",4,336O,Other transportation equipment,0.0499533,4.03261
+"Four-year rise in R&D/sales, per point",5,5130,Broadcasting and telecommunications,0.0473768,4.03261
+"Four-year rise in R&D/sales, per point",6,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.040099,4.03261
+"Four-year rise in R&D/sales, per point",7,336M,"Motor vehicles, bodies and trailers, and parts",0.0290765,4.03261
+"Four-year rise in R&D/sales, per point",8,3380,Medical equipment and supplies,0.0231537,4.03261
+"Software/sales change from 1990, per point",1,5230,"Securities, commodity contracts, and investments",0.249753,10.1011
+"Software/sales change from 1990, per point",2,5140,Information and data processing services,0.0908631,10.1011
+"Software/sales change from 1990, per point",3,3340,Computer and electronic products,0.086011,10.1011
+"Software/sales change from 1990, per point",4,5415,Computer systems design and related services,0.0808147,10.1011
+"Software/sales change from 1990, per point",5,5130,Broadcasting and telecommunications,0.0704706,10.1011
+"Software/sales change from 1990, per point",6,336OX,Other transportation equipment except aerospace (excl. RD32),0.0542103,10.1011
+"Software/sales change from 1990, per point",7,5610,Administrative and support services,0.0397649,10.1011
+"Software/sales change from 1990, per point",8,6100X,Educational services except colleges (excl. RD91),0.0316,10.1011
