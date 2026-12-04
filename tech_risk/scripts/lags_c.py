@@ -62,7 +62,7 @@ def main():
                 z = (x - (mu if name.startswith(("lag", "lead")) else 0)) / s
                 # within-industry SD of the regressor (the variation spec C uses), in units of the regressor
                 wsd = pd.Series(x).groupby(D["bea_code_m2"].to_numpy()).transform(lambda v: v - v.mean()).std()
-                b, se, n, ng = tr.ols_cluster(y, np.column_stack([np.ones(len(D)), z, ctrl]), D["person_id"].to_numpy())
+                b, se, n, ng = tr.ols_cluster(y, np.column_stack([np.ones(len(D)), z, ctrl]), tr.clusters(D))
                 rows.append(dict(measure=m, outcome=oc, timing=name, coef=b[1], se=se[1], n_obs=n, n_persons=ng,
                                  mean_y=np.nanmean(y), scale_sd=s, within_sd=wsd, first_t=int(D["t"].min())))
         print(f"  {m} done", flush=True)

@@ -895,3 +895,457 @@ bea_code,bin,n,share_of_bin,measure,period,bea_title,mean_intensity
 7220,mid,366,0.0132225,ict,all,Food services and drinking places,0.0157213
 8100,low,1694,0.0629389,ict,all,"Other services, except government",0.0199034
 8100,mid,1688,0.0609827,ict,all,"Other services, except government",0.0199034
+110C,low,1259,0.129327,rdgo,1967-1985,Farms,0
+113F,low,261,0.0268105,rdgo,1967-1985,"Forestry, fishing, and related activities",0
+2110,mid,150,0.016183,rdgo,1967-1985,Oil and gas extraction,0.000257526
+2120,low,76,0.00780688,rdgo,1967-1985,"Mining, except oil and gas",7.60892e-05
+2120,mid,135,0.0145647,rdgo,1967-1985,"Mining, except oil and gas",7.60892e-05
+2130,low,20,0.00205444,rdgo,1967-1985,Support activities for mining,5.15738e-05
+2130,mid,18,0.00194196,rdgo,1967-1985,Support activities for mining,5.15738e-05
+2211,mid,474,0.0511382,rdgo,1967-1985,Electric power,0.000433296
+2212,mid,122,0.0131622,rdgo,1967-1985,Natural gas distribution,0.000427718
+2213,mid,108,0.0116517,rdgo,1967-1985,"Water, Sewage, and other systems",0.000607496
+2300,low,2977,0.305804,rdgo,1967-1985,Construction,4.06668e-05
+3110,high,53,0.00554104,rdgo,1967-1985,Food manufacturing,0.0025067
+3110,mid,557,0.0600928,rdgo,1967-1985,Food manufacturing,0.0025067
+3120,high,31,0.00324098,rdgo,1967-1985,"Beverage, and tobacco product manufacturing",0.00277139
+3120,mid,134,0.0144568,rdgo,1967-1985,"Beverage, and tobacco product manufacturing",0.00277139
+313T,mid,175,0.0188801,rdgo,1967-1985,Textile mills and textile product mills,0.0014053
+315A,mid,263,0.0283742,rdgo,1967-1985,Apparel and leather and allied products,0.00119937
+3210,mid,411,0.0443414,rdgo,1967-1985,Wood products,0.00162494
+3220,high,197,0.0205959,rdgo,1967-1985,Paper products,0.00541397
+3230,high,327,0.0341871,rdgo,1967-1985,Printing and related support activities,0.00342263
+3230,mid,65,0.00701262,rdgo,1967-1985,Printing and related support activities,0.00342263
+3240,high,173,0.0180868,rdgo,1967-1985,Petroleum and coal products,0.0131296
+3250,high,90,0.0094093,rdgo,1967-1985,Chemical products,0.0361872
+3250X,high,481,0.0502875,rdgo,1967-1985,Chemical products except pharmaceuticals (excl. RD11),0.0311428
+3260,high,184,0.0192368,rdgo,1967-1985,Plastics and rubber products,0.0122069
+3270,high,276,0.0288552,rdgo,1967-1985,Nonmetallic mineral products,0.0101173
+3310,high,534,0.0558285,rdgo,1967-1985,Primary metals,0.00501062
+3320,high,708,0.0740199,rdgo,1967-1985,Fabricated metal products,0.00564887
+3330,high,1116,0.116675,rdgo,1967-1985,Machinery,0.0164714
+3340,high,588,0.0614741,rdgo,1967-1985,Computer and electronic products,0.0555142
+3350,high,600,0.0627287,rdgo,1967-1985,"Electrical equipment, appliances, and components",0.0296649
+336M,high,1030,0.107684,rdgo,1967-1985,"Motor vehicles, bodies and trailers, and parts",0.0254505
+336O,high,398,0.04161,rdgo,1967-1985,Other transportation equipment,0.0386813
+336OX,high,175,0.0182959,rdgo,1967-1985,Other transportation equipment except aerospace (excl. RD32),0.00608129
+336OX,mid,17,0.00183407,rdgo,1967-1985,Other transportation equipment except aerospace (excl. RD32),0.00608129
+3370,high,55,0.00575013,rdgo,1967-1985,Furniture and related products,0.00272698
+3370,mid,115,0.0124069,rdgo,1967-1985,Furniture and related products,0.00272698
+3380,high,93,0.00972295,rdgo,1967-1985,Medical equipment and supplies,0.0275918
+3390,high,178,0.0186095,rdgo,1967-1985,Other manufacturing,0.0143924
+4210,mid,827,0.0892221,rdgo,1967-1985,Durable goods,0.000954229
+4220,mid,594,0.0640846,rdgo,1967-1985,Nondurable goods,0.000435519
+4410,mid,754,0.0813464,rdgo,1967-1985,Motor vehicle and parts dealers,0.000443877
+442R,mid,1211,0.130651,rdgo,1967-1985,Other retail,0.000330035
+4450,mid,397,0.0428309,rdgo,1967-1985,Food and beverage stores,0.000470439
+4520,mid,229,0.024706,rdgo,1967-1985,General merchandise stores,0.000252302
+4810,low,229,0.0235234,rdgo,1967-1985,Air transportation,7.65716e-05
+4810,mid,35,0.00377603,rdgo,1967-1985,Air transportation,7.65716e-05
+4820,low,31,0.00318439,rdgo,1967-1985,Railroad transportation,0.000151926
+4820,mid,276,0.0297767,rdgo,1967-1985,Railroad transportation,0.000151926
+4830,low,58,0.00595788,rdgo,1967-1985,Water transportation,5.62491e-05
+4830,mid,28,0.00302082,rdgo,1967-1985,Water transportation,5.62491e-05
+4840,low,783,0.0804314,rdgo,1967-1985,Truck transportation,3.74508e-05
+4850,low,167,0.0171546,rdgo,1967-1985,Transit and ground passenger transportation,3.07692e-05
+4860,low,14,0.00143811,rdgo,1967-1985,Pipeline transportation,5.67035e-05
+4860,mid,11,0.00118675,rdgo,1967-1985,Pipeline transportation,5.67035e-05
+487S,low,25,0.00256805,rdgo,1967-1985,Other transportation and support activities,7.62339e-05
+487S,mid,14,0.00151041,rdgo,1967-1985,Other transportation and support activities,7.62339e-05
+4930,low,58,0.00595788,rdgo,1967-1985,Warehousing and storage,1.68587e-05
+5110X,high,184,0.0192368,rdgo,1967-1985,Publishing except software (printing values as proxy),0.00343713
+5110X,mid,31,0.00334448,rdgo,1967-1985,Publishing except software (printing values as proxy),0.00343713
+5120,low,65,0.00667694,rdgo,1967-1985,Motion picture and sound recording industries,5.44419e-05
+5120,mid,4,0.000431546,rdgo,1967-1985,Motion picture and sound recording industries,5.44419e-05
+5130,high,345,0.036069,rdgo,1967-1985,Broadcasting and telecommunications,0.0108339
+5130,mid,100,0.0107887,rdgo,1967-1985,Broadcasting and telecommunications,0.0108339
+5140,high,5,0.000522739,rdgo,1967-1985,Information and data processing services,0.0112998
+5221,low,294,0.0302003,rdgo,1967-1985,Depository credit intermediation,0
+5229,low,119,0.0122239,rdgo,1967-1985,Nondepository credit intermediation,0
+5230,low,120,0.0123267,rdgo,1967-1985,"Securities, commodity contracts, and investments",0
+5243,low,453,0.0465331,rdgo,1967-1985,Insurance agencies and brokers and related services,0
+524A,low,93,0.00955316,rdgo,1967-1985,Insurance carriers,0
+5310,low,327,0.0335901,rdgo,1967-1985,Real estate,0
+5320,low,58,0.00595788,rdgo,1967-1985,Rental and leasing services and lessors of intangible assets,0
+5411,low,236,0.0242424,rdgo,1967-1985,Legal services,0
+5412,high,34,0.00355463,rdgo,1967-1985,"Miscellaneous professional, scientific, and technical services",0.017967
+5412X,high,670,0.070047,rdgo,1967-1985,Prof. and technical services except scientific R&D (excl. RD70),0.0219681
+5415,low,113,0.0116076,rdgo,1967-1985,Computer systems design and related services,0
+5610,low,321,0.0329738,rdgo,1967-1985,Administrative and support services,0
+5620,low,50,0.00513611,rdgo,1967-1985,Waste management and remediation services,0.00024715
+5620,mid,98,0.0105729,rdgo,1967-1985,Waste management and remediation services,0.00024715
+6100,high,604,0.0631469,rdgo,1967-1985,Educational services,0.0059304
+6100X,low,1188,0.122034,rdgo,1967-1985,Educational services except colleges (excl. RD91),0
+6210,high,21,0.0021955,rdgo,1967-1985,Ambulatory health care services,0.00171921
+6210,mid,320,0.0345237,rdgo,1967-1985,Ambulatory health care services,0.00171921
+622H,high,415,0.0433873,rdgo,1967-1985,Hospitals,0.00400406
+622H,mid,70,0.00755206,rdgo,1967-1985,Hospitals,0.00400406
+6230,mid,94,0.0101413,rdgo,1967-1985,Nursing and residential care facilities,0.000558223
+6240,low,59,0.00606061,rdgo,1967-1985,Social assistance,7.12606e-05
+6240,mid,22,0.0023735,rdgo,1967-1985,Social assistance,7.12606e-05
+711A,low,48,0.00493066,rdgo,1967-1985,"Performing arts, spectator sports, museums, and related activities",0.000103809
+711A,mid,59,0.0063653,rdgo,1967-1985,"Performing arts, spectator sports, museums, and related activities",0.000103809
+7130,low,19,0.00195172,rdgo,1967-1985,"Amusements, gambling, and recreation industries",0.000121908
+7130,mid,29,0.00312871,rdgo,1967-1985,"Amusements, gambling, and recreation industries",0.000121908
+7210,low,8,0.000821777,rdgo,1967-1985,Accommodation,0.000230442
+7210,mid,157,0.0169382,rdgo,1967-1985,Accommodation,0.000230442
+7220,low,206,0.0211608,rdgo,1967-1985,Food services and drinking places,6.82267e-05
+7220,mid,128,0.0138095,rdgo,1967-1985,Food services and drinking places,6.82267e-05
+8100,mid,1037,0.111878,rdgo,1967-1985,"Other services, except government",0.000283053
+110C,low,664,0.0828757,rdgo,1986-1999,Farms,0
+113F,low,253,0.0315776,rdgo,1986-1999,"Forestry, fishing, and related activities",0
+2110,high,15,0.00187359,rdgo,1986-1999,Oil and gas extraction,0.00227321
+2110,mid,109,0.0135758,rdgo,1986-1999,Oil and gas extraction,0.00227321
+2120,low,26,0.00324513,rdgo,1986-1999,"Mining, except oil and gas",0.000806937
+2120,mid,77,0.00959024,rdgo,1986-1999,"Mining, except oil and gas",0.000806937
+2211,mid,396,0.0493212,rdgo,1986-1999,Electric power,0.0017033
+2212,mid,53,0.00660107,rdgo,1986-1999,Natural gas distribution,0.00193073
+2213,mid,103,0.0128285,rdgo,1986-1999,"Water, Sewage, and other systems",0.00182829
+2300,low,2812,0.350974,rdgo,1986-1999,Construction,0.00028291
+3110,high,280,0.0349738,rdgo,1986-1999,Food manufacturing,0.0042866
+3110,mid,105,0.0130776,rdgo,1986-1999,Food manufacturing,0.0042866
+3120,high,89,0.0111167,rdgo,1986-1999,"Beverage, and tobacco product manufacturing",0.0046479
+3120,mid,20,0.00249097,rdgo,1986-1999,"Beverage, and tobacco product manufacturing",0.0046479
+313T,mid,81,0.0100884,rdgo,1986-1999,Textile mills and textile product mills,0.00258723
+315A,mid,121,0.0150704,rdgo,1986-1999,Apparel and leather and allied products,0.00262269
+3210,low,53,0.00661508,rdgo,1986-1999,Wood products,0.000564436
+3210,mid,283,0.0352472,rdgo,1986-1999,Wood products,0.000564436
+3220,high,198,0.0247315,rdgo,1986-1999,Paper products,0.00493459
+3230,high,51,0.00637022,rdgo,1986-1999,Printing and related support activities,0.00284922
+3230,mid,274,0.0341263,rdgo,1986-1999,Printing and related support activities,0.00284922
+3240,high,64,0.007994,rdgo,1986-1999,Petroleum and coal products,0.020409
+3250,high,97,0.0121159,rdgo,1986-1999,Chemical products,0.0528582
+3250X,high,319,0.0398451,rdgo,1986-1999,Chemical products except pharmaceuticals (excl. RD11),0.0252572
+3260,high,241,0.0301024,rdgo,1986-1999,Plastics and rubber products,0.00840678
+3270,high,154,0.0192356,rdgo,1986-1999,Nonmetallic mineral products,0.0208871
+3310,high,237,0.0296028,rdgo,1986-1999,Primary metals,0.00754708
+3320,high,466,0.0582063,rdgo,1986-1999,Fabricated metal products,0.00795733
+3330,high,623,0.0778166,rdgo,1986-1999,Machinery,0.0211811
+3340,high,454,0.0567075,rdgo,1986-1999,Computer and electronic products,0.0576176
+3350,high,332,0.0414689,rdgo,1986-1999,"Electrical equipment, appliances, and components",0.0186928
+336M,high,588,0.0734449,rdgo,1986-1999,"Motor vehicles, bodies and trailers, and parts",0.0347072
+336O,high,247,0.0308519,rdgo,1986-1999,Other transportation equipment,0.0523905
+336OX,high,132,0.0164876,rdgo,1986-1999,Other transportation equipment except aerospace (excl. RD32),0.0122255
+3370,high,87,0.0108668,rdgo,1986-1999,Furniture and related products,0.00362913
+3370,mid,63,0.00784656,rdgo,1986-1999,Furniture and related products,0.00362913
+3380,high,111,0.0138646,rdgo,1986-1999,Medical equipment and supplies,0.0396417
+3390,high,152,0.0189858,rdgo,1986-1999,Other manufacturing,0.0200133
+4210,high,338,0.0422183,rdgo,1986-1999,Durable goods,0.00334247
+4210,mid,544,0.0677544,rdgo,1986-1999,Durable goods,0.00334247
+4220,mid,515,0.0641425,rdgo,1986-1999,Nondurable goods,0.00136851
+4410,mid,617,0.0768464,rdgo,1986-1999,Motor vehicle and parts dealers,0.00146023
+442R,mid,998,0.124299,rdgo,1986-1999,Other retail,0.00112346
+4450,mid,452,0.0562959,rdgo,1986-1999,Food and beverage stores,0.00148842
+4520,mid,203,0.0252833,rdgo,1986-1999,General merchandise stores,0.00122347
+4810,low,105,0.0131053,rdgo,1986-1999,Air transportation,0.000454917
+4810,mid,233,0.0290198,rdgo,1986-1999,Air transportation,0.000454917
+4820,mid,136,0.0169386,rdgo,1986-1999,Railroad transportation,0.00118939
+4830,low,6,0.000748877,rdgo,1986-1999,Water transportation,0.000459983
+4830,mid,38,0.00473284,rdgo,1986-1999,Water transportation,0.000459983
+4840,low,797,0.0994758,rdgo,1986-1999,Truck transportation,0.000176038
+4850,low,145,0.0180979,rdgo,1986-1999,Transit and ground passenger transportation,0.000281106
+4850,mid,8,0.000996388,rdgo,1986-1999,Transit and ground passenger transportation,0.000281106
+4860,low,1,0.000124813,rdgo,1986-1999,Pipeline transportation,0.000868839
+4860,mid,7,0.00087184,rdgo,1986-1999,Pipeline transportation,0.000868839
+487S,low,10,0.00124813,rdgo,1986-1999,Other transportation and support activities,0.000393322
+487S,mid,18,0.00224187,rdgo,1986-1999,Other transportation and support activities,0.000393322
+4930,low,26,0.00324513,rdgo,1986-1999,Warehousing and storage,0.000220454
+5110X,high,22,0.00274794,rdgo,1986-1999,Publishing except software (printing values as proxy),0.00283069
+5110X,mid,138,0.0171877,rdgo,1986-1999,Publishing except software (printing values as proxy),0.00283069
+5120,low,76,0.00948577,rdgo,1986-1999,Motion picture and sound recording industries,0.000414627
+5120,mid,13,0.00161913,rdgo,1986-1999,Motion picture and sound recording industries,0.000414627
+5130,high,472,0.0589558,rdgo,1986-1999,Broadcasting and telecommunications,0.0262516
+5140,high,3,0.000374719,rdgo,1986-1999,Information and data processing services,0.0314139
+5221,high,23,0.00287285,rdgo,1986-1999,Depository credit intermediation,0.00228232
+5221,low,19,0.00237144,rdgo,1986-1999,Depository credit intermediation,0.00228232
+5221,mid,188,0.0234151,rdgo,1986-1999,Depository credit intermediation,0.00228232
+5229,high,4,0.000499625,rdgo,1986-1999,Nondepository credit intermediation,0.00291742
+5229,low,1,0.000124813,rdgo,1986-1999,Nondepository credit intermediation,0.00291742
+5229,mid,26,0.00323826,rdgo,1986-1999,Nondepository credit intermediation,0.00291742
+5230,high,108,0.0134899,rdgo,1986-1999,"Securities, commodity contracts, and investments",0.00376374
+5230,low,14,0.00174738,rdgo,1986-1999,"Securities, commodity contracts, and investments",0.00376374
+5230,mid,59,0.00734836,rdgo,1986-1999,"Securities, commodity contracts, and investments",0.00376374
+5243,low,424,0.0529206,rdgo,1986-1999,Insurance agencies and brokers and related services,0
+524A,high,25,0.00312266,rdgo,1986-1999,Insurance carriers,0.00365357
+524A,low,3,0.000374438,rdgo,1986-1999,Insurance carriers,0.00365357
+524A,mid,20,0.00249097,rdgo,1986-1999,Insurance carriers,0.00365357
+5310,low,337,0.0420619,rdgo,1986-1999,Real estate,0.000167296
+5320,low,40,0.00499251,rdgo,1986-1999,Rental and leasing services and lessors of intangible assets,0.000239519
+5320,mid,18,0.00224187,rdgo,1986-1999,Rental and leasing services and lessors of intangible assets,0.000239519
+5411,low,201,0.0250874,rdgo,1986-1999,Legal services,0
+5412,high,43,0.00537097,rdgo,1986-1999,"Miscellaneous professional, scientific, and technical services",0.0263183
+5412X,high,873,0.109043,rdgo,1986-1999,Prof. and technical services except scientific R&D (excl. RD70),0.0254668
+5415,high,269,0.0335998,rdgo,1986-1999,Computer systems design and related services,0.0207824
+5415,low,18,0.00224663,rdgo,1986-1999,Computer systems design and related services,0.0207824
+5610,low,568,0.0708937,rdgo,1986-1999,Administrative and support services,0
+5620,high,13,0.00162378,rdgo,1986-1999,Waste management and remediation services,0.00145666
+5620,mid,142,0.0176859,rdgo,1986-1999,Waste management and remediation services,0.00145666
+6100,high,479,0.0598301,rdgo,1986-1999,Educational services,0.00768561
+6100X,low,885,0.110459,rdgo,1986-1999,Educational services except colleges (excl. RD91),0
+6210,high,220,0.0274794,rdgo,1986-1999,Ambulatory health care services,0.00340935
+6210,mid,175,0.021796,rdgo,1986-1999,Ambulatory health care services,0.00340935
+622H,high,76,0.00949288,rdgo,1986-1999,Hospitals,0.00253047
+622H,mid,424,0.0528086,rdgo,1986-1999,Hospitals,0.00253047
+6230,mid,107,0.0133267,rdgo,1986-1999,Nursing and residential care facilities,0.00149546
+6240,low,127,0.0158512,rdgo,1986-1999,Social assistance,0.000305781
+6240,mid,13,0.00161913,rdgo,1986-1999,Social assistance,0.000305781
+711A,low,42,0.00524214,rdgo,1986-1999,"Performing arts, spectator sports, museums, and related activities",0.000587314
+711A,mid,113,0.014074,rdgo,1986-1999,"Performing arts, spectator sports, museums, and related activities",0.000587314
+7130,low,10,0.00124813,rdgo,1986-1999,"Amusements, gambling, and recreation industries",0.000843725
+7130,mid,41,0.00510649,rdgo,1986-1999,"Amusements, gambling, and recreation industries",0.000843725
+7210,mid,123,0.0153195,rdgo,1986-1999,Accommodation,0.000997966
+7220,low,349,0.0435597,rdgo,1986-1999,Food services and drinking places,0.000455596
+7220,mid,42,0.00523104,rdgo,1986-1999,Food services and drinking places,0.000455596
+8100,high,101,0.0126155,rdgo,1986-1999,"Other services, except government",0.00127226
+8100,mid,933,0.116204,rdgo,1986-1999,"Other services, except government",0.00127226
+110C,low,559,0.0533703,rdgo,2000-2022,Farms,0
+113F,low,229,0.0218637,rdgo,2000-2022,"Forestry, fishing, and related activities",0
+2110,high,99,0.0104751,rdgo,2000-2022,Oil and gas extraction,0.0102763
+2120,high,38,0.00402074,rdgo,2000-2022,"Mining, except oil and gas",0.00337749
+2120,mid,73,0.0084247,rdgo,2000-2022,"Mining, except oil and gas",0.00337749
+2130,high,26,0.00275103,rdgo,2000-2022,Support activities for mining,0.00299725
+2130,mid,43,0.00496249,rdgo,2000-2022,Support activities for mining,0.00299725
+2211,low,50,0.00477373,rdgo,2000-2022,Electric power,0.00105495
+2211,mid,293,0.0338142,rdgo,2000-2022,Electric power,0.00105495
+2212,low,21,0.00200496,rdgo,2000-2022,Natural gas distribution,0.000641709
+2212,mid,10,0.00115407,rdgo,2000-2022,Natural gas distribution,0.000641709
+2213,low,91,0.00868818,rdgo,2000-2022,"Water, Sewage, and other systems",0.000771892
+2213,mid,61,0.00703982,rdgo,2000-2022,"Water, Sewage, and other systems",0.000771892
+2300,low,3046,0.290815,rdgo,2000-2022,Construction,0.000753821
+2300,mid,729,0.0841316,rdgo,2000-2022,Construction,0.000753821
+3110,high,335,0.035446,rdgo,2000-2022,Food manufacturing,0.00487477
+3110,mid,60,0.00692441,rdgo,2000-2022,Food manufacturing,0.00487477
+3120,high,108,0.0114274,rdgo,2000-2022,"Beverage, and tobacco product manufacturing",0.00581538
+3120,mid,11,0.00126947,rdgo,2000-2022,"Beverage, and tobacco product manufacturing",0.00581538
+313T,high,22,0.0023278,rdgo,2000-2022,Textile mills and textile product mills,0.00657535
+313T,mid,7,0.000807848,rdgo,2000-2022,Textile mills and textile product mills,0.00657535
+315A,high,44,0.00465559,rdgo,2000-2022,Apparel and leather and allied products,0.0166038
+315A,mid,5,0.000577034,rdgo,2000-2022,Apparel and leather and allied products,0.0166038
+3210,low,93,0.00887913,rdgo,2000-2022,Wood products,0.000707134
+3210,mid,89,0.0102712,rdgo,2000-2022,Wood products,0.000707134
+3220,high,179,0.0189398,rdgo,2000-2022,Paper products,0.00709623
+3230,high,137,0.0144958,rdgo,2000-2022,Printing and related support activities,0.00569018
+3230,mid,40,0.00461627,rdgo,2000-2022,Printing and related support activities,0.00569018
+3240,high,77,0.00814729,rdgo,2000-2022,Petroleum and coal products,0.0134514
+3250,high,151,0.0159771,rdgo,2000-2022,Chemical products,0.0997467
+3250X,high,254,0.0268755,rdgo,2000-2022,Chemical products except pharmaceuticals (excl. RD11),0.0205296
+3260,high,304,0.0321659,rdgo,2000-2022,Plastics and rubber products,0.00949454
+3270,high,146,0.0154481,rdgo,2000-2022,Nonmetallic mineral products,0.0268238
+3310,high,245,0.0259232,rdgo,2000-2022,Primary metals,0.0102814
+3320,high,439,0.0464501,rdgo,2000-2022,Fabricated metal products,0.00952236
+3330,high,557,0.0589356,rdgo,2000-2022,Machinery,0.0260098
+3340,high,321,0.0339647,rdgo,2000-2022,Computer and electronic products,0.156813
+3350,high,204,0.021585,rdgo,2000-2022,"Electrical equipment, appliances, and components",0.027775
+336M,high,690,0.0730081,rdgo,2000-2022,"Motor vehicles, bodies and trailers, and parts",0.0354387
+336O,high,304,0.0321659,rdgo,2000-2022,Other transportation equipment,0.0505857
+336OX,high,79,0.0083589,rdgo,2000-2022,Other transportation equipment except aerospace (excl. RD32),0.0177566
+3370,high,135,0.0142842,rdgo,2000-2022,Furniture and related products,0.00479478
+3370,mid,42,0.00484709,rdgo,2000-2022,Furniture and related products,0.00479478
+3380,high,153,0.0161888,rdgo,2000-2022,Medical equipment and supplies,0.0348681
+3390,high,160,0.0169294,rdgo,2000-2022,Other manufacturing,0.0334093
+4210,high,251,0.026558,rdgo,2000-2022,Durable goods,0.00349739
+4210,mid,573,0.0661281,rdgo,2000-2022,Durable goods,0.00349739
+4220,low,54,0.00515562,rdgo,2000-2022,Nondurable goods,0.00211957
+4220,mid,509,0.0587421,rdgo,2000-2022,Nondurable goods,0.00211957
+4410,low,72,0.00687416,rdgo,2000-2022,Motor vehicle and parts dealers,0.0022075
+4410,mid,527,0.0608194,rdgo,2000-2022,Motor vehicle and parts dealers,0.0022075
+442R,low,106,0.0101203,rdgo,2000-2022,Other retail,0.00297225
+442R,mid,1139,0.131448,rdgo,2000-2022,Other retail,0.00297225
+4450,high,159,0.0168236,rdgo,2000-2022,Food and beverage stores,0.00384114
+4450,mid,215,0.0248125,rdgo,2000-2022,Food and beverage stores,0.00384114
+4520,high,146,0.0154481,rdgo,2000-2022,General merchandise stores,0.00392408
+4520,mid,160,0.0184651,rdgo,2000-2022,General merchandise stores,0.00392408
+4810,low,117,0.0111705,rdgo,2000-2022,Air transportation,0.000892378
+4810,mid,62,0.00715522,rdgo,2000-2022,Air transportation,0.000892378
+4820,mid,116,0.0133872,rdgo,2000-2022,Railroad transportation,0.00160042
+4830,low,26,0.00248234,rdgo,2000-2022,Water transportation,0.000518192
+4830,mid,5,0.000577034,rdgo,2000-2022,Water transportation,0.000518192
+4840,low,746,0.071224,rdgo,2000-2022,Truck transportation,0.000239567
+4850,low,122,0.0116479,rdgo,2000-2022,Transit and ground passenger transportation,0.000358417
+4850,mid,22,0.00253895,rdgo,2000-2022,Transit and ground passenger transportation,0.000358417
+4860,mid,20,0.00230814,rdgo,2000-2022,Pipeline transportation,0.0024575
+487S,low,290,0.0276876,rdgo,2000-2022,Other transportation and support activities,0.000255904
+487S,mid,36,0.00415465,rdgo,2000-2022,Other transportation and support activities,0.000255904
+4930,low,71,0.00677869,rdgo,2000-2022,Warehousing and storage,0.000203398
+5110,high,12,0.00126971,rdgo,2000-2022,Publishing industries (including software),0.105543
+5110X,high,93,0.00984023,rdgo,2000-2022,Publishing except software (printing values as proxy),0.00604005
+5110X,mid,19,0.00219273,rdgo,2000-2022,Publishing except software (printing values as proxy),0.00604005
+5120,low,61,0.00582395,rdgo,2000-2022,Motion picture and sound recording industries,0.000689941
+5120,mid,25,0.00288517,rdgo,2000-2022,Motion picture and sound recording industries,0.000689941
+5130,high,560,0.059253,rdgo,2000-2022,Broadcasting and telecommunications,0.00728053
+5140,high,91,0.00962861,rdgo,2000-2022,Information and data processing services,0.0371765
+5221,low,21,0.00200496,rdgo,2000-2022,Depository credit intermediation,0.00240699
+5221,mid,314,0.0362377,rdgo,2000-2022,Depository credit intermediation,0.00240699
+5223,low,15,0.00143212,rdgo,2000-2022,Other intermediation,0.00211705
+5223,mid,100,0.0115407,rdgo,2000-2022,Other intermediation,0.00211705
+5229,mid,24,0.00276976,rdgo,2000-2022,Nondepository credit intermediation,0.00314076
+5230,low,40,0.00381898,rdgo,2000-2022,"Securities, commodity contracts, and investments",0.00245356
+5230,mid,235,0.0271206,rdgo,2000-2022,"Securities, commodity contracts, and investments",0.00245356
+5243,low,476,0.0454459,rdgo,2000-2022,Insurance agencies and brokers and related services,0
+524A,high,24,0.00253941,rdgo,2000-2022,Insurance carriers,0.00406377
+524A,mid,46,0.00530871,rdgo,2000-2022,Insurance carriers,0.00406377
+5250,low,33,0.00315066,rdgo,2000-2022,"Funds, trusts, and other financial vehicles",0.000152021
+5310,low,429,0.0409586,rdgo,2000-2022,Real estate,0.000157719
+5320,low,146,0.0139393,rdgo,2000-2022,Rental and leasing services and lessors of intangible assets,0.000250086
+5411,low,253,0.0241551,rdgo,2000-2022,Legal services,0
+5412,high,104,0.0110041,rdgo,2000-2022,"Miscellaneous professional, scientific, and technical services",0.0292853
+5412X,high,1106,0.117025,rdgo,2000-2022,Prof. and technical services except scientific R&D (excl. RD70),0.0263853
+5415,high,706,0.0747011,rdgo,2000-2022,Computer systems design and related services,0.0406989
+5500,low,9,0.000859271,rdgo,2000-2022,Management of companies and enterprises,0.000317633
+5500,mid,1,0.000115407,rdgo,2000-2022,Management of companies and enterprises,0.000317633
+5610,low,1031,0.0984342,rdgo,2000-2022,Administrative and support services,0
+5620,low,34,0.00324613,rdgo,2000-2022,Waste management and remediation services,0.00131361
+5620,mid,140,0.016157,rdgo,2000-2022,Waste management and remediation services,0.00131361
+6100,high,584,0.0617924,rdgo,2000-2022,Educational services,0.0119873
+6100X,low,1193,0.113901,rdgo,2000-2022,Educational services except colleges (excl. RD91),0
+6210,high,43,0.00454978,rdgo,2000-2022,Ambulatory health care services,0.00314861
+6210,low,42,0.00400993,rdgo,2000-2022,Ambulatory health care services,0.00314861
+6210,mid,478,0.0551645,rdgo,2000-2022,Ambulatory health care services,0.00314861
+622H,high,344,0.0363983,rdgo,2000-2022,Hospitals,0.00321637
+622H,mid,439,0.0506636,rdgo,2000-2022,Hospitals,0.00321637
+6230,high,21,0.00222199,rdgo,2000-2022,Nursing and residential care facilities,0.00301722
+6230,low,13,0.00124117,rdgo,2000-2022,Nursing and residential care facilities,0.00301722
+6230,mid,112,0.0129256,rdgo,2000-2022,Nursing and residential care facilities,0.00301722
+6240,low,126,0.0120298,rdgo,2000-2022,Social assistance,0.000444835
+711A,low,139,0.013271,rdgo,2000-2022,"Performing arts, spectator sports, museums, and related activities",0.000688365
+711A,mid,124,0.0143104,rdgo,2000-2022,"Performing arts, spectator sports, museums, and related activities",0.000688365
+7130,mid,273,0.0315061,rdgo,2000-2022,"Amusements, gambling, and recreation industries",0.00198133
+7210,mid,135,0.0155799,rdgo,2000-2022,Accommodation,0.00206815
+7220,low,720,0.0687416,rdgo,2000-2022,Food services and drinking places,0.000501372
+7220,mid,42,0.00484709,rdgo,2000-2022,Food services and drinking places,0.000501372
+8100,mid,1311,0.151298,rdgo,2000-2022,"Other services, except government",0.00213916
+110C,low,2482,0.0879487,rdgo,all,Farms,0
+113F,low,743,0.0263279,rdgo,all,"Forestry, fishing, and related activities",0
+2110,high,114,0.00421878,rdgo,all,Oil and gas extraction,0.00358675
+2110,mid,259,0.00997573,rdgo,all,Oil and gas extraction,0.00358675
+2120,high,38,0.00140626,rdgo,all,"Mining, except oil and gas",0.00111546
+2120,low,102,0.00361433,rdgo,all,"Mining, except oil and gas",0.00111546
+2120,mid,285,0.0109772,rdgo,all,"Mining, except oil and gas",0.00111546
+2130,high,26,0.000962179,rdgo,all,Support activities for mining,0.00195112
+2130,low,20,0.000708692,rdgo,all,Support activities for mining,0.00195112
+2130,mid,61,0.0023495,rdgo,all,Support activities for mining,0.00195112
+2211,low,50,0.00177173,rdgo,all,Electric power,0.00102369
+2211,mid,1163,0.0447945,rdgo,all,Electric power,0.00102369
+2212,low,21,0.000744127,rdgo,all,Natural gas distribution,0.000846619
+2212,mid,185,0.00712552,rdgo,all,Natural gas distribution,0.000846619
+2213,low,91,0.00322455,rdgo,all,"Water, Sewage, and other systems",0.00102273
+2213,mid,272,0.0104764,rdgo,all,"Water, Sewage, and other systems",0.00102273
+2300,low,8835,0.313065,rdgo,all,Construction,0.00039338
+2300,mid,729,0.0280784,rdgo,all,Construction,0.00039338
+3110,high,668,0.0247206,rdgo,all,Food manufacturing,0.00367263
+3110,mid,722,0.0278088,rdgo,all,Food manufacturing,0.00367263
+3120,high,228,0.00843757,rdgo,all,"Beverage, and tobacco product manufacturing",0.00421356
+3120,mid,165,0.0063552,rdgo,all,"Beverage, and tobacco product manufacturing",0.00421356
+313T,high,22,0.000814151,rdgo,all,Textile mills and textile product mills,0.00226729
+313T,mid,263,0.0101298,rdgo,all,Textile mills and textile product mills,0.00226729
+315A,high,44,0.0016283,rdgo,all,Apparel and leather and allied products,0.00334034
+315A,mid,389,0.0149829,rdgo,all,Apparel and leather and allied products,0.00334034
+3210,low,146,0.00517345,rdgo,all,Wood products,0.00106157
+3210,mid,783,0.0301583,rdgo,all,Wood products,0.00106157
+3220,high,574,0.021242,rdgo,all,Paper products,0.00577322
+3230,high,515,0.0190585,rdgo,all,Printing and related support activities,0.00366312
+3230,mid,379,0.0145977,rdgo,all,Printing and related support activities,0.00366312
+3240,high,314,0.0116202,rdgo,all,Petroleum and coal products,0.0146922
+3250,high,338,0.0125083,rdgo,all,Chemical products,0.0693664
+3250X,high,1054,0.0390053,rdgo,all,Chemical products except pharmaceuticals (excl. RD11),0.0268039
+3260,high,729,0.026978,rdgo,all,Plastics and rubber products,0.00981954
+3270,high,576,0.021316,rdgo,all,Nonmetallic mineral products,0.0172314
+3310,high,1016,0.037599,rdgo,all,Primary metals,0.00687329
+3320,high,1613,0.0596921,rdgo,all,Fabricated metal products,0.00737002
+3330,high,2296,0.0849678,rdgo,all,Machinery,0.0200633
+3340,high,1363,0.0504404,rdgo,all,Computer and electronic products,0.0800717
+3350,high,1136,0.0420398,rdgo,all,"Electrical equipment, appliances, and components",0.0261189
+336M,high,2308,0.0854119,rdgo,all,"Motor vehicles, bodies and trailers, and parts",0.0307949
+336O,high,949,0.0351195,rdgo,all,Other transportation equipment,0.0460629
+336OX,high,386,0.0142847,rdgo,all,Other transportation equipment except aerospace (excl. RD32),0.0103825
+336OX,mid,17,0.000654778,rdgo,all,Other transportation equipment except aerospace (excl. RD32),0.0103825
+3370,high,277,0.0102509,rdgo,all,Furniture and related products,0.00373568
+3370,mid,220,0.0084736,rdgo,all,Furniture and related products,0.00373568
+3380,high,357,0.0132115,rdgo,all,Medical equipment and supplies,0.0344568
+3390,high,490,0.0181334,rdgo,all,Other manufacturing,0.0223456
+4210,high,589,0.0217971,rdgo,all,Durable goods,0.00261313
+4210,mid,1944,0.0748758,rdgo,all,Durable goods,0.00261313
+4220,low,54,0.00191347,rdgo,all,Nondurable goods,0.00128995
+4220,mid,1618,0.0623195,rdgo,all,Nondurable goods,0.00128995
+4410,low,72,0.00255129,rdgo,all,Motor vehicle and parts dealers,0.00129845
+4410,mid,1898,0.073104,rdgo,all,Motor vehicle and parts dealers,0.00129845
+442R,low,106,0.00375607,rdgo,all,Other retail,0.00151168
+442R,mid,3348,0.128953,rdgo,all,Other retail,0.00151168
+4450,high,159,0.00588409,rdgo,all,Food and beverage stores,0.00187745
+4450,mid,1064,0.0409814,rdgo,all,Food and beverage stores,0.00187745
+4520,high,146,0.005403,rdgo,all,General merchandise stores,0.00204189
+4520,mid,592,0.0228017,rdgo,all,General merchandise stores,0.00204189
+4810,low,451,0.015981,rdgo,all,Air transportation,0.000427289
+4810,mid,330,0.0127104,rdgo,all,Air transportation,0.000427289
+4820,low,31,0.00109847,rdgo,all,Railroad transportation,0.000704915
+4820,mid,528,0.0203366,rdgo,all,Railroad transportation,0.000704915
+4830,low,90,0.00318911,rdgo,all,Water transportation,0.000255532
+4830,mid,71,0.00273466,rdgo,all,Water transportation,0.000255532
+4840,low,2326,0.0824209,rdgo,all,Truck transportation,0.000149761
+4850,low,434,0.0153786,rdgo,all,Transit and ground passenger transportation,0.000215
+4850,mid,30,0.00115549,rdgo,all,Transit and ground passenger transportation,0.000215
+4860,low,15,0.000531519,rdgo,all,Pipeline transportation,0.00108525
+4860,mid,38,0.00146362,rdgo,all,Pipeline transportation,0.00108525
+487S,low,325,0.0115162,rdgo,all,Other transportation and support activities,0.000247865
+487S,mid,68,0.00261911,rdgo,all,Other transportation and support activities,0.000247865
+4930,low,155,0.00549236,rdgo,all,Warehousing and storage,0.000136457
+5110,high,12,0.000444083,rdgo,all,Publishing industries (including software),0.105543
+5110X,high,299,0.0110651,rdgo,all,Publishing except software (printing values as proxy),0.00383651
+5110X,mid,188,0.00724107,rdgo,all,Publishing except software (printing values as proxy),0.00383651
+5120,low,202,0.00715779,rdgo,all,Motion picture and sound recording industries,0.000409808
+5120,mid,42,0.00161769,rdgo,all,Motion picture and sound recording industries,0.000409808
+5130,high,1377,0.0509585,rdgo,all,Broadcasting and telecommunications,0.0144136
+5130,mid,100,0.00385164,rdgo,all,Broadcasting and telecommunications,0.0144136
+5140,high,99,0.00366368,rdgo,all,Information and data processing services,0.035695
+5221,high,23,0.000851158,rdgo,all,Depository credit intermediation,0.0015498
+5221,low,334,0.0118352,rdgo,all,Depository credit intermediation,0.0015498
+5221,mid,502,0.0193352,rdgo,all,Depository credit intermediation,0.0015498
+5223,low,15,0.000531519,rdgo,all,Other intermediation,0.00211705
+5223,mid,100,0.00385164,rdgo,all,Other intermediation,0.00211705
+5229,high,4,0.000148028,rdgo,all,Nondepository credit intermediation,0.000952979
+5229,low,120,0.00425215,rdgo,all,Nondepository credit intermediation,0.000952979
+5229,mid,50,0.00192582,rdgo,all,Nondepository credit intermediation,0.000952979
+5230,high,108,0.00399674,rdgo,all,"Securities, commodity contracts, and investments",0.00235411
+5230,low,174,0.00616562,rdgo,all,"Securities, commodity contracts, and investments",0.00235411
+5230,mid,294,0.0113238,rdgo,all,"Securities, commodity contracts, and investments",0.00235411
+5243,low,1353,0.047943,rdgo,all,Insurance agencies and brokers and related services,0
+524A,high,49,0.00181334,rdgo,all,Insurance carriers,0.00217932
+524A,low,96,0.00340172,rdgo,all,Insurance carriers,0.00217932
+524A,mid,66,0.00254208,rdgo,all,Insurance carriers,0.00217932
+5250,low,33,0.00116934,rdgo,all,"Funds, trusts, and other financial vehicles",0.000152021
+5310,low,1093,0.03873,rdgo,all,Real estate,0.000113486
+5320,low,244,0.00864604,rdgo,all,Rental and leasing services and lessors of intangible assets,0.000192384
+5320,mid,18,0.000693294,rdgo,all,Rental and leasing services and lessors of intangible assets,0.000192384
+5411,low,690,0.0244499,rdgo,all,Legal services,0
+5412,high,181,0.00669825,rdgo,all,"Miscellaneous professional, scientific, and technical services",0.0264543
+5412X,high,2649,0.0980312,rdgo,all,Prof. and technical services except scientific R&D (excl. RD70),0.0249654
+5415,high,975,0.0360817,rdgo,all,Computer systems design and related services,0.0313725
+5415,low,131,0.00464193,rdgo,all,Computer systems design and related services,0.0313725
+5500,low,9,0.000318911,rdgo,all,Management of companies and enterprises,0.000317633
+5500,mid,1,3.85164e-05,rdgo,all,Management of companies and enterprises,0.000317633
+5610,low,1920,0.0680344,rdgo,all,Administrative and support services,0
+5620,high,13,0.000481089,rdgo,all,Waste management and remediation services,0.0010292
+5620,low,84,0.00297651,rdgo,all,Waste management and remediation services,0.0010292
+5620,mid,380,0.0146362,rdgo,all,Waste management and remediation services,0.0010292
+6100,high,1667,0.0616905,rdgo,all,Educational services,0.00855667
+6100X,low,3266,0.115729,rdgo,all,Educational services except colleges (excl. RD91),0
+6210,high,284,0.01051,rdgo,all,Ambulatory health care services,0.00285267
+6210,low,42,0.00148825,rdgo,all,Ambulatory health care services,0.00285267
+6210,mid,973,0.0374764,rdgo,all,Ambulatory health care services,0.00285267
+622H,high,835,0.0309007,rdgo,all,Hospitals,0.00323847
+622H,mid,933,0.0359358,rdgo,all,Hospitals,0.00323847
+6230,high,21,0.000777145,rdgo,all,Nursing and residential care facilities,0.00188185
+6230,low,13,0.00046065,rdgo,all,Nursing and residential care facilities,0.00188185
+6230,mid,313,0.0120556,rdgo,all,Nursing and residential care facilities,0.00188185
+6240,low,312,0.0110556,rdgo,all,Social assistance,0.000301529
+6240,mid,35,0.00134807,rdgo,all,Social assistance,0.000301529
+711A,low,229,0.00811452,rdgo,all,"Performing arts, spectator sports, museums, and related activities",0.000539393
+711A,mid,296,0.0114008,rdgo,all,"Performing arts, spectator sports, museums, and related activities",0.000539393
+7130,low,29,0.0010276,rdgo,all,"Amusements, gambling, and recreation industries",0.00158544
+7130,mid,343,0.0132111,rdgo,all,"Amusements, gambling, and recreation industries",0.00158544
+7210,low,8,0.000283477,rdgo,all,Accommodation,0.00104013
+7210,mid,415,0.0159843,rdgo,all,Accommodation,0.00104013
+7220,low,1275,0.0451791,rdgo,all,Food services and drinking places,0.000392045
+7220,mid,212,0.00816547,rdgo,all,Food services and drinking places,0.000392045
+8100,high,101,0.0037377,rdgo,all,"Other services, except government",0.00130499
+8100,mid,3281,0.126372,rdgo,all,"Other services, except government",0.00130499

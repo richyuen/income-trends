@@ -67,7 +67,7 @@ def main():
     dsm = pd.DataFrame(dsm)
 
     top = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for pk in ["1967-1985", "2000-2022"]:
             x = bi[(bi["measure"] == m) & (bi["period"] == pk) & (bi["bin"] == "high")].sort_values("n", ascending=False).head(6)
             top.append(dict(measure=m, period=pk, rows=records(x, ["bea_title", "share_of_bin", "mean_intensity"], 3)))
@@ -81,12 +81,12 @@ def main():
                         "s2_trans_se"]),
         disp=records(d[~d["period"].str.startswith("y")], ["sex", "measure", "period", "bin", "n_obs", "sd", "p90_p10",
                                                            "p50_p10", "p90_p50", "rel_level"]),
-        dec=records(dec, ["measure", "decile", "n_obs", "mean_resid", "sd", "loss30", "drop_half", "kelley", "p50_p10",
+        dec=records(dec, ["measure", "decile", "n_obs", "mean_resid", "sd", "loss30", "gain30", "drop_half", "kelley", "p50_p10",
                           "p90_p50"]),
         smooth=records(sm, list(sm.columns)),
         dsmooth=records(dsm, list(dsm.columns)),
-        intensity=records(iy, ["year", "mean_rd", "mean_ict", "mean_rd_high", "mean_ict_high", "mean_rd_mid",
-                               "mean_ict_mid"]),
+        intensity=records(iy, ["year", "mean_rd", "mean_ict", "mean_rdgo", "mean_rd_high", "mean_ict_high",
+                               "mean_rdgo_high", "mean_rd_mid", "mean_ict_mid", "mean_rdgo_mid"]),
         reg=records(reg, ["sex", "outcome", "measure", "spec", "term", "coef", "se", "n_obs", "mean_y"]),
         top=top,
         ext=dict(pct=records(ext["percentiles"], list(ext["percentiles"].columns)),
@@ -103,8 +103,53 @@ def main():
                                            "s2_perm_se", "s2_trans", "s2_trans_se"]),
                  r=records(odd["regressions"], ["set", "outcome", "measure", "spec", "coef", "se", "n_obs", "mean_y"]),
                  n={k: int(v) for k, v in odd["sample"].iloc[0].items()}),
+        se=records(pd.read_csv(os.path.join(OUT, "se_clustering.csv")),
+                   ["sample", "outcome", "measure", "spec", "coef", "se_person", "se_industry", "se_industry_year",
+                    "se_twoway"]),
         lags=records(lags, ["measure", "outcome", "timing", "coef", "se", "n_obs", "mean_y", "scale_sd", "within_sd"]),
     )
+    # ---- macro review checks: cyclicality, confounders, shift-share, model-ready moments and welfare
+    rd_ = lambda f: pd.read_csv(os.path.join(OUT, f))
+    gmm = g[(g["sex"] == "men") & (g["period"] == "all")]
+    smm = s[(s["sex"] == "men") & (s["period"] == "all")]
+    csm = cs[(cs["sex"] == "men") & (cs["period"] == "all")]
+    oa = odd["annual"][odd["annual"]["set"].str.startswith("1968")]
+    oy, wf = rd_("oneyear_moments.csv"), rd_("welfare.csv")
+    pc = ext["percentiles"][ext["percentiles"]["period"] == "all"]
+    mrows = []
+    for m in ["rdgo", "rd", "ict"]:
+        for bn in ["low", "mid", "high", "gov"]:
+            def one(D, col):
+                x = D[(D["measure"] == m) & (D["bin"] == bn)]
+                return float(x[col].iloc[0]) if len(x) else None
+            w2 = wf[(wf["measure"] == m) & (wf["bin"] == bn) & (wf["estimator"] == "two-year moments")]
+            wc = wf[(wf["measure"] == m) & (wf["bin"] == bn) & (wf["estimator"] == "Carroll-Samwick")]
+            wv = lambda D, gm, col: float(D[D["gamma"] == gm][col].iloc[0]) if len(D) else None
+            mrows.append(dict(
+                measure=m, bin=bn,
+                perm_2yr=one(smm, "s2_perm"), trans_2yr=one(smm, "s2_trans"),
+                perm_cs=one(csm, "s2_perm"), trans_cs=one(csm, "s2_trans"),
+                perm_1yr=one(oa, "s2_perm"), trans_1yr=one(oa, "s2_trans"),
+                sd_1yr=one(oy, "sd1"), skew_1yr=one(oy, "skew1"), kurt_1yr=one(oy, "kurt1"), kelley_1yr=one(oy, "kelley1"),
+                sd_2yr=one(gmm, "sd"), skew_2yr=one(gmm, "skew"), kurt_2yr=one(gmm, "kurt"), kelley_2yr=one(gmm, "kelley"),
+                loss30=one(gmm, "loss30") * 100, drop_half=one(gmm, "drop_half") * 100,
+                gain30=one(pc, "gain30") if bn != "gov" else None,
+                cost_g2=wv(w2, 2, "cost_total"), cost_trans_g2=wv(w2, 2, "cost_trans_only"),
+                cost_trans_g5=wv(w2, 5, "cost_trans_only"), pay_high_g2=wv(w2, 2, "pay_for_high"),
+                cost_g2_cs=wv(wc, 2, "cost_total"), cost_trans_g2_cs=wv(wc, 2, "cost_trans_only"),
+                pay_high_g2_cs=wv(wc, 2, "pay_for_high")))
+    mr = pd.DataFrame(mrows)
+    mr.to_csv(os.path.join(OUT, "model_ready.csv"), index=False, float_format="%.5g")
+    data["macro"] = dict(
+        cyc=records(rd_("cyc_regressions.csv"), ["sample", "outcome", "measure", "spec", "rank", "rank_se", "rank_x_dU",
+                                                 "rank_x_dU_se", "sd_dU"]),
+        cyct=records(rd_("cyc_terciles.csv"), ["measure", "state", "bin", "n_obs", "loss30", "loss30_se", "gain30",
+                                               "gain30_se", "kelley", "kelley_se"]),
+        conf=records(rd_("conf_regressions.csv"), list(rd_("conf_regressions.csv").columns)),
+        ss=records(rd_("shiftshare.csv"), list(rd_("shiftshare.csv").columns)),
+        ssc=records(rd_("shiftshare_composition.csv"), ["t", "low", "mid", "high"]),
+        ssg=records(rd_("shiftshare_thirds.csv"), list(rd_("shiftshare_thirds.csv").columns)),
+        model=records(mr, list(mr.columns)))
     html = open(TEMPLATE).read().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     with open(PAGE, "w") as f:
         f.write(html)

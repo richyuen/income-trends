@@ -11,7 +11,7 @@ Sample (main): SRC men aged 25-60, earnings at or above $2,000 in 1992 dollars (
 
 Technology intensity: R&D share of the industry's fixed-asset net stock (rd_stock_share; R&D, mostly manufacturing,
 pharma, software, professional services) and ICT share (ict_stock_share; computers, communications equipment,
-software; information, finance, business services). rd_go (R&D / gross output) is a robustness measure. Because
+software; information, finance, business services). rd_go (R&D / gross output) is the main measure in the report; the stock share is the robustness check. Because
 intensity rises over time, industries are ranked within each year: each BEA industry gets the mid-point percentile of
 its sample workers in that year's intensity distribution (0 = least intensive, 1 = most), and terciles of that rank
 (low / mid / high, about a third of private-sector workers each). Government and private households have no
@@ -66,7 +66,7 @@ PERIODS = {"1967-1985": (1967, 1985), "1986-1999": (1986, 1999), "2000-2022": (2
 BINS = ["low", "mid", "high"]
 AGE = (25, 60)
 N_BOOT = 200
-LOSS = [-0.3, -0.5]               # residual 2-year log changes counted as large losses
+LOSS = [-0.2, -0.3, -0.5]               # residual 2-year log changes counted as large losses
 rng = np.random.default_rng(20261203)
 
 
@@ -187,13 +187,20 @@ def growth_stats(D, w=None):
     return out
 
 
-def boot(D, fn, n=N_BOOT, unit="person_id"):
-    """Point estimate and SEs from a Poisson(1) bootstrap over persons."""
+def boot(D, fn, n=N_BOOT):
+    """Point estimate and SEs from a two-way Poisson(1) bootstrap: each draw weights a row by the product of an
+    independent Poisson(1) weight for its man and one for its origin industry (pigeonhole bootstrap, Owen 2007;
+    Menzel 2021), so the SEs allow for both repeated windows of a man and shocks shared within an industry. Cells
+    with fewer than 10 industries (government, private households) resample men only."""
     est = fn(D, None)
-    uid, uniq = pd.factorize(D[unit])
+    pid, pu = pd.factorize(D["person_id"])
+    iid, iu = pd.factorize(ind_key(D))
+    two = len(iu) >= 10      # government/households: too few industry codes to resample, persons only
     draws = []
     for _ in range(n):
-        w = rng.poisson(1.0, len(uniq))[uid].astype(float)
+        w = rng.poisson(1.0, len(pu))[pid].astype(float)
+        if two:
+            w = w * rng.poisson(1.0, len(iu))[iid]
         if w.sum() == 0:
             continue
         draws.append(fn(D, w))
@@ -231,20 +238,58 @@ def by_bins(G, m, sex, cond, fn, per_periods=PERIODS):
 
 
 # ------------------------------------------------------------------ OLS with person-clustered SEs
+def ind_key(D):
+    """Industry cluster key for a window: origin BEA industry, else the origin PSID industry code (government and
+    private households have no BEA code)."""
+    b = D["bea_code_m2"].astype(object).where(D["bea_code_m2"].notna())
+    return b.astype(str).where(b.notna(), "i" + D["industry_code_m2"].astype(str)).to_numpy()
+
+
+def clusters(D):
+    """Two-way cluster ids (person, origin industry), as an n x 2 object array."""
+    return np.column_stack([D["person_id"].to_numpy().astype(object), ind_key(D)])
+
+
+def _meat(Xe, cl):
+    codes = pd.factorize(cl)[0]
+    S = np.zeros((codes.max() + 1, Xe.shape[1]))
+    np.add.at(S, codes, Xe)
+    return S.T @ S, codes.max() + 1
+
+
+def cluster_vcov(X, e, XtX_inv, cl):
+    """Cluster-robust covariance. cl 1-D: one-way. cl n x 2: two-way (Cameron, Gelbach and Miller 2011),
+    V = V1 + V2 - V12, each with its own small-sample factor; if the result is not positive on the diagonal the
+    larger one-way variance is used for that element. Returns V and the number of first-dimension clusters."""
+    n, k = X.shape
+    Xe = X * e[:, None]
+    adj = lambda G: G / (G - 1) * (n - 1) / (n - k)
+    if cl.ndim == 1:
+        M, G = _meat(Xe, cl)
+        return XtX_inv @ M @ XtX_inv * adj(G), G
+    M1, G1 = _meat(Xe, cl[:, 0])
+    M2, G2 = _meat(Xe, cl[:, 1])
+    M12, G12 = _meat(Xe, np.char.add(cl[:, 0].astype(str), "|" + cl[:, 1].astype(str)))
+    V1 = XtX_inv @ M1 @ XtX_inv * adj(G1)
+    V2 = XtX_inv @ M2 @ XtX_inv * adj(G2)
+    V = V1 + V2 - XtX_inv @ M12 @ XtX_inv * adj(G12)
+    d = np.diag(V).copy()
+    bad = d <= 0
+    if bad.any():
+        idx = np.where(bad)[0]
+        V[idx, idx] = np.maximum(np.diag(V1), np.diag(V2))[idx]
+    return V, G1
+
+
 def ols_cluster(y, X, cl):
+    """OLS with cluster-robust SEs; cl is person ids (one-way) or clusters(D) (two-way person and industry)."""
     ok = np.isfinite(y) & np.isfinite(X).all(axis=1)
     y, X, cl = y[ok], X[ok], cl[ok]
     XtX_inv = np.linalg.pinv(X.T @ X)
     b = XtX_inv @ X.T @ y
     e = y - X @ b
-    codes, _ = pd.factorize(cl)
-    S = np.zeros((codes.max() + 1, X.shape[1]))
-    np.add.at(S, codes, X * e[:, None])
-    G = codes.max() + 1
-    n, k = X.shape
-    adj = G / (G - 1) * (n - 1) / (n - k)
-    V = XtX_inv @ (S.T @ S) @ XtX_inv * adj
-    return b, np.sqrt(np.diag(V)), n, G
+    V, G = cluster_vcov(X, e, XtX_inv, cl)
+    return b, np.sqrt(np.diag(V)), len(y), G
 
 
 def dummies(s, prefix):
@@ -273,7 +318,7 @@ def regressions(G, sex):
             y = y * 100
         if oc == "loss30":
             y = y * 100
-        cl = H["person_id"].to_numpy()
+        cl = clusters(H)
         for m in ["rd", "ict", "rdgo"]:
             rk = H[f"rank_{m}_m2"].to_numpy(float)[:, None]
             specs = {"A": np.column_stack([np.ones(len(H)), rk, base_c.to_numpy()]),
@@ -300,6 +345,13 @@ def regressions(G, sex):
         for i, m in [(1, "rd"), (2, "ict")]:
             rows.append(dict(sex=sex, outcome=oc, outcome_label=olab, measure=m, spec="J", term="rank", coef=b[i],
                              se=se[i], n_obs=n, n_persons=ng, mean_y=np.nanmean(y)))
+        # J with R&D / sales instead of the stock share (term "rank_with_rdgo" for the ICT coefficient)
+        X = np.column_stack([np.ones(len(H)), H["rank_rdgo_m2"].to_numpy(float), H["rank_ict_m2"].to_numpy(float),
+                             base_c.to_numpy()])
+        b, se, n, ng = ols_cluster(y, X, cl)
+        for i, m, tm in [(1, "rdgo", "rank"), (2, "ict", "rank_with_rdgo")]:
+            rows.append(dict(sex=sex, outcome=oc, outcome_label=olab, measure=m, spec="J", term=tm, coef=b[i],
+                             se=se[i], n_obs=n, n_persons=ng, mean_y=np.nanmean(y)))
     return rows
 
 
@@ -314,7 +366,7 @@ def run_sex(sex, full=True):
     intensive = G["g"].notna()
     ext = G["drop_half"].notna()
     shock = G["g"].notna() & G["d1"].notna()
-    meas = ["rd", "ict", "rdgo"] if full else ["rd", "ict"]
+    meas = ["rd", "ict", "rdgo"]
     gm, sm = [], []
     for m in meas:
         rows = by_bins(G, m, tag, intensive, growth_stats)
@@ -342,7 +394,7 @@ def run_sex(sex, full=True):
                                  p50_p10=np.quantile(rr, 0.5) - np.quantile(rr, 0.1),
                                  p90_p50=np.quantile(rr, 0.9) - np.quantile(rr, 0.5),
                                  rel_level=D["r"].mean()))
-        if m in ("rd", "ict"):
+        if m in ("rd", "ict", "rdgo"):
             for (yr, bn), D in S.groupby(["year", f"bin_{m}"]):
                 disp.append(dict(sex=tag, measure=m, period=f"y{yr}", bin=bn, n_obs=len(D), sd=D["r"].std(),
                                  p90_p10=np.quantile(D["r"], 0.9) - np.quantile(D["r"], 0.1), rel_level=D["r"].mean()))
@@ -353,7 +405,7 @@ def run_sex(sex, full=True):
 
     # headline growth moments by year (no bootstrap)
     gy = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for (t, bn), D in G[intensive].groupby(["t", f"bin_{m}_m2"]):
             if len(D) >= 40:
                 gy.append(dict(sex=tag, measure=m, t=t, bin=bn, n_obs=len(D), **growth_stats(D)))
@@ -361,19 +413,20 @@ def run_sex(sex, full=True):
 
     # binned by within-year rank decile (pooled 1967-2022), private sector
     dec = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         H = G[intensive & G[f"rank_{m}_m2"].notna()]
         Hx = G[ext & G[f"rank_{m}_m2"].notna()]
         for d in range(10):
             D = H[(H[f"rank_{m}_m2"] * 10).clip(upper=9.999).astype(int) == d]
             Dx = Hx[(Hx[f"rank_{m}_m2"] * 10).clip(upper=9.999).astype(int) == d]
             dec.append(dict(sex=tag, measure=m, decile=d + 1, n_obs=len(D), mean_rank=D[f"rank_{m}_m2"].mean(),
-                            drop_half=Dx["drop_half"].mean(), **growth_stats(D)))
+                            drop_half=Dx["drop_half"].mean(), gain30=(D["g"] >= 0.3).mean(),
+                            gain50=(D["g"] >= 0.5).mean(), **growth_stats(D)))
     out["growth_by_decile"] = pd.DataFrame(dec)
 
     # CGM / Carroll-Samwick by modal tercile
     cs = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for pk, (a, b) in PERIODS.items():
             P = S[S["year"].between(a, b) & S[f"bin_{m}"].notna()]
             mode = P.groupby(["person_id", f"bin_{m}"]).size().rename("n").reset_index() \
@@ -403,7 +456,7 @@ def run_sex(sex, full=True):
     out["intensity_by_year"] = pd.DataFrame(iy)
     T = pd.read_csv(TECH, usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code").set_index("bea_code")["bea_title"]
     bi = []
-    for m in ["rd", "ict"]:
+    for m in ["rd", "ict", "rdgo"]:
         for pk, (a, b) in PERIODS.items():
             P = S[S["year"].between(a, b) & ~S["gov"]]
             c = P.groupby(["bea_code", f"bin_{m}"]).size().rename("n").reset_index()

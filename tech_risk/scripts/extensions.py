@@ -33,25 +33,20 @@ sys.path.insert(0, HERE)
 import tech_risk as tr  # noqa: E402
 
 QS = [0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95]
-GAIN = [0.3, 0.5]
+GAIN = [0.2, 0.3, 0.5]
 CHG_YEARS = 10
 rng = np.random.default_rng(7)
 
 
 def ols_v(y, X, cl):
-    """OLS with person-clustered covariance; returns b, V, n, n_clusters (rows with NaN dropped)."""
+    """OLS with cluster-robust covariance (two-way when cl = tr.clusters(D)); returns b, V, n, n_persons."""
     ok = np.isfinite(y) & np.isfinite(X).all(axis=1)
     y, X, cl = y[ok], X[ok], cl[ok]
     XtX_inv = np.linalg.pinv(X.T @ X)
     b = XtX_inv @ X.T @ y
     e = y - X @ b
-    codes, _ = pd.factorize(cl)
-    S = np.zeros((codes.max() + 1, X.shape[1]))
-    np.add.at(S, codes, X * e[:, None])
-    G = codes.max() + 1
-    n, k = X.shape
-    V = XtX_inv @ (S.T @ S) @ XtX_inv * G / (G - 1) * (n - 1) / (n - k)
-    return b, V, n, G
+    V, G = tr.cluster_vcov(X, e, XtX_inv, cl)
+    return b, V, len(y), G
 
 
 def demean(M, g):
@@ -126,7 +121,7 @@ def fit(y, x, H, spec):
     if spec == "Ds":
         keep = (H["switch"] == "stayer").to_numpy()
         return fit(y[keep], x[keep], H[keep].reset_index(drop=True), "D")
-    cl = H["person_id"].to_numpy()
+    cl = tr.clusters(H)
     if spec == "E":
         hist = np.column_stack([H["r_m2"].to_numpy(float), H["r_m2"].to_numpy(float) ** 2, H["d1"].to_numpy(float)])
         X = np.column_stack([np.ones(len(H)), x, hist, controls(H)])
@@ -136,10 +131,10 @@ def fit(y, x, H, spec):
         extra = [] if spec == "D" else [H["r_0"].to_numpy(float), H["r_0"].to_numpy(float) ** 2]
         C = np.column_stack([x] + extra + [controls(H)])
         ok = np.isfinite(y) & np.isfinite(C).all(axis=1)
-        pid = pd.factorize(H["person_id"].to_numpy()[ok])[0]
+        pid = pd.factorize(cl[ok][:, 0])[0]
         multi = np.bincount(pid)[pid] > 1                     # singletons carry no within-person information
         yy, CC, cc = y[ok][multi], C[ok][multi], cl[ok][multi]
-        g = pd.factorize(cc)[0]
+        g = pd.factorize(cc[:, 0])[0]
         Yd = demean(yy[:, None], g)[:, 0]
         Cd = demean(CC, g)
         b, V, n, ng = ols_v(Yd, Cd, cc)
@@ -157,8 +152,8 @@ def rif(g, q):
     return qv + (q - (g <= qv)) / f, qv, f
 
 
-OUTCOMES = {"loss30": 100, "loss50": 100, "gain30": 100, "gain50": 100, "drop_half": 100, "sq": 1, "g_ann": 1}
-XVARS = {"rd": ("rank_rd_m2", "z_rd_m2"), "ict": ("rank_ict_m2", "z_ict_m2"),
+OUTCOMES = {"loss20": 100, "gain20": 100, "loss30": 100, "loss50": 100, "gain30": 100, "gain50": 100, "drop_half": 100, "sq": 1, "g_ann": 1}
+XVARS = {"rd": ("rank_rd_m2", "z_rd_m2"), "ict": ("rank_ict_m2", "z_ict_m2"), "rdgo": ("rank_rdgo_m2", "z_rdgo_m2"),
          "rdchg": ("rank_rdchg_m2", "z_rdchg_m2"), "ictchg": ("rank_ictchg_m2", "z_ictchg_m2")}
 
 
@@ -202,12 +197,12 @@ def percentiles(H):
         x = D["g"].to_numpy()
         w = np.ones(len(x)) if w is None else w
         out = {f"p{int(q * 100)}": tr.wq(x, w, q) * 100 for q in QS}
-        for k in ["loss30", "loss50", "gain30", "gain50"]:
+        for k in ["loss20", "loss30", "loss50", "gain20", "gain30", "gain50"]:
             out[k] = (w * D[k].to_numpy()).sum() / w.sum() * 100
         out["mean"] = (w * x).sum() / w.sum() * 100
         return out
     rows = []
-    for m in ["rd", "ict", "rdchg", "ictchg"]:
+    for m in ["rd", "ict", "rdgo", "rdchg", "ictchg"]:
         for pk, (a, b) in tr.PERIODS.items():
             P = H[H["t"].between(a, b)]
             for bn in tr.BINS:
@@ -244,12 +239,12 @@ def heterogeneity(H, G):
             D = D[D[dim].notna()]
             levels = sorted(D[dim].unique(), key=lambda v: ["bottom", "middle", "top"].index(v) if v in ("bottom", "middle", "top") else 0)
             y = D[oc].to_numpy(float) * sc
-            for m in ["rd", "ict"]:
+            for m in ["rd", "ict", "rdgo"]:
                 rk = D[f"rank_{m}_m2"].to_numpy(float)
                 inter = [rk * (D[dim] == lv).to_numpy(float) for lv in levels]
                 mains = [(D[dim] == lv).to_numpy(float) for lv in levels[1:]]
                 X = np.column_stack([np.ones(len(D))] + inter + mains + [controls(D)])
-                b, V, n, ng = ols_v(y, X, D["person_id"].to_numpy())
+                b, V, n, ng = ols_v(y, X, tr.clusters(D))
                 for i, lv in enumerate(levels):
                     grp = D[dim] == lv
                     diff = b[1 + i] - b[1]
