@@ -413,7 +413,8 @@ def run_sex(sex, full=True):
             D = H[(H[f"rank_{m}_m2"] * 10).clip(upper=9.999).astype(int) == d]
             Dx = Hx[(Hx[f"rank_{m}_m2"] * 10).clip(upper=9.999).astype(int) == d]
             dec.append(dict(sex=tag, measure=m, decile=d + 1, n_obs=len(D), mean_rank=D[f"rank_{m}_m2"].mean(),
-                            drop_half=Dx["drop_half"].mean(), **growth_stats(D)))
+                            drop_half=Dx["drop_half"].mean(), gain30=(D["g"] >= 0.3).mean(),
+                            gain50=(D["g"] >= 0.5).mean(), **growth_stats(D)))
     out["growth_by_decile"] = pd.DataFrame(dec)
 
     # CGM / Carroll-Samwick by modal tercile

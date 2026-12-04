@@ -81,7 +81,7 @@ def main():
                         "s2_trans_se"]),
         disp=records(d[~d["period"].str.startswith("y")], ["sex", "measure", "period", "bin", "n_obs", "sd", "p90_p10",
                                                            "p50_p10", "p90_p50", "rel_level"]),
-        dec=records(dec, ["measure", "decile", "n_obs", "mean_resid", "sd", "loss30", "drop_half", "kelley", "p50_p10",
+        dec=records(dec, ["measure", "decile", "n_obs", "mean_resid", "sd", "loss30", "gain30", "drop_half", "kelley", "p50_p10",
                           "p90_p50"]),
         smooth=records(sm, list(sm.columns)),
         dsmooth=records(dsm, list(dsm.columns)),

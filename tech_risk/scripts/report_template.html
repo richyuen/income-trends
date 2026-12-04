@@ -157,14 +157,23 @@ summary{cursor:pointer;font-weight:600}
     <h2>Downside risk falls with R&amp;D intensity across the distribution, and drops most at the top</h2>
     <p>Ranking industries into deciles instead of thirds shows the same thing: the chance of a large relative loss is 15-18% in the bottom six R&amp;D deciles and 12-14% in the top four. The step comes where manufacturing industries start (machinery, motor vehicles, electronics, chemicals, aerospace) along with professional and computer services. For ICT, the bottom decile (agriculture, construction trades and similar) is the riskiest, at 19%, and the rest is flat.</p>
     <p>The share whose earnings halve, which also counts men who stop working, follows the same pattern: about 10% in the bottom half of R&amp;D industries against 7-8% in the top three deciles.</p>
+    <p>The tercile chart under the deciles shows the same comparison by period: the high R&amp;D third has the fewest large losses in every period, with the widest gap in 1967-1985. The upside section below has the matching two charts for gains.</p>
     <p class="small">"Relative" means residual log earnings: each man's log earnings minus the average for his age and year (a year-specific cubic in age), so economy-wide growth and life-cycle growth are taken out.</p>
   </div>
+  <div>
   <figure>
     <div class="ft">Share losing 30+ log points over two years, by decile of industry intensity</div>
     <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D intensity</span><span><i style="background:var(--mid)"></i>ICT intensity</span></div>
     <div class="fig" id="f2"></div>
     <figcaption>All years pooled, men. Decile 1 = least intensive private industries that year.</figcaption>
   </figure>
+  <figure style="margin-top:28px">
+    <div class="ft">Share losing 30+ log points over two years, by tercile and period</div>
+    <div class="key" id="key2b"></div>
+    <div class="fig tall" id="f2b"></div>
+    <figcaption>Tercile of the origin industry; 95% intervals from a bootstrap resampling men and industries. Same chart as at the top, shown here next to the upside version. Switches with the R&amp;D/ICT buttons.</figcaption>
+  </figure>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -172,15 +181,24 @@ summary{cursor:pointer;font-weight:600}
     <h2>Upside risk: R&amp;D-intensive industries also have fewer large gains</h2>
     <p>The same men who are less likely to lose 30+ log points are also less likely to gain that much. Pooled over all years, 11.9% of men in the high R&amp;D tercile gain 30+ log points relative to peers over two years, against 16.1% in the low and 16.3% in the middle tercile. Gains of 50+ log points: 6.0% against 9.3-9.7%. The 95th percentile of two-year growth is +56 log points in the high tercile and +77 to +79 in the others. The gap holds in every period (high tercile 9.9%, 12.2% and 13.9% in the three periods, against 14.8-17.8% in the other two terciles).</p>
     <p>For ICT the upside gap is small: 14.4% in the high tercile against 15.9% in the low.</p>
+    <p>By decile, gains mirror losses: 14-19% of men gain 30+ log points in the bottom six R&amp;D deciles, against 11-13% in the top four, with the step at the same place. For ICT the bottom decile (agriculture, construction trades and similar) has the most large gains (19%), just as it has the most large losses, and the other deciles are flat at 13-16%.</p>
     <p><b>Does the 30-point threshold matter?</b> Moving the cut-off to 20 or 50 log points (about 18% or 39%) gives the same picture. The absolute gap between the high and low R&amp;D thirds is similar at every threshold, so it is a larger share of the base the further out the threshold is: losses of 20+ points 18.3% vs 20.9% (12% fewer), 30+ 12.9% vs 15.7% (18% fewer), 50+ 7.7% vs 10.0% (23% fewer); gains of 20+ 18.3% vs 22.4% (18% fewer), 30+ 11.9% vs 16.1% (26%), 50+ 6.0% vs 9.3% (35%). In spec A the rank coefficients are -4.6, -4.7 and -4.0 points for losses (t -1.8, -1.95, -2.1) and -6.2, -6.4 and -5.1 for gains; with earnings history (E) the loss effects are -6.1, -5.5 and -4.4 (t about -2.3) and the gain effects -1.0 to -1.5 (not significant). So the difference is in the tails, as the quantile regressions below show: moderate changes are about as common in high-tech industries as elsewhere. The 20-point versions are in the outcome switches of the regression tables.</p>
     <p>So in the raw data, R&amp;D-intensive industries mainly <i>compress</i> earnings changes at both ends: fewer big losses and fewer big gains. That reads as more stable jobs rather than pure downside protection. The next section shows that this picture changes once we account for where each man starts.</p>
   </div>
+  <div>
   <figure>
-    <div class="ft">Share of men gaining 30+ log points relative to peers over two years</div>
+    <div class="ft">Share gaining 30+ log points over two years, by decile of industry intensity</div>
+    <div class="key"><span><i style="background:var(--hi)"></i>R&amp;D intensity</span><span><i style="background:var(--mid)"></i>ICT intensity</span></div>
+    <div class="fig" id="f9b"></div>
+    <figcaption>All years pooled, men. Decile 1 = least intensive private industries that year.</figcaption>
+  </figure>
+  <figure style="margin-top:28px">
+    <div class="ft">Share of men gaining 30+ log points relative to peers over two years, by tercile and period</div>
     <div class="key" id="key9"></div>
     <div class="fig tall" id="f9"></div>
-    <figcaption>Tercile of the origin industry; 95% bootstrap intervals. Switches with the R&amp;D/ICT buttons at the top.</figcaption>
+    <figcaption>Tercile of the origin industry; 95% intervals from a bootstrap resampling men and industries. Switches with the R&amp;D/ICT buttons.</figcaption>
   </figure>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -544,7 +562,9 @@ dotRows($("f4"),()=>rowsOf(G,"mean_resid",100),B4,v=>(v>0?"+":"")+v.toFixed(1),{
 lines($("f5"),()=>B4.map(b=>({col:COL[b],dash:b==="gov",w:b==="gov"?1.5:2.25,pts:D.dsmooth.filter(r=>r.measure===M&&r.bin===b).map(r=>[r.t,r.sd])})),v=>v.toFixed(2),{aria:"Cross-sectional SD by year"});
 dotRows($("f6a"),()=>rowsOf(S,"s2_perm"),B4,v=>v.toFixed(3),{aria:"Permanent variance"});
 dotRows($("f6b"),()=>rowsOf(S,"s2_trans"),B4,v=>v.toFixed(3),{aria:"Transitory variance"});
-key("key9",B3);
+key("key9",B3);key("key2b",B4);
+dotRows($("f2b"),()=>rowsOf(G,"loss30",100),B4,v=>v.toFixed(0)+"%",{aria:"Large loss share by tercile and period"});
+lines($("f9b"),()=>["rd","ict"].map(m=>({col:m==="rd"?"var(--hi)":"var(--mid)",dots:true,pts:D.dec.filter(r=>r.measure===m).map(r=>[r.decile,r.gain30*100])})),v=>v.toFixed(0)+"%",{x0:1,x1:10,xticks:[1,2,3,4,5,6,7,8,9,10],aria:"Large gain share by decile"});
 dotRows($("f9"),()=>PER.map(p=>{const v={},se={};B3.forEach(b=>{const r=D.ext.pct.find(x=>x.measure===M&&x.period===p&&x.bin===b);if(r){v[b]=r.gain30;se[b]=r.gain30_se}});return{label:PLAB[p],v,se}}),B3,v=>v.toFixed(0)+"%",{aria:"Large gain share by tercile"});
 lines($("f10"),()=>[["B","var(--lo)"],["A","var(--hi)"],["E","var(--mid)"]].map(([sp,c])=>{const rs=D.ext.rif.filter(r=>r.measure===M&&r.spec===sp&&r.q!=="mean").sort((a,b)=>a.q-b.q);
   return{col:c,dots:true,band:rs.map(r=>[r.q*100,r.coef-1.96*r.se,r.coef+1.96*r.se]),pts:rs.map(r=>[r.q*100,r.coef])}}),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:5,x1:95,xticks:[5,10,25,50,75,90,95],aria:"Quantile regression effects"});
