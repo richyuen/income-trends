@@ -345,6 +345,13 @@ def regressions(G, sex):
         for i, m in [(1, "rd"), (2, "ict")]:
             rows.append(dict(sex=sex, outcome=oc, outcome_label=olab, measure=m, spec="J", term="rank", coef=b[i],
                              se=se[i], n_obs=n, n_persons=ng, mean_y=np.nanmean(y)))
+        # J with R&D / sales instead of the stock share (term "rank_with_rdgo" for the ICT coefficient)
+        X = np.column_stack([np.ones(len(H)), H["rank_rdgo_m2"].to_numpy(float), H["rank_ict_m2"].to_numpy(float),
+                             base_c.to_numpy()])
+        b, se, n, ng = ols_cluster(y, X, cl)
+        for i, m, tm in [(1, "rdgo", "rank"), (2, "ict", "rank_with_rdgo")]:
+            rows.append(dict(sex=sex, outcome=oc, outcome_label=olab, measure=m, spec="J", term=tm, coef=b[i],
+                             se=se[i], n_obs=n, n_persons=ng, mean_y=np.nanmean(y)))
     return rows
 
 
