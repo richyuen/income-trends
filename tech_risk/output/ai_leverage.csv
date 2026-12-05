@@ -1,0 +1,23 @@
+measure,rank,bea_code,bea_title,share,n_post,sd_dx,band_share
+sw,1,3340,Computer and electronic products,0.134778,497,0.620829,0.0657379
+sw,2,5140,Information and data processing services,0.113563,58,2.07944,0.00870701
+sw,3,5130,Broadcasting and telecommunications,0.108498,680,0.613766,0.0735742
+sw,4,336OX,Other transportation equipment except aerospace (excl. RD32),0.0616919,109,1.14195,0.017414
+sw,5,5610,Administrative and support services,0.0523862,901,0.321062,0.130605
+sw,6,5221,Depository credit intermediation,0.0441802,372,0.345991,0.0687854
+sw,7,5230,"Securities, commodity contracts, and investments",0.0409718,289,1.33829,0.0539835
+sw,8,4830,Water transportation,0.0369037,38,0.82696,0.00522421
+sw,9,5415,Computer systems design and related services,0.0365855,666,0.68554,0.0905529
+sw,10,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.0325304,1192,0.243566,0.0291685
+sw,0,3340;5140;5130,top3,0.356839,,,
+rdgo,1,3340,Computer and electronic products,0.439554,497,1.05919,0.120835
+rdgo,2,5415,Computer systems design and related services,0.184036,666,1.00704,0.136384
+rdgo,3,3250,Chemical products,0.089994,153,1.04748,0.0399822
+rdgo,4,336O,Other transportation equipment,0.0479465,345,0.918494,0.0621946
+rdgo,5,5130,Broadcasting and telecommunications,0.0322548,680,0.577777,0.0595291
+rdgo,6,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.0319903,1192,0.383164,0.12661
+rdgo,7,336M,"Motor vehicles, bodies and trailers, and parts",0.0184838,725,0.331962,0.116393
+rdgo,8,3330,Machinery,0.0142873,706,0.326548,0.0639716
+rdgo,9,2110,Oil and gas extraction,0.013869,128,0.478319,0.0115504
+rdgo,10,2300,Construction,0.0120156,3847,0.0438578,0
+rdgo,0,3340;5415;3250,top3,0.713584,,,
