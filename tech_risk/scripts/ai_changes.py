@@ -50,6 +50,7 @@ BIG = 0.3
 NBOOT = int(os.environ.get("NBOOT", 9999))
 BEA = os.path.join(os.path.dirname(tr.TECH), "bea_tech_intensity.csv")
 KLEMS_URL = "https://www.bea.gov/sites/default/files/2020-11/KLEMS-Research-Tables-Underlying-Data_0.xlsx"
+ILPA_URL = "https://www.bea.gov/sites/default/files/2026-04/BEA-BLS-industry-level-production-account-1997-2024.xlsx"
 DL = os.environ.get("BEA_DL", "/tmp/bea_dl")
 
 EST = []
@@ -653,9 +654,42 @@ def level_block(H, Gx):
 
 
 # ------------------------------------------------------------------ the industry side
+def klems_extend(k):
+    """Carry the research file (1963-2016) forward with the official BEA-BLS production account (1997-2024, same 61
+    private industries in the same order): from 1997 each series is the research file's 1997 level times the official
+    series' growth since 1997, so pre-1997 levels are kept and the official (revised) figures drive every later year."""
+    f = os.path.join(DL, "ilpa.xlsx")
+    if not os.path.exists(f):
+        subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-o", f, ILPA_URL], check=True)
+    sheets = {"go.": "Gross Output", "va": "Value Added", "vlcol.": "Labor_Col Compensation", "vln.": "Labor_NoCol Compensation",
+              "goqi.": "Gross Output_Quantity", "hrs": "Labor Hours_Quantity"}
+    names = k.drop_duplicates("indnum").set_index("indnum")["Description"]
+    off = None
+    for col, sh in sheets.items():
+        d = pd.read_excel(f, sh, header=1).iloc[:61]
+        d.insert(0, "indnum", np.arange(1, 62))
+        for i in (1, 13, 28, 41, 53, 61):       # same industries in the same order as the research file
+            assert str(d.loc[i - 1, "Industry Description"]).strip()[:12].lower() == names[i].strip()[:12].lower(), (i, d.loc[i - 1, "Industry Description"], names[i])
+        d = d.drop(columns="Industry Description").melt("indnum", var_name="year", value_name=col)
+        d["year"] = d["year"].astype(float).astype(int)
+        off = d if off is None else off.merge(d, on=["indnum", "year"])
+    k = k.copy()
+    k["va"] = k["go."] - k["ii."]
+    base = k[k["year"] == 1997].set_index("indnum")
+    o97 = off[off["year"] == 1997].set_index("indnum")
+    ext = off[off["year"] > 1997].copy()
+    for col in sheets:
+        ext[col] = ext[col] / ext["indnum"].map(o97[col]) * ext["indnum"].map(base[col])
+    ext.loc[ext["indnum"] == 44, ["vlcol.", "vln."]] = np.nan    # funds and trusts: official labour compensation is erratic (negative in 2020)
+    ext["Description"] = ext["indnum"].map(names)
+    cols = ["indnum", "Description", "year"] + list(sheets)
+    return pd.concat([k.loc[k["year"] <= 1997, cols], ext[cols]]).sort_values(["indnum", "year"]).reset_index(drop=True)
+
+
 def industry_block():
     """Did the industry itself do well when its software/sales rose? Industry-year panel from the BEA-BLS integrated
-    industry-level production account (research file, 61 private industries, 1963-2016): hours, real gross output,
+    industry-level production account (research file 1963-1997 carried forward with the official 1997-2024 file,
+    61 private industries): hours, real gross output,
     output per hour, labour compensation per hour, the labour share of value added and the college share of labour
     compensation. Same exposure as the worker analysis (the industry's rise over t-2 to t, rises and falls
     separately), industry and year dummies, clustered by industry, weighted by the industry's average hours."""
@@ -667,8 +701,8 @@ def industry_block():
         subprocess.run(["curl", "-sfL", "-A", "Mozilla/5.0", "-o", f, KLEMS_URL], check=True)
     k = pd.read_excel(f, "1963-2016", header=1)
     k = k[k["indnum"] <= 61].rename(columns={"yr": "year"})
+    k = klems_extend(k)
     k["lab"] = k["vlcol."] + k["vln."]
-    k["va"] = k["go."] - k["ii."]
     d = pd.read_csv(BEA)
     d = d[~d["bea_code"].str.endswith("X")]
     d["grp"] = d["go_group"].fillna(d["bea_code"]).astype(str)

@@ -346,7 +346,7 @@ def main():
         ir.append(hdr(lab))
         for c, cl in [("l_hrs", "Hours worked"), ("l_q", "Real output"), ("l_prod", "Output per hour"), ("l_pay", "Pay per hour")]:
             ir.append(row(f"ind.w.{c}.{nm}.rise", cl))
-    B["fig_industry"] = dotwhisker(ir, "Industry growth per one-point rise in the industry's software/sales, 1990-2016",
+    B["fig_industry"] = dotwhisker(ir, f"Industry growth per one-point rise in the industry's software/sales, 1990-{int(e('ind.last_year'))}",
                                    "% a year, per 1-point rise in software/sales", lw=250)
     ev = rd("ic_event.csv")
     BINS = [("k<=-11", "11+ years before"), ("-10..-7", "7-10 years before"), (None, "4-6 years before (baseline)"),
@@ -418,10 +418,10 @@ def main():
                         ("labshare", "Labour share of value added", "points over the span"),
                         ("colshare", "College graduates' share of pay", "points over the span")]:
         rows.append([td(cl), td(unit)] + [cc(f"ind.w.{c}.{nm}.rise") for nm in ["during", "next2", "next4"]]
-                    + [cc(f"ind.u.{c}.next2.rise"), cc(f"ind.w.{c}.next2.big")])
+                    + [cc(f"ind.u.{c}.next2.rise"), cc(f"ind.w.{c}.next2.big"), cc(f"ind.w.{c}.next4.big")])
     B["tab_industry"] = table(["Industry outcome", "Unit", "While software/sales rises (t-2 to t)", "Next two years (t to t+2)",
                                "Next four years (t to t+4)", "Next two years, industries weighted equally",
-                               "Next two years, after a rise of 0.3+ points"], rows)
+                               "Next two years, after a rise of 0.3+ points", "Next four years, after a rise of 0.3+ points"], rows)
 
     rows = []
     for m, nm in [("rdgo", "R&amp;D/sales"), ("sw", "Software/sales")]:
