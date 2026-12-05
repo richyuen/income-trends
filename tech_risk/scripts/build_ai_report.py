@@ -260,8 +260,10 @@ def main():
     V["d_tests_sw_loss"] = str(int((boot[boot.index.str.contains("loss30|same|rif|chk.four")]["p_wild"] < 0.05).sum()))
     V["d_lc_band"] = f(e("sw.loss30.band.rise30") / 100 * 1000, 0)                  # extra losers per 1,000 men
     V["d_lc_last"] = f(e("sw.same.last6") / e("sw.same.l2") * e("sw.loss30.band.rise30") / 100 * 1000, 0)
-    V["d_women_minus_men"] = f(e("sw.women.loss30") - e("sw.loss30.rise"), 2, True)
-    V["d_women_minus_men_se"] = f(np.hypot(se("sw.women.loss30"), se("sw.loss30.rise")), 2)
+    V["d_women_minus_men"] = f(e("sw.women_minus_men.loss30"), 2, True)       # pooled model, controls interacted with sex
+    V["d_women_minus_men_se"] = f(se("sw.women_minus_men.loss30"), 2)
+    for nm in ["ratio6", "ratio4"]:
+        V[f"d_{nm}_lo"], V[f"d_{nm}_hi"] = f(e(f"sw.{nm}.lo"), 0), f(e(f"sw.{nm}.hi"), 0)
     lev = rd("ai_leverage.csv")
     for m in ["sw", "rdgo"]:
         t3 = lev[(lev.measure == m) & (lev["rank"] == 0)]["bea_code"].iloc[0].split(";")
@@ -510,6 +512,25 @@ def main():
              td(f(r.c, 2, True)), td(f(r.pct, 0)), td(f(r.c0, 2, True))] for r in topr.itertuples()]
     B["tab_recent"] = table(["Industry (10 largest rises, 2023-2025)", "Share of sample men, %", "Software/sales 2023, %", "2025, %",
                              "Change 2023-25, pts", "Percentile among 1990-2022 two-year changes", "Change 2021-23, pts"], rows)
+    # ---- BTOS: AI use by sector against software/sales (btos_check.py)
+    bt, bc = rd("ai_btos.csv"), rd("ai_btos_corr.csv")
+    for r in bc[bc.ai != "meta"].itertuples():
+        k = f"btos_r_{r.ai}_{r.sw}_{'all' if r.sample == 'all' else 'noinf'}"
+        V[k], V[k + "_rank"] = f(r.pearson, 2), f(r.spearman, 2)
+    V["btos_n"] = str(len(bt))
+    for col in ["ai_old_2023", "ai_old_2025", "ai_new"]:
+        V[f"btos_{col}_inf"] = f(bt.set_index("sector").loc[51, col], 0)
+        V[f"btos_{col}_med"] = f(bt[col].median(), 0)
+    bt = bt.sort_values("ai_new", ascending=False)
+    rows = [[td(H.escape(r.name)), td(f(r.ai_old_2023, 1)), td(f(r.ai_old_2025, 1)), td(f(r.ai_new, 1)), td(f(r.sw_2025, 2)),
+             td(f(r.sw_chg_23_25, 2, True)), td(f(r.sw_chg_21_25, 2, True))] for r in bt.itertuples()]
+    B["tab_btos"] = table(["Sector", "AI use, old, 2023, %", "Old, 2025, %", "New, 2025-26, %", "Software/ sales 2025, %", "Change 2023-25", "Change 2021-25"], rows)
+    rr = []
+    for ai, lab in [("ai_old_2025", "AI use, old wording, 2025"), ("ai_old_change", "Rise in AI use, 2023 to 2025 (old wording)"), ("ai_new", "AI use, new wording")]:
+        rr.append([td(lab)] + [td(f"{V[f'btos_r_{ai}_{sw}_all']} <span class='small'>({V[f'btos_r_{ai}_{sw}_noinf']})</span>")
+                                for sw in ["sw_2025", "sw_chg_23_25", "sw_chg_21_25"]])
+    B["tab_btos_r"] = table(["Correlation across sectors with", "Software/sales level, 2025", "Change 2023-25", "Change 2021-25"], rr)
+
     rows = []
     for per, lab in [("2019_21", "2019-2021"), ("2021_23", "2021-2023"), ("2023_25", "2023-2025")]:
         g_ = lambda k: V[f"sc_{per}_{k}"]
