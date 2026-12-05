@@ -427,15 +427,20 @@ def checks_block(H):
     bb, V, n, _ = ex.ols_v(y[ok] * sw_, X, tr.clusters(Dk))
     put("chk.weighted", bb[0], np.sqrt(V[0, 0]), n=n)
     # other timings of the change (one at a time, rise slope) and the original four-year change
-    for col, nm in [("sw_L2", "lag"), ("sw_D", "during"), ("sw_F", "after"), ("sw_c4", "four"), ("sw_lag4", "lag4")]:
-        if col not in H:
+    for col, nm in [("sw_L2", "lag"), ("sw_D", "during"), ("sw_F", "after"), ("sw_c4", "four"), ("sw_lag4", "lag4"),
+                    ("sw_pre4", "pre4"), ("sw_pre6", "pre6")]:
+        if col == "sw_pre4":                                 # longer changes that still end before the window
+            H[col] = H["sw_L0"] + H["sw_L2"]                 # x(t) - x(t-4)
+        elif col == "sw_pre6":
+            H[col] = H["sw_L0"] + H["sw_lag4"]               # x(t) - x(t-6)
+        elif col not in H:
             S, _ = ic.series()
             a = pd.Series(list(zip(H["bea_code_m2"], H["t"] - 2)), index=H.index).map(S["sw"])
             b_ = pd.Series(list(zip(H["bea_code_m2"], H["t"] - 6)), index=H.index).map(S["sw"])
             H[col] = a - b_
         Dk = H[H[col].notna()].reset_index(drop=True)
         xk, pk = Dk[col].to_numpy(float), (Dk["t"] >= SPLIT).to_numpy(float)
-        est(f"chk.{nm}", Dk, yv(Dk, "loss30"), rise_cols(xk, pk), boot=(nm == "four"))
+        est(f"chk.{nm}", Dk, yv(Dk, "loss30"), rise_cols(xk, pk), boot=nm in ("four", "pre4", "pre6"))
     flush("checks")
 
 

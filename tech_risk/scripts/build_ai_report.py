@@ -484,6 +484,8 @@ def main():
           ("chk.hist", "His earnings history held fixed", "Relative earnings at t-2, its square, growth t-2 to t"),
           ("chk.weighted", "PSID sample weights", "Windows with a positive weight"),
           ("chk.four", "Four-year change, t-2 to t+2", "The measure used in the first version of this analysis; overlaps the window"),
+          ("chk.pre4", "Four-year change before the window, t-4 to t", "A longer rise that still ends before the window"),
+          ("chk.pre6", "Six-year change before the window, t-6 to t", ""),
           ("chk.lag4", "Four-year change, t-6 to t-2", "A long lag")]
     rows = [[td(lab), cc(k), pcell(k), td(V[k.replace(".", "_") + "_n"] if k.replace(".", "_") + "_n" in V else "&ndash;"), td(note)] for k, lab, note in CH]
     B["tab_checks"] = table(["Check", "Extra large losses per 1-point rise", "Bootstrap p", "Windows in the regression", "What it does"], rows, ' class="ev2"')
