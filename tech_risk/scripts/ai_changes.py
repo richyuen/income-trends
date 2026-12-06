@@ -21,7 +21,7 @@ build_ai_report.py reads them; every number on the page is a key in these tables
 
 Usage: python3 -I tech_risk/scripts/ai_changes.py [PANEL_CSV]     (about 25 minutes; most of it is the bootstrap)
        ONLY=main,dose python3 -I ...     blocks: bea, main, dose, lev, checks, persist, who, hours, timing, rif, pt,
-                                         size, alt, women, level, industry, scenario
+                                         size, alt, women, extra, level, industry, scenario
        NBOOT=999 for a quick run.
 """
 import os
@@ -623,6 +623,57 @@ def women_block(Hf, Gxf, H):
     flush("women")
 
 
+def extra_block(H, Hf):
+    """Review checks (2026-12-05): (1) the six- and four-year 'still down' ratios with a delta-method SE and a
+    wild-bootstrap test-inversion (Fieller-type) 95% interval; (2) women minus men in one pooled model with every
+    control interacted with sex; (3) office minus other occupations within women and within men, tested directly."""
+    global NBOOT
+    keep, NBOOT = NBOOT, int(os.environ.get("NBOOT_GRID", 1999))
+    D, dx, post = base(H, "sw", ["g4", "g6"])
+    l2, l4, l6 = [D[c].to_numpy(float) * 100 for c in ["loss30", "loss30_4", "loss30_6"]]
+    cols = rise_cols(dx, post)
+    b2, _, _ = reg(D, l2, cols)
+    for nm, lk in [("ratio6", l2 * l6 / 100), ("ratio4", l2 * l4 / 100)]:
+        bk, _, _ = reg(D, lk, cols)
+        R = bk[0] / b2[0]
+        bz, Vz, n = reg(D, lk - R * l2, cols)
+        se = np.sqrt(Vz[0, 0]) / abs(b2[0])
+        grid = np.round(np.arange(-0.2, 1.21, 0.02), 2)
+        ps = [wild(D, lk - r * l2, cols[0], cols[1:], f"{nm}.{r}")[0] for r in grid]
+        acc = grid[np.array(ps) > 0.05]
+        lo, hi = (acc.min(), acc.max()) if len(acc) else (np.nan, np.nan)
+        put(f"sw.{nm}", R * 100, se * 100, n=n, k=0)
+        put(f"sw.{nm}.lo", lo * 100, k=0)
+        put(f"sw.{nm}.hi", hi * 100, k=0)
+        put(f"sw.{nm}.open_lo", float(lo <= grid.min() + 1e-9) if len(acc) else np.nan, k=0)
+        put(f"sw.{nm}.open_hi", float(hi >= grid.max() - 1e-9) if len(acc) else np.nan, k=0)
+        print("  ratio", nm, round(R, 3), round(se, 3), lo, hi, flush=True)
+    # (2) women minus men, pooled
+    for oc in ["loss30", "gain30", "g_ann"]:
+        Dm, dxm, pm = base(H, "sw")
+        Dw, dxw, pw = base(Hf, "sw")
+        D = pd.concat([Dm.assign(fem=0.0), Dw.assign(fem=1.0)], ignore_index=True)
+        f, dx, post = D["fem"].to_numpy(), np.r_[dxm, dxw], np.r_[pm, pw]
+        y = yv(D, oc)
+        rc_ = rise_cols(dx, post)
+        cols = rc_ + [c * f for c in rc_] + [f]
+        Cf = ex.controls(D, "bea") * f[:, None]
+        X = np.column_stack(cols + [np.ones(len(D)), ex.controls(D, "bea"), Cf])
+        b, V, n, _ = ex.ols_v(y, X, tr.clusters(D))
+        p = wild(D, y, cols[3], [c for j, c in enumerate(cols) if j != 3] + [Cf], f"women_minus_men.{oc}")[0] if oc == "loss30" else np.nan
+        put(f"sw.women_minus_men.{oc}", b[3], np.sqrt(V[3, 3]), p, n)
+        print("  women-men", oc, round(b[3], 2), round(np.sqrt(V[3, 3]), 2), p, flush=True)
+    # (3) office minus other, within each sex
+    for lab, DD in [("women", Hf), ("men", H)]:
+        D, dx, post = base(DD[DD["clerical"].notna()], "sw")
+        y, c = yv(D, "loss30"), D["clerical"].to_numpy(float)
+        rise = np.maximum(dx, 0) * post
+        cols = [rise * c, rise, np.minimum(dx, 0) * post, dx * (1 - post), c]
+        est(f"sw.{lab}.office_minus_other", D, y, cols, boot=True)
+    NBOOT = keep
+    flush("extra")
+
+
 def level_block(H, Gx):
     """Being technology-intensive (levels): men's outcomes by third of the origin industry's R&D/sales and
     software/sales, ranked within each year. Raw means and the high-minus-low gap (year, age, education dummies;
@@ -784,7 +835,7 @@ def main():
     run = lambda k: not only or k in only.split(",")
     if run("industry"):
         industry_block()
-    need = [b for b in "bea main dose lev checks persist who hours timing rif pt size alt women level".split() if run(b)]
+    need = [b for b in "bea main dose lev checks persist who hours timing rif pt size alt women extra level".split() if run(b)]
     if need:
         W, Gx, H = prepare_all(1)
         if run("bea"):
@@ -797,9 +848,12 @@ def main():
                        ("level", lambda: level_block(H, Gx))]:
             if run(nm):
                 fn()
-        if run("women"):
+        if run("women") or run("extra"):
             _, Gxf, Hf = prepare_all(2)
-            women_block(Hf, Gxf, H)
+            if run("women"):
+                women_block(Hf, Gxf, H)
+            if run("extra"):
+                extra_block(H, Hf)
     if run("scenario"):
         scenario_block()
 

@@ -1,0 +1,23 @@
+ai,sw,sample,n,pearson,spearman
+ai_old_2025,sw_2025,all,19,0.7742,0.6895
+ai_old_2025,sw_2025,without information,18,0.6395,0.6347
+ai_old_2025,sw_chg_21_25,all,19,0.4023,0.1281
+ai_old_2025,sw_chg_21_25,without information,18,-0.2322,-0.0258
+ai_old_2025,sw_chg_23_25,all,19,0.1905,0.2246
+ai_old_2025,sw_chg_23_25,without information,18,0.1155,0.162
+ai_old_change,sw_2025,all,17,0.7215,0.6397
+ai_old_change,sw_2025,without information,16,0.6395,0.5794
+ai_old_change,sw_chg_21_25,all,17,0.3031,0.1127
+ai_old_change,sw_chg_21_25,without information,16,-0.2465,-0.01765
+ai_old_change,sw_chg_23_25,all,17,0.1231,0.1471
+ai_old_change,sw_chg_23_25,without information,16,0.0148,0.07353
+ai_new,sw_2025,all,19,0.7077,0.6719
+ai_new,sw_2025,without information,18,0.5985,0.614
+ai_new,sw_chg_21_25,all,19,0.3358,0.1754
+ai_new,sw_chg_21_25,without information,18,-0.1946,0.02993
+ai_new,sw_chg_23_25,all,19,0.09705,0.2158
+ai_new,sw_chg_23_25,without information,18,0.0176,0.1579
+meta,old_first,,202319,,
+meta,old_last,,202520,,
+meta,new_first,,202524,,
+meta,new_last,,202624,,
