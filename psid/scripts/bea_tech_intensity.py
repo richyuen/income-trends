@@ -56,9 +56,31 @@ def load(path):
     d = d.rename(columns={d.columns[0]: "series"})
     d["industry"] = d.series.str[3:7]
     d["asset"] = d.series.str[8:].str.replace(".A", "", regex=False)
+    validate(d, path)
     long = d.drop(columns="series").melt(["industry", "asset"], var_name="year", value_name="v")
     long["year"] = long.year.astype(int)
-    return long.pivot_table(index=["industry", "year"], columns="asset", values="v", aggfunc="sum")
+    return long.pivot(index=["industry", "year"], columns="asset", values="v")
+
+
+def validate(d, path):
+    """Stop on any change to the BEA file's layout, so a missing input can never turn into a zero intensity. The file
+    is a full industry x asset grid (74 x 99 in the 2025 release) with a value in every cell; BEA's own zeros are
+    real zeros. Every series the measures use must be there, numeric and non-missing in every year."""
+    name = Path(path).name
+    years = [c for c in d.columns if c not in ("series", "industry", "asset")]
+    assert years and all(str(y).isdigit() for y in years), f"{name}: unexpected year columns"
+    assert not d.series.duplicated().any(), f"{name}: duplicate series"
+    grid = pd.crosstab(d.industry, d.asset)
+    assert grid.isin([1]).all().all(), f"{name}: not a full industry x asset grid ({int((grid == 0).sum().sum())} gaps)"
+    need = ["EQ00", "ST00", "IP00"] + ICT
+    lack = [a for a in need if a not in grid.columns]
+    assert not lack, f"{name}: asset series missing: {lack}"
+    assert any(a.startswith("RD") for a in grid.columns), f"{name}: no R&D asset series"
+    v = d[years].apply(pd.to_numeric, errors="coerce")
+    bad = v.isna() & d[years].notna()
+    assert not bad.any().any(), f"{name}: non-numeric cells"
+    gaps = v.isna().any(axis=1)
+    assert not gaps.any(), f"{name}: missing values in {d.series[gaps].head().tolist()}"
 
 
 # Pseudo-industries for workers outside the sub-industry that performs most of a BEA industry's R&D (see
@@ -112,6 +134,8 @@ def klems_back(go, dl):
     assert k.loc[k.indnum == 49, "Description"].iloc[0].startswith("Miscellaneous professional"), "KLEMS file changed"
     k = k.pivot_table(index="indnum", columns="yr", values="go.")
     idx = k.loc[:, KLEMS_FIRST:1996].div(k[1997], axis=0)       # KLEMS output relative to its 1997 level
+    need = sorted(set(KLEMS_IND.values()))
+    assert idx.reindex(need).notna().all().all() and (k.reindex(need)[1997] > 0).all(), "KLEMS: missing gross output"
     rows = []
     for (grp, code), d in go.groupby(["go_group", "bea_code"]):
         base = d.loc[d.year == 1997, "go"].iloc[0]
@@ -135,6 +159,9 @@ def gross_output(dl):
     assert d.loc[82, 1].strip().startswith("Wholesale electronic markets") and d.loc[143, 1].strip().startswith(
         "Scientific research") and d.loc[131, 1].strip() == "Owner-occupied housing", "UGO205-A line numbers moved"
     v = d[list(years)].rename(columns=years).apply(pd.to_numeric, errors="coerce")
+    used = sorted({abs(l) for ls in GO_LINES.values() for l in ls} | {73, 74, 75, 76, 77, 78, 79, 80, 81, 82})
+    gap = v.loc[used].isna().any(axis=1)
+    assert not gap.any(), f"UGO205-A: missing gross output on lines {list(gap[gap].index)}"
     dur, nondur = v.loc[[73, 74, 75, 76, 77]].sum(), v.loc[[78, 79, 80, 81]].sum()
     rows = []
     for codes, lines in GO_LINES.items():
@@ -149,6 +176,7 @@ def gross_output(dl):
 
 
 def measures(w, tag, drop=None):
+    assert not w.isna().any().any(), f"missing BEA cells in {tag}"   # load() validated the file; keep it that way
     w = w.copy()
     tot = w[["EQ00", "ST00", "IP00"]].sum(axis=1)
     if drop:
@@ -182,6 +210,8 @@ def main():
     # R&D over gross output. Combined gross-output groups get the group's summed R&D over its summed output.
     go = gross_output(dl).rename(columns={"bea_code": "industry"})
     go = go.merge(out[["industry", "year", "rd_inv"]], on=["industry", "year"], how="left")
+    gap = go.rd_inv.isna() | go.go.isna()
+    assert not gap.any(), f"gross output rows without R&D investment or output: {go.loc[gap, 'industry'].unique()[:5]}"
     go["rd_grp"] = go.groupby(["go_group", "year"]).rd_inv.transform("sum")
     go["go_grp"] = go.groupby(["go_group", "year"]).go.transform("sum") / go.groupby(["go_group", "year"]).go.transform("size")
     go["rd_go"] = np.where(go.go_grp > 0, go.rd_grp / go.go_grp, np.nan)

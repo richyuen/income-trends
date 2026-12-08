@@ -74,11 +74,13 @@ bea_code,bea_title,code23,label23,code16,label16,share_of_bea,share_of_23,share_
 5310,Real estate,11,"Finance, insurance, and real estate",9,"Finance, insurance, and real estate",1.0000,0.2501,0.2501
 5320,Rental and leasing services and lessors of intangible assets,13,Business and repair services,10,Business and repair services,0.9812,0.0531,0.0531
 5320,Rental and leasing services and lessors of intangible assets,15,Entertainment and recreation services,12,Entertainment and recreation services,0.0188,0.0040,0.0040
-5411,Legal services,20,Other professional services,15,Other professional and social services,1.0000,0.1967,0.1460
+5411,Legal services,20,Other professional services,15,Other professional and social services,0.9989,0.1967,0.1459
+5411,Legal services,,(code straddles two 23 groups),15,Other professional and social services,0.0011,,0.0002
 5412,"Miscellaneous professional, scientific, and technical services",20,Other professional services,15,Other professional and social services,1.0000,0.0379,0.0281
-5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),20,Other professional services,15,Other professional and social services,0.7914,0.4755,0.3530
-5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),13,Business and repair services,10,Business and repair services,0.1781,0.1091,0.1091
+5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),20,Other professional services,15,Other professional and social services,0.7911,0.4755,0.3528
+5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),13,Business and repair services,10,Business and repair services,0.1780,0.1091,0.1091
 5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),1,Agriculture,1,"Agriculture, forestry, and fisheries",0.0305,0.0299,0.0283
+5412X,Professional and technical services except scientific R&D services (excl. R&D-services R&D),,(code straddles two 23 groups),15,Other professional and social services,0.0004,,0.0002
 5415,Computer systems design and related services,13,Business and repair services,10,Business and repair services,1.0000,0.1813,0.1813
 5500,Management of companies and enterprises,20,Other professional services,15,Other professional and social services,1.0000,0.0025,0.0019
 5610,Administrative and support services,13,Business and repair services,10,Business and repair services,0.7348,0.3813,0.3813
@@ -87,16 +89,23 @@ bea_code,bea_title,code23,label23,code16,label16,share_of_bea,share_of_23,share_
 5620,Waste management and remediation services,8,Utilities and sanitary services,6,"Transportation, communications, and utilities",1.0000,0.2284,0.0477
 6100,Educational services,18,Educational services,14,Educational services,1.0000,0.2324,0.2324
 6100X,Educational services except colleges and universities (excl. university R&D),18,Educational services,14,Educational services,1.0000,0.7500,0.7500
-6210,Ambulatory health care services,17,"Medical services, except hospitals",13,Health services,1.0000,0.7122,0.3860
-622H,Hospitals,16,Hospitals,13,Health services,1.0000,1.0000,0.4580
-6230,Nursing and residential care facilities,17,"Medical services, except hospitals",13,Health services,0.8352,0.2878,0.1560
-6230,Nursing and residential care facilities,19,Social services,15,Other professional and social services,0.1648,0.1638,0.0422
-6240,Social assistance,19,Social services,15,Other professional and social services,1.0000,0.8362,0.2154
+6210,Ambulatory health care services,17,"Medical services, except hospitals",13,Health services,0.9990,0.7122,0.3855
+6210,Ambulatory health care services,,(code straddles two 23 groups),13,Health services,0.0010,,0.0004
+622H,Hospitals,16,Hospitals,13,Health services,0.9991,1.0000,0.4575
+622H,Hospitals,,(code straddles two 23 groups),13,Health services,0.0009,,0.0004
+6230,Nursing and residential care facilities,17,"Medical services, except hospitals",13,Health services,0.8334,0.2878,0.1558
+6230,Nursing and residential care facilities,19,Social services,15,Other professional and social services,0.1645,0.1638,0.0422
+6230,Nursing and residential care facilities,,(code straddles two 23 groups),13,Health services,0.0021,,0.0004
+6240,Social assistance,19,Social services,15,Other professional and social services,0.9992,0.8362,0.2153
+6240,Social assistance,,(code straddles two 23 groups),15,Other professional and social services,0.0008,,0.0002
 711A,"Performing arts, spectator sports, museums, and related activities",15,Entertainment and recreation services,12,Entertainment and recreation services,0.7785,0.3673,0.3673
 711A,"Performing arts, spectator sports, museums, and related activities",20,Other professional services,15,Other professional and social services,0.2215,0.0260,0.0193
 7130,"Amusements, gambling, and recreation industries",15,Entertainment and recreation services,12,Entertainment and recreation services,1.0000,0.4345,0.4345
-7210,Accommodation,14,"Personal services, except private households",11,"Personal services (incl. private households, hotels)",1.0000,0.4908,0.4908
+7210,Accommodation,14,"Personal services, except private households",11,"Personal services (incl. private households, hotels)",0.9955,0.4908,0.4887
+7210,Accommodation,,(code straddles two 23 groups),11,"Personal services (incl. private households, hotels)",0.0045,,0.0022
 7220,Food services and drinking places,10,Retail trade,8,Retail trade (incl. eating and drinking places),1.0000,0.2761,0.2761
-8100,"Other services, except government",14,"Personal services, except private households",11,"Personal services (incl. private households, hotels)",0.3660,0.5092,0.5092
-8100,"Other services, except government",20,Other professional services,15,Other professional and social services,0.3206,0.2614,0.1941
-8100,"Other services, except government",13,Business and repair services,10,Business and repair services,0.3134,0.2607,0.2607
+8100,"Other services, except government",14,"Personal services, except private households",11,"Personal services (incl. private households, hotels)",0.3653,0.5092,0.5069
+8100,"Other services, except government",20,Other professional services,15,Other professional and social services,0.3200,0.2614,0.1940
+8100,"Other services, except government",13,Business and repair services,10,Business and repair services,0.3128,0.2607,0.2607
+8100,"Other services, except government",,(code straddles two 23 groups),11,"Personal services (incl. private households, hotels)",0.0016,,0.0022
+8100,"Other services, except government",,(code straddles two 23 groups),15,Other professional and social services,0.0003,,0.0002

@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "psid" / "scripts"))
+from bea_mix import mix_code, mix_table  # noqa: E402
 PANEL = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/psid")
 OUTD = ROOT / "psid" / "output"
 
@@ -138,16 +140,22 @@ def main():
     df.loc[df.industry_code.isna(), "industry_code23"] = pd.NA
     df["industry_label23"] = df.industry_code23.map(labels23)
     # BEA industry (industry_to_bea.py): the join key for psid/tech/ intensity files. A code that spans several BEA
-    # industries gets its largest piece here (bea_split = 1); tech_by_group.py uses the full weights.
+    # industries gets a mixed pseudo-industry (bea_mix.py, e.g. M70-717) whose intensity in the psid/tech/ files is the
+    # crosswalk-weighted mean of its BEA industries; bea_split = 1 flags it.
     xb = ROOT / "psid" / "crosswalks" / "industry_to_bea.csv"
     df["bea_code"], df["bea_title"], df["bea_split"] = None, None, np.nan
     if xb.exists():
         xw = pd.read_csv(xb)
         m = bea_pieces(df, xw)
-        top = m.sort_values("weight", ascending=False).drop_duplicates("row").set_index("row")
-        df["bea_code"] = top.bea_code.reindex(np.arange(len(df))).values
-        df["bea_split"] = m.groupby("row").size().gt(1).astype(float).reindex(np.arange(len(df))).values
-        df["bea_title"] = df.bea_code.map(xw.drop_duplicates("bea_code").set_index("bea_code").bea_title)
+        n = m.groupby("row").size()
+        first = m.drop_duplicates("row").set_index("row")
+        code = np.where(n.reindex(first.index).gt(1),
+                        [mix_code(v, c) for v, c in zip(first.vintage, first.code)], first.bea_code)
+        rows = np.arange(len(df))
+        df["bea_code"] = pd.Series(code, index=first.index).reindex(rows).values
+        df["bea_split"] = n.gt(1).astype(float).reindex(rows).values
+        mt = mix_table(xw).drop_duplicates("mix_code").set_index("mix_code").mix_title
+        df["bea_title"] = df.bea_code.map(pd.concat([xw.drop_duplicates("bea_code").set_index("bea_code").bea_title, mt]))
     for c in ["industry_code_orig", "industry_code_psid2d", "occupation_code", "occupation_code_psid_orig"]:
         df[c] = df[c].where(df[c] > 0).astype("Int64")
 
