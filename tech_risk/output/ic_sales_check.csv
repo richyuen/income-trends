@@ -1,169 +1,169 @@
 measure,outcome,check,term,coef,se,n_obs
-rdgo,loss30,rise/fall + sales growth,rise,0.648839,0.43643,60464
-rdgo,loss30,rise/fall + sales growth,fall,-1.05517,0.917184,60464
-rdgo,loss30,rise/fall + sales growth,sales growth (10 log pts),-0.720229,0.15091,60464
-rdgo,loss30,spending growth + sales growth,spending growth (10 log pts),0.0858827,0.034964,50783
-rdgo,loss30,spending growth + sales growth,sales growth (10 log pts),-0.756615,0.172826,50783
-rdgo,loss30,period + sales growth,"change, before 1990",0.287813,0.836289,60464
-rdgo,loss30,period + sales growth,"change, from 1990",0.0745495,0.381092,60464
-rdgo,loss30,rise by group + sales growth,college:college,-0.34939,0.827514,60394
-rdgo,loss30,rise by group + sales growth,college:no college,1.5257,0.590857,60394
-rdgo,loss30,rise by group + sales growth,earn_grp:bottom,3.04752,0.959227,55959
-rdgo,loss30,rise by group + sales growth,earn_grp:middle,1.50247,1.28311,55959
-rdgo,loss30,rise by group + sales growth,earn_grp:top,-0.419992,0.609413,55959
-rdgo,loss30,rise by group + sales growth,switch:stayer,-0.405359,0.661158,59440
-rdgo,loss30,rise by group + sales growth,switch:switcher,2.05015,0.552553,59440
-rdgo,gain30,rise/fall + sales growth,rise,0.659928,0.368987,60464
-rdgo,gain30,rise/fall + sales growth,fall,-0.252718,0.561458,60464
-rdgo,gain30,rise/fall + sales growth,sales growth (10 log pts),0.295118,0.120157,60464
-rdgo,gain30,spending growth + sales growth,spending growth (10 log pts),-0.0348605,0.0383399,50783
-rdgo,gain30,spending growth + sales growth,sales growth (10 log pts),0.321029,0.124334,50783
-rdgo,gain30,period + sales growth,"change, before 1990",-1.01778,0.477648,60464
-rdgo,gain30,period + sales growth,"change, from 1990",0.818614,0.350187,60464
-rdgo,gain30,rise by group + sales growth,college:college,0.672087,0.405912,60394
-rdgo,gain30,rise by group + sales growth,college:no college,0.36998,0.705191,60394
-rdgo,gain30,rise by group + sales growth,earn_grp:bottom,4.84448,1.80952,55959
-rdgo,gain30,rise by group + sales growth,earn_grp:middle,-0.985437,0.861658,55959
-rdgo,gain30,rise by group + sales growth,earn_grp:top,-0.0924658,0.565113,55959
-rdgo,gain30,rise by group + sales growth,switch:stayer,-1.18286,0.721054,59440
-rdgo,gain30,rise by group + sales growth,switch:switcher,3.90249,1.05151,59440
-rdgo,drop_half,rise/fall + sales growth,rise,0.0107823,0.246465,62468
-rdgo,drop_half,rise/fall + sales growth,fall,0.18329,0.519013,62468
-rdgo,drop_half,rise/fall + sales growth,sales growth (10 log pts),-0.469199,0.127179,62468
-rdgo,drop_half,spending growth + sales growth,spending growth (10 log pts),0.0391771,0.0308873,52464
-rdgo,drop_half,spending growth + sales growth,sales growth (10 log pts),-0.502398,0.139446,52464
-rdgo,drop_half,period + sales growth,"change, before 1990",0.554018,0.579336,62468
-rdgo,drop_half,period + sales growth,"change, from 1990",-0.0899863,0.330421,62468
-rdgo,drop_half,rise by group + sales growth,college:college,-0.282886,0.485626,62393
-rdgo,drop_half,rise by group + sales growth,college:no college,0.466136,0.473905,62393
-rdgo,drop_half,rise by group + sales growth,earn_grp:bottom,2.13874,1.1578,57779
-rdgo,drop_half,rise by group + sales growth,earn_grp:middle,0.851139,1.1937,57779
-rdgo,drop_half,rise by group + sales growth,earn_grp:top,-0.705719,0.414967,57779
-rdgo,drop_half,rise by group + sales growth,switch:stayer,-1.02807,0.380822,61198
-rdgo,drop_half,rise by group + sales growth,switch:switcher,2.07677,0.684659,61198
-rdgo,sq,rise/fall + sales growth,rise,0.0183944,0.0109335,60464
-rdgo,sq,rise/fall + sales growth,fall,-0.0156688,0.0175648,60464
-rdgo,sq,rise/fall + sales growth,sales growth (10 log pts),-0.00502327,0.00250364,60464
-rdgo,sq,spending growth + sales growth,spending growth (10 log pts),1.71343e-05,0.000866829,50783
-rdgo,sq,spending growth + sales growth,sales growth (10 log pts),-0.00527849,0.0028782,50783
-rdgo,sq,period + sales growth,"change, before 1990",0.00430409,0.0148214,60464
-rdgo,sq,period + sales growth,"change, from 1990",0.00907337,0.0101548,60464
-rdgo,sq,rise by group + sales growth,college:college,-0.00271701,0.0248212,60394
-rdgo,sq,rise by group + sales growth,college:no college,0.0272206,0.0123728,60394
-rdgo,sq,rise by group + sales growth,earn_grp:bottom,0.05067,0.0295558,55959
-rdgo,sq,rise by group + sales growth,earn_grp:middle,0.0150962,0.021109,55959
-rdgo,sq,rise by group + sales growth,earn_grp:top,0.0109235,0.0197735,55959
-rdgo,sq,rise by group + sales growth,switch:stayer,-0.00653469,0.0195592,59440
-rdgo,sq,rise by group + sales growth,switch:switcher,0.0606026,0.021335,59440
-rdgo,g_ann,rise/fall + sales growth,rise,-0.165525,0.381066,60464
-rdgo,g_ann,rise/fall + sales growth,fall,0.415773,0.534147,60464
-rdgo,g_ann,rise/fall + sales growth,sales growth (10 log pts),0.44222,0.0974775,60464
-rdgo,g_ann,spending growth + sales growth,spending growth (10 log pts),-0.0366832,0.0244857,50783
-rdgo,g_ann,spending growth + sales growth,sales growth (10 log pts),0.493558,0.116999,50783
-rdgo,g_ann,period + sales growth,"change, before 1990",-0.18652,0.642437,60464
-rdgo,g_ann,period + sales growth,"change, from 1990",0.0756676,0.333631,60464
-rdgo,g_ann,rise by group + sales growth,college:college,0.0313522,0.463937,60394
-rdgo,g_ann,rise by group + sales growth,college:no college,-0.402709,0.623572,60394
-rdgo,g_ann,rise by group + sales growth,earn_grp:bottom,1.35449,1.04061,55959
-rdgo,g_ann,rise by group + sales growth,earn_grp:middle,-1.49565,0.753523,55959
-rdgo,g_ann,rise by group + sales growth,earn_grp:top,-0.0708792,0.601544,55959
-rdgo,g_ann,rise by group + sales growth,switch:stayer,-0.307993,0.420459,59440
-rdgo,g_ann,rise by group + sales growth,switch:switcher,0.274021,0.561314,59440
-rdgo,loss20,rise/fall + sales growth,rise,0.912719,0.743659,60464
-rdgo,loss20,rise/fall + sales growth,fall,-0.652206,0.769637,60464
-rdgo,loss20,rise/fall + sales growth,sales growth (10 log pts),-0.773527,0.187281,60464
-rdgo,loss20,spending growth + sales growth,spending growth (10 log pts),0.11223,0.0507226,50783
-rdgo,loss20,spending growth + sales growth,sales growth (10 log pts),-0.83916,0.219311,50783
-rdgo,loss20,period + sales growth,"change, before 1990",0.214229,1.22596,60464
-rdgo,loss20,period + sales growth,"change, from 1990",0.500566,0.621041,60464
-rdgo,loss20,rise by group + sales growth,college:college,0.0280417,1.25004,60394
-rdgo,loss20,rise by group + sales growth,college:no college,1.82923,0.713955,60394
-rdgo,loss20,rise by group + sales growth,earn_grp:bottom,2.93357,1.07678,55959
-rdgo,loss20,rise by group + sales growth,earn_grp:middle,1.32273,1.29108,55959
-rdgo,loss20,rise by group + sales growth,earn_grp:top,0.245433,1.00976,55959
-rdgo,loss20,rise by group + sales growth,switch:stayer,-0.109602,1.04739,59440
-rdgo,loss20,rise by group + sales growth,switch:switcher,2.1159,0.8148,59440
-sw,loss30,rise/fall + sales growth,rise,1.02534,0.911479,60464
-sw,loss30,rise/fall + sales growth,fall,0.399694,0.543367,60464
-sw,loss30,rise/fall + sales growth,sales growth (10 log pts),-0.726294,0.151057,60464
-sw,loss30,spending growth + sales growth,spending growth (10 log pts),-0.0379719,0.0481828,58387
-sw,loss30,spending growth + sales growth,sales growth (10 log pts),-0.68114,0.164344,58387
-sw,loss30,period + sales growth,"change, before 1990",-1.41583,0.609361,60464
-sw,loss30,period + sales growth,"change, from 1990",1.38033,0.516768,60464
-sw,loss30,rise by group + sales growth,college:college,0.842996,1.21867,60394
-sw,loss30,rise by group + sales growth,college:no college,1.41256,1.04252,60394
-sw,loss30,rise by group + sales growth,earn_grp:bottom,4.48131,1.18406,55959
-sw,loss30,rise by group + sales growth,earn_grp:middle,-0.316397,1.27404,55959
-sw,loss30,rise by group + sales growth,earn_grp:top,1.00751,1.26921,55959
-sw,loss30,rise by group + sales growth,switch:stayer,-0.202692,1.02059,59440
-sw,loss30,rise by group + sales growth,switch:switcher,3.28613,1.16321,59440
-sw,gain30,rise/fall + sales growth,rise,0.219306,0.575782,60464
-sw,gain30,rise/fall + sales growth,fall,-0.181025,0.826259,60464
-sw,gain30,rise/fall + sales growth,sales growth (10 log pts),0.266461,0.120463,60464
-sw,gain30,spending growth + sales growth,spending growth (10 log pts),0.00187309,0.0283415,58387
-sw,gain30,spending growth + sales growth,sales growth (10 log pts),0.285126,0.127394,58387
-sw,gain30,period + sales growth,"change, before 1990",0.469118,1.05296,60464
-sw,gain30,period + sales growth,"change, from 1990",-0.104978,0.51952,60464
-sw,gain30,rise by group + sales growth,college:college,0.0886771,0.55095,60394
-sw,gain30,rise by group + sales growth,college:no college,0.262301,1.10826,60394
-sw,gain30,rise by group + sales growth,earn_grp:bottom,8.46457,2.46268,55959
-sw,gain30,rise by group + sales growth,earn_grp:middle,-2.19238,1.18671,55959
-sw,gain30,rise by group + sales growth,earn_grp:top,-2.19962,0.812377,55959
-sw,gain30,rise by group + sales growth,switch:stayer,-2.65445,0.900826,59440
-sw,gain30,rise by group + sales growth,switch:switcher,5.02473,1.21979,59440
-sw,drop_half,rise/fall + sales growth,rise,0.380569,0.430548,62468
-sw,drop_half,rise/fall + sales growth,fall,-0.560939,0.341766,62468
-sw,drop_half,rise/fall + sales growth,sales growth (10 log pts),-0.471686,0.120104,62468
-sw,drop_half,spending growth + sales growth,spending growth (10 log pts),-0.00262101,0.0197191,60286
-sw,drop_half,spending growth + sales growth,sales growth (10 log pts),-0.468003,0.129032,60286
-sw,drop_half,period + sales growth,"change, before 1990",-0.948747,0.382213,62468
-sw,drop_half,period + sales growth,"change, from 1990",0.18718,0.394306,62468
-sw,drop_half,rise by group + sales growth,college:college,0.500734,0.829219,62393
-sw,drop_half,rise by group + sales growth,college:no college,-0.0986488,0.701858,62393
-sw,drop_half,rise by group + sales growth,earn_grp:bottom,4.43501,1.18472,57779
-sw,drop_half,rise by group + sales growth,earn_grp:middle,-1.17228,0.809932,57779
-sw,drop_half,rise by group + sales growth,earn_grp:top,-0.522003,0.681594,57779
-sw,drop_half,rise by group + sales growth,switch:stayer,-1.22473,0.484201,61198
-sw,drop_half,rise by group + sales growth,switch:switcher,1.98358,0.876299,61198
-sw,sq,rise/fall + sales growth,rise,-0.00812023,0.0125647,60464
-sw,sq,rise/fall + sales growth,fall,-0.0111095,0.0152168,60464
-sw,sq,rise/fall + sales growth,sales growth (10 log pts),-0.00569153,0.00249196,60464
-sw,sq,spending growth + sales growth,spending growth (10 log pts),-0.000446583,0.000761954,58387
-sw,sq,spending growth + sales growth,sales growth (10 log pts),-0.00480289,0.00268126,58387
-sw,sq,period + sales growth,"change, before 1990",-0.00804307,0.0153895,60464
-sw,sq,period + sales growth,"change, from 1990",-0.0099974,0.00985057,60464
-sw,sq,rise by group + sales growth,college:college,-0.00841065,0.0200413,60394
-sw,sq,rise by group + sales growth,college:no college,-0.0121927,0.0231335,60394
-sw,sq,rise by group + sales growth,earn_grp:bottom,0.0924205,0.0381083,55959
-sw,sq,rise by group + sales growth,earn_grp:middle,-0.0471849,0.0250119,55959
-sw,sq,rise by group + sales growth,earn_grp:top,-0.026722,0.018037,55959
-sw,sq,rise by group + sales growth,switch:stayer,-0.054248,0.0144432,59440
-sw,sq,rise by group + sales growth,switch:switcher,0.0289429,0.0206925,59440
-sw,g_ann,rise/fall + sales growth,rise,-0.303862,0.527876,60464
-sw,g_ann,rise/fall + sales growth,fall,-0.395064,0.403085,60464
-sw,g_ann,rise/fall + sales growth,sales growth (10 log pts),0.440411,0.104318,60464
-sw,g_ann,spending growth + sales growth,spending growth (10 log pts),0.0436475,0.027593,58387
-sw,g_ann,spending growth + sales growth,sales growth (10 log pts),0.426756,0.110017,58387
-sw,g_ann,period + sales growth,"change, before 1990",0.717804,0.671473,60464
-sw,g_ann,period + sales growth,"change, from 1990",-0.671361,0.384242,60464
-sw,g_ann,rise by group + sales growth,college:college,-0.186508,0.683485,60394
-sw,g_ann,rise by group + sales growth,college:no college,-0.64259,0.628374,60394
-sw,g_ann,rise by group + sales growth,earn_grp:bottom,2.66441,1.26565,55959
-sw,g_ann,rise by group + sales growth,earn_grp:middle,-1.14582,0.764252,55959
-sw,g_ann,rise by group + sales growth,earn_grp:top,-1.38162,0.646047,55959
-sw,g_ann,rise by group + sales growth,switch:stayer,-0.820217,0.538745,59440
-sw,g_ann,rise by group + sales growth,switch:switcher,0.533947,0.701866,59440
-sw,loss20,rise/fall + sales growth,rise,1.69404,1.06543,60464
-sw,loss20,rise/fall + sales growth,fall,-0.808368,0.700565,60464
-sw,loss20,rise/fall + sales growth,sales growth (10 log pts),-0.798855,0.190567,60464
-sw,loss20,spending growth + sales growth,spending growth (10 log pts),-0.0547361,0.0614302,58387
-sw,loss20,spending growth + sales growth,sales growth (10 log pts),-0.750484,0.203601,58387
-sw,loss20,period + sales growth,"change, before 1990",-1.63507,0.843129,60464
-sw,loss20,period + sales growth,"change, from 1990",1.15545,0.83402,60464
-sw,loss20,rise by group + sales growth,college:college,1.08623,1.34106,60394
-sw,loss20,rise by group + sales growth,college:no college,1.79766,1.07174,60394
-sw,loss20,rise by group + sales growth,earn_grp:bottom,4.40433,1.52401,55959
-sw,loss20,rise by group + sales growth,earn_grp:middle,-0.907816,1.45171,55959
-sw,loss20,rise by group + sales growth,earn_grp:top,2.00211,1.3811,55959
-sw,loss20,rise by group + sales growth,switch:stayer,0.0347597,1.25026,59440
-sw,loss20,rise by group + sales growth,switch:switcher,3.89657,1.43536,59440
+rdgo,loss30,rise/fall + sales growth,rise,0.622534,0.479689,60454
+rdgo,loss30,rise/fall + sales growth,fall,-1.03986,0.975716,60454
+rdgo,loss30,rise/fall + sales growth,sales growth (10 log pts),-0.722002,0.147015,60454
+rdgo,loss30,spending growth + sales growth,spending growth (10 log pts),0.0918269,0.0361392,50541
+rdgo,loss30,spending growth + sales growth,sales growth (10 log pts),-0.745657,0.169244,50541
+rdgo,loss30,period + sales growth,"change, before 1990",0.270132,0.804077,60454
+rdgo,loss30,period + sales growth,"change, from 1990",0.0617601,0.395499,60454
+rdgo,loss30,rise by group + sales growth,college:college,-0.365911,0.862125,60384
+rdgo,loss30,rise by group + sales growth,college:no college,1.50823,0.551347,60384
+rdgo,loss30,rise by group + sales growth,earn_grp:bottom,3.14348,0.922576,55959
+rdgo,loss30,rise by group + sales growth,earn_grp:middle,1.62949,1.291,55959
+rdgo,loss30,rise by group + sales growth,earn_grp:top,-0.493597,0.659125,55959
+rdgo,loss30,rise by group + sales growth,switch:stayer,-0.488037,0.709661,59430
+rdgo,loss30,rise by group + sales growth,switch:switcher,2.22649,0.555236,59430
+rdgo,gain30,rise/fall + sales growth,rise,0.664922,0.37743,60454
+rdgo,gain30,rise/fall + sales growth,fall,-0.354875,0.551157,60454
+rdgo,gain30,rise/fall + sales growth,sales growth (10 log pts),0.300332,0.113646,60454
+rdgo,gain30,spending growth + sales growth,spending growth (10 log pts),-0.0408545,0.0370214,50541
+rdgo,gain30,spending growth + sales growth,sales growth (10 log pts),0.312458,0.119389,50541
+rdgo,gain30,period + sales growth,"change, before 1990",-0.950857,0.488209,60454
+rdgo,gain30,period + sales growth,"change, from 1990",0.749575,0.365996,60454
+rdgo,gain30,rise by group + sales growth,college:college,0.627173,0.413284,60384
+rdgo,gain30,rise by group + sales growth,college:no college,0.392116,0.731305,60384
+rdgo,gain30,rise by group + sales growth,earn_grp:bottom,4.81873,1.83142,55959
+rdgo,gain30,rise by group + sales growth,earn_grp:middle,-0.938332,0.866374,55959
+rdgo,gain30,rise by group + sales growth,earn_grp:top,-0.140055,0.584408,55959
+rdgo,gain30,rise by group + sales growth,switch:stayer,-1.1768,0.70796,59430
+rdgo,gain30,rise by group + sales growth,switch:switcher,3.92736,1.08955,59430
+rdgo,drop_half,rise/fall + sales growth,rise,-0.0356885,0.245082,62458
+rdgo,drop_half,rise/fall + sales growth,fall,0.282437,0.519775,62458
+rdgo,drop_half,rise/fall + sales growth,sales growth (10 log pts),-0.487536,0.127195,62458
+rdgo,drop_half,spending growth + sales growth,spending growth (10 log pts),0.044714,0.0314318,52218
+rdgo,drop_half,spending growth + sales growth,sales growth (10 log pts),-0.523592,0.138007,52218
+rdgo,drop_half,period + sales growth,"change, before 1990",0.527555,0.520262,62458
+rdgo,drop_half,period + sales growth,"change, from 1990",-0.0799778,0.324518,62458
+rdgo,drop_half,rise by group + sales growth,college:college,-0.309458,0.508266,62383
+rdgo,drop_half,rise by group + sales growth,college:no college,0.441339,0.438844,62383
+rdgo,drop_half,rise by group + sales growth,earn_grp:bottom,2.14289,1.13863,57779
+rdgo,drop_half,rise by group + sales growth,earn_grp:middle,0.833053,1.17187,57779
+rdgo,drop_half,rise by group + sales growth,earn_grp:top,-0.722711,0.446829,57779
+rdgo,drop_half,rise by group + sales growth,switch:stayer,-1.02854,0.40096,61188
+rdgo,drop_half,rise by group + sales growth,switch:switcher,2.12844,0.690813,61188
+rdgo,sq,rise/fall + sales growth,rise,0.0178536,0.0119722,60454
+rdgo,sq,rise/fall + sales growth,fall,-0.0138054,0.0184145,60454
+rdgo,sq,rise/fall + sales growth,sales growth (10 log pts),-0.00521526,0.00262983,60454
+rdgo,sq,spending growth + sales growth,spending growth (10 log pts),0.000239599,0.000862585,50541
+rdgo,sq,spending growth + sales growth,sales growth (10 log pts),-0.00550697,0.00301703,50541
+rdgo,sq,period + sales growth,"change, before 1990",0.00359357,0.0149224,60454
+rdgo,sq,period + sales growth,"change, from 1990",0.00948607,0.0106122,60454
+rdgo,sq,rise by group + sales growth,college:college,-0.00283241,0.025819,60384
+rdgo,sq,rise by group + sales growth,college:no college,0.0270083,0.0121057,60384
+rdgo,sq,rise by group + sales growth,earn_grp:bottom,0.0537655,0.0300892,55959
+rdgo,sq,rise by group + sales growth,earn_grp:middle,0.016783,0.021159,55959
+rdgo,sq,rise by group + sales growth,earn_grp:top,0.0104463,0.0209321,55959
+rdgo,sq,rise by group + sales growth,switch:stayer,-0.00593829,0.0201664,59430
+rdgo,sq,rise by group + sales growth,switch:switcher,0.0611611,0.0212478,59430
+rdgo,g_ann,rise/fall + sales growth,rise,-0.162223,0.399993,60454
+rdgo,g_ann,rise/fall + sales growth,fall,0.430432,0.548031,60454
+rdgo,g_ann,rise/fall + sales growth,sales growth (10 log pts),0.453502,0.0999327,60454
+rdgo,g_ann,spending growth + sales growth,spending growth (10 log pts),-0.0409327,0.0258141,50541
+rdgo,g_ann,spending growth + sales growth,sales growth (10 log pts),0.504888,0.118107,50541
+rdgo,g_ann,period + sales growth,"change, before 1990",-0.163471,0.618735,60454
+rdgo,g_ann,period + sales growth,"change, from 1990",0.0765587,0.340775,60454
+rdgo,g_ann,rise by group + sales growth,college:college,0.042758,0.477959,60384
+rdgo,g_ann,rise by group + sales growth,college:no college,-0.409241,0.629895,60384
+rdgo,g_ann,rise by group + sales growth,earn_grp:bottom,1.30792,1.04638,55959
+rdgo,g_ann,rise by group + sales growth,earn_grp:middle,-1.51557,0.741108,55959
+rdgo,g_ann,rise by group + sales growth,earn_grp:top,-0.0839939,0.612779,55959
+rdgo,g_ann,rise by group + sales growth,switch:stayer,-0.293889,0.43242,59430
+rdgo,g_ann,rise by group + sales growth,switch:switcher,0.228539,0.542287,59430
+rdgo,loss20,rise/fall + sales growth,rise,0.847473,0.768967,60454
+rdgo,loss20,rise/fall + sales growth,fall,-0.637352,0.792386,60454
+rdgo,loss20,rise/fall + sales growth,sales growth (10 log pts),-0.774012,0.187243,60454
+rdgo,loss20,spending growth + sales growth,spending growth (10 log pts),0.119808,0.053905,50541
+rdgo,loss20,spending growth + sales growth,sales growth (10 log pts),-0.85051,0.219277,50541
+rdgo,loss20,period + sales growth,"change, before 1990",0.170442,1.19602,60454
+rdgo,loss20,period + sales growth,"change, from 1990",0.457551,0.624365,60454
+rdgo,loss20,rise by group + sales growth,college:college,-0.0151548,1.26088,60384
+rdgo,loss20,rise by group + sales growth,college:no college,1.75695,0.681257,60384
+rdgo,loss20,rise by group + sales growth,earn_grp:bottom,3.0603,1.04725,55959
+rdgo,loss20,rise by group + sales growth,earn_grp:middle,1.40959,1.28573,55959
+rdgo,loss20,rise by group + sales growth,earn_grp:top,0.164371,1.02843,55959
+rdgo,loss20,rise by group + sales growth,switch:stayer,-0.191102,1.06948,59430
+rdgo,loss20,rise by group + sales growth,switch:switcher,2.22599,0.781333,59430
+sw,loss30,rise/fall + sales growth,rise,1.17916,0.963147,60454
+sw,loss30,rise/fall + sales growth,fall,0.820553,0.529582,60454
+sw,loss30,rise/fall + sales growth,sales growth (10 log pts),-0.730675,0.147144,60454
+sw,loss30,spending growth + sales growth,spending growth (10 log pts),-0.0240875,0.0520013,58286
+sw,loss30,spending growth + sales growth,sales growth (10 log pts),-0.67424,0.163628,58286
+sw,loss30,period + sales growth,"change, before 1990",-1.47145,0.690793,60454
+sw,loss30,period + sales growth,"change, from 1990",1.72135,0.456283,60454
+sw,loss30,rise by group + sales growth,college:college,1.06112,1.38862,60384
+sw,loss30,rise by group + sales growth,college:no college,1.74966,1.09688,60384
+sw,loss30,rise by group + sales growth,earn_grp:bottom,5.15242,1.02051,55959
+sw,loss30,rise by group + sales growth,earn_grp:middle,-0.0670133,1.28916,55959
+sw,loss30,rise by group + sales growth,earn_grp:top,1.1831,1.39378,55959
+sw,loss30,rise by group + sales growth,switch:stayer,-0.073343,1.09802,59430
+sw,loss30,rise by group + sales growth,switch:switcher,4.03664,1.17097,59430
+sw,gain30,rise/fall + sales growth,rise,-0.257657,0.739036,60454
+sw,gain30,rise/fall + sales growth,fall,-0.120253,1.08132,60454
+sw,gain30,rise/fall + sales growth,sales growth (10 log pts),0.271716,0.111177,60454
+sw,gain30,spending growth + sales growth,spending growth (10 log pts),-0.00416481,0.0296858,58286
+sw,gain30,spending growth + sales growth,sales growth (10 log pts),0.288512,0.120031,58286
+sw,gain30,period + sales growth,"change, before 1990",-0.106744,1.17585,60454
+sw,gain30,period + sales growth,"change, from 1990",-0.217729,0.507593,60454
+sw,gain30,rise by group + sales growth,college:college,-0.407711,0.653369,60384
+sw,gain30,rise by group + sales growth,college:no college,-0.149098,1.2965,60384
+sw,gain30,rise by group + sales growth,earn_grp:bottom,8.58751,2.52241,55959
+sw,gain30,rise by group + sales growth,earn_grp:middle,-2.08041,1.32095,55959
+sw,gain30,rise by group + sales growth,earn_grp:top,-3.18971,0.628523,55959
+sw,gain30,rise by group + sales growth,switch:stayer,-2.947,0.851092,59430
+sw,gain30,rise by group + sales growth,switch:switcher,4.64012,1.42365,59430
+sw,drop_half,rise/fall + sales growth,rise,0.401502,0.437488,62458
+sw,drop_half,rise/fall + sales growth,fall,-0.352543,0.392515,62458
+sw,drop_half,rise/fall + sales growth,sales growth (10 log pts),-0.489787,0.119466,62458
+sw,drop_half,spending growth + sales growth,spending growth (10 log pts),0.000711197,0.0203596,60181
+sw,drop_half,spending growth + sales growth,sales growth (10 log pts),-0.481559,0.127261,60181
+sw,drop_half,period + sales growth,"change, before 1990",-0.88002,0.449708,62458
+sw,drop_half,period + sales growth,"change, from 1990",0.302325,0.360827,62458
+sw,drop_half,rise by group + sales growth,college:college,0.514756,0.869419,62383
+sw,drop_half,rise by group + sales growth,college:no college,0.0651904,0.70114,62383
+sw,drop_half,rise by group + sales growth,earn_grp:bottom,5.07802,1.09488,57779
+sw,drop_half,rise by group + sales growth,earn_grp:middle,-1.06012,0.813632,57779
+sw,drop_half,rise by group + sales growth,earn_grp:top,-0.64733,0.720219,57779
+sw,drop_half,rise by group + sales growth,switch:stayer,-1.28665,0.501187,61188
+sw,drop_half,rise by group + sales growth,switch:switcher,2.46561,0.778332,61188
+sw,sq,rise/fall + sales growth,rise,-0.00602839,0.012715,60454
+sw,sq,rise/fall + sales growth,fall,-0.0104341,0.0177454,60454
+sw,sq,rise/fall + sales growth,sales growth (10 log pts),-0.00585505,0.00261387,60454
+sw,sq,spending growth + sales growth,spending growth (10 log pts),-0.000340882,0.000811606,58286
+sw,sq,spending growth + sales growth,sales growth (10 log pts),-0.00493261,0.00275367,58286
+sw,sq,period + sales growth,"change, before 1990",-0.0117175,0.0144929,60454
+sw,sq,period + sales growth,"change, from 1990",-0.00706514,0.0111206,60454
+sw,sq,rise by group + sales growth,college:college,-0.00559632,0.02227,60384
+sw,sq,rise by group + sales growth,college:no college,-0.0106729,0.0242296,60384
+sw,sq,rise by group + sales growth,earn_grp:bottom,0.108005,0.0389467,55959
+sw,sq,rise by group + sales growth,earn_grp:middle,-0.0401256,0.0249461,55959
+sw,sq,rise by group + sales growth,earn_grp:top,-0.0307449,0.0189272,55959
+sw,sq,rise by group + sales growth,switch:stayer,-0.0534138,0.0148918,59430
+sw,sq,rise by group + sales growth,switch:switcher,0.0349321,0.017923,59430
+sw,g_ann,rise/fall + sales growth,rise,-0.504459,0.582689,60454
+sw,g_ann,rise/fall + sales growth,fall,-0.673479,0.393135,60454
+sw,g_ann,rise/fall + sales growth,sales growth (10 log pts),0.452904,0.106055,60454
+sw,g_ann,spending growth + sales growth,spending growth (10 log pts),0.0368572,0.0303356,58286
+sw,g_ann,spending growth + sales growth,sales growth (10 log pts),0.437112,0.111914,58286
+sw,g_ann,period + sales growth,"change, before 1990",0.64987,0.702332,60454
+sw,g_ann,period + sales growth,"change, from 1990",-0.93738,0.299521,60454
+sw,g_ann,rise by group + sales growth,college:college,-0.507018,0.800151,60384
+sw,g_ann,rise by group + sales growth,college:no college,-0.874722,0.702393,60384
+sw,g_ann,rise by group + sales growth,earn_grp:bottom,2.45656,1.2562,55959
+sw,g_ann,rise by group + sales growth,earn_grp:middle,-1.29992,0.802274,55959
+sw,g_ann,rise by group + sales growth,earn_grp:top,-1.83295,0.715014,55959
+sw,g_ann,rise by group + sales growth,switch:stayer,-0.981163,0.548816,59430
+sw,g_ann,rise by group + sales growth,switch:switcher,0.105655,0.811348,59430
+sw,loss20,rise/fall + sales growth,rise,1.58731,1.19421,60454
+sw,loss20,rise/fall + sales growth,fall,-0.177213,0.596525,60454
+sw,loss20,rise/fall + sales growth,sales growth (10 log pts),-0.799995,0.191314,60454
+sw,loss20,spending growth + sales growth,spending growth (10 log pts),-0.0410669,0.0662033,58286
+sw,loss20,spending growth + sales growth,sales growth (10 log pts),-0.74339,0.206336,58286
+sw,loss20,period + sales growth,"change, before 1990",-1.9282,0.883559,60454
+sw,loss20,period + sales growth,"change, from 1990",1.5264,0.653563,60454
+sw,loss20,rise by group + sales growth,college:college,1.20563,1.49991,60384
+sw,loss20,rise by group + sales growth,college:no college,1.82137,1.16255,60384
+sw,loss20,rise by group + sales growth,earn_grp:bottom,5.07729,1.44556,55959
+sw,loss20,rise by group + sales growth,earn_grp:middle,-0.754929,1.51037,55959
+sw,loss20,rise by group + sales growth,earn_grp:top,1.92924,1.52385,55959
+sw,loss20,rise by group + sales growth,switch:stayer,-0.0052747,1.345,59430
+sw,loss20,rise by group + sales growth,switch:switcher,4.41248,1.48175,59430

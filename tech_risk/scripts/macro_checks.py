@@ -49,8 +49,9 @@ def tail_stats(D, w=None):
 def attach(D, W, U, ur):
     D = D.copy()
     D["dU"] = D["t"].map(lambda t: ur.get(t + 2, np.nan) - ur.get(t, np.nan))
-    D["manuf"] = D["bea_code_m2"].astype(str).str.startswith("3").astype(float)
+    D["manuf"] = pd.Series(tr.ind_key(D), index=D.index).str.startswith("3").astype(float)
     yr = D["t"].sub(2).clip(1983, U["year"].max())
+    U = tr.add_mix(U, ["union_mem"])
     um = U.set_index(["bea_code", "year"])["union_mem"]
     D["union"] = pd.Series(list(zip(D["bea_code_m2"], yr)), index=D.index).map(um)
     D["union"] = D["union"].fillna(D["bea_code_m2"].map(U.groupby("bea_code")["union_mem"].mean()))

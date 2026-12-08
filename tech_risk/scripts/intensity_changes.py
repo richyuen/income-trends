@@ -54,7 +54,7 @@ def series():
                           lrd=np.log(d["rd_go_num"].where(d["rd_go_num"] > 0)),
                           lsw=np.log(pd.Series(swn, index=d.index).where(lambda x: x > 0))))
     P.index = pd.MultiIndex.from_frame(d[["bea_code", "year"]])
-    return S, P
+    return tr.add_mix_series(S), tr.add_mix_series(P)      # + mixed pseudo-industries (weighted means)
 
 
 def attach(D, S):
@@ -126,6 +126,7 @@ def fe_reg(y, cols, D):
 
 def surges(S, m):
     x = S[m].unstack(0)
+    x = x[[c for c in x.columns if c not in tr.MAIN]]      # surges are events of real BEA industries
     c4 = x - x.shift(4)
     c4 = c4.loc[1971:2016]
     J, size = c4.idxmax(), c4.max()

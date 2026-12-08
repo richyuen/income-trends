@@ -46,7 +46,7 @@ def fit_all(y, x, D, spec):
     Xe = X * e[:, None]
     n, k = X.shape
     pid = Dk["person_id"].to_numpy()
-    ind = Dk["bea_code_m2"].astype(str).to_numpy()
+    ind = np.asarray(tr.ind_key(Dk), dtype=str)
     iy = np.char.add(ind, Dk["t"].astype(str).to_numpy())
     pi = np.char.add(ind, pid.astype(str))
     out = dict(coef=b[1], n_obs=n)
