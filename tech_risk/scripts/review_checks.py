@@ -224,7 +224,7 @@ def boot2(D, fn, n=tr.N_BOOT):
 
 def gaps_block(B):
     rows = []
-    for m in ["rdgo", "rd", "ict"]:
+    for m in ["rdgo", "rd", "ict", "swgo"]:
         for pk, (a, b) in tr.PERIODS.items():
             D = B[B["t"].between(a, b) & B[f"bin_{m}_m2"].isin(["low", "high"])].reset_index(drop=True)
             hi = (D[f"bin_{m}_m2"] == "high").to_numpy()
@@ -257,7 +257,7 @@ def gaps_block(B):
     out(rows, "review_gaps.csv")
     rows = []
     fn = share_stats(["loss30", "gain30", "drop_half"])
-    for m in ["rdgo", "rd", "ict"]:
+    for m in ["rdgo", "rd", "ict", "swgo"]:
         dec = np.clip(np.ceil(B[f"rank_{m}_m2"] * 10), 1, 10)
         for d in range(1, 11):
             D = B[dec == d]
@@ -292,7 +292,7 @@ def hours_block(H):
                     cov=(w * (a - ma) * (b - mb)).sum() / sw, hours_loss30=(w * X["hloss"].to_numpy()).sum() / sw,
                     wage_loss30=(w * X["wloss"].to_numpy()).sum() / sw, earn_loss30=(w * X["eloss"].to_numpy()).sum() / sw)
     rows = []
-    for m in ["rdgo", "rd", "ict"]:
+    for m in ["rdgo", "rd", "ict", "swgo"]:
         for bn in tr.BINS:
             X = D[D[f"bin_{m}_m2"] == bn]
             rows.append(dict(kind="third", measure=m, bin=bn, n_obs=len(X), share_of_windows=len(X) / (H[f"bin_{m}_m2"] == bn).sum(),

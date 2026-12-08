@@ -48,7 +48,7 @@ def main():
         for name, a, b in CHANGES:
             X[name] = get(a) - get(b)
         ok = pd.concat(X, axis=1).notna().all(axis=1) & H["bea_code_m2"].notna()
-        if m == "rdgo":
+        if m in ("rdgo", "swgo"):
             ok &= H["t"] >= 1980
         D = H[ok]
         base = W[W["ok"] & ~W["gov"]][var]

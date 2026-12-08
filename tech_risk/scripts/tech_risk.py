@@ -11,7 +11,8 @@ Sample (main): SRC men aged 25-60, earnings at or above $2,000 in 1992 dollars (
 
 Technology intensity: R&D share of the industry's fixed-asset net stock (rd_stock_share; R&D, mostly manufacturing,
 pharma, software, professional services) and ICT share (ict_stock_share; computers, communications equipment,
-software; information, finance, business services). rd_go (R&D / gross output) is the main measure in the report; the stock share is the robustness check. Because
+software; information, finance, business services). rd_go (R&D / gross output) is the main measure in the report; the stock share is the robustness check; sw_go
+(software investment / gross output) is a comparison measure. Because
 intensity rises over time, industries are ranked within each year: each BEA industry gets the mid-point percentile of
 its sample workers in that year's intensity distribution (0 = least intensive, 1 = most), and terciles of that rank
 (low / mid / high, about a third of private-sector workers each). Government and private households have no
@@ -70,7 +71,7 @@ PANEL = sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/psid/worker_pa
 TECH = os.path.join(ROOT, "psid", "tech", "tech_intensity_bea.csv")
 CPI = os.path.join(ROOT, "cpi", "data", "price_indexes_annual.csv")
 
-MEASURES = {"rd": "rd_stock_share", "ict": "ict_stock_share", "rdgo": "rd_go"}
+MEASURES = {"rd": "rd_stock_share", "ict": "ict_stock_share", "rdgo": "rd_go", "swgo": "sw_go"}
 PERIODS = {"1967-1985": (1967, 1985), "1986-1999": (1986, 1999), "2000-2022": (2000, 2022), "all": (1967, 2022)}
 BINS = ["low", "mid", "high"]
 AGE = (25, 60)
@@ -329,7 +330,7 @@ def regressions(G, sex):
         if oc == "loss30":
             y = y * 100
         cl = clusters(H)
-        for m in ["rd", "ict", "rdgo"]:
+        for m in ["rd", "ict", "rdgo", "swgo"]:
             rk = H[f"rank_{m}_m2"].to_numpy(float)[:, None]
             specs = {"A": np.column_stack([np.ones(len(H)), rk, base_c.to_numpy()]),
                      "B": np.column_stack([np.ones(len(H)), rk, base_c.to_numpy(),
@@ -362,6 +363,14 @@ def regressions(G, sex):
         for i, m, tm in [(1, "rdgo", "rank"), (2, "ict", "rank_with_rdgo")]:
             rows.append(dict(sex=sex, outcome=oc, outcome_label=olab, measure=m, spec="J", term=tm, coef=b[i],
                              se=se[i], n_obs=n, n_persons=ng, mean_y=np.nanmean(y)))
+        # J with R&D / sales and software / sales together (terms "rank_with_swgo" for R&D/sales, "rank_with_rdgo"
+        # for software/sales): is the R&D/sales gradient specific to R&D?
+        X = np.column_stack([np.ones(len(H)), H["rank_rdgo_m2"].to_numpy(float), H["rank_swgo_m2"].to_numpy(float),
+                             base_c.to_numpy()])
+        b, se, n, ng = ols_cluster(y, X, cl)
+        for i, m, tm in [(1, "rdgo", "rank_with_swgo"), (2, "swgo", "rank_with_rdgo")]:
+            rows.append(dict(sex=sex, outcome=oc, outcome_label=olab, measure=m, spec="J", term=tm, coef=b[i],
+                             se=se[i], n_obs=n, n_persons=ng, mean_y=np.nanmean(y)))
     return rows
 
 
@@ -376,7 +385,7 @@ def run_sex(sex, full=True):
     intensive = G["g"].notna()
     ext = G["drop_half"].notna()
     shock = G["g"].notna() & G["d1"].notna()
-    meas = ["rd", "ict", "rdgo"]
+    meas = ["rd", "ict", "rdgo", "swgo"]
     gm, sm = [], []
     for m in meas:
         rows = by_bins(G, m, tag, intensive, growth_stats)
@@ -404,7 +413,7 @@ def run_sex(sex, full=True):
                                  p50_p10=np.quantile(rr, 0.5) - np.quantile(rr, 0.1),
                                  p90_p50=np.quantile(rr, 0.9) - np.quantile(rr, 0.5),
                                  rel_level=D["r"].mean()))
-        if m in ("rd", "ict", "rdgo"):
+        if m in ("rd", "ict", "rdgo", "swgo"):
             for (yr, bn), D in S.groupby(["year", f"bin_{m}"]):
                 disp.append(dict(sex=tag, measure=m, period=f"y{yr}", bin=bn, n_obs=len(D), sd=D["r"].std(),
                                  p90_p10=np.quantile(D["r"], 0.9) - np.quantile(D["r"], 0.1), rel_level=D["r"].mean()))
@@ -415,7 +424,7 @@ def run_sex(sex, full=True):
 
     # headline growth moments by year (no bootstrap)
     gy = []
-    for m in ["rd", "ict", "rdgo"]:
+    for m in ["rd", "ict", "rdgo", "swgo"]:
         for (t, bn), D in G[intensive].groupby(["t", f"bin_{m}_m2"]):
             if len(D) >= 40:
                 gy.append(dict(sex=tag, measure=m, t=t, bin=bn, n_obs=len(D), **growth_stats(D)))
@@ -423,7 +432,7 @@ def run_sex(sex, full=True):
 
     # binned by within-year rank decile (pooled 1967-2022), private sector
     dec = []
-    for m in ["rd", "ict", "rdgo"]:
+    for m in ["rd", "ict", "rdgo", "swgo"]:
         H = G[intensive & G[f"rank_{m}_m2"].notna()]
         Hx = G[ext & G[f"rank_{m}_m2"].notna()]
         for d in range(10):
@@ -436,7 +445,7 @@ def run_sex(sex, full=True):
 
     # CGM / Carroll-Samwick by modal tercile
     cs = []
-    for m in ["rd", "ict", "rdgo"]:
+    for m in ["rd", "ict", "rdgo", "swgo"]:
         for pk, (a, b) in PERIODS.items():
             P = S[S["year"].between(a, b) & S[f"bin_{m}"].notna()]
             mode = P.groupby(["person_id", f"bin_{m}"]).size().rename("n").reset_index() \
@@ -466,7 +475,7 @@ def run_sex(sex, full=True):
     out["intensity_by_year"] = pd.DataFrame(iy)
     T = pd.read_csv(TECH, usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code").set_index("bea_code")["bea_title"]
     bi = []
-    for m in ["rd", "ict", "rdgo"]:
+    for m in ["rd", "ict", "rdgo", "swgo"]:
         for pk, (a, b) in PERIODS.items():
             P = S[S["year"].between(a, b) & ~S["gov"]]
             c = P.groupby(["bea_code", f"bin_{m}"]).size().rename("n").reset_index()

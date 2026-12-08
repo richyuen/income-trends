@@ -155,6 +155,7 @@ def rif(g, q):
 
 OUTCOMES = {"loss20": 100, "gain20": 100, "loss30": 100, "loss50": 100, "gain30": 100, "gain50": 100, "drop_half": 100, "sq": 1, "g_ann": 1}
 XVARS = {"rd": ("rank_rd_m2", "z_rd_m2"), "ict": ("rank_ict_m2", "z_ict_m2"), "rdgo": ("rank_rdgo_m2", "z_rdgo_m2"),
+         "swgo": ("rank_swgo_m2", "z_swgo_m2"),
          "rdchg": ("rank_rdchg_m2", "z_rdchg_m2"), "ictchg": ("rank_ictchg_m2", "z_ictchg_m2")}
 
 
@@ -203,7 +204,7 @@ def percentiles(H):
         out["mean"] = (w * x).sum() / w.sum() * 100
         return out
     rows = []
-    for m in ["rd", "ict", "rdgo", "rdchg", "ictchg"]:
+    for m in ["rd", "ict", "rdgo", "swgo", "rdchg", "ictchg"]:
         for pk, (a, b) in tr.PERIODS.items():
             P = H[H["t"].between(a, b)]
             for bn in tr.BINS:
@@ -240,7 +241,7 @@ def heterogeneity(H, G):
             D = D[D[dim].notna()]
             levels = sorted(D[dim].unique(), key=lambda v: ["bottom", "middle", "top"].index(v) if v in ("bottom", "middle", "top") else 0)
             y = D[oc].to_numpy(float) * sc
-            for m in ["rd", "ict", "rdgo"]:
+            for m in ["rd", "ict", "rdgo", "swgo"]:
                 rk = D[f"rank_{m}_m2"].to_numpy(float)
                 inter = [rk * (D[dim] == lv).to_numpy(float) for lv in levels]
                 mains = [(D[dim] == lv).to_numpy(float) for lv in levels[1:]]

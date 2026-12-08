@@ -129,7 +129,7 @@ def growth_all(D, w=None):
     return out
 
 
-def cells(G, sets, cond, fn, measures=("rd", "ict", "rdgo")):
+def cells(G, sets, cond, fn, measures=("rd", "ict", "rdgo", "swgo")):
     rows = []
     for label, mask in sets.items():
         P = G[mask & cond]
@@ -182,7 +182,7 @@ def main():
         for oc, sc in outs.items():
             H = H0[f(H0) & H0[oc].notna()].reset_index(drop=True)
             y = H[oc].to_numpy(float) * sc
-            for m in ["rd", "ict", "rdgo"]:
+            for m in ["rd", "ict", "rdgo", "swgo"]:
                 for spec in ["A", "B", "C", "E"]:
                     x = H[f"z_{m}_m2" if spec == "C" else f"rank_{m}_m2"].to_numpy(float)
                     b, se, n, ng = ex.fit(y, x, H, spec)
@@ -194,7 +194,7 @@ def main():
         for oc, sc in {"loss30_1": 100, "gain30_1": 100, "sq1": 1}.items():
             H = H0[f(H0) & H0[oc].notna()].reset_index(drop=True)
             y = H[oc].to_numpy(float) * sc
-            for m in ["rd", "ict", "rdgo"]:
+            for m in ["rd", "ict", "rdgo", "swgo"]:
                 for spec in ["A", "B"]:
                     b, se, n, ng = ex.fit(y, H[f"rank_{m}_m2"].to_numpy(float), H, spec)
                     rows.append(dict(set=sname, outcome=oc, measure=m, spec=spec, coef=b, se=se, n_obs=n, n_persons=ng,

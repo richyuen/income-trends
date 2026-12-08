@@ -108,7 +108,7 @@ def main():
     cs = pd.read_csv(os.path.join(OUT, "shocks_cs.csv"))
     sets = []
     for src, D in [("two-year moments", sm[sm["sex"] == "men"]), ("Carroll-Samwick", cs[cs["sex"] == "men"])]:
-        for m in ["rdgo", "rd", "ict"]:
+        for m in ["rdgo", "rd", "ict", "swgo"]:
             for bn in ["low", "mid", "high", "gov"]:
                 r = D[(D["measure"] == m) & (D["period"] == "all") & (D["bin"] == bn)].iloc[0]
                 sets.append(dict(estimator=src, measure=m, bin=bn, s2_perm=r["s2_perm"], s2_trans=r["s2_trans"]))

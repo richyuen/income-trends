@@ -1681,3 +1681,699 @@ M70-717,low,552,0.0197828,rdgo,all,Mix: 5243 50% / 524A 50%,0.00113396
 M70-717,mid,451,0.0171496,rdgo,all,Mix: 5243 50% / 524A 50%,0.00113396
 M70-809,low,130,0.004659,rdgo,all,Mix: 711A 50% / 7130 50%,0.000571649
 M70-809,mid,168,0.00638832,rdgo,all,Mix: 711A 50% / 7130 50%,0.000571649
+110C,low,1165,0.120302,swgo,1967-1985,Farms,2.80304e-06
+113F,low,119,0.0122883,swgo,1967-1985,"Forestry, fishing, and related activities",0.000440144
+113F,mid,126,0.0134214,swgo,1967-1985,"Forestry, fishing, and related activities",0.000440144
+2110,high,79,0.00831842,swgo,1967-1985,Oil and gas extraction,0.00180439
+2110,mid,67,0.00713677,swgo,1967-1985,Oil and gas extraction,0.00180439
+2120,low,174,0.0179678,swgo,1967-1985,"Mining, except oil and gas",0.000170384
+2120,mid,30,0.00319557,swgo,1967-1985,"Mining, except oil and gas",0.000170384
+2211,high,116,0.0122144,swgo,1967-1985,Electric power,0.0015285
+2211,low,85,0.00877736,swgo,1967-1985,Electric power,0.0015285
+2211,mid,194,0.0206647,swgo,1967-1985,Electric power,0.0015285
+2212,high,82,0.00863431,swgo,1967-1985,Natural gas distribution,0.00287127
+2212,mid,29,0.00308905,swgo,1967-1985,Natural gas distribution,0.00287127
+2213,high,82,0.00863431,swgo,1967-1985,"Water, Sewage, and other systems",0.00369289
+2213,mid,18,0.00191734,swgo,1967-1985,"Water, Sewage, and other systems",0.00369289
+2300,low,2977,0.307414,swgo,1967-1985,Construction,0.000144746
+3110,low,212,0.0218918,swgo,1967-1985,Food manufacturing,0.000472781
+3110,mid,389,0.0414359,swgo,1967-1985,Food manufacturing,0.000472781
+3120,low,43,0.00444031,swgo,1967-1985,"Beverage, and tobacco product manufacturing",0.000502182
+3120,mid,114,0.0121432,swgo,1967-1985,"Beverage, and tobacco product manufacturing",0.000502182
+313T,low,67,0.00691863,swgo,1967-1985,Textile mills and textile product mills,0.000359604
+313T,mid,81,0.00862804,swgo,1967-1985,Textile mills and textile product mills,0.000359604
+315A,low,216,0.0223048,swgo,1967-1985,Apparel and leather and allied products,0.000164404
+315A,mid,32,0.00340861,swgo,1967-1985,Apparel and leather and allied products,0.000164404
+3210,low,104,0.0107394,swgo,1967-1985,Wood products,0.000579246
+3210,mid,253,0.0269493,swgo,1967-1985,Wood products,0.000579246
+3220,high,25,0.00263241,swgo,1967-1985,Paper products,0.00110338
+3220,low,12,0.00123916,swgo,1967-1985,Paper products,0.00110338
+3220,mid,152,0.0161909,swgo,1967-1985,Paper products,0.00110338
+3240,high,82,0.00863431,swgo,1967-1985,Petroleum and coal products,0.00194056
+3240,low,3,0.000309789,swgo,1967-1985,Petroleum and coal products,0.00194056
+3240,mid,36,0.00383468,swgo,1967-1985,Petroleum and coal products,0.00194056
+3250,high,18,0.00189534,swgo,1967-1985,Chemical products,0.0011711
+3250,mid,72,0.00766937,swgo,1967-1985,Chemical products,0.0011711
+3250X,high,211,0.0222175,swgo,1967-1985,Chemical products except pharmaceuticals (excl. RD11),0.0015158
+3250X,mid,263,0.0280145,swgo,1967-1985,Chemical products except pharmaceuticals (excl. RD11),0.0015158
+3260,low,85,0.00877736,swgo,1967-1985,Plastics and rubber products,0.000537384
+3260,mid,99,0.0105454,swgo,1967-1985,Plastics and rubber products,0.000537384
+3270,high,149,0.0156892,swgo,1967-1985,Nonmetallic mineral products,0.00284797
+3270,mid,116,0.0123562,swgo,1967-1985,Nonmetallic mineral products,0.00284797
+3310,high,312,0.0328525,swgo,1967-1985,Primary metals,0.00162535
+3310,mid,99,0.0105454,swgo,1967-1985,Primary metals,0.00162535
+3320,mid,682,0.0726459,swgo,1967-1985,Fabricated metal products,0.000900774
+3330,high,1086,0.114352,swgo,1967-1985,Machinery,0.00304105
+3340,high,559,0.0588607,swgo,1967-1985,Computer and electronic products,0.00454785
+3350,high,126,0.0132673,swgo,1967-1985,"Electrical equipment, appliances, and components",0.00123738
+3350,low,115,0.0118753,swgo,1967-1985,"Electrical equipment, appliances, and components",0.00123738
+3350,mid,250,0.0266297,swgo,1967-1985,"Electrical equipment, appliances, and components",0.00123738
+336M,high,592,0.0623355,swgo,1967-1985,"Motor vehicles, bodies and trailers, and parts",0.0016709
+336M,mid,334,0.0355773,swgo,1967-1985,"Motor vehicles, bodies and trailers, and parts",0.0016709
+336O,high,172,0.018111,swgo,1967-1985,Other transportation equipment,0.00168708
+336O,mid,226,0.0240733,swgo,1967-1985,Other transportation equipment,0.00168708
+336OX,high,164,0.0172686,swgo,1967-1985,Other transportation equipment except aerospace (excl. RD32),0.00822031
+3370,low,133,0.013734,swgo,1967-1985,Furniture and related products,0.000283303
+3370,mid,23,0.00244994,swgo,1967-1985,Furniture and related products,0.000283303
+3380,high,30,0.00315889,swgo,1967-1985,Medical equipment and supplies,0.0016151
+3380,mid,50,0.00532595,swgo,1967-1985,Medical equipment and supplies,0.0016151
+3390,high,12,0.00126356,swgo,1967-1985,Other manufacturing,0.000741455
+3390,low,22,0.00227179,swgo,1967-1985,Other manufacturing,0.000741455
+3390,mid,120,0.0127823,swgo,1967-1985,Other manufacturing,0.000741455
+4210,high,326,0.0343266,swgo,1967-1985,Durable goods,0.0020694
+4210,mid,266,0.028334,swgo,1967-1985,Durable goods,0.0020694
+4220,low,560,0.0578273,swgo,1967-1985,Nondurable goods,0.000277235
+4410,low,314,0.0324246,swgo,1967-1985,Motor vehicle and parts dealers,0.000552569
+4410,mid,321,0.0341926,swgo,1967-1985,Motor vehicle and parts dealers,0.000552569
+442R,low,476,0.0491532,swgo,1967-1985,Other retail,0.000726736
+442R,mid,695,0.0740307,swgo,1967-1985,Other retail,0.000726736
+4450,low,248,0.0256093,swgo,1967-1985,Food and beverage stores,0.000474165
+4450,mid,125,0.0133149,swgo,1967-1985,Food and beverage stores,0.000474165
+4520,low,135,0.0139405,swgo,1967-1985,General merchandise stores,0.000346687
+4520,mid,62,0.00660418,swgo,1967-1985,General merchandise stores,0.000346687
+4810,high,152,0.0160051,swgo,1967-1985,Air transportation,0.00313383
+4810,mid,78,0.00830848,swgo,1967-1985,Air transportation,0.00313383
+4820,low,151,0.0155927,swgo,1967-1985,Railroad transportation,0.000280888
+4820,mid,145,0.0154452,swgo,1967-1985,Railroad transportation,0.000280888
+4830,low,32,0.00330442,swgo,1967-1985,Water transportation,0.000384877
+4830,mid,39,0.00415424,swgo,1967-1985,Water transportation,0.000384877
+4840,low,764,0.078893,swgo,1967-1985,Truck transportation,8.52564e-06
+4850,high,28,0.0029483,swgo,1967-1985,Transit and ground passenger transportation,0.000504272
+4850,low,95,0.00981,swgo,1967-1985,Transit and ground passenger transportation,0.000504272
+4850,mid,28,0.00298253,swgo,1967-1985,Transit and ground passenger transportation,0.000504272
+4860,high,3,0.000315889,swgo,1967-1985,Pipeline transportation,0.00229844
+487S,low,14,0.00144568,swgo,1967-1985,Other transportation and support activities,0.000337592
+487S,mid,14,0.00149127,swgo,1967-1985,Other transportation and support activities,0.000337592
+4930,low,36,0.00371747,swgo,1967-1985,Warehousing and storage,0
+5110X,low,106,0.0109459,swgo,1967-1985,Publishing except software (printing values as proxy),0.000328946
+5110X,mid,71,0.00756285,swgo,1967-1985,Publishing except software (printing values as proxy),0.000328946
+5120,high,22,0.00231652,swgo,1967-1985,Motion picture and sound recording industries,0.00140803
+5120,mid,45,0.00479335,swgo,1967-1985,Motion picture and sound recording industries,0.00140803
+5130,high,297,0.031273,swgo,1967-1985,Broadcasting and telecommunications,0.00170247
+5130,mid,148,0.0157648,swgo,1967-1985,Broadcasting and telecommunications,0.00170247
+5140,high,5,0.000526482,swgo,1967-1985,Information and data processing services,0.0116806
+5221,high,239,0.0251658,swgo,1967-1985,Depository credit intermediation,0.00498355
+5229,high,97,0.0102138,swgo,1967-1985,Nondepository credit intermediation,0.00438891
+5230,high,98,0.010319,swgo,1967-1985,"Securities, commodity contracts, and investments",0.0411309
+5310,high,83,0.0087396,swgo,1967-1985,Real estate,0.00106965
+5310,low,23,0.00237505,swgo,1967-1985,Real estate,0.00106965
+5310,mid,201,0.0214103,swgo,1967-1985,Real estate,0.00106965
+5320,high,57,0.0060019,swgo,1967-1985,Rental and leasing services and lessors of intangible assets,0.00220437
+5320,mid,1,0.000106519,swgo,1967-1985,Rental and leasing services and lessors of intangible assets,0.00220437
+5411,low,180,0.0185874,swgo,1967-1985,Legal services,0.00017572
+5411,mid,23,0.00244994,swgo,1967-1985,Legal services,0.00017572
+5412,high,34,0.00358008,swgo,1967-1985,"Miscellaneous professional, scientific, and technical services",0.00940224
+5412X,high,651,0.068548,swgo,1967-1985,Prof. and technical services except scientific R&D (excl. RD70),0.0103508
+5415,high,107,0.0112667,swgo,1967-1985,Computer systems design and related services,0.0222119
+5610,high,273,0.0287459,swgo,1967-1985,Administrative and support services,0.00517552
+5610,mid,23,0.00244994,swgo,1967-1985,Administrative and support services,0.00517552
+5620,high,36,0.00379067,swgo,1967-1985,Waste management and remediation services,0.00108337
+5620,low,40,0.00413052,swgo,1967-1985,Waste management and remediation services,0.00108337
+5620,mid,56,0.00596506,swgo,1967-1985,Waste management and remediation services,0.00108337
+6100,high,462,0.0486469,swgo,1967-1985,Educational services,0.00221766
+6100,mid,142,0.0151257,swgo,1967-1985,Educational services,0.00221766
+6100X,high,931,0.098031,swgo,1967-1985,Educational services except colleges (excl. RD91),0.002241
+6100X,mid,257,0.0273754,swgo,1967-1985,Educational services except colleges (excl. RD91),0.002241
+6210,high,81,0.00852901,swgo,1967-1985,Ambulatory health care services,0.00118207
+6210,mid,252,0.0268428,swgo,1967-1985,Ambulatory health care services,0.00118207
+622H,high,41,0.00431715,swgo,1967-1985,Hospitals,0.00107218
+622H,mid,427,0.0454836,swgo,1967-1985,Hospitals,0.00107218
+6230,low,55,0.00567947,swgo,1967-1985,Nursing and residential care facilities,0.000258503
+6240,low,4,0.000413052,swgo,1967-1985,Social assistance,0.000749566
+6240,mid,61,0.00649766,swgo,1967-1985,Social assistance,0.000749566
+711A,high,2,0.000210593,swgo,1967-1985,"Performing arts, spectator sports, museums, and related activities",0.00171393
+711A,mid,4,0.000426076,swgo,1967-1985,"Performing arts, spectator sports, museums, and related activities",0.00171393
+7130,low,2,0.000206526,swgo,1967-1985,"Amusements, gambling, and recreation industries",0.00101638
+7130,mid,10,0.00106519,swgo,1967-1985,"Amusements, gambling, and recreation industries",0.00101638
+7210,high,26,0.00273771,swgo,1967-1985,Accommodation,0.00131702
+7210,mid,107,0.0113975,swgo,1967-1985,Accommodation,0.00131702
+7220,low,290,0.0299463,swgo,1967-1985,Food services and drinking places,0.000225803
+8100,high,178,0.0187428,swgo,1967-1985,"Other services, except government",0.000927875
+8100,mid,825,0.0878781,swgo,1967-1985,"Other services, except government",0.000927875
+M2D-11,low,103,0.0106361,swgo,1967-1985,Mix: 110C 50% / 113F 50%,0.000209016
+M2D-11,mid,7,0.000745633,swgo,1967-1985,Mix: 110C 50% / 113F 50%,0.000209016
+M2D-21,high,11,0.00115826,swgo,1967-1985,Mix: 2110 33% / 2120 33% / 2130 33%,0.00110741
+M2D-21,mid,38,0.00404772,swgo,1967-1985,Mix: 2110 33% / 2120 33% / 2130 33%,0.00110741
+M2D-30,high,18,0.00189534,swgo,1967-1985,Mix: 3310 50% / 3320 50%,0.00115125
+M2D-30,mid,92,0.00979974,swgo,1967-1985,Mix: 3310 50% / 3320 50%,0.00115125
+M2D-31,high,147,0.0154786,swgo,1967-1985,Mix: 3330 33% / 3340 33% / 3350 33%,0.00293112
+M2D-32,high,120,0.0126356,swgo,1967-1985,Mix: 336M 50% / 336OX 50%,0.00349379
+M2D-33,high,39,0.00410656,swgo,1967-1985,Mix: 3210 20% / 3270 20% / 3370 20% / 3380 20% / 3390 20%,0.00136642
+M2D-33,mid,35,0.00372816,swgo,1967-1985,Mix: 3210 20% / 3270 20% / 3370 20% / 3380 20% / 3390 20%,0.00136642
+M2D-34,high,8,0.000842371,swgo,1967-1985,Mix: 3210 8% / 3270 8% / 3310 8% / 3320 8% / 3330 8% / 3340 8% / 3350 8% / 336M 8% / 336OX 8% / 3370 8% / 3380 8% / 3390 8%,0.00206937
+M2D-42,low,23,0.00237505,swgo,1967-1985,Mix: 313T 50% / 315A 50%,0.000228932
+M2D-42,mid,4,0.000426076,swgo,1967-1985,Mix: 313T 50% / 315A 50%,0.000228932
+M2D-44,high,34,0.00358008,swgo,1967-1985,Mix: 3240 50% / 3250X 50%,0.00153913
+M2D-44,mid,19,0.00202386,swgo,1967-1985,Mix: 3240 50% / 3250X 50%,0.00153913
+M2D-45,mid,1,0.000106519,swgo,1967-1985,Mix: 315A 50% / 3260 50%,0.000419925
+M2D-49,high,6,0.000631778,swgo,1967-1985,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00141502
+M2D-49,mid,12,0.00127823,swgo,1967-1985,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00141502
+M2D-55,high,29,0.0030536,swgo,1967-1985,Mix: 4810 12% / 4820 12% / 4830 12% / 4840 12% / 4850 12% / 4860 12% / 487S 12% / 4930 12%,0.000970918
+M2D-55,mid,121,0.0128888,swgo,1967-1985,Mix: 4810 12% / 4820 12% / 4830 12% / 4840 12% / 4850 12% / 4860 12% / 487S 12% / 4930 12%,0.000970918
+M2D-57,high,9,0.000947668,swgo,1967-1985,Mix: 2211 25% / 2212 25% / 2213 25% / 5620 25%,0.00127191
+M2D-57,mid,37,0.0039412,swgo,1967-1985,Mix: 2211 25% / 2212 25% / 2213 25% / 5620 25%,0.00127191
+M2D-61,low,259,0.0267451,swgo,1967-1985,Mix: 4410 20% / 442R 20% / 4450 20% / 4520 20% / 7220 20%,0.000177412
+M2D-62,mid,79,0.008415,swgo,1967-1985,Mix: 4210 50% / 4220 50%,0.000888124
+M2D-71,high,181,0.0190587,swgo,1967-1985,Mix: 5221 17% / 5229 17% / 5230 17% / 5243 17% / 524A 17% / 5310 17%,0.0130207
+M2D-82,high,37,0.00389597,swgo,1967-1985,Mix: 5412X 33% / 5415 33% / 5610 33%,0.00648874
+M2D-83,high,6,0.000631778,swgo,1967-1985,Mix: 7210 50% / 8100 50%,0.00100443
+M2D-83,mid,30,0.00319557,swgo,1967-1985,Mix: 7210 50% / 8100 50%,0.00100443
+M2D-84,high,13,0.00136885,swgo,1967-1985,Mix: 5120 33% / 711A 33% / 7130 33%,0.00133804
+M2D-84,mid,19,0.00202386,swgo,1967-1985,Mix: 5120 33% / 711A 33% / 7130 33%,0.00133804
+M2D-85,low,5,0.000516316,swgo,1967-1985,Mix: 3230 50% / 5110X 50%,0.000321544
+M2D-85,mid,16,0.0017043,swgo,1967-1985,Mix: 3230 50% / 5110X 50%,0.000321544
+M2D-86,mid,64,0.00681721,swgo,1967-1985,Mix: 6210 33% / 622H 33% / 6230 33%,0.000536362
+M2D-88,high,52,0.00547541,swgo,1967-1985,Mix: 5411 25% / 5412X 25% / 6240 25% / 8100 25%,0.0018384
+M2D-88,mid,40,0.00426076,swgo,1967-1985,Mix: 5411 25% / 5412X 25% / 6240 25% / 8100 25%,0.0018384
+M70-169,high,6,0.000631778,swgo,1967-1985,Mix: 3310 50% / 3320 50%,0.00134004
+M70-169,mid,20,0.00213038,swgo,1967-1985,Mix: 3310 50% / 3320 50%,0.00134004
+M70-339,low,237,0.0244734,swgo,1967-1985,Mix: 3230 50% / 5110X 50%,0.00033765
+M70-339,mid,166,0.0176821,swgo,1967-1985,Mix: 3230 50% / 5110X 50%,0.00033765
+M70-398,high,94,0.00989786,swgo,1967-1985,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00182194
+M70-398,mid,19,0.00202386,swgo,1967-1985,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00182194
+M70-468,high,39,0.00410656,swgo,1967-1985,Mix: 2211 50% / 2212 50%,0.0021911
+M70-468,mid,29,0.00308905,swgo,1967-1985,Mix: 2211 50% / 2212 50%,0.0021911
+M70-587,high,18,0.00189534,swgo,1967-1985,Mix: 4210 50% / 4220 50%,0.00095655
+M70-587,mid,158,0.01683,swgo,1967-1985,Mix: 4210 50% / 4220 50%,0.00095655
+M70-588,high,4,0.000421186,swgo,1967-1985,Mix: 4210 50% / 4220 50%,0.00147171
+M70-588,mid,10,0.00106519,swgo,1967-1985,Mix: 4210 50% / 4220 50%,0.00147171
+M70-717,high,484,0.0509635,swgo,1967-1985,Mix: 5243 50% / 524A 50%,0.00971431
+M70-809,high,16,0.00168474,swgo,1967-1985,Mix: 711A 50% / 7130 50%,0.00108658
+M70-809,mid,91,0.00969323,swgo,1967-1985,Mix: 711A 50% / 7130 50%,0.00108658
+110C,low,664,0.0819956,swgo,1986-1999,Farms,0.000526726
+113F,low,253,0.0312423,swgo,1986-1999,"Forestry, fishing, and related activities",0.00059278
+2110,high,27,0.00336449,swgo,1986-1999,Oil and gas extraction,0.00372599
+2110,mid,97,0.0122413,swgo,1986-1999,Oil and gas extraction,0.00372599
+2120,high,15,0.00186916,swgo,1986-1999,"Mining, except oil and gas",0.00294029
+2120,low,53,0.00654483,swgo,1986-1999,"Mining, except oil and gas",0.00294029
+2120,mid,35,0.00441696,swgo,1986-1999,"Mining, except oil and gas",0.00294029
+2211,high,348,0.0433645,swgo,1986-1999,Electric power,0.00710427
+2212,high,49,0.00610592,swgo,1986-1999,Natural gas distribution,0.00892626
+2213,high,103,0.0128349,swgo,1986-1999,"Water, Sewage, and other systems",0.0088099
+2300,low,2043,0.252285,swgo,1986-1999,Construction,0.00147823
+2300,mid,769,0.0970469,swgo,1986-1999,Construction,0.00147823
+3110,low,348,0.0429736,swgo,1986-1999,Food manufacturing,0.00140102
+3110,mid,29,0.00365977,swgo,1986-1999,Food manufacturing,0.00140102
+3120,low,97,0.0119783,swgo,1986-1999,"Beverage, and tobacco product manufacturing",0.00135495
+3120,mid,8,0.00100959,swgo,1986-1999,"Beverage, and tobacco product manufacturing",0.00135495
+313T,low,75,0.00926155,swgo,1986-1999,Textile mills and textile product mills,0.000970899
+315A,low,114,0.0140776,swgo,1986-1999,Apparel and leather and allied products,0.000663589
+3210,low,332,0.0409978,swgo,1986-1999,Wood products,0.001087
+3220,mid,194,0.0244826,swgo,1986-1999,Paper products,0.00282129
+3240,mid,58,0.00731954,swgo,1986-1999,Petroleum and coal products,0.0026648
+3250,high,67,0.00834891,swgo,1986-1999,Chemical products,0.00566474
+3250,mid,30,0.00378597,swgo,1986-1999,Chemical products,0.00566474
+3250X,high,318,0.0396262,swgo,1986-1999,Chemical products except pharmaceuticals (excl. RD11),0.00687848
+3260,low,233,0.0287725,swgo,1986-1999,Plastics and rubber products,0.00113582
+3270,high,23,0.00286604,swgo,1986-1999,Nonmetallic mineral products,0.00307165
+3270,mid,130,0.0164059,swgo,1986-1999,Nonmetallic mineral products,0.00307165
+3310,high,17,0.00211838,swgo,1986-1999,Primary metals,0.00290505
+3310,low,24,0.00296369,swgo,1986-1999,Primary metals,0.00290505
+3310,mid,151,0.019056,swgo,1986-1999,Primary metals,0.00290505
+3320,mid,456,0.0575467,swgo,1986-1999,Fabricated metal products,0.00243381
+3330,high,614,0.0765109,swgo,1986-1999,Machinery,0.00644657
+3340,high,449,0.0559502,swgo,1986-1999,Computer and electronic products,0.00878591
+3350,high,60,0.00747664,swgo,1986-1999,"Electrical equipment, appliances, and components",0.00335846
+3350,mid,268,0.0338213,swgo,1986-1999,"Electrical equipment, appliances, and components",0.00335846
+336M,high,102,0.0127103,swgo,1986-1999,"Motor vehicles, bodies and trailers, and parts",0.00336124
+336M,mid,482,0.0608279,swgo,1986-1999,"Motor vehicles, bodies and trailers, and parts",0.00336124
+336O,high,210,0.0261682,swgo,1986-1999,Other transportation equipment,0.00697514
+336O,mid,37,0.00466936,swgo,1986-1999,Other transportation equipment,0.00697514
+336OX,high,129,0.0160748,swgo,1986-1999,Other transportation equipment except aerospace (excl. RD32),0.0322177
+3370,low,149,0.0183996,swgo,1986-1999,Furniture and related products,0.00102361
+3380,high,73,0.00909657,swgo,1986-1999,Medical equipment and supplies,0.00570751
+3380,mid,32,0.00403836,swgo,1986-1999,Medical equipment and supplies,0.00570751
+3390,low,23,0.00284021,swgo,1986-1999,Other manufacturing,0.00188164
+3390,mid,118,0.0148915,swgo,1986-1999,Other manufacturing,0.00188164
+4210,high,664,0.0827414,swgo,1986-1999,Durable goods,0.00574603
+4210,mid,39,0.00492176,swgo,1986-1999,Durable goods,0.00574603
+4220,low,495,0.0611262,swgo,1986-1999,Nondurable goods,0.000920813
+4410,low,215,0.0265498,swgo,1986-1999,Motor vehicle and parts dealers,0.00173919
+4410,mid,402,0.050732,swgo,1986-1999,Motor vehicle and parts dealers,0.00173919
+442R,low,82,0.010126,swgo,1986-1999,Other retail,0.00242201
+442R,mid,916,0.115598,swgo,1986-1999,Other retail,0.00242201
+4450,low,197,0.024327,swgo,1986-1999,Food and beverage stores,0.0016402
+4450,mid,255,0.0321807,swgo,1986-1999,Food and beverage stores,0.0016402
+4520,low,144,0.0177822,swgo,1986-1999,General merchandise stores,0.0017708
+4520,mid,59,0.00744573,swgo,1986-1999,General merchandise stores,0.0017708
+4810,high,122,0.0152025,swgo,1986-1999,Air transportation,0.00563935
+4810,mid,216,0.027259,swgo,1986-1999,Air transportation,0.00563935
+4820,high,59,0.00735202,swgo,1986-1999,Railroad transportation,0.00450557
+4820,low,57,0.00703878,swgo,1986-1999,Railroad transportation,0.00450557
+4820,mid,20,0.00252398,swgo,1986-1999,Railroad transportation,0.00450557
+4830,low,33,0.00407508,swgo,1986-1999,Water transportation,0.00100677
+4830,mid,11,0.00138819,swgo,1986-1999,Water transportation,0.00100677
+4840,low,797,0.0984194,swgo,1986-1999,Truck transportation,0.000586839
+4850,high,8,0.000996885,swgo,1986-1999,Transit and ground passenger transportation,0.00223151
+4850,low,55,0.0067918,swgo,1986-1999,Transit and ground passenger transportation,0.00223151
+4850,mid,90,0.0113579,swgo,1986-1999,Transit and ground passenger transportation,0.00223151
+4860,high,7,0.000872274,swgo,1986-1999,Pipeline transportation,0.0090584
+4860,mid,1,0.000126199,swgo,1986-1999,Pipeline transportation,0.0090584
+487S,high,20,0.00249221,swgo,1986-1999,Other transportation and support activities,0.00861787
+487S,low,6,0.000740924,swgo,1986-1999,Other transportation and support activities,0.00861787
+487S,mid,2,0.000252398,swgo,1986-1999,Other transportation and support activities,0.00861787
+4930,low,14,0.00172882,swgo,1986-1999,Warehousing and storage,0.0021399
+4930,mid,12,0.00151439,swgo,1986-1999,Warehousing and storage,0.0021399
+5110X,low,37,0.00456903,swgo,1986-1999,Publishing except software (printing values as proxy),0.00181719
+5110X,mid,79,0.00996971,swgo,1986-1999,Publishing except software (printing values as proxy),0.00181719
+5120,low,13,0.00160533,swgo,1986-1999,Motion picture and sound recording industries,0.00331109
+5120,mid,76,0.00959112,swgo,1986-1999,Motion picture and sound recording industries,0.00331109
+5130,high,472,0.0588162,swgo,1986-1999,Broadcasting and telecommunications,0.0105728
+5140,high,3,0.000373832,swgo,1986-1999,Information and data processing services,0.0296617
+5221,high,230,0.0286604,swgo,1986-1999,Depository credit intermediation,0.0167319
+5229,high,31,0.00386293,swgo,1986-1999,Nondepository credit intermediation,0.0183416
+5230,high,181,0.0225545,swgo,1986-1999,"Securities, commodity contracts, and investments",0.0320483
+5310,low,255,0.0314893,swgo,1986-1999,Real estate,0.00110998
+5310,mid,82,0.0103483,swgo,1986-1999,Real estate,0.00110998
+5320,high,15,0.00186916,swgo,1986-1999,Rental and leasing services and lessors of intangible assets,0.00349841
+5320,low,5,0.000617436,swgo,1986-1999,Rental and leasing services and lessors of intangible assets,0.00349841
+5320,mid,38,0.00479556,swgo,1986-1999,Rental and leasing services and lessors of intangible assets,0.00349841
+5411,low,116,0.0143245,swgo,1986-1999,Legal services,0.00189521
+5411,mid,85,0.0107269,swgo,1986-1999,Legal services,0.00189521
+5412,high,43,0.00535826,swgo,1986-1999,"Miscellaneous professional, scientific, and technical services",0.0151836
+5412X,high,873,0.108785,swgo,1986-1999,Prof. and technical services except scientific R&D (excl. RD70),0.0184298
+5415,high,287,0.0357632,swgo,1986-1999,Computer systems design and related services,0.0358201
+5610,high,451,0.0561994,swgo,1986-1999,Administrative and support services,0.0085696
+5610,mid,117,0.0147653,swgo,1986-1999,Administrative and support services,0.0085696
+5620,mid,155,0.0195608,swgo,1986-1999,Waste management and remediation services,0.00331825
+6100,high,406,0.0505919,swgo,1986-1999,Educational services,0.00591871
+6100,mid,73,0.00921252,swgo,1986-1999,Educational services,0.00591871
+6100X,high,747,0.0930841,swgo,1986-1999,Educational services except colleges (excl. RD91),0.00610581
+6100X,mid,138,0.0174154,swgo,1986-1999,Educational services except colleges (excl. RD91),0.00610581
+6210,high,48,0.00598131,swgo,1986-1999,Ambulatory health care services,0.00283211
+6210,low,45,0.00555693,swgo,1986-1999,Ambulatory health care services,0.00283211
+6210,mid,302,0.0381121,swgo,1986-1999,Ambulatory health care services,0.00283211
+622H,high,196,0.0244237,swgo,1986-1999,Hospitals,0.00494341
+622H,mid,304,0.0383645,swgo,1986-1999,Hospitals,0.00494341
+6230,low,107,0.0132131,swgo,1986-1999,Nursing and residential care facilities,0.00108018
+6240,low,26,0.00321067,swgo,1986-1999,Social assistance,0.00225786
+6240,mid,114,0.0143867,swgo,1986-1999,Social assistance,0.00225786
+711A,low,8,0.000987898,swgo,1986-1999,"Performing arts, spectator sports, museums, and related activities",0.00102715
+7130,low,33,0.00407508,swgo,1986-1999,"Amusements, gambling, and recreation industries",0.000927955
+7210,low,42,0.00518647,swgo,1986-1999,Accommodation,0.00146971
+7210,mid,81,0.0102221,swgo,1986-1999,Accommodation,0.00146971
+7220,low,391,0.0482835,swgo,1986-1999,Food services and drinking places,0.000817015
+8100,low,277,0.034206,swgo,1986-1999,"Other services, except government",0.00208368
+8100,mid,757,0.0955326,swgo,1986-1999,"Other services, except government",0.00208368
+M70-169,mid,48,0.00605755,swgo,1986-1999,Mix: 3310 50% / 3320 50%,0.00265619
+M70-339,low,115,0.014201,swgo,1986-1999,Mix: 3230 50% / 5110X 50%,0.00181092
+M70-339,mid,247,0.0311711,swgo,1986-1999,Mix: 3230 50% / 5110X 50%,0.00181092
+M70-398,high,34,0.00423676,swgo,1986-1999,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00440728
+M70-398,mid,72,0.00908632,swgo,1986-1999,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00440728
+M70-468,high,52,0.00647975,swgo,1986-1999,Mix: 2211 50% / 2212 50%,0.00872537
+M70-587,mid,159,0.0200656,swgo,1986-1999,Mix: 4210 50% / 4220 50%,0.00345695
+M70-588,mid,40,0.00504796,swgo,1986-1999,Mix: 4210 50% / 4220 50%,0.00329908
+M70-717,high,472,0.0588162,swgo,1986-1999,Mix: 5243 50% / 524A 50%,0.0103971
+M70-809,low,125,0.0154359,swgo,1986-1999,Mix: 711A 50% / 7130 50%,0.00111635
+M70-809,mid,40,0.00504796,swgo,1986-1999,Mix: 711A 50% / 7130 50%,0.00111635
+110C,low,559,0.0587432,swgo,2000-2022,Farms,0.000174547
+113F,low,151,0.015868,swgo,2000-2022,"Forestry, fishing, and related activities",0.00255273
+113F,mid,78,0.00815558,swgo,2000-2022,"Forestry, fishing, and related activities",0.00255273
+2110,low,55,0.00577974,swgo,2000-2022,Oil and gas extraction,0.00253237
+2110,mid,44,0.00460059,swgo,2000-2022,Oil and gas extraction,0.00253237
+2120,low,93,0.00977301,swgo,2000-2022,"Mining, except oil and gas",0.0016983
+2120,mid,15,0.00156838,swgo,2000-2022,"Mining, except oil and gas",0.0016983
+2130,mid,65,0.00679632,swgo,2000-2022,Support activities for mining,0.00535705
+2211,high,199,0.0209253,swgo,2000-2022,Electric power,0.0138122
+2211,mid,42,0.00439147,swgo,2000-2022,Electric power,0.0138122
+2212,high,3,0.000315457,swgo,2000-2022,Natural gas distribution,0.00800047
+2212,mid,19,0.00198662,swgo,2000-2022,Natural gas distribution,0.00800047
+2213,high,52,0.00546793,swgo,2000-2022,"Water, Sewage, and other systems",0.0127992
+2213,mid,97,0.0101422,swgo,2000-2022,"Water, Sewage, and other systems",0.0127992
+2300,low,3775,0.3967,swgo,2000-2022,Construction,0.00146719
+3110,low,384,0.0403531,swgo,2000-2022,Food manufacturing,0.00229157
+3120,low,37,0.00388819,swgo,2000-2022,"Beverage, and tobacco product manufacturing",0.00325344
+3120,mid,75,0.00784191,swgo,2000-2022,"Beverage, and tobacco product manufacturing",0.00325344
+313T,low,17,0.00178646,swgo,2000-2022,Textile mills and textile product mills,0.00282586
+313T,mid,4,0.000418235,swgo,2000-2022,Textile mills and textile product mills,0.00282586
+315A,low,18,0.00189155,swgo,2000-2022,Apparel and leather and allied products,0.00356755
+315A,mid,13,0.00135926,swgo,2000-2022,Apparel and leather and allied products,0.00356755
+3210,low,182,0.0191257,swgo,2000-2022,Wood products,0.00165032
+3220,low,30,0.00315259,swgo,2000-2022,Paper products,0.003912
+3220,mid,148,0.0154747,swgo,2000-2022,Paper products,0.003912
+3230,high,24,0.00252366,swgo,2000-2022,Printing and related support activities,0.00827967
+3230,mid,131,0.0136972,swgo,2000-2022,Printing and related support activities,0.00827967
+3240,low,52,0.00546448,swgo,2000-2022,Petroleum and coal products,0.00246799
+3240,mid,25,0.00261397,swgo,2000-2022,Petroleum and coal products,0.00246799
+3250,low,12,0.00126103,swgo,2000-2022,Chemical products,0.00535092
+3250,mid,139,0.0145337,swgo,2000-2022,Chemical products,0.00535092
+3250X,high,64,0.00672976,swgo,2000-2022,Chemical products except pharmaceuticals (excl. RD11),0.00791861
+3250X,mid,190,0.0198662,swgo,2000-2022,Chemical products except pharmaceuticals (excl. RD11),0.00791861
+3260,low,36,0.0037831,swgo,2000-2022,Plastics and rubber products,0.00370377
+3260,mid,268,0.0280217,swgo,2000-2022,Plastics and rubber products,0.00370377
+3270,low,127,0.0133459,swgo,2000-2022,Nonmetallic mineral products,0.00224204
+3270,mid,18,0.00188206,swgo,2000-2022,Nonmetallic mineral products,0.00224204
+3310,low,241,0.0253258,swgo,2000-2022,Primary metals,0.00192113
+3320,low,283,0.0297394,swgo,2000-2022,Fabricated metal products,0.00254435
+3320,mid,154,0.016102,swgo,2000-2022,Fabricated metal products,0.00254435
+3330,high,55,0.00578339,swgo,2000-2022,Machinery,0.00650488
+3330,mid,502,0.0524885,swgo,2000-2022,Machinery,0.00650488
+3340,high,304,0.0319664,swgo,2000-2022,Computer and electronic products,0.0241316
+3340,mid,17,0.0017775,swgo,2000-2022,Computer and electronic products,0.0241316
+3350,mid,203,0.0212254,swgo,2000-2022,"Electrical equipment, appliances, and components",0.00506199
+336M,low,504,0.0529634,swgo,2000-2022,"Motor vehicles, bodies and trailers, and parts",0.00275873
+336M,mid,186,0.0194479,swgo,2000-2022,"Motor vehicles, bodies and trailers, and parts",0.00275873
+336O,high,137,0.0144059,swgo,2000-2022,Other transportation equipment,0.008278
+336O,mid,167,0.0174613,swgo,2000-2022,Other transportation equipment,0.008278
+336OX,high,79,0.00830705,swgo,2000-2022,Other transportation equipment except aerospace (excl. RD32),0.0336384
+3370,low,42,0.00441362,swgo,2000-2022,Furniture and related products,0.00415964
+3370,mid,135,0.0141154,swgo,2000-2022,Furniture and related products,0.00415964
+3380,high,62,0.00651945,swgo,2000-2022,Medical equipment and supplies,0.0113832
+3380,mid,90,0.00941029,swgo,2000-2022,Medical equipment and supplies,0.0113832
+3390,high,28,0.00294427,swgo,2000-2022,Other manufacturing,0.00742286
+3390,mid,131,0.0136972,swgo,2000-2022,Other manufacturing,0.00742286
+4210,high,715,0.075184,swgo,2000-2022,Durable goods,0.015704
+4210,mid,93,0.00972396,swgo,2000-2022,Durable goods,0.015704
+4220,mid,555,0.0580301,swgo,2000-2022,Nondurable goods,0.00644216
+4410,low,182,0.0191257,swgo,2000-2022,Motor vehicle and parts dealers,0.00363226
+4410,mid,417,0.043601,swgo,2000-2022,Motor vehicle and parts dealers,0.00363226
+442R,high,597,0.062776,swgo,2000-2022,Other retail,0.0101855
+442R,mid,624,0.0652447,swgo,2000-2022,Other retail,0.0101855
+4450,mid,374,0.039105,swgo,2000-2022,Food and beverage stores,0.0061345
+4520,high,202,0.0212408,swgo,2000-2022,General merchandise stores,0.0126717
+4520,mid,104,0.0108741,swgo,2000-2022,General merchandise stores,0.0126717
+4810,high,29,0.00304942,swgo,2000-2022,Air transportation,0.00587435
+4810,low,17,0.00178646,swgo,2000-2022,Air transportation,0.00587435
+4810,mid,133,0.0139063,swgo,2000-2022,Air transportation,0.00587435
+4820,high,10,0.00105152,swgo,2000-2022,Railroad transportation,0.00704919
+4820,low,11,0.00115595,swgo,2000-2022,Railroad transportation,0.00704919
+4820,mid,95,0.00993308,swgo,2000-2022,Railroad transportation,0.00704919
+4830,high,17,0.00178759,swgo,2000-2022,Water transportation,0.023903
+4830,mid,14,0.00146382,swgo,2000-2022,Water transportation,0.023903
+4840,low,627,0.065889,swgo,2000-2022,Truck transportation,0.00231314
+4840,mid,119,0.0124425,swgo,2000-2022,Truck transportation,0.00231314
+4850,high,12,0.00126183,swgo,2000-2022,Transit and ground passenger transportation,0.00374499
+4850,low,56,0.00588483,swgo,2000-2022,Transit and ground passenger transportation,0.00374499
+4850,mid,76,0.00794647,swgo,2000-2022,Transit and ground passenger transportation,0.00374499
+4860,high,11,0.00115668,swgo,2000-2022,Pipeline transportation,0.0114057
+4860,mid,9,0.000941029,swgo,2000-2022,Pipeline transportation,0.0114057
+487S,high,43,0.00452156,swgo,2000-2022,Other transportation and support activities,0.00717525
+487S,mid,283,0.0295901,swgo,2000-2022,Other transportation and support activities,0.00717525
+4930,low,2,0.000210172,swgo,2000-2022,Warehousing and storage,0.00583058
+4930,mid,69,0.00721455,swgo,2000-2022,Warehousing and storage,0.00583058
+5110,high,12,0.00126183,swgo,2000-2022,Publishing industries (including software),0.0307147
+5110X,high,24,0.00252366,swgo,2000-2022,Publishing except software (printing values as proxy),0.00838132
+5110X,mid,86,0.00899205,swgo,2000-2022,Publishing except software (printing values as proxy),0.00838132
+5120,low,11,0.00115595,swgo,2000-2022,Motion picture and sound recording industries,0.00545679
+5120,mid,75,0.00784191,swgo,2000-2022,Motion picture and sound recording industries,0.00545679
+5130,high,560,0.0588854,swgo,2000-2022,Broadcasting and telecommunications,0.0184068
+5140,high,91,0.00956887,swgo,2000-2022,Information and data processing services,0.120456
+5221,high,335,0.0352261,swgo,2000-2022,Depository credit intermediation,0.0259874
+5229,high,9,0.000946372,swgo,2000-2022,Nondepository credit intermediation,0.0166568
+5230,high,16,0.00168244,swgo,2000-2022,"Securities, commodity contracts, and investments",0.0132853
+5310,low,286,0.0300546,swgo,2000-2022,Real estate,0.00250941
+5310,mid,143,0.0149519,swgo,2000-2022,Real estate,0.00250941
+5320,high,23,0.00241851,swgo,2000-2022,Rental and leasing services and lessors of intangible assets,0.00591441
+5320,low,38,0.00399327,swgo,2000-2022,Rental and leasing services and lessors of intangible assets,0.00591441
+5320,mid,85,0.00888749,swgo,2000-2022,Rental and leasing services and lessors of intangible assets,0.00591441
+5411,mid,253,0.0264534,swgo,2000-2022,Legal services,0.00572707
+5412,high,104,0.0109359,swgo,2000-2022,"Miscellaneous professional, scientific, and technical services",0.0216134
+5412X,high,1106,0.116299,swgo,2000-2022,Prof. and technical services except scientific R&D (excl. RD70),0.0264065
+5415,high,706,0.0742376,swgo,2000-2022,Computer systems design and related services,0.0231189
+5500,high,10,0.00105152,swgo,2000-2022,Management of companies and enterprises,0.0304654
+5610,high,1031,0.108412,swgo,2000-2022,Administrative and support services,0.0233799
+5620,low,112,0.0117697,swgo,2000-2022,Waste management and remediation services,0.00249101
+5620,mid,62,0.00648264,swgo,2000-2022,Waste management and remediation services,0.00249101
+6100,high,584,0.061409,swgo,2000-2022,Educational services,0.0162644
+6100X,high,1193,0.125447,swgo,2000-2022,Educational services except colleges (excl. RD91),0.0161647
+6210,low,324,0.0340479,swgo,2000-2022,Ambulatory health care services,0.00293168
+6210,mid,239,0.0249895,swgo,2000-2022,Ambulatory health care services,0.00293168
+622H,high,63,0.00662461,swgo,2000-2022,Hospitals,0.00871144
+622H,mid,720,0.0752823,swgo,2000-2022,Hospitals,0.00871144
+6230,low,146,0.0153426,swgo,2000-2022,Nursing and residential care facilities,0.00171251
+6240,low,77,0.00809164,swgo,2000-2022,Social assistance,0.00291371
+6240,mid,49,0.00512338,swgo,2000-2022,Social assistance,0.00291371
+711A,low,133,0.0139765,swgo,2000-2022,"Performing arts, spectator sports, museums, and related activities",0.00337189
+711A,mid,106,0.0110832,swgo,2000-2022,"Performing arts, spectator sports, museums, and related activities",0.00337189
+7130,low,52,0.00546448,swgo,2000-2022,"Amusements, gambling, and recreation industries",0.00527088
+7130,mid,219,0.0228984,swgo,2000-2022,"Amusements, gambling, and recreation industries",0.00527088
+7210,low,49,0.00514922,swgo,2000-2022,Accommodation,0.00319764
+7210,mid,86,0.00899205,swgo,2000-2022,Accommodation,0.00319764
+7220,low,762,0.0800757,swgo,2000-2022,Food services and drinking places,0.00158973
+8100,mid,1311,0.137077,swgo,2000-2022,"Other services, except government",0.00621175
+M00-167,low,3,0.000315259,swgo,2000-2022,Mix: 313T 50% / 315A 50%,0.00231596
+M00-299,low,3,0.000315259,swgo,2000-2022,Mix: 3310 50% / 3320 50%,0.0017921
+M00-399,mid,19,0.00198662,swgo,2000-2022,Mix: 3110 8% / 3120 8% / 313T 8% / 315A 8% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 3% / 3320 3% / 3330 3% / 3340 3% / 3350 3% / 336M 3% / 336OX 3% / 3370 3% / 3380 3% / 3390 3%,0.00538233
+M00-459,high,5,0.000525762,swgo,2000-2022,Mix: 4210 50% / 4220 50%,0.0118086
+M00-48,mid,6,0.000627353,swgo,2000-2022,Mix: 2110 33% / 2120 33% / 2130 33%,0.00333128
+M00-579,high,1,0.000105152,swgo,2000-2022,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.00726812
+M00-579,mid,11,0.00115015,swgo,2000-2022,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.00726812
+M00-59,high,5,0.000525762,swgo,2000-2022,Mix: 2211 50% / 2212 50%,0.00817185
+M00-59,mid,58,0.00606441,swgo,2000-2022,Mix: 2211 50% / 2212 50%,0.00817185
+M00-689,high,89,0.00935857,swgo,2000-2022,Mix: 5223 50% / 5229 50%,0.0202562
+M00-69,mid,3,0.000313676,swgo,2000-2022,Mix: 2211 33% / 2212 33% / 2213 33%,0.00790133
+M00-697,high,153,0.0160883,swgo,2000-2022,Mix: 5230 50% / 5250 50%,0.0104131
+M00-697,mid,28,0.00292765,swgo,2000-2022,Mix: 5230 50% / 5250 50%,0.0104131
+M00-699,high,343,0.0360673,swgo,2000-2022,Mix: 5243 50% / 524A 50%,0.0235964
+M12-3990,mid,18,0.00188206,swgo,2000-2022,Mix: 3110 8% / 3120 8% / 313T 8% / 315A 8% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 3% / 3320 3% / 3330 3% / 3340 3% / 3350 3% / 336M 3% / 336OX 3% / 3370 3% / 3380 3% / 3390 3%,0.0066591
+M12-480,low,1,0.000105086,swgo,2000-2022,Mix: 2110 33% / 2120 33% / 2130 33%,0.00263942
+M12-5790,high,5,0.000525762,swgo,2000-2022,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.0136247
+M12-5790,mid,7,0.000731911,swgo,2000-2022,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.0136247
+M12-590,high,41,0.00431125,swgo,2000-2022,Mix: 2211 50% / 2212 50%,0.023854
+M12-6890,high,41,0.00431125,swgo,2000-2022,Mix: 5223 50% / 5229 50%,0.0385661
+M12-690,high,3,0.000315457,swgo,2000-2022,Mix: 2211 33% / 2212 33% / 2213 33%,0.0217839
+M12-6970,high,111,0.0116719,swgo,2000-2022,Mix: 5230 50% / 5250 50%,0.0235309
+M12-6990,high,156,0.0164038,swgo,2000-2022,Mix: 5243 50% / 524A 50%,0.0254842
+M70-169,mid,2,0.000209118,swgo,2000-2022,Mix: 3310 50% / 3320 50%,0.00331427
+M70-339,mid,24,0.00250941,swgo,2000-2022,Mix: 3230 50% / 5110X 50%,0.00486995
+M70-398,mid,10,0.00104559,swgo,2000-2022,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00663082
+M70-468,mid,4,0.000418235,swgo,2000-2022,Mix: 2211 50% / 2212 50%,0.00929089
+M70-587,mid,17,0.0017775,swgo,2000-2022,Mix: 4210 50% / 4220 50%,0.00840547
+M70-588,mid,2,0.000209118,swgo,2000-2022,Mix: 4210 50% / 4220 50%,0.00840547
+M70-717,high,47,0.00494217,swgo,2000-2022,Mix: 5243 50% / 524A 50%,0.0203752
+M70-809,low,26,0.00273224,swgo,2000-2022,Mix: 711A 50% / 7130 50%,0.0019943
+110C,low,2388,0.0874789,swgo,all,Farms,0.000188686
+113F,low,523,0.0191589,swgo,all,"Forestry, fishing, and related activities",0.00115871
+113F,mid,204,0.00759042,swgo,all,"Forestry, fishing, and related activities",0.00115871
+2110,high,106,0.00392128,swgo,all,Oil and gas extraction,0.00264545
+2110,low,55,0.0020148,swgo,all,Oil and gas extraction,0.00264545
+2110,mid,208,0.00773925,swgo,all,Oil and gas extraction,0.00264545
+2120,high,15,0.000554898,swgo,all,"Mining, except oil and gas",0.00125548
+2120,low,320,0.0117225,swgo,all,"Mining, except oil and gas",0.00125548
+2120,mid,80,0.00297663,swgo,all,"Mining, except oil and gas",0.00125548
+2130,mid,65,0.00241851,swgo,all,Support activities for mining,0.00535705
+2211,high,663,0.0245265,swgo,all,Electric power,0.00650893
+2211,low,85,0.00311378,swgo,all,Electric power,0.00650893
+2211,mid,236,0.00878107,swgo,all,Electric power,0.00650893
+2212,high,134,0.00495709,swgo,all,Natural gas distribution,0.00512148
+2212,mid,48,0.00178598,swgo,all,Natural gas distribution,0.00512148
+2213,high,237,0.00876739,swgo,all,"Water, Sewage, and other systems",0.00904487
+2213,mid,115,0.00427891,swgo,all,"Water, Sewage, and other systems",0.00904487
+2300,low,8795,0.322185,swgo,all,Construction,0.0010588
+2300,mid,769,0.0286129,swgo,all,Construction,0.0010588
+3110,low,944,0.0345813,swgo,all,Food manufacturing,0.0012425
+3110,mid,418,0.0155529,swgo,all,Food manufacturing,0.0012425
+3120,low,177,0.00648399,swgo,all,"Beverage, and tobacco product manufacturing",0.0015655
+3120,mid,197,0.00732996,swgo,all,"Beverage, and tobacco product manufacturing",0.0015655
+313T,low,159,0.0058246,swgo,all,Textile mills and textile product mills,0.000759762
+313T,mid,85,0.00316267,swgo,all,Textile mills and textile product mills,0.000759762
+315A,low,348,0.0127482,swgo,all,Apparel and leather and allied products,0.000577647
+315A,mid,45,0.00167436,swgo,all,Apparel and leather and allied products,0.000577647
+3210,low,618,0.022639,swgo,all,Wood products,0.000996591
+3210,mid,253,0.0094136,swgo,all,Wood products,0.000996591
+3220,high,25,0.00092483,swgo,all,Paper products,0.0025886
+3220,low,42,0.00153857,swgo,all,Paper products,0.0025886
+3220,mid,494,0.0183807,swgo,all,Paper products,0.0025886
+3230,high,24,0.000887837,swgo,all,Printing and related support activities,0.00827967
+3230,mid,131,0.00487424,swgo,all,Printing and related support activities,0.00827967
+3240,high,82,0.00303344,swgo,all,Petroleum and coal products,0.00226329
+3240,low,55,0.0020148,swgo,all,Petroleum and coal products,0.00226329
+3240,mid,119,0.00442774,swgo,all,Petroleum and coal products,0.00226329
+3250,high,85,0.00314442,swgo,all,Chemical products,0.00432801
+3250,low,12,0.000439593,swgo,all,Chemical products,0.00432801
+3250,mid,241,0.00896711,swgo,all,Chemical products,0.00432801
+3250X,high,593,0.021937,swgo,all,Chemical products except pharmaceuticals (excl. RD11),0.00470093
+3250X,mid,453,0.0168552,swgo,all,Chemical products except pharmaceuticals (excl. RD11),0.00470093
+3260,low,354,0.012968,swgo,all,Plastics and rubber products,0.00206584
+3260,mid,367,0.0136553,swgo,all,Plastics and rubber products,0.00206584
+3270,high,172,0.00636283,swgo,all,Nonmetallic mineral products,0.0027527
+3270,low,127,0.00465236,swgo,all,Nonmetallic mineral products,0.0027527
+3270,mid,264,0.00982289,swgo,all,Nonmetallic mineral products,0.0027527
+3310,high,329,0.0121708,swgo,all,Primary metals,0.00200093
+3310,low,265,0.00970767,swgo,all,Primary metals,0.00200093
+3310,mid,250,0.00930198,swgo,all,Primary metals,0.00200093
+3320,low,283,0.0103671,swgo,all,Fabricated metal products,0.00180065
+3320,mid,1292,0.0480726,swgo,all,Fabricated metal products,0.00180065
+3330,high,1755,0.0649231,swgo,all,Machinery,0.00482233
+3330,mid,502,0.0186784,swgo,all,Machinery,0.00482233
+3340,high,1312,0.0485351,swgo,all,Computer and electronic products,0.0107098
+3340,mid,17,0.000632535,swgo,all,Computer and electronic products,0.0107098
+3350,high,186,0.00688073,swgo,all,"Electrical equipment, appliances, and components",0.0026778
+3350,low,115,0.00421276,swgo,all,"Electrical equipment, appliances, and components",0.0026778
+3350,mid,721,0.0268269,swgo,all,"Electrical equipment, appliances, and components",0.0026778
+336M,high,694,0.0256733,swgo,all,"Motor vehicles, bodies and trailers, and parts",0.00246079
+336M,low,504,0.0184629,swgo,all,"Motor vehicles, bodies and trailers, and parts",0.00246079
+336M,mid,1002,0.0372823,swgo,all,"Motor vehicles, bodies and trailers, and parts",0.00246079
+336O,high,519,0.0191995,swgo,all,Other transportation equipment,0.00517474
+336O,mid,430,0.0159994,swgo,all,Other transportation equipment,0.00517474
+336OX,high,372,0.0137615,swgo,all,Other transportation equipment except aerospace (excl. RD32),0.0219399
+3370,low,324,0.011869,swgo,all,Furniture and related products,0.00193562
+3370,mid,158,0.00587885,swgo,all,Furniture and related products,0.00193562
+3380,high,165,0.00610388,swgo,all,Medical equipment and supplies,0.00729599
+3380,mid,172,0.00639976,swgo,all,Medical equipment and supplies,0.00729599
+3390,high,40,0.00147973,swgo,all,Other manufacturing,0.00343553
+3390,low,45,0.00164847,swgo,all,Other manufacturing,0.00343553
+3390,mid,369,0.0137297,swgo,all,Other manufacturing,0.00343553
+4210,high,1705,0.0630734,swgo,all,Durable goods,0.00853703
+4210,mid,398,0.0148088,swgo,all,Durable goods,0.00853703
+4220,low,1055,0.0386475,swgo,all,Nondurable goods,0.00260028
+4220,mid,555,0.0206504,swgo,all,Nondurable goods,0.00260028
+4410,low,711,0.0260459,swgo,all,Motor vehicle and parts dealers,0.00194472
+4410,mid,1140,0.042417,swgo,all,Motor vehicle and parts dealers,0.00194472
+442R,high,597,0.0220849,swgo,all,Other retail,0.00463263
+442R,low,558,0.0204411,swgo,all,Other retail,0.00463263
+442R,mid,2235,0.0831597,swgo,all,Other retail,0.00463263
+4450,low,445,0.0163016,swgo,all,Food and beverage stores,0.00267935
+4450,mid,754,0.0280548,swgo,all,Food and beverage stores,0.00267935
+4520,high,202,0.00747263,swgo,all,General merchandise stores,0.00609817
+4520,low,279,0.0102205,swgo,all,General merchandise stores,0.00609817
+4520,mid,225,0.00837178,swgo,all,General merchandise stores,0.00609817
+4810,high,303,0.0112089,swgo,all,Air transportation,0.00492422
+4810,low,17,0.000622756,swgo,all,Air transportation,0.00492422
+4810,mid,427,0.0158878,swgo,all,Air transportation,0.00492422
+4820,high,69,0.00255253,swgo,all,Railroad transportation,0.00276206
+4820,low,219,0.00802257,swgo,all,Railroad transportation,0.00276206
+4820,mid,260,0.00967406,swgo,all,Railroad transportation,0.00276206
+4830,high,17,0.000628884,swgo,all,Water transportation,0.00556587
+4830,low,65,0.00238113,swgo,all,Water transportation,0.00556587
+4830,mid,64,0.00238131,swgo,all,Water transportation,0.00556587
+4840,low,2188,0.0801524,swgo,all,Truck transportation,0.000953543
+4840,mid,119,0.00442774,swgo,all,Truck transportation,0.000953543
+4850,high,48,0.00177567,swgo,all,Transit and ground passenger transportation,0.00213582
+4850,low,206,0.00754634,swgo,all,Transit and ground passenger transportation,0.00213582
+4850,mid,194,0.00721834,swgo,all,Transit and ground passenger transportation,0.00213582
+4860,high,21,0.000776857,swgo,all,Pipeline transportation,0.0099186
+4860,mid,10,0.000372079,swgo,all,Pipeline transportation,0.0099186
+487S,high,63,0.00233057,swgo,all,Other transportation and support activities,0.0067798
+487S,low,20,0.000732654,swgo,all,Other transportation and support activities,0.0067798
+487S,mid,299,0.0111252,swgo,all,Other transportation and support activities,0.0067798
+4930,low,52,0.0019049,swgo,all,Warehousing and storage,0.00353089
+4930,mid,81,0.00301384,swgo,all,Warehousing and storage,0.00353089
+5110,high,12,0.000443918,swgo,all,Publishing industries (including software),0.0307147
+5110X,high,24,0.000887837,swgo,all,Publishing except software (printing values as proxy),0.00295524
+5110X,low,143,0.00523848,swgo,all,Publishing except software (printing values as proxy),0.00295524
+5110X,mid,236,0.00878107,swgo,all,Publishing except software (printing values as proxy),0.00295524
+5120,high,22,0.00081385,swgo,all,Motion picture and sound recording industries,0.00354673
+5120,low,24,0.000879185,swgo,all,Motion picture and sound recording industries,0.00354673
+5120,mid,196,0.00729275,swgo,all,Motion picture and sound recording industries,0.00354673
+5130,high,1329,0.049164,swgo,all,Broadcasting and telecommunications,0.0108705
+5130,mid,148,0.00550677,swgo,all,Broadcasting and telecommunications,0.0108705
+5140,high,99,0.00366233,swgo,all,Information and data processing services,0.112211
+5221,high,804,0.0297425,swgo,all,Depository credit intermediation,0.017096
+5229,high,137,0.00506807,swgo,all,Nondepository credit intermediation,0.008352
+5230,high,295,0.010913,swgo,all,"Securities, commodity contracts, and investments",0.0340479
+5310,high,83,0.00307044,swgo,all,Real estate,0.00165796
+5310,low,564,0.0206609,swgo,all,Real estate,0.00165796
+5310,mid,426,0.0158506,swgo,all,Real estate,0.00165796
+5320,high,95,0.00351435,swgo,all,Rental and leasing services and lessors of intangible assets,0.00455826
+5320,low,43,0.00157521,swgo,all,Rental and leasing services and lessors of intangible assets,0.00455826
+5320,mid,124,0.00461378,swgo,all,Rental and leasing services and lessors of intangible assets,0.00455826
+5411,low,296,0.0108433,swgo,all,Legal services,0.00283951
+5411,mid,361,0.0134321,swgo,all,Legal services,0.00283951
+5412,high,181,0.00669577,swgo,all,"Miscellaneous professional, scientific, and technical services",0.0177921
+5412X,high,2630,0.0972921,swgo,all,Prof. and technical services except scientific R&D (excl. RD70),0.0197845
+5415,high,1100,0.0406925,swgo,all,Computer systems design and related services,0.0263445
+5500,high,10,0.000369932,swgo,all,Management of companies and enterprises,0.0304654
+5610,high,1755,0.0649231,swgo,all,Administrative and support services,0.0160972
+5610,mid,140,0.00520911,swgo,all,Administrative and support services,0.0160972
+5620,high,36,0.00133175,swgo,all,Waste management and remediation services,0.00236609
+5620,low,152,0.00556817,swgo,all,Waste management and remediation services,0.00236609
+5620,mid,273,0.0101578,swgo,all,Waste management and remediation services,0.00236609
+6100,high,1452,0.0537141,swgo,all,Educational services,0.00820212
+6100,mid,215,0.0079997,swgo,all,Educational services,0.00820212
+6100X,high,2871,0.106207,swgo,all,Educational services except colleges (excl. RD91),0.0083743
+6100X,mid,395,0.0146971,swgo,all,Educational services except colleges (excl. RD91),0.0083743
+6210,high,129,0.00477212,swgo,all,Ambulatory health care services,0.00244992
+6210,low,369,0.0135175,swgo,all,Ambulatory health care services,0.00244992
+6210,mid,793,0.0295059,swgo,all,Ambulatory health care services,0.00244992
+622H,high,300,0.011098,swgo,all,Hospitals,0.00559368
+622H,mid,1451,0.0539887,swgo,all,Hospitals,0.00559368
+6230,low,308,0.0112829,swgo,all,Nursing and residential care facilities,0.00123319
+6240,low,107,0.0039197,swgo,all,Social assistance,0.00221133
+6240,mid,224,0.00833457,swgo,all,Social assistance,0.00221133
+711A,high,2,7.39864e-05,swgo,all,"Performing arts, spectator sports, museums, and related activities",0.00325843
+711A,low,141,0.00516521,swgo,all,"Performing arts, spectator sports, museums, and related activities",0.00325843
+711A,mid,110,0.00409287,swgo,all,"Performing arts, spectator sports, museums, and related activities",0.00325843
+7130,low,87,0.00318705,swgo,all,"Amusements, gambling, and recreation industries",0.00465578
+7130,mid,229,0.00852061,swgo,all,"Amusements, gambling, and recreation industries",0.00465578
+7210,high,26,0.000961823,swgo,all,Accommodation,0.00201437
+7210,low,91,0.00333358,swgo,all,Accommodation,0.00201437
+7210,mid,274,0.010195,swgo,all,Accommodation,0.00201437
+7220,low,1443,0.052861,swgo,all,Food services and drinking places,0.00110625
+8100,high,178,0.00658479,swgo,all,"Other services, except government",0.00335388
+8100,low,277,0.0101473,swgo,all,"Other services, except government",0.00335388
+8100,mid,2893,0.107643,swgo,all,"Other services, except government",0.00335388
+M00-167,low,3,0.000109898,swgo,all,Mix: 313T 50% / 315A 50%,0.00231596
+M00-299,low,3,0.000109898,swgo,all,Mix: 3310 50% / 3320 50%,0.0017921
+M00-399,mid,19,0.00070695,swgo,all,Mix: 3110 8% / 3120 8% / 313T 8% / 315A 8% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 3% / 3320 3% / 3330 3% / 3340 3% / 3350 3% / 336M 3% / 336OX 3% / 3370 3% / 3380 3% / 3390 3%,0.00538233
+M00-459,high,5,0.000184966,swgo,all,Mix: 4210 50% / 4220 50%,0.0118086
+M00-48,mid,6,0.000223248,swgo,all,Mix: 2110 33% / 2120 33% / 2130 33%,0.00333128
+M00-579,high,1,3.69932e-05,swgo,all,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.00726812
+M00-579,mid,11,0.000409287,swgo,all,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.00726812
+M00-59,high,5,0.000184966,swgo,all,Mix: 2211 50% / 2212 50%,0.00817185
+M00-59,mid,58,0.00215806,swgo,all,Mix: 2211 50% / 2212 50%,0.00817185
+M00-689,high,89,0.00329239,swgo,all,Mix: 5223 50% / 5229 50%,0.0202562
+M00-69,mid,3,0.000111624,swgo,all,Mix: 2211 33% / 2212 33% / 2213 33%,0.00790133
+M00-697,high,153,0.00565996,swgo,all,Mix: 5230 50% / 5250 50%,0.0104131
+M00-697,mid,28,0.00104182,swgo,all,Mix: 5230 50% / 5250 50%,0.0104131
+M00-699,high,343,0.0126887,swgo,all,Mix: 5243 50% / 524A 50%,0.0235964
+M12-3990,mid,18,0.000669743,swgo,all,Mix: 3110 8% / 3120 8% / 313T 8% / 315A 8% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 3% / 3320 3% / 3330 3% / 3340 3% / 3350 3% / 336M 3% / 336OX 3% / 3370 3% / 3380 3% / 3390 3%,0.0066591
+M12-480,low,1,3.66327e-05,swgo,all,Mix: 2110 33% / 2120 33% / 2130 33%,0.00263942
+M12-5790,high,5,0.000184966,swgo,all,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.0136247
+M12-5790,mid,7,0.000260455,swgo,all,Mix: 442R 42% / 4520 25% / 4410 17% / 4450 17%,0.0136247
+M12-590,high,41,0.00151672,swgo,all,Mix: 2211 50% / 2212 50%,0.023854
+M12-6890,high,41,0.00151672,swgo,all,Mix: 5223 50% / 5229 50%,0.0385661
+M12-690,high,3,0.00011098,swgo,all,Mix: 2211 33% / 2212 33% / 2213 33%,0.0217839
+M12-6970,high,111,0.00410624,swgo,all,Mix: 5230 50% / 5250 50%,0.0235309
+M12-6990,high,156,0.00577094,swgo,all,Mix: 5243 50% / 524A 50%,0.0254842
+M2D-11,low,103,0.00377317,swgo,all,Mix: 110C 50% / 113F 50%,0.000209016
+M2D-11,mid,7,0.000260455,swgo,all,Mix: 110C 50% / 113F 50%,0.000209016
+M2D-21,high,11,0.000406925,swgo,all,Mix: 2110 33% / 2120 33% / 2130 33%,0.00110741
+M2D-21,mid,38,0.0014139,swgo,all,Mix: 2110 33% / 2120 33% / 2130 33%,0.00110741
+M2D-30,high,18,0.000665877,swgo,all,Mix: 3310 50% / 3320 50%,0.00115125
+M2D-30,mid,92,0.00342313,swgo,all,Mix: 3310 50% / 3320 50%,0.00115125
+M2D-31,high,147,0.005438,swgo,all,Mix: 3330 33% / 3340 33% / 3350 33%,0.00293112
+M2D-32,high,120,0.00443918,swgo,all,Mix: 336M 50% / 336OX 50%,0.00349379
+M2D-33,high,39,0.00144273,swgo,all,Mix: 3210 20% / 3270 20% / 3370 20% / 3380 20% / 3390 20%,0.00136642
+M2D-33,mid,35,0.00130228,swgo,all,Mix: 3210 20% / 3270 20% / 3370 20% / 3380 20% / 3390 20%,0.00136642
+M2D-34,high,8,0.000295946,swgo,all,Mix: 3210 8% / 3270 8% / 3310 8% / 3320 8% / 3330 8% / 3340 8% / 3350 8% / 336M 8% / 336OX 8% / 3370 8% / 3380 8% / 3390 8%,0.00206937
+M2D-42,low,23,0.000842553,swgo,all,Mix: 313T 50% / 315A 50%,0.000228932
+M2D-42,mid,4,0.000148832,swgo,all,Mix: 313T 50% / 315A 50%,0.000228932
+M2D-44,high,34,0.00125777,swgo,all,Mix: 3240 50% / 3250X 50%,0.00153913
+M2D-44,mid,19,0.00070695,swgo,all,Mix: 3240 50% / 3250X 50%,0.00153913
+M2D-45,mid,1,3.72079e-05,swgo,all,Mix: 315A 50% / 3260 50%,0.000419925
+M2D-49,high,6,0.000221959,swgo,all,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00141502
+M2D-49,mid,12,0.000446495,swgo,all,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00141502
+M2D-55,high,29,0.0010728,swgo,all,Mix: 4810 12% / 4820 12% / 4830 12% / 4840 12% / 4850 12% / 4860 12% / 487S 12% / 4930 12%,0.000970918
+M2D-55,mid,121,0.00450216,swgo,all,Mix: 4810 12% / 4820 12% / 4830 12% / 4840 12% / 4850 12% / 4860 12% / 487S 12% / 4930 12%,0.000970918
+M2D-57,high,9,0.000332939,swgo,all,Mix: 2211 25% / 2212 25% / 2213 25% / 5620 25%,0.00127191
+M2D-57,mid,37,0.00137669,swgo,all,Mix: 2211 25% / 2212 25% / 2213 25% / 5620 25%,0.00127191
+M2D-61,low,259,0.00948787,swgo,all,Mix: 4410 20% / 442R 20% / 4450 20% / 4520 20% / 7220 20%,0.000177412
+M2D-62,mid,79,0.00293943,swgo,all,Mix: 4210 50% / 4220 50%,0.000888124
+M2D-71,high,181,0.00669577,swgo,all,Mix: 5221 17% / 5229 17% / 5230 17% / 5243 17% / 524A 17% / 5310 17%,0.0130207
+M2D-82,high,37,0.00136875,swgo,all,Mix: 5412X 33% / 5415 33% / 5610 33%,0.00648874
+M2D-83,high,6,0.000221959,swgo,all,Mix: 7210 50% / 8100 50%,0.00100443
+M2D-83,mid,30,0.00111624,swgo,all,Mix: 7210 50% / 8100 50%,0.00100443
+M2D-84,high,13,0.000480912,swgo,all,Mix: 5120 33% / 711A 33% / 7130 33%,0.00133804
+M2D-84,mid,19,0.00070695,swgo,all,Mix: 5120 33% / 711A 33% / 7130 33%,0.00133804
+M2D-85,low,5,0.000183164,swgo,all,Mix: 3230 50% / 5110X 50%,0.000321544
+M2D-85,mid,16,0.000595327,swgo,all,Mix: 3230 50% / 5110X 50%,0.000321544
+M2D-86,mid,64,0.00238131,swgo,all,Mix: 6210 33% / 622H 33% / 6230 33%,0.000536362
+M2D-88,high,52,0.00192365,swgo,all,Mix: 5411 25% / 5412X 25% / 6240 25% / 8100 25%,0.0018384
+M2D-88,mid,40,0.00148832,swgo,all,Mix: 5411 25% / 5412X 25% / 6240 25% / 8100 25%,0.0018384
+M70-169,high,6,0.000221959,swgo,all,Mix: 3310 50% / 3320 50%,0.00222325
+M70-169,mid,70,0.00260455,swgo,all,Mix: 3310 50% / 3320 50%,0.00222325
+M70-339,low,352,0.0128947,swgo,all,Mix: 3230 50% / 5110X 50%,0.00115146
+M70-339,mid,437,0.0162599,swgo,all,Mix: 3230 50% / 5110X 50%,0.00115146
+M70-398,high,128,0.00473513,swgo,all,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00322864
+M70-398,mid,101,0.003758,swgo,all,Mix: 3110 5% / 3120 5% / 313T 5% / 315A 5% / 3210 5% / 3220 5% / 3230 5% / 3240 5% / 3250X 5% / 3260 5% / 3270 5% / 3310 5% / 3320 5% / 3330 5% / 3340 5% / 3350 5% / 336M 5% / 336OX 5% / 3370 5% / 3380 5% / 3390 5%,0.00322864
+M70-468,high,91,0.00336638,swgo,all,Mix: 2211 50% / 2212 50%,0.00516031
+M70-468,mid,33,0.00122786,swgo,all,Mix: 2211 50% / 2212 50%,0.00516031
+M70-587,high,18,0.000665877,swgo,all,Mix: 4210 50% / 4220 50%,0.00244574
+M70-587,mid,334,0.0124274,swgo,all,Mix: 4210 50% / 4220 50%,0.00244574
+M70-588,high,4,0.000147973,swgo,all,Mix: 4210 50% / 4220 50%,0.00302461
+M70-588,mid,52,0.00193481,swgo,all,Mix: 4210 50% / 4220 50%,0.00302461
+M70-717,high,1003,0.0371042,swgo,all,Mix: 5243 50% / 524A 50%,0.0105352
+M70-809,high,16,0.000591891,swgo,all,Mix: 711A 50% / 7130 50%,0.00118226
+M70-809,low,151,0.00553154,swgo,all,Mix: 711A 50% / 7130 50%,0.00118226
+M70-809,mid,131,0.00487424,swgo,all,Mix: 711A 50% / 7130 50%,0.00118226

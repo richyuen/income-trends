@@ -1,0 +1,37 @@
+kind,period,what,n,pearson,spearman,rd_third,sw_third,share,loss30,bea_code,bea_title,sw_pct,rdgo_pct
+corr,1967-1985,rank,22347,0.36231,0.35629,,,,,,,,
+corr,1967-1985,level,22347,0.15129,0.37056,,,,,,,,
+corr,1986-1999,rank,17846,0.52304,0.52445,,,,,,,,
+corr,1986-1999,level,17846,0.26723,0.49584,,,,,,,,
+corr,2000-2022,rank,20261,0.30315,0.30222,,,,,,,,
+corr,2000-2022,level,20261,0.2671,0.31439,,,,,,,,
+corr,all,rank,60454,0.38958,0.38554,,,,,,,,
+corr,all,level,60454,0.25045,0.39322,,,,,,,,
+crosstab,all,,11889,,,low,low,0.19666,,,,,
+loss_cell,all,,11889,,,low,low,,19.413,,,,
+crosstab,all,,3252,,,low,mid,0.053793,,,,,
+loss_cell,all,,3252,,,low,mid,,14.637,,,,
+crosstab,all,,5246,,,low,high,0.086777,,,,,
+loss_cell,all,,5246,,,low,high,,12.791,,,,
+crosstab,all,,5725,,,mid,low,0.0947,,,,,
+loss_cell,all,,5725,,,mid,low,,16.961,,,,
+crosstab,all,,9608,,,mid,mid,0.15893,,,,,
+loss_cell,all,,9608,,,mid,mid,,15.466,,,,
+crosstab,all,,4377,,,mid,high,0.072402,,,,,
+loss_cell,all,,4377,,,mid,high,,13.708,,,,
+crosstab,all,,2296,,,high,low,0.037979,,,,,
+loss_cell,all,,2296,,,high,low,,14.808,,,,
+crosstab,all,,7034,,,high,mid,0.11635,,,,,
+loss_cell,all,,7034,,,high,mid,,11.601,,,,
+crosstab,all,,11027,,,high,high,0.1824,,,,,
+loss_cell,all,,11027,,,high,high,,12.179,,,,
+top,2000-2022,,904,,,,,0.12892,,6100X,Educational services except colleges (excl. RD91),1.612,0
+top,2000-2022,,762,,,,,0.10867,,5412X,Prof. and technical services except scientific R&D (excl. RD70),2.6215,2.3021
+top,2000-2022,,666,,,,,0.09498,,5610,Administrative and support services,2.1143,0
+top,2000-2022,,546,,,,,0.077867,,4210,Durable goods,1.6126,0.30393
+top,2000-2022,,522,,,,,0.074444,,5415,Computer systems design and related services,2.1685,3.9626
+top,2000-2022,,465,,,,,0.066315,,5130,Broadcasting and telecommunications,1.9358,0.588
+top,2000-2022,,421,,,,,0.06004,,6100,Educational services,1.6203,1.0178
+top,2000-2022,,400,,,,,0.057045,,442R,Other retail,0.94722,0.18038
+top,2000-2022,,270,,,,,0.038505,,M00-699,Mix: 5243 50% / 524A 50%,2.3656,0.11268
+top,2000-2022,,261,,,,,0.037222,,3340,Computer and electronic products,2.4097,13.609

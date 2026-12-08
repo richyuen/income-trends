@@ -99,7 +99,7 @@ summary{cursor:pointer;font-weight:600}
 #tdoers td,#tdoers th,#tgap td,#tgap th{padding-left:5px;padding-right:5px;font-size:12.5px}#tdoers .small,#tgap .small{font-size:11px}
 </style>
 
-<div class="mbar" role="group" aria-label="Technology measure for the whole page"><div class="wrap"><span class="mlabel">Charts and tables show</span><div class="seg"><button data-m="rdgo" aria-pressed="true">R&amp;D / sales</button><button data-m="rd" aria-pressed="false">R&amp;D stock share</button><button data-m="ict" aria-pressed="false">ICT</button></div><span class="mnote" id="mnote" hidden>The text describes R&amp;D / sales. Charts and tables that follow this switch now show a different measure.</span></div></div>
+<div class="mbar" role="group" aria-label="Technology measure for the whole page"><div class="wrap"><span class="mlabel">Charts and tables show</span><div class="seg"><button data-m="rdgo" aria-pressed="true">R&amp;D / sales</button><button data-m="rd" aria-pressed="false">R&amp;D stock share</button><button data-m="ict" aria-pressed="false">ICT</button><button data-m="swgo" aria-pressed="false">Software / sales</button></div><span class="mnote" id="mnote" hidden>The text describes R&amp;D / sales. Charts and tables that follow this switch now show a different measure.</span></div></div>
 
 <div class="band"><div class="wrap top">
   <div>
@@ -134,6 +134,7 @@ summary{cursor:pointer;font-weight:600}
       <li><b>Part sector, part worker.</b> About two-thirds of the loss gap remains within broad sectors and it survives controls for union density and industry pay. It cannot be told apart statistically from manufacturing as such, though within manufacturing it is as large as overall. A man who moves to a more R&amp;D-intensive industry is not measurably safer. {sec:regs}, {sec:conf}, {sec:pers}.</li>
       <li><b>Within industries, no protective effect.</b> Estimates for rising R&amp;D lean toward more losses but depend on one industry, computers and electronics. Rising software spending since 1990 goes with more large losses, the firmer result; the separate AI report covers it. {sec:within}, {sec:ai}.</li>
       <li><b>Precision is moderate.</b> Technology intensity is measured for industries, so the evidence is about 78 industries, not 6,576 men, and the report runs many tests. {sec:prec}.</li>
+      <li><b>Not specific to R&amp;D.</b> Ranking industries by software investment relative to sales instead gives the same pattern, with at least as strong a large-loss gradient, though the two measures sort industries quite differently. Entered together, each keeps part of the effect. {sec:sw}.</li>
       <li><b>ICT intensity</b> shows a weaker version of the cross-industry pattern that fades after 2000.</li>
     </ol>
     <div class="card" style="margin:14px 0 10px;border-left:4px solid var(--hi)">
@@ -205,7 +206,7 @@ summary{cursor:pointer;font-weight:600}
     <div><dt>Relative (residual) earnings</dt><dd>Log annual labor earnings minus the average for men of the same age in the same year (a year-specific cubic in age). Takes out economy-wide growth and normal life-cycle growth.</dd></div>
     <div><dt>Two-year growth</dt><dd>Change in relative log earnings from year t to t+2. Two-year changes are used throughout because the PSID became biennial after 1997.</dd></div>
     <div><dt>Origin industry</dt><dd>The industry of the man's job at the interview before the window (year t-1), so it is measured before the change.</dd></div>
-    <div><dt>Intensity</dt><dd>R&amp;D investment over gross output (main), R&amp;D share of the industry's fixed-asset stock (robustness check), or ICT share (computers, communications equipment, software). From BEA.</dd></div>
+    <div><dt>Intensity</dt><dd>R&amp;D investment over gross output (main), R&amp;D share of the industry's fixed-asset stock (robustness check), ICT share (computers, communications equipment, software), or software investment over gross output (software/sales, a comparison measure, {sec:sw}). From BEA.</dd></div>
     <div><dt>Terciles and deciles</dt><dd>Industries ranked within each year; the low, middle and high thirds (or tenths) each hold about the same number of private-sector men. &ldquo;Public administration&rdquo; (called government in the text) is a separate reference group: public administration at every level (executive and legislative offices, police, courts, programs, national security), the armed forces, the Postal Service and the very small group of private-household workers, none of which has BEA technology data. Public employees in industries that also have private employers (public school teachers, public hospital staff, municipal utilities and transit) are classified by their industry and sit in the private thirds, because the PSID records industry, not whether the employer is public.</dd></div>
     <div><dt>Large loss</dt><dd>Relative earnings fall 30 log points or more (about 26%) over two years, among men working in both years.</dd></div>
     <div><dt>Earnings halve, incl. exits</dt><dd>Earnings two years later under half their starting level, counting men who stop working (ages up to 58 at the start).</dd></div>
@@ -303,7 +304,7 @@ summary{cursor:pointer;font-weight:600}
   <div class="two" style="margin-bottom:14px">
     <div>
       <p><b>In short.</b> Technology intensity is measured for industries, so the evidence that R&amp;D-intensive industries are less risky is a comparison of about 78 industries, however many men are in them. The main cross-industry estimates have t-statistics of about 2.5 to 3; several reasonable variations bring them to between 1.3 and 2.2 ({tab:trob}). The size and sign are stable across all of them: about 5 to 6 percentage points on the rank scale, or 4.5 points between the high and low thirds. A fair summary is a t-statistic of about 2 to 2.5.</p>
-      <p><b>Many tests.</b> The report looks at three measures, about nine outcomes, three thresholds, three periods, nine specifications and several groups of men: several hundred coefficients. With that many, some will pass |t| of 2 by chance, and bold in a table should be read with that in mind. The results that the conclusions rest on are those that recur across measures, periods and independent samples: fewer large losses, fewer large gains and lower transitory variance in R&amp;D-intensive industries. Results that appear in one split only, such as a single group of men in a single period, are leads, not findings. Two choices were not fixed in advance and are flagged where they matter: R&amp;D/sales became the main measure after the stock share had been analysed, and the software result uses a split at 1990 (other split years are shown in {sec:ai}).</p>
+      <p><b>Many tests.</b> The report looks at four measures, about nine outcomes, three thresholds, three periods, nine specifications and several groups of men: several hundred coefficients. With that many, some will pass |t| of 2 by chance, and bold in a table should be read with that in mind. The results that the conclusions rest on are those that recur across measures, periods and independent samples: fewer large losses, fewer large gains and lower transitory variance in R&amp;D-intensive industries. Results that appear in one split only, such as a single group of men in a single period, are leads, not findings. Two choices were not fixed in advance and are flagged where they matter: R&amp;D/sales became the main measure after the stock share had been analysed, and the software result uses a split at 1990 (other split years are shown in {sec:ai}).</p>
     </div>
     <div>
       <div class="tt" data-t="trob">The large-loss effect of R&amp;D/sales across variations (rank 0 to 1, percentage points)</div>
@@ -613,6 +614,32 @@ summary{cursor:pointer;font-weight:600}
     </div>
 </div></section>
 
+<section class="band" id="sw" data-toc="Software relative to sales"><div class="wrap">
+  <h2>Comparison: software-heavy industries look much the same</h2>
+  <div class="two">
+    <div style="grid-column:1/-1;max-width:780px">
+      <p>Is the pattern specific to R&amp;D, or do industries that invest heavily in other intangible technology look the same? To check, industries are ranked by a fourth measure: <b>software/sales</b>, the industry's investment in software (prepackaged, custom and own-account) in the year divided by its gross output. It comes from the same BEA accounts and the same gross output as R&amp;D/sales, and it goes through exactly the same steps: within-year ranks, thirds, the same specifications and the same two-way clustering. It is a comparison, not a new main measure, and it is on the switch at the top of the page (&ldquo;Software / sales&rdquo;). The ICT share is not a substitute: it is a share of the capital stock, dominated by computers and communications equipment, and its gradient fades after 2000.</p>
+      <p><b>The two measures sort industries differently.</b> The correlation between a man&rsquo;s R&amp;D/sales rank and his software/sales rank is <span data-v="corr_all"></span> (<span data-v="corr_p1"></span> in 1967-85, <span data-v="corr_p2"></span> in 1986-99, <span data-v="corr_p3"></span> in 2000-22). Software is spread across the service economy: besides computer systems design and telecommunications, the high software third in 2000-22 includes private schools, professional and technical services, administrative and support services and wholesale trade, most of which do little R&amp;D ({tab:tsw}). Only about half of the men in the high R&amp;D third are also in the high software third.</p>
+      <p><b>The same pattern, at least as strong for large losses.</b> By software/sales third, large two-year losses fall from 18.2% (low) to 14.0% and 12.7% (high), against 16.9%, 15.5% and 12.3% by R&amp;D/sales. Halving: 11.0%, 8.2%, 7.6% (R&amp;D: 10.6%, 9.0%, 7.1%). Transitory variance 0.110, 0.076, 0.070 (R&amp;D: 0.113, 0.078, 0.064); permanent variance is again flat. Large gains are also fewer (17.5% against 12.8%). The shape differs: with software the low third stands apart and the middle and high thirds are close, while with R&amp;D it is the high third that stands apart. In the regressions the software rank gives large-loss coefficients of -7.3 (A, t -3.8), -5.4 within sectors (B, t -4.6) and -8.1 with earnings history (E, t -4.0), against -6.4, -4.4 and -7.6 for R&amp;D/sales ({tab:t20}). It holds in each period (P: -9.0, -6.4 and -6.2, each t below -2.9) and after 2000 with the odd years added (-4.6, t -2.4; R&amp;D/sales -4.7, t -2.1). High minus low third in large losses: <span data-v="gap_loss"></span>.</p>
+      <p><b>Entered together, each keeps part of it.</b> With both ranks in one regression, the large-loss coefficients are -4.3 for R&amp;D/sales (t -1.8) and -5.5 for software/sales (t -2.7); R&amp;D keeps more of the halving and squared-growth effects ({tab:tswj}). In the cross-tabulation, men in industries that are low on both measures have by far the most large losses (19.4%); being high on either one goes with fewer: 12.8% when software is high and R&amp;D low, 14.8% when R&amp;D is high and software low (a small group, 4% of windows), and 12.2% when both are high. So the cross-industry result is not specific to R&amp;D. It looks more like a contrast between industries that invest in intangible technology of either kind and those that invest in neither (construction, farms, trucking, restaurants and other low-tech services).</p>
+      <p><b>Not a manufacturing story.</b> The software gradient is less tied to manufacturing than the R&amp;D one: controlling for manufacturing, union density and the industry wage premium leaves -6.1 (t -4.0), and outside manufacturing it is -7.4 (t -3.4), where the R&amp;D/sales estimate is -5.3 with t -1.3 ({sec:conf}; the confounder table follows the switch).</p>
+      <p><b>Within industries, still nothing protective.</b> As with R&amp;D, higher software/sales than the industry&rsquo;s own average does not go with lower risk (C: +0.23, t 0.6), and a man who moves to a more software-intensive industry is not measurably safer (Dr: -0.6, t -0.4). Rising software investment since 1990 goes with <i>more</i> large losses, not fewer ({sec:ai}). So being software-intensive and becoming more so point in opposite directions, the same split as for R&amp;D.</p>
+      <p><b>Link to AI use.</b> Software/sales is the measure used in the separate report <i>When Technology Intensity Rises: Earnings Risk and the AI Question</i>. There, the share of businesses using AI in each sector, from the Census Bureau&rsquo;s Business Trends and Outlook Survey (BTOS), tracks the sector&rsquo;s software/sales level closely (r about 0.7 to 0.8 across 19 sectors, about 0.6 without the information sector) but hardly its recent rises (r about 0.1 to 0.4). So the industries this measure ranks high are, today, the ones where AI use is most widespread, and in this data their workers have had fewer large losses. That is a statement about levels across industries, not a forecast of what AI adoption will do.</p>
+    </div>
+  </div>
+  <div style="margin-top:12px;max-width:900px">
+    <div>
+      <div class="tt" data-t="tswj">R&amp;D/sales and software/sales ranks, alone and together</div><div class="scroll"><table id="tswj"></table></div>
+      <p class="small">Men, all years, spec A (year, age and education dummies). Coefficients on the within-year rank (0 = least intensive, 1 = most); standard errors clustered by person and industry in brackets. Large-loss and halving outcomes in percentage points. This table does not follow the switch.</p>
+    </div>
+    <div style="margin-top:18px">
+      <div class="tt" data-t="tsw">Large losses by R&amp;D/sales third and software/sales third</div><div class="scroll"><table id="tsw"></table></div>
+      <p class="small">Men, all years. Share of two-year windows with a 30+ log point loss in each cell; share of all windows in brackets. Below: biggest industries in the high software/sales third, 2000-22, with their software and R&amp;D investment as a percentage of sales. This table does not follow the switch.</p>
+      <div class="scroll"><table id="tswtop"></table></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="band" id="odd" data-toc="Adding the odd years"><div class="wrap">
   <h2>Adding the odd years, 2001-2021: the results hold</h2>
   <p class="lede">Since 1997 the PSID has interviewed every other year, so the main analysis has earnings only for even years after 1996. Later surveys also ask about earnings two years back, which gives the odd years 2001-2021 (1997 and 1999 cannot be recovered). Adding them roughly doubles the post-2000 two-year changes and makes one-year changes possible again. The main estimates above are unchanged; this section reports what the odd years add.</p>
@@ -844,7 +871,7 @@ const COL={low:"var(--lo)",mid:"var(--mid)",high:"var(--hi)",gov:"var(--gov)"};
 const PER=["1967-1985","1986-1999","2000-2022","all"];
 const PLAB={"1967-1985":"1967-1985","1986-1999":"1986-1999","2000-2022":"2000-2022","all":"All years"};
 let M="rdgo";
-const mlab=()=>({rd:"R&amp;D stock",ict:"ICT",rdgo:"R&amp;D/sales"})[M];
+const mlab=()=>({rd:"R&amp;D stock",ict:"ICT",rdgo:"R&amp;D/sales",swgo:"Software/sales"})[M];
 const fmtPct=x=>(x*100).toFixed(1)+"%";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -923,8 +950,8 @@ lines($("f9b"),()=>decSer("gain30"),v=>v.toFixed(0)+"%",{...DECO,aria:"Large gai
 dotRows($("f9"),()=>PER.map(p=>{const v={},se={};B3.forEach(b=>{const r=D.ext.pct.find(x=>x.measure===M&&x.period===p&&x.bin===b);if(r){v[b]=r.gain30;se[b]=r.gain30_se}});return{label:PLAB[p],v,se}}),B3,v=>v.toFixed(0)+"%",{aria:"Large gain share by tercile"});
 lines($("f10"),()=>[["B","var(--lo)"],["A","var(--hi)"],["E","var(--mid)"]].map(([sp,c])=>{const rs=D.ext.rif.filter(r=>r.measure===M&&r.spec===sp&&r.q!=="mean").sort((a,b)=>a.q-b.q);
   return{col:c,dots:true,band:rs.map((r,i)=>[i,r.coef-1.96*r.se,r.coef+1.96*r.se]),pts:rs.map((r,i)=>[i,r.coef])}}),v=>(v>0?"+":"")+v.toFixed(0),{zero:true,x0:0,x1:6,xticks:[0,1,2,3,4,5,6],xlabels:["P5","P10","P25","P50","P75","P90","P95"],xlab:"Percentile of two-year growth",aria:"Quantile regression effects"});
-lines($("f8"),()=>{const c=M==="ict"?"var(--mid)":"var(--hi)";$("f8t").innerHTML=({rdgo:"R&amp;D investment as a share of sales (gross output), %",rd:"R&amp;D share of the industry's fixed-asset stock, %",ict:"ICT share of the industry's fixed-asset stock, %"})[M];
-  return[{col:c,pts:D.intensity.map(r=>[r.year,r["mean_"+M]*100])},{col:c,w:1.25,dash:true,pts:D.intensity.map(r=>[r.year,r["mean_"+M+"_high"]*100])}]},v=>v.toFixed(M==="rdgo"?1:0)+"%",{zero:true,aria:"Intensity over time"});
+lines($("f8"),()=>{const c=M==="ict"?"var(--mid)":"var(--hi)";$("f8t").innerHTML=({rdgo:"R&amp;D investment as a share of sales (gross output), %",rd:"R&amp;D share of the industry's fixed-asset stock, %",ict:"ICT share of the industry's fixed-asset stock, %",swgo:"Software investment as a share of sales (gross output), %"})[M];
+  return[{col:c,pts:D.intensity.map(r=>[r.year,r["mean_"+M]*100])},{col:c,w:1.25,dash:true,pts:D.intensity.map(r=>[r.year,r["mean_"+M+"_high"]*100])}]},v=>v.toFixed(M==="rdgo"||M==="swgo"?1:0)+"%",{zero:true,aria:"Intensity over time"});
 
 /* tables */
 function t5(){const h=`<thead><tr><th>${mlab()} tercile, period</th><th>SD</th><th>P90-P10</th><th>P50-P10</th><th>P90-P50</th><th>Mean level vs peers</th></tr></thead>`;
@@ -938,7 +965,7 @@ let O="loss30";
 $("segO").innerHTML=OUTC.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===O}">${l}</button>`).join("");
 function t7(){const cols=[["A","rank","A: basic controls"],["B","rank","B: within sector"],["J","rank","J: with ICT"],["P","rank_1967-1985","P: 1967-85"],["P","rank_1986-1999","P: 1986-99"],["P","rank_2000-2022","P: 2000-22"]];
   const h=`<thead><tr><th>Measure</th>${cols.map(c=>`<th>${c[2]}</th>`).join("")}</tr></thead>`;
-  const b=[["rdgo","R&amp;D / sales (main)"],["rd","R&amp;D stock share"],["ict","ICT stock share"]].map(([m,l])=>`<tr><td>${l}</td>${cols.map(([sp,t0])=>{const t=sp==="J"&&m==="ict"?"rank_with_rdgo":t0;const r=D.reg.find(x=>x.outcome===O&&x.measure===m&&x.spec===sp&&x.term===t);if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(O==="sq"?3:2)}<br><span class="small">(${r.se.toFixed(O==="sq"?3:2)})</span></td>`}).join("")}</tr>`);
+  const b=[["rdgo","R&amp;D / sales (main)"],["rd","R&amp;D stock share"],["ict","ICT stock share"],["swgo","Software / sales"]].map(([m,l])=>`<tr><td>${l}</td>${cols.map(([sp,t0])=>{const t=sp==="J"&&m==="ict"?"rank_with_rdgo":t0;const r=D.reg.find(x=>x.outcome===O&&x.measure===m&&x.spec===sp&&x.term===t);if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(O==="sq"?3:2)}<br><span class="small">(${r.se.toFixed(O==="sq"?3:2)})</span></td>`}).join("")}</tr>`);
   const r0=D.reg.find(x=>x.outcome===O);
   $("t7").innerHTML=h+"<tbody>"+b.join("")+`</tbody><caption style="caption-side:bottom;text-align:left" class="small">Sample mean of outcome ${r0.mean_y.toFixed(O==="sq"?3:2)}; ${r0.n_obs.toLocaleString()} two-year changes. Standard errors clustered by person and industry in parentheses.</caption>`}
 $("segO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;O=b.dataset.o;$("segO").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t7()});
@@ -952,8 +979,8 @@ const SN={A:"A: basic controls",B:"B: within sector",C:"C: within industry (per 
 const LT=[["lead2","t+2"],["lag0","t"],["lag2","t-2 (as spec C)"],["lag5","t-5"],["lag10","t-10"],["lag15","t-15"],["chg5","5-yr change"],["chg10","10-yr change"]];
 let OL="loss30";
 $("segL").innerHTML=OUTC.map(([k,l])=>`<button data-o="${k}" aria-pressed="${k===OL}">${l}</button>`).join("");
-function t10(){const h=`<thead><tr><th>Intensity measured at</th><th>R&amp;D / sales</th><th>R&amp;D stock share</th><th>ICT share</th></tr></thead>`;
-  const b=LT.map(([k,l])=>`<tr><td>${l}</td>${["rdgo","rd","ict"].map(m=>{const r=D.lags.find(x=>x.outcome===OL&&x.measure===m&&x.timing===k);if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se,dg=OL==="sq"?3:2;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(dg)}<br><span class="small">(${r.se.toFixed(dg)})</span></td>`}).join("")}</tr>`);
+function t10(){const h=`<thead><tr><th>Intensity measured at</th><th>R&amp;D / sales</th><th>R&amp;D stock share</th><th>ICT share</th><th>Software / sales</th></tr></thead>`;
+  const b=LT.map(([k,l])=>`<tr><td>${l}</td>${["rdgo","rd","ict","swgo"].map(m=>{const r=D.lags.find(x=>x.outcome===OL&&x.measure===m&&x.timing===k);if(!r)return"<td>&ndash;</td>";const tt=r.coef/r.se,dg=OL==="sq"?3:2;return`<td class="${Math.abs(tt)>=2?"sig":""}">${r.coef.toFixed(dg)}<br><span class="small">(${r.se.toFixed(dg)})</span></td>`}).join("")}</tr>`);
   $("t10").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
 $("segL").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;OL=b.dataset.o;$("segL").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t10()});
 const OUT2=[["loss20","Loss 20+"],["loss30","Loss 30+"],["loss50","Loss 50+"],["gain20","Gain 20+"],["gain30","Gain 30+"],["gain50","Gain 50+"],["drop_half","Halve"],["sq","Squared growth"],["g_ann","Growth"]];
@@ -977,7 +1004,7 @@ function t13(){const oc=[["loss30","Loss 30+"],["gain30","Gain 30+"],["drop_half
 function t12(){const ms=M;const h=`<thead><tr><th>${mlab()} tercile</th><th>P5</th><th>P10</th><th>P25</th><th>P50</th><th>P75</th><th>P90</th><th>P95</th><th>Loss 30+</th><th>Gain 30+</th><th>Gain 50+</th></tr></thead>`;
   const b=B3.map(bn=>{const r=D.ext.pct.find(x=>x.measure===ms&&x.period==="all"&&x.bin===bn);return`<tr><td>${LAB[bn]}</td>${["p5","p10","p25","p50","p75","p90","p95"].map(k=>`<td>${(Math.round(r[k])>0?"+":"")+Math.round(r[k]).toFixed(0)}</td>`).join("")}<td>${r.loss30.toFixed(1)}</td><td>${r.gain30.toFixed(1)}</td><td>${r.gain50.toFixed(1)}</td></tr>`});
   $("t12").innerHTML=h+"<tbody>"+b.join("")+"</tbody>"}
-function t14(){const MM=M==="rdgo"?"rd":M,ml=({rd:"R&amp;D stock share",ict:"ICT"})[MM];const m=MM+"chg";const h=`<thead><tr><th>Tercile of 10-year ${ml} change</th><th>Mean change</th><th>Level</th><th>Loss 30+</th><th>Gain 30+</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
+function t14(){const MM=M==="rdgo"||M==="swgo"?"rd":M,ml=({rd:"R&amp;D stock share",ict:"ICT"})[MM];const m=MM+"chg";const h=`<thead><tr><th>Tercile of 10-year ${ml} change</th><th>Mean change</th><th>Level</th><th>Loss 30+</th><th>Gain 30+</th><th>Perm.</th><th>Trans.</th></tr></thead>`;
   const nm={low:"Fell most",mid:"Little change",high:"Rose most"};
   const b=B3.map(bn=>{const s=D.ext.chsum.find(x=>x.measure===MM&&x.bin===bn),p=D.ext.pct.find(x=>x.measure===m&&x.period==="all"&&x.bin===bn),k=D.ext.chs.find(x=>x.measure===m&&x.period==="all"&&x.bin===bn);
     return`<tr><td>${nm[bn]}</td><td>${(s.mean_chg>0?"+":"")+s.mean_chg.toFixed(1)}</td><td>${s.mean_level.toFixed(1)}</td><td>${p.loss30.toFixed(1)}%</td><td>${p.gain30.toFixed(1)}%</td><td>${k.s2_perm.toFixed(3)}</td><td>${k.s2_trans.toFixed(3)}</td></tr>`});
@@ -1018,11 +1045,24 @@ function t19(){const dg=OS==="sq"?3:2,cl=[["person","Person"],["industry","Indus
     ["A","B","C","E"].forEach(sp=>{const r=D.se.find(x=>x.sample===st&&x.outcome===OS&&x.measure===M&&x.spec===sp);if(!r)return;
       h+=`<tr><td>${SN[sp]}</td><td>${r.coef.toFixed(dg)}</td>${cl.map(([k])=>{const se=r["se_"+k],t=r.coef/se;return`<td class="${Math.abs(t)>=2?"sig":""}">${se.toFixed(dg)}<br><span class="small">t ${t.toFixed(1)}</span></td>`}).join("")}</tr>`})});
   $("t19").innerHTML=h+"</tbody>"}
-function t20(){const ms=[["rdgo","R&amp;D / sales (main)"],["rd","R&amp;D share of capital (robustness)"],["ict","ICT share of capital"]];
+function t20(){const ms=[["rdgo","R&amp;D / sales (main)"],["rd","R&amp;D share of capital (robustness)"],["ict","ICT share of capital"],["swgo","Software / sales (comparison)"]];
   const hl=(src,m,k,sc,dg)=>{const h=src(m,"all","high"),l=src(m,"all","low");return`${(h[k]*sc).toFixed(dg)} vs ${(l[k]*sc).toFixed(dg)}`};
   const rg=(m,sp)=>{const r=D.ext.reg.find(x=>x.outcome==="loss30"&&x.measure===m&&x.spec===sp);const t=r.coef/r.se;return`<td class="${Math.abs(t)>=2?"sig":""}">${r.coef.toFixed(1)}<br><span class="small">(t ${t.toFixed(1)})</span></td>`};
   $("t20").innerHTML=`<thead><tr><th>Measure</th><th>Large loss, high vs low third (%)</th><th>Halve (%)</th><th>Transitory</th><th>Permanent</th>${["A","B","C","E"].map(k=>`<th>${SN[k]}</th>`).join("")}</tr></thead><tbody>`+
    ms.map(([m,l])=>`<tr><td>${l}</td><td>${hl(G,m,"loss30",100,1)}</td><td>${hl(G,m,"drop_half",100,1)}</td><td>${hl(S,m,"s2_trans",1,3)}</td><td>${hl(S,m,"s2_perm",1,3)}</td>${["A","B","C","E"].map(sp=>rg(m,sp)).join("")}</tr>`).join("")+"</tbody>"}
+function tsw(){const X=D.swc;const f=v=>v.toFixed(2);
+  const V={corr_all:X.corr.find(r=>r.period==="all"&&r.what==="rank").pearson,corr_p1:X.corr.find(r=>r.period==="1967-1985"&&r.what==="rank").pearson,corr_p2:X.corr.find(r=>r.period==="1986-1999"&&r.what==="rank").pearson,corr_p3:X.corr.find(r=>r.period==="2000-2022"&&r.what==="rank").pearson};
+  Object.keys(V).forEach(k=>document.querySelectorAll(`[data-v="${k}"]`).forEach(e=>e.textContent=f(V[k])));
+  const gp=D.rev.gaps.find(x=>x.measure==="swgo"&&x.period==="all"&&x.outcome==="loss30");
+  if(gp)document.querySelectorAll('[data-v="gap_loss"]').forEach(e=>e.textContent=`${gp.gap.toFixed(1)} points (95% interval ${gp.lo.toFixed(1)} to ${gp.hi.toFixed(1)}; R&D/sales ${D.rev.gaps.find(x=>x.measure==="rdgo"&&x.period==="all"&&x.outcome==="loss30").gap.toFixed(1)})`);
+  const OJ=[["loss30","Loss 30+",2],["drop_half","Halve",2],["sq","Squared growth",3],["g_ann","Growth, % a year",2]];
+  const c=(m,t,o,dg)=>{const r=D.reg.find(x=>x.sex==="men"&&x.outcome===o&&x.measure===m&&x.spec===(t==="A"?"A":"J")&&x.term===(t==="A"?"rank":t));return cell(r,dg)};
+  $("tswj").innerHTML=`<thead><tr><th>Outcome</th><th>R&amp;D/sales alone</th><th>Software/sales alone</th><th>Together: R&amp;D/sales</th><th>Together: software/sales</th></tr></thead><tbody>`+
+    OJ.map(([o,l,dg])=>`<tr><td>${l}</td>${c("rdgo","A",o,dg)}${c("swgo","A",o,dg)}${c("rdgo","rank_with_swgo",o,dg)}${c("swgo","rank_with_rdgo",o,dg)}</tr>`).join("")+"</tbody>";
+  $("tsw").innerHTML=`<thead><tr><th>R&amp;D/sales third</th>${B3.map(b=>`<th>Software ${b}</th>`).join("")}</tr></thead><tbody>`+
+    B3.map(r=>`<tr><td>${LAB[r]}</td>${B3.map(cc=>{const l=X.cell.find(x=>x.rd_third===r&&x.sw_third===cc),s=X.cross.find(x=>x.rd_third===r&&x.sw_third===cc);return`<td>${l.loss30.toFixed(1)}%<br><span class="small">(${(s.share*100).toFixed(0)}%)</span></td>`}).join("")}</tr>`).join("")+"</tbody>";
+  $("tswtop").innerHTML=`<thead><tr><th>High software third, 2000-22</th><th>Share</th><th>Software/sales</th><th>R&amp;D/sales</th></tr></thead><tbody>`+
+    X.top.slice(0,8).map(r=>`<tr><td>${esc(r.bea_title)}</td><td>${(r.share*100).toFixed(0)}%</td><td>${r.sw_pct.toFixed(1)}%</td><td>${r.rdgo_pct.toFixed(1)}%</td></tr>`).join("")+"</tbody>"}
 const MC=D.macro;
 function t21(){const f1=(v,se,dg)=>`${v.toFixed(dg)}<br><span class="small">(${se.toFixed(dg)})</span>`;
   let h=`<thead><tr><th>${mlab()} third</th><th>Loss 30+ (%)</th><th>Gain 30+ (%)</th><th>Kelley skewness</th></tr></thead><tbody>`;
@@ -1101,7 +1141,7 @@ mount($("flev"),(el,W,H)=>{const rows=LVA.map(([a,l])=>{const t=RV.lev.filter(x=
     s+=`<rect x="${x0}" y="${y+20}" width="${a}" height="${bh}" fill="var(--hi)"/><rect x="${x0+a+1}" y="${y+20}" width="${Math.max(b-1,0)}" height="${bh}" fill="var(--mid)"/><rect x="${x0+a+b+1}" y="${y+20}" width="${Math.max(bw-a-b-1,0)}" height="${bh}" fill="var(--lo)" opacity=".55"/>`;
     s+=`<text x="0" y="${y+20+bh+16}">Largest: ${esc(r.t[0].bea_title.replace(/ \(excl.*$/,""))}, ${(r.s[0]*100).toFixed(0)}%. Next two: ${(r.s[1]*100).toFixed(0)}%.</text>`});
   el.innerHTML=`<svg role="img" aria-label="Share of identifying variation by industry">${s}</svg>`});
-function tables(){tgap();tcuts();tdoers();tloo();thours();t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19();t20();t21();t22();t23();t24()}
+function tables(){tsw();tgap();tcuts();tdoers();tloo();thours();t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19();t20();t21();t22();t23();t24()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));$("mnote").hidden=M==="rdgo";redraw();tables()}));
 }
