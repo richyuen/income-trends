@@ -38,7 +38,8 @@ def main():
     H["g_ann"] = H["g"] / 2 * 100
     # the full 1947-2025 BEA file (same values as tech_intensity_bea.csv, which is cut to 1967-2022), so lags reach
     # back before 1967
-    T = pd.read_csv(os.path.join(os.path.dirname(tr.TECH), "bea_tech_intensity.csv"), usecols=["bea_code", "year"] + list(tr.MEASURES.values())).set_index(["bea_code", "year"])
+    T = pd.read_csv(os.path.join(os.path.dirname(tr.TECH), "bea_tech_intensity.csv"), usecols=["bea_code", "year"] + list(tr.MEASURES.values()))
+    T = tr.add_mix(T, list(tr.MEASURES.values())).set_index(["bea_code", "year"])
     rows = []
     for m, var in tr.MEASURES.items():
         lv = T[var]

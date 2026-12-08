@@ -83,7 +83,8 @@ def prepare():
     for c in GAIN:
         H[f"gain{int(c * 100)}"] = (H["g"] >= c).astype(float).where(H["g"].notna())
     T = pd.read_csv(os.path.join(os.path.dirname(tr.TECH), "bea_tech_intensity.csv"),
-                    usecols=["bea_code", "year", "rd_stock_share", "ict_stock_share"]).set_index(["bea_code", "year"])
+                    usecols=["bea_code", "year", "rd_stock_share", "ict_stock_share"])
+    T = tr.add_mix(T, ["rd_stock_share", "ict_stock_share"]).set_index(["bea_code", "year"])
     for m in ["rd", "ict"]:
         lv = T[tr.MEASURES[m]]
         a = pd.Series(list(zip(H["bea_code_m2"], H["t"] - 2)), index=H.index).map(lv)

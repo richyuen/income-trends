@@ -54,7 +54,16 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "extend", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "psid", "scripts"))
 import incproc as ip  # noqa: E402
+from bea_mix import add_mix, add_mix_series, mix_table  # noqa: E402,F401
+
+# Workers whose PSID code spans several BEA industries carry a mixed pseudo-industry (psid/scripts/bea_mix.py, e.g.
+# M70-717) whose intensity is the weighted mean of its members'. Any BEA-level series matched to workers goes through
+# add_mix / add_mix_series first. For industry groupings (clusters, sectors, leave-one-out) a mix counts as its
+# largest member (ties: first code), MAIN below.
+MIX = mix_table()
+MAIN = MIX.drop_duplicates("mix_code").set_index("mix_code")["bea_code"].to_dict()
 
 OUT = os.path.join(ROOT, "tech_risk", "output")
 PANEL = sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/psid/worker_panel.csv"
@@ -242,6 +251,7 @@ def ind_key(D):
     """Industry cluster key for a window: origin BEA industry, else the origin PSID industry code (government and
     private households have no BEA code)."""
     b = D["bea_code_m2"].astype(object).where(D["bea_code_m2"].notna())
+    b = b.map(lambda c: MAIN.get(c, c))
     return b.astype(str).where(b.notna(), "i" + D["industry_code_m2"].astype(str)).to_numpy()
 
 

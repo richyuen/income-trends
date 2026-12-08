@@ -22,6 +22,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "psid" / "scripts"))
+from bea_mix import add_mix, mix_table  # noqa: E402
 from build_worker_panel import bea_pieces  # noqa: E402
 
 PANEL = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/psid")
@@ -41,7 +42,11 @@ def main():
     out_dir = ROOT / "psid" / "tech"
 
     bea = tech[(tech.year >= 1967) & (tech.year <= 2022)][["bea_code", "bea_title", "year"] + TECH + COMP]
-    bea.to_csv(out_dir / "tech_intensity_bea.csv", index=False, float_format="%.6g")
+    mix = mix_table(xw)
+    mix.to_csv(ROOT / "psid" / "crosswalks" / "bea_mix.csv", index=False, float_format="%.4f")
+    # mixed pseudo-industries (bea_mix.py) for workers whose code spans several BEA industries: weighted-mean ratios,
+    # no dollar components (a mean of ratios is not a ratio of sums)
+    add_mix(bea, TECH, mix)[bea.columns].to_csv(out_dir / "tech_intensity_bea.csv", index=False, float_format="%.6g")
     bea = bea.drop(columns=COMP)
 
     df = df.reset_index(drop=True)
@@ -65,28 +70,34 @@ def main():
         labels = df.dropna(subset=[col]).drop_duplicates(col).set_index(col)[lab]
         o.insert(1, lab, o[col].map(labels))
         o.to_csv(out_dir / f"tech_intensity_{level}.csv", index=False, float_format="%.6g")
-        if level == "23":
-            pairs = m.dropna(subset=["g"]).groupby(["bea_code", "g"]).w.sum().rename("w").reset_index()
         print(level, o.pivot_table(index=lab, columns="year", values="rd_stock_share")[[1970, 1990, 2010, 2022]]
               .round(3).to_string())
 
-    # crosswalk BEA industry x 23 group (x 16 group) with PSID worker shares, pooled over all years
+    # crosswalk BEA industry x 23 group x 16 group with PSID worker shares, pooled over all years. Built from the
+    # same worker rows as the 16-group file: rows whose 16 group is known but whose source code straddles two 23
+    # groups (PSID 2-digit 83, 86, 88; 1970 code 499) are kept with code23 blank, so share_of_16 equals the weights
+    # behind tech_intensity_16.csv and share_of_23 those behind tech_intensity_23.csv.
     g16 = pd.read_csv(ROOT / "psid" / "crosswalks" / "industry_groups_23_to_16.csv").set_index("code23")
-    pairs = pairs[pairs.w > 0].rename(columns={"g": "code23"}).astype({"code23": int})
-    pairs["code16"] = pairs.code23.map(g16.code16)
+    m["code16"], m["code23"] = df.industry_code.values[m.row], df.industry_code23.values[m.row]
+    pairs = (m.dropna(subset=["code16"]).groupby(["bea_code", "code16", "code23"], dropna=False).w.sum()
+             .rename("w").reset_index())
+    pairs = pairs[pairs.w > 0].astype({"code16": int, "code23": "Int64"})
+    known = pairs.code23.notna()
+    assert (pairs.loc[known, "code23"].astype(int).map(g16.code16) == pairs.loc[known, "code16"]).all(), "23 not in 16"
     pairs["share_of_bea"] = pairs.w / pairs.groupby("bea_code").w.transform("sum")
-    pairs["share_of_23"] = pairs.w / pairs.groupby("code23").w.transform("sum")
+    pairs["share_of_23"] = (pairs.w / pairs[known].groupby("code23").w.sum().reindex(pairs.code23).to_numpy()).where(known)
     pairs["share_of_16"] = pairs.w / pairs.groupby("code16").w.transform("sum")
     pairs["bea_title"] = pairs.bea_code.map(xw.drop_duplicates("bea_code").set_index("bea_code").bea_title)
-    pairs["label23"], pairs["label16"] = (pairs.code23.map(g16.label23),
-                                         pairs.code16.map(g16.drop_duplicates("code16").set_index("code16").label16))
+    pairs["label23"] = pairs.code23.map(g16.label23).where(known, "(code straddles two 23 groups)")
+    pairs["label16"] = pairs.code16.map(g16.drop_duplicates("code16").set_index("code16").label16)
     cw = ROOT / "psid" / "crosswalks" / "industry_bea_to_groups.csv"
     pairs[["bea_code", "bea_title", "code23", "label23", "code16", "label16", "share_of_bea", "share_of_23",
            "share_of_16"]].sort_values(["bea_code", "share_of_bea"], ascending=[True, False]).to_csv(
         cw, index=False, float_format="%.4f")
-    print("BEA industries mapping to one 23-group:", (pairs.groupby("bea_code").size() == 1).sum(), "of",
-          pairs.bea_code.nunique(), "; with share_of_bea >= 0.9:",
-          (pairs.groupby("bea_code").share_of_bea.max() >= 0.9).sum())
+    k = pairs[known]
+    print("BEA industries mapping to one 23-group:", (k.groupby("bea_code").size() == 1).sum(), "of",
+          k.bea_code.nunique(), "; with share_of_bea >= 0.9:", (k.groupby("bea_code").share_of_bea.max() >= 0.9).sum(),
+          "; worker weight with code23 blank:", round(pairs.loc[~known, "w"].sum() / pairs.w.sum(), 5))
 
 
 if __name__ == "__main__":

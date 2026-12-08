@@ -1,111 +1,111 @@
 sex,outcome,outcome_label,measure,spec,term,coef,se,n_obs,n_persons,mean_y
-men,g_ann,"Residual growth, % a year",rd,A,rank,-0.558102,0.407542,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rd,B,rank,0.168038,0.679777,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rd,C,z,-0.326269,0.298617,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rd,P,rank_1967-1985,0.251296,0.593898,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rd,P,rank_1986-1999,-2.3235,0.758273,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rd,P,rank_2000-2022,0.100818,0.705544,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,A,rank,0.311418,0.404886,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,B,rank,0.46936,0.340499,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,C,z,-0.113977,0.291069,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,P,rank_1967-1985,1.1182,0.637983,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,P,rank_1986-1999,-1.16311,0.866735,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,P,rank_2000-2022,0.713153,0.691545,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rdgo,A,rank,-0.534031,0.45252,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rdgo,B,rank,0.528041,0.641729,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rdgo,C,z,-0.312677,0.139297,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rdgo,P,rank_1967-1985,0.614921,0.583868,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rdgo,P,rank_1986-1999,-2.47557,0.811949,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rdgo,P,rank_2000-2022,-0.0954752,0.76866,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rd,J,rank,-0.732277,0.423063,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,J,rank,0.550451,0.392913,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",rdgo,J,rank,-0.67611,0.495674,60464,6576,-0.460628
-men,g_ann,"Residual growth, % a year",ict,J,rank_with_rdgo,0.50645,0.416651,60464,6576,-0.460628
-men,g_raw_ann,"Raw growth, % a year",rd,A,rank,-0.585425,0.404327,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rd,B,rank,0.116013,0.68514,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rd,C,z,-0.357459,0.300523,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rd,P,rank_1967-1985,0.260991,0.590499,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rd,P,rank_1986-1999,-2.34432,0.755567,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rd,P,rank_2000-2022,0.0276966,0.715717,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,A,rank,0.295602,0.400892,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,B,rank,0.456584,0.342035,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,C,z,-0.108244,0.289472,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,P,rank_1967-1985,1.10535,0.634408,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,P,rank_1986-1999,-1.17223,0.860903,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,P,rank_2000-2022,0.688282,0.700648,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rdgo,A,rank,-0.551197,0.450069,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rdgo,B,rank,0.500376,0.645972,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rdgo,C,z,-0.323532,0.143577,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rdgo,P,rank_1967-1985,0.627627,0.57976,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rdgo,P,rank_1986-1999,-2.5056,0.810859,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rdgo,P,rank_2000-2022,-0.133961,0.777575,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rd,J,rank,-0.757165,0.421479,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,J,rank,0.542759,0.391045,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",rdgo,J,rank,-0.689961,0.494151,60464,6576,0.76753
-men,g_raw_ann,"Raw growth, % a year",ict,J,rank_with_rdgo,0.494629,0.414262,60464,6576,0.76753
-men,sq,Squared growth,rd,A,rank,-0.112257,0.0513198,60464,6576,0.250487
-men,sq,Squared growth,rd,B,rank,-0.039037,0.0320607,60464,6576,0.250487
-men,sq,Squared growth,rd,C,z,0.00823487,0.00961778,60464,6576,0.250487
-men,sq,Squared growth,rd,P,rank_1967-1985,-0.122495,0.0486546,60464,6576,0.250487
-men,sq,Squared growth,rd,P,rank_1986-1999,-0.143258,0.0775867,60464,6576,0.250487
-men,sq,Squared growth,rd,P,rank_2000-2022,-0.0741745,0.0454603,60464,6576,0.250487
-men,sq,Squared growth,ict,A,rank,-0.049676,0.0514755,60464,6576,0.250487
-men,sq,Squared growth,ict,B,rank,-0.019641,0.0250827,60464,6576,0.250487
-men,sq,Squared growth,ict,C,z,0.00852473,0.0118692,60464,6576,0.250487
-men,sq,Squared growth,ict,P,rank_1967-1985,-0.116271,0.0468508,60464,6576,0.250487
-men,sq,Squared growth,ict,P,rank_1986-1999,-0.0438074,0.0801785,60464,6576,0.250487
-men,sq,Squared growth,ict,P,rank_2000-2022,0.0177902,0.0458858,60464,6576,0.250487
-men,sq,Squared growth,rdgo,A,rank,-0.142389,0.0513745,60464,6576,0.250487
-men,sq,Squared growth,rdgo,B,rank,-0.0696899,0.0294549,60464,6576,0.250487
-men,sq,Squared growth,rdgo,C,z,0.00701772,0.00459674,60464,6576,0.250487
-men,sq,Squared growth,rdgo,P,rank_1967-1985,-0.135256,0.047278,60464,6576,0.250487
-men,sq,Squared growth,rdgo,P,rank_1986-1999,-0.17324,0.0758086,60464,6576,0.250487
-men,sq,Squared growth,rdgo,P,rank_2000-2022,-0.123313,0.0495318,60464,6576,0.250487
-men,sq,Squared growth,rd,J,rank,-0.107658,0.0464975,60464,6576,0.250487
-men,sq,Squared growth,ict,J,rank,-0.0145339,0.0411669,60464,6576,0.250487
-men,sq,Squared growth,rdgo,J,rank,-0.139763,0.047261,60464,6576,0.250487
-men,sq,Squared growth,ict,J,rank_with_rdgo,-0.00935962,0.0396817,60464,6576,0.250487
-men,loss30,Loss of 30+ log pts,rd,A,rank,-4.67434,2.39927,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rd,B,rank,-2.43977,1.39776,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rd,C,z,0.681085,0.434069,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rd,P,rank_1967-1985,-7.32569,2.59738,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rd,P,rank_1986-1999,-3.21047,2.83985,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rd,P,rank_2000-2022,-3.07372,2.48403,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,A,rank,-3.0799,2.1153,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,B,rank,-2.37515,0.960546,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,C,z,0.215871,0.659541,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,P,rank_1967-1985,-6.81919,2.67791,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,P,rank_1986-1999,-1.80844,2.60722,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,P,rank_2000-2022,-0.109888,2.02901,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rdgo,A,rank,-6.15363,2.44152,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rdgo,B,rank,-3.91828,1.26748,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rdgo,C,z,0.464913,0.188812,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rdgo,P,rank_1967-1985,-8.8416,2.53989,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rdgo,P,rank_1986-1999,-4.50362,2.81723,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rdgo,P,rank_2000-2022,-4.66347,2.6262,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rd,J,rank,-4.12595,2.22935,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,J,rank,-1.7331,1.6979,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,rdgo,J,rank,-5.75534,2.30573,60464,6576,14.908
-men,loss30,Loss of 30+ log pts,ict,J,rank_with_rdgo,-1.41971,1.61554,60464,6576,14.908
-men,drop_half,Earnings halve (incl. exits),rd,A,rank,-3.72911,1.5397,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rd,B,rank,-0.903899,0.76319,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rd,C,z,-0.218918,0.563508,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rd,P,rank_1967-1985,-5.17841,1.845,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rd,P,rank_1986-1999,-2.40039,1.81398,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rd,P,rank_2000-2022,-3.33059,1.66602,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,A,rank,-1.94638,1.52395,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,B,rank,-1.02056,0.932656,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,C,z,0.50869,0.467859,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,P,rank_1967-1985,-4.65801,1.95892,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,P,rank_1986-1999,-0.5517,1.79198,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,P,rank_2000-2022,-0.23674,1.6599,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rdgo,A,rank,-4.58166,1.53344,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rdgo,B,rank,-2.05674,0.714753,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rdgo,C,z,-0.219789,0.187607,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rdgo,P,rank_1967-1985,-5.65763,1.76963,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rdgo,P,rank_1986-1999,-3.48534,1.80076,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rdgo,P,rank_2000-2022,-4.3785,1.71976,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rd,J,rank,-3.47151,1.47103,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,J,rank,-0.811728,1.27514,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),rdgo,J,rank,-4.3907,1.47471,62468,6690,8.91817
-men,drop_half,Earnings halve (incl. exits),ict,J,rank_with_rdgo,-0.679497,1.23221,62468,6690,8.91817
+men,g_ann,"Residual growth, % a year",rd,A,rank,-0.470912,0.398579,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rd,B,rank,0.31852,0.65272,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rd,C,z,-0.348407,0.303053,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rd,P,rank_1967-1985,0.401963,0.616248,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rd,P,rank_1986-1999,-2.26835,0.7815,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rd,P,rank_2000-2022,0.14394,0.706289,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,A,rank,0.351485,0.404962,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,B,rank,0.520464,0.345205,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,C,z,-0.105039,0.314956,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,P,rank_1967-1985,1.21113,0.636084,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,P,rank_1986-1999,-1.17349,0.859078,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,P,rank_2000-2022,0.739042,0.694777,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rdgo,A,rank,-0.471368,0.443966,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rdgo,B,rank,0.61801,0.623355,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rdgo,C,z,-0.339369,0.150218,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rdgo,P,rank_1967-1985,0.697995,0.607895,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rdgo,P,rank_1986-1999,-2.40216,0.825109,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rdgo,P,rank_2000-2022,-0.0721166,0.775615,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rd,J,rank,-0.674064,0.426815,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,J,rank,0.590303,0.403049,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",rdgo,J,rank,-0.640027,0.500819,60454,6576,-0.457781
+men,g_ann,"Residual growth, % a year",ict,J,rank_with_rdgo,0.552001,0.427755,60454,6576,-0.457781
+men,g_raw_ann,"Raw growth, % a year",rd,A,rank,-0.49846,0.39482,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rd,B,rank,0.265277,0.659176,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rd,C,z,-0.376896,0.304587,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rd,P,rank_1967-1985,0.409151,0.611172,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rd,P,rank_1986-1999,-2.29108,0.778584,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rd,P,rank_2000-2022,0.0743607,0.716227,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,A,rank,0.334796,0.401222,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,B,rank,0.507011,0.346488,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,C,z,-0.101015,0.314465,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,P,rank_1967-1985,1.19411,0.631268,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,P,rank_1986-1999,-1.18365,0.85368,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,P,rank_2000-2022,0.717031,0.703501,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rdgo,A,rank,-0.488225,0.441029,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rdgo,B,rank,0.58897,0.629037,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rdgo,C,z,-0.349287,0.154791,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rdgo,P,rank_1967-1985,0.706331,0.602076,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rdgo,P,rank_1986-1999,-2.43572,0.823526,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rdgo,P,rank_2000-2022,-0.102018,0.783875,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rd,J,rank,-0.698895,0.424347,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,J,rank,0.582411,0.401133,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",rdgo,J,rank,-0.653029,0.498516,60454,6576,0.770466
+men,g_raw_ann,"Raw growth, % a year",ict,J,rank_with_rdgo,0.539385,0.425431,60454,6576,0.770466
+men,sq,Squared growth,rd,A,rank,-0.116731,0.0521579,60454,6576,0.250378
+men,sq,Squared growth,rd,B,rank,-0.0505845,0.0326305,60454,6576,0.250378
+men,sq,Squared growth,rd,C,z,0.00420587,0.00942273,60454,6576,0.250378
+men,sq,Squared growth,rd,P,rank_1967-1985,-0.124665,0.0504695,60454,6576,0.250378
+men,sq,Squared growth,rd,P,rank_1986-1999,-0.146207,0.0790061,60454,6576,0.250378
+men,sq,Squared growth,rd,P,rank_2000-2022,-0.0824156,0.0466479,60454,6576,0.250378
+men,sq,Squared growth,ict,A,rank,-0.0490823,0.0514087,60454,6576,0.250378
+men,sq,Squared growth,ict,B,rank,-0.0188419,0.0253032,60454,6576,0.250378
+men,sq,Squared growth,ict,C,z,0.00702274,0.0135216,60454,6576,0.250378
+men,sq,Squared growth,ict,P,rank_1967-1985,-0.112775,0.047217,60454,6576,0.250378
+men,sq,Squared growth,ict,P,rank_1986-1999,-0.0450801,0.0801604,60454,6576,0.250378
+men,sq,Squared growth,ict,P,rank_2000-2022,0.0169721,0.0460703,60454,6576,0.250378
+men,sq,Squared growth,rdgo,A,rank,-0.14636,0.0521599,60454,6576,0.250378
+men,sq,Squared growth,rdgo,B,rank,-0.0775589,0.0303165,60454,6576,0.250378
+men,sq,Squared growth,rdgo,C,z,0.00683987,0.00476245,60454,6576,0.250378
+men,sq,Squared growth,rdgo,P,rank_1967-1985,-0.134665,0.049335,60454,6576,0.250378
+men,sq,Squared growth,rdgo,P,rank_1986-1999,-0.178461,0.0772075,60454,6576,0.250378
+men,sq,Squared growth,rdgo,P,rank_2000-2022,-0.131249,0.0504162,60454,6576,0.250378
+men,sq,Squared growth,rd,J,rank,-0.113704,0.0473971,60454,6576,0.250378
+men,sq,Squared growth,ict,J,rank,-0.00879765,0.0404334,60454,6576,0.250378
+men,sq,Squared growth,rdgo,J,rank,-0.14527,0.0479014,60454,6576,0.250378
+men,sq,Squared growth,ict,J,rank_with_rdgo,-0.00357048,0.0386823,60454,6576,0.250378
+men,loss30,Loss of 30+ log pts,rd,A,rank,-4.89424,2.46973,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rd,B,rank,-3.06101,1.51257,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rd,C,z,0.640277,0.467425,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rd,P,rank_1967-1985,-7.44168,2.69418,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rd,P,rank_1986-1999,-3.55138,2.86756,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rd,P,rank_2000-2022,-3.28912,2.57141,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,A,rank,-3.09774,2.12269,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,B,rank,-2.40866,0.986775,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,C,z,0.297173,0.712693,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,P,rank_1967-1985,-6.80974,2.69835,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,P,rank_1986-1999,-1.81071,2.60078,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,P,rank_2000-2022,-0.164442,2.03166,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rdgo,A,rank,-6.37896,2.50676,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rdgo,B,rank,-4.43467,1.38471,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rdgo,C,z,0.483778,0.19804,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rdgo,P,rank_1967-1985,-8.90977,2.64954,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rdgo,P,rank_1986-1999,-4.91414,2.8448,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rdgo,P,rank_2000-2022,-4.88357,2.7099,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rd,J,rank,-4.35974,2.33085,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,J,rank,-1.55311,1.71464,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,rdgo,J,rank,-6.00753,2.39027,60454,6576,14.9055
+men,loss30,Loss of 30+ log pts,ict,J,rank_with_rdgo,-1.21563,1.61504,60454,6576,14.9055
+men,drop_half,Earnings halve (incl. exits),rd,A,rank,-3.92487,1.56575,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rd,B,rank,-1.38828,0.758302,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rd,C,z,-0.380071,0.511261,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rd,P,rank_1967-1985,-5.24022,1.92882,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rd,P,rank_1986-1999,-2.59172,1.83979,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rd,P,rank_2000-2022,-3.66898,1.69455,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,A,rank,-1.94835,1.53451,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,B,rank,-1.02793,0.950098,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,C,z,0.474507,0.493983,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,P,rank_1967-1985,-4.68514,1.99344,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,P,rank_1986-1999,-0.499056,1.79399,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,P,rank_2000-2022,-0.253863,1.65968,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rdgo,A,rank,-4.76854,1.55192,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rdgo,B,rank,-2.42892,0.7149,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rdgo,C,z,-0.226483,0.197048,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rdgo,P,rank_1967-1985,-5.67521,1.86439,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rdgo,P,rank_1986-1999,-3.74324,1.81452,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rdgo,P,rank_2000-2022,-4.68052,1.73578,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rd,J,rank,-3.70618,1.50129,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,J,rank,-0.634028,1.25729,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),rdgo,J,rank,-4.61491,1.48875,62458,6690,8.91639
+men,drop_half,Earnings halve (incl. exits),ict,J,rank_with_rdgo,-0.502191,1.20246,62458,6690,8.91639

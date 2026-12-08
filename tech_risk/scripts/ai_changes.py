@@ -150,15 +150,20 @@ def extend(W, Gx, H):
     swg = d.groupby(["grp", "year"])["sw_inv"].transform("sum")
     d["s"] = np.where(d["go"].notna(), d["sw_inv"], swg)
     d["gg"] = np.where(d["go"].notna(), d["go"], d["go_den"])
-    sI, gI = d.set_index(["bea_code", "year"])["s"], d.set_index(["bea_code", "year"])["gg"]
+    sg = d.set_index(["bea_code", "year"])[["s", "gg"]]
+    lag = sg.copy()
+    lag.index = pd.MultiIndex.from_arrays([lag.index.get_level_values(0), lag.index.get_level_values(1) + 2])
+    lag = lag.reindex(sg.index)
+    # parts of the two-year change in software/sales ending in each year, per BEA industry (then mixed industries)
+    parts = tr.add_mix_series(pd.DataFrame({"num": (sg["s"] - lag["s"]) / sg["gg"] * 100,
+                                            "den": (lag["s"] / sg["gg"] - lag["s"] / lag["gg"]) * 100}))
     for D in (H, Gx):
         ind = D["bea_code_m2"]
         at = lambda ser, k: pd.Series(list(zip(ind, D["t"] + k)), index=D.index).map(ser)
         for m in ["sw", "rdgo", "rd", "ict"]:
             D[f"dx_{m}"] = D[f"{m}_L0"]                      # the exposure: x(t) - x(t-2)
         D["dlgo2"] = (at(P["lgo"], 0) - at(P["lgo"], -2)) * 100  # sales growth over the same two years, log points
-        s0, s2, g0, g2 = at(sI, -2), at(sI, 0), at(gI, -2), at(gI, 0)
-        D["sw_num"], D["sw_den"] = (s2 - s0) / g2 * 100, (s0 / g2 - s0 / g0) * 100   # spending part, sales part
+        D["sw_num"], D["sw_den"] = at(parts["num"], 0), at(parts["den"], 0)   # spending part, sales part
         D["sw_lvl"] = at(S["sw"], -2)
         D["exit"] = (~D["ok_p2"].fillna(False).astype(bool)).astype(float).where(D["drop_half"].notna()) \
             if "drop_half" in D else np.nan
@@ -211,7 +216,7 @@ TITLES = None
 def title(code):
     global TITLES
     if TITLES is None:
-        TITLES = pd.read_csv(BEA, usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code").set_index("bea_code")["bea_title"]
+        TITLES = pd.read_csv(tr.TECH, usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code").set_index("bea_code")["bea_title"]
     return TITLES.get(code, code)
 
 
@@ -227,7 +232,7 @@ def bea_block(H):
                          rd_go=D.drop_duplicates("go_group")["rd_go_num"].sum() / gd * 100))
     out(rows, "ai_bea_trend.csv")
     x = S.reset_index()
-    x = x[~x["bea_code"].str.endswith("X")]
+    x = x[~x["bea_code"].str.endswith("X") & ~x["bea_code"].isin(tr.MAIN)]
     g = d.set_index(["bea_code", "year"])["go_den"]
     x["go"] = pd.Series(list(zip(x["bea_code"], x["year"])), index=x.index).map(g)
     x = x.sort_values(["bea_code", "year"])
