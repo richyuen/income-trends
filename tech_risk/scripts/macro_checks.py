@@ -26,7 +26,7 @@ import extensions as ex  # noqa: E402
 import tech_risk as tr  # noqa: E402
 
 OUTC = {"loss30": 100, "gain30": 100, "drop_half": 100, "sq": 1, "g_ann": 1}
-MEAS = ["rdgo", "rd", "ict"]
+MEAS = ["rdgo", "rd", "ict", "swgo"]
 rng = np.random.default_rng(20261205)
 
 

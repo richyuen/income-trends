@@ -103,6 +103,8 @@ def leverage_block(H, titles):
     defs["C: R&D/sales level within industry, per SD"] = (D, D["z_rdgo_m2"].to_numpy(float), [], "bea")
     D = H[H["rank_rdgo_m2"].notna()].reset_index(drop=True)
     defs["A: R&D/sales rank across industries"] = (D, D["rank_rdgo_m2"].to_numpy(float), [], None)
+    D = H[H["rank_swgo_m2"].notna()].reset_index(drop=True)
+    defs["A: software/sales rank across industries"] = (D, D["rank_swgo_m2"].to_numpy(float), [], None)
     D = H[H["rdgo_c4"].notna()].reset_index(drop=True)
     c4 = D["rdgo_c4"].to_numpy(float)
     defs["Four-year rise in R&D/sales, per point"] = (D, np.maximum(c4, 0), [np.minimum(c4, 0)], "bea")
@@ -224,7 +226,7 @@ def boot2(D, fn, n=tr.N_BOOT):
 
 def gaps_block(B):
     rows = []
-    for m in ["rdgo", "rd", "ict"]:
+    for m in ["rdgo", "rd", "ict", "swgo"]:
         for pk, (a, b) in tr.PERIODS.items():
             D = B[B["t"].between(a, b) & B[f"bin_{m}_m2"].isin(["low", "high"])].reset_index(drop=True)
             hi = (D[f"bin_{m}_m2"] == "high").to_numpy()
@@ -257,7 +259,7 @@ def gaps_block(B):
     out(rows, "review_gaps.csv")
     rows = []
     fn = share_stats(["loss30", "gain30", "drop_half"])
-    for m in ["rdgo", "rd", "ict"]:
+    for m in ["rdgo", "rd", "ict", "swgo"]:
         dec = np.clip(np.ceil(B[f"rank_{m}_m2"] * 10), 1, 10)
         for d in range(1, 11):
             D = B[dec == d]
@@ -292,7 +294,7 @@ def hours_block(H):
                     cov=(w * (a - ma) * (b - mb)).sum() / sw, hours_loss30=(w * X["hloss"].to_numpy()).sum() / sw,
                     wage_loss30=(w * X["wloss"].to_numpy()).sum() / sw, earn_loss30=(w * X["eloss"].to_numpy()).sum() / sw)
     rows = []
-    for m in ["rdgo", "rd", "ict"]:
+    for m in ["rdgo", "rd", "ict", "swgo"]:
         for bn in tr.BINS:
             X = D[D[f"bin_{m}_m2"] == bn]
             rows.append(dict(kind="third", measure=m, bin=bn, n_obs=len(X), share_of_windows=len(X) / (H[f"bin_{m}_m2"] == bn).sum(),

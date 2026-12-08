@@ -110,7 +110,7 @@ def main():
     dsm = pd.DataFrame(dsm)
 
     top = []
-    for m in ["rd", "ict", "rdgo"]:
+    for m in ["rd", "ict", "rdgo", "swgo"]:
         for pk in ["1967-1985", "2000-2022"]:
             x = bi[(bi["measure"] == m) & (bi["period"] == pk) & (bi["bin"] == "high")].sort_values("n", ascending=False).head(6)
             top.append(dict(measure=m, period=pk, rows=records(x, ["bea_title", "share_of_bin", "mean_intensity"], 3)))
@@ -129,7 +129,8 @@ def main():
         smooth=records(sm, list(sm.columns)),
         dsmooth=records(dsm, list(dsm.columns)),
         intensity=records(iy, ["year", "mean_rd", "mean_ict", "mean_rdgo", "mean_rd_high", "mean_ict_high",
-                               "mean_rdgo_high", "mean_rd_mid", "mean_ict_mid", "mean_rdgo_mid"]),
+                               "mean_rdgo_high", "mean_rd_mid", "mean_ict_mid", "mean_rdgo_mid", "mean_swgo",
+                               "mean_swgo_high", "mean_swgo_mid"]),
         reg=records(reg, ["sex", "outcome", "measure", "spec", "term", "coef", "se", "n_obs", "mean_y"]),
         top=top,
         ext=dict(pct=records(ext["percentiles"], list(ext["percentiles"].columns)),
@@ -160,7 +161,7 @@ def main():
     oy, wf, wh = rd_("oneyear_moments.csv"), rd_("welfare.csv"), rd_("welfare_household.csv")
     pc = ext["percentiles"][ext["percentiles"]["period"] == "all"]
     mrows = []
-    for m in ["rdgo", "rd", "ict"]:
+    for m in ["rdgo", "rd", "ict", "swgo"]:
         for bn in ["low", "mid", "high", "gov"]:
             def one(D, col):
                 x = D[(D["measure"] == m) & (D["bin"] == bn)]
@@ -218,6 +219,12 @@ def main():
         lev=records(rd_("review_leverage.csv"), list(rd_("review_leverage.csv").columns)),
         loo=records(loo[~loo["variant"].str.startswith("loo:")], list(loo.columns)),
         hours=records(rd_("review_hours.csv"), list(rd_("review_hours.csv").columns)))
+    # ---- software/sales next to R&D/sales (software_compare.py)
+    sw = rd_("sw_compare.csv")
+    data["swc"] = dict(corr=records(sw[sw["kind"] == "corr"], ["period", "what", "n", "pearson", "spearman"]),
+                       cross=records(sw[sw["kind"] == "crosstab"], ["rd_third", "sw_third", "share", "n"]),
+                       cell=records(sw[sw["kind"] == "loss_cell"], ["rd_third", "sw_third", "loss30", "n"]),
+                       top=records(sw[sw["kind"] == "top"], ["bea_code", "bea_title", "n", "share", "sw_pct", "rdgo_pct"]))
     html = number(open(TEMPLATE).read()).replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     with open(PAGE, "w") as f:
         f.write(html)
