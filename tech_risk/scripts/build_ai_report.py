@@ -303,6 +303,8 @@ def main():
     # recovery framing: share of the extra losses recovered = 100 - share that lasts
     V["d_rec4_share"] = f(e("sw.same.rec4") / e("sw.same.l2") * 100, 0)
     V["d_ord_rec6"] = f(100 - e("sw.same.lastshare"), 0)                   # ordinary large losses
+    # four-year analogue from the same sample: mean_y is the post-1990 mean of each outcome (last6/l2 reproduces lastshare)
+    V["d_ord_rec4"] = f(100 - E.loc["sw.same.last4", "mean_y"] / E.loc["sw.same.l2", "mean_y"] * 100, 0)
     for h in ["6", "4"]:
         rlo, rhi = 100 - e(f"sw.ratio{h}.hi"), 100 - e(f"sw.ratio{h}.lo")
         V[f"d_rec{h}_lo"], V[f"d_rec{h}_hi"] = f(rlo, 0), f(rhi, 0)            # exact interval (tables)
