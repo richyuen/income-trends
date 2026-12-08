@@ -51,6 +51,9 @@ KLEMS_FIRST = 1963   # the 1963-2016 sheet has 61 private industries; the 1947-1
 
 ICT = [f"EP1{c}" for c in "ABCDEFGH"] + ["EP20", "ENS1", "ENS2", "ENS3"]
 SW = ["ENS1", "ENS2", "ENS3"]
+# BEA's R&D asset types (business by industry, nonprofit, other); R&D intensity is their sum, so all must be present
+RD = ["RD11", "RD12", "RD21", "RD22", "RD23", "RD24", "RD25", "RD31", "RD32", "RD40", "RD50", "RD60", "RD70", "RD80",
+      "RD91", "RD92", "RDOM"]
 
 
 def load(path):
@@ -77,7 +80,9 @@ def validate(d, path):
     need = ["EQ00", "ST00", "IP00"] + ICT
     lack = [a for a in need if a not in grid.columns]
     assert not lack, f"{name}: asset series missing: {lack}"
-    assert any(a.startswith("RD") for a in grid.columns), f"{name}: no R&D asset series"
+    have = sorted(a for a in grid.columns if a.startswith("RD"))
+    assert have == RD, (f"{name}: R&D asset series differ from the expected {len(RD)}: missing "
+                        f"{sorted(set(RD) - set(have))}, new {sorted(set(have) - set(RD))} (update RD after checking BEA's list)")
     v = d[years].apply(pd.to_numeric, errors="coerce")
     bad = v.isna() & d[years].notna()
     assert not bad.any().any(), f"{name}: non-numeric cells"
@@ -184,7 +189,7 @@ def measures(w, tag, drop=None):
     if drop:
         tot = tot - w[drop]
         w[drop] = 0
-    rd = w[[c for c in w.columns if c.startswith("RD")]].sum(axis=1)
+    rd = w[RD].sum(axis=1)
     ict = w[[c for c in ICT if c in w]].sum(axis=1)
     sw = w[[c for c in SW if c in w]].sum(axis=1)
     out = pd.DataFrame({f"rd_{tag}": rd, f"ict_{tag}": ict, f"sw_{tag}": sw, f"tot_{tag}": tot})

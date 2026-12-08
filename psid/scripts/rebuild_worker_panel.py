@@ -9,11 +9,19 @@ is recognized and skipped). If the zip for J367983 (two-years-back earnings) is 
 worker_panel_oddyears.csv (odd years 2001-2021). OUT_DIR gets the unzipped extracts (_raw/), the parquet panels and worker_panel.csv;
 keep it outside the repo (PSID conditions of use).
 
-Each run unzips into a fresh _raw/ (the previous run's extractions are deleted first) and looks only at the files of
-the zip being matched. Everything is built in OUT_DIR/_staging/ and moved into OUT_DIR only after every step has
-succeeded, so a failed run leaves the previous release untouched. A run without J367983 deletes any older
-worker_panel_oddyears.csv, so the two panels in OUT_DIR always come from the same run. MANIFEST.json in OUT_DIR
-records the run: time, repo commit, the zip behind each extract (name, job number, SHA-256) and each output file.
+Each run works in its own new folder, OUT_DIR/.rebuild-<time>-<random>/ (unzipped extracts in raw/, outputs in
+stage/), and deletes only that folder when it ends; it never deletes a folder by a fixed name, and it refuses a ZIP_DIR
+inside OUT_DIR's working folders. Only the files of the zip being matched are looked at.
+
+Publishing is all-or-nothing. The release is the set of output files (RELEASE) plus MANIFEST.json. After every build
+step has succeeded, the files of the current release are first moved aside into OUT_DIR/.previous-<time>-<random>/,
+then the new ones are moved in, MANIFEST.json last. If any move fails (a file open in another program, say), every
+file already moved is put back, so OUT_DIR again holds the complete previous release; the script then stops with an
+error. If even the rollback cannot finish, the error names the folder holding the previous release. A run without
+J367983 has no odd-year file in its release, so the older one is moved aside with the rest and the two panels in
+OUT_DIR always come from the same run. The previous release is kept in .previous-*/ until the next successful run.
+MANIFEST.json records the run: time, repo commit, the zip behind each extract (name, job number, SHA-256) and each
+output file.
 """
 import datetime
 import hashlib
@@ -23,6 +31,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -30,6 +40,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "psid" / "scripts"
 NEEDED = {"366052": "raw1", "366057": "raw2", "366062": "raw3", "367939": "raw5"}
 OPTIONAL = {"367983": "raw6"}
+# every file a run can publish; a name missing from a run's output is removed from OUT_DIR (moved aside) with the rest
+RELEASE = ["psid_family_year.parquet", "psid_person_year.parquet",
+           "psid_spouse_industry_family_year.parquet", "worker_panel.csv", "psid_t2_family_year.parquet",
+           "worker_panel_oddyears.csv"]
+WORK_PREFIXES = (".rebuild-", ".previous-", "_raw", "_staging")   # _raw/_staging: folders of earlier versions
 
 
 def varlist(do_text):
@@ -46,14 +61,27 @@ def sha256(path):
 
 
 def main():
-    zdir, out = Path(sys.argv[1]), Path(sys.argv[2]).resolve()
+    zdir, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     if ROOT in out.parents or out == ROOT:
         sys.exit("OUT_DIR must be outside the repo (raw PSID data never goes in the repo)")
+    if not zdir.is_dir():
+        sys.exit(f"ZIP_DIR not found: {zdir}")
+    rel = zdir.relative_to(out).parts if out in zdir.parents else ()
+    if rel and rel[0].startswith(WORK_PREFIXES):
+        sys.exit(f"ZIP_DIR {zdir} is inside the rebuild's working folder {out / rel[0]}: move the zips elsewhere")
     ref = {f.stem.split("_")[0][1:]: set(f.read_text().split()) for f in (ROOT / "psid" / "extract_varlists").glob("J*.txt")}
-    raw, stage = out / "_raw", out / "_staging"
-    for d in (raw, stage):                       # this run's own folders: never reuse an earlier run's files
-        shutil.rmtree(d, ignore_errors=True)
-        d.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix=f".rebuild-{time.strftime('%Y%m%d-%H%M%S')}-", dir=out))
+    try:
+        build_and_publish(zdir, out, work, ref)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)   # only this run's own, newly created folder
+
+
+def build_and_publish(zdir, out, work, ref):
+    raw, stage = work / "raw", work / "stage"
+    raw.mkdir()
+    stage.mkdir()
     found, zips = {}, {}
     for z in sorted(zdir.glob("*.zip")):
         tmp = raw / z.stem
@@ -95,23 +123,57 @@ def main():
 
     # every step succeeded: publish the staged set as one release
     files = sorted(f for f in stage.iterdir() if f.is_file())
-    if not odd:
-        (out / "worker_panel_oddyears.csv").unlink(missing_ok=True)
-        (out / "psid_t2_family_year.parquet").unlink(missing_ok=True)
+    unknown = [f.name for f in files if f.name not in RELEASE]
+    if unknown:
+        sys.exit(f"unexpected output files {unknown}: add them to RELEASE")
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"], capture_output=True, text=True).stdout.strip())
     manifest = {"built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 "repo_commit": commit + ("+uncommitted changes" if dirty else ""), "odd_years_built": odd,
                 "extracts": {f"J{j}": zips[j] for j in sorted(zips)},
                 "files": {f.name: {"bytes": f.stat().st_size, "sha256": sha256(f)} for f in files}}
-    for f in files:
-        os.replace(f, out / f.name)
-    (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1))
-    stage.rmdir()
-    for f in files:
-        print(f"done: {out / f.name}")
-    print(f"manifest: {out / 'MANIFEST.json'}")
+    (stage / "MANIFEST.json").write_text(json.dumps(manifest, indent=1))
+    names = [f.name for f in files] + ["MANIFEST.json"]
+    prev = publish(stage, out, names)
+    for old in out.glob(".previous-*"):            # keep only the release just replaced
+        if old.is_dir() and old != prev:
+            shutil.rmtree(old, ignore_errors=True)
+    for n in names:
+        print(f"done: {out / n}")
+    print(f"previous release kept in {prev}")
 
+
+def publish(stage, out, names):
+    """Swap the release in OUT_DIR for the files `names` in `stage`, all or nothing. Returns the folder that holds the
+    previous release. On any failure every move made so far is undone and the error is raised again."""
+    prev = Path(tempfile.mkdtemp(prefix=f".previous-{time.strftime('%Y%m%d-%H%M%S')}-", dir=out))
+    moved_aside, moved_in = [], []
+    try:
+        for n in RELEASE + ["MANIFEST.json"]:          # 1. move the whole current release aside
+            if (out / n).exists():
+                os.replace(out / n, prev / n)
+                moved_aside.append(n)
+        for n in names:                                # 2. move the new release in, manifest last
+            os.replace(stage / n, out / n)
+            moved_in.append(n)
+    except BaseException as err:
+        failed = []
+        for n in reversed(moved_in):                   # undo 2, then 1
+            try:
+                os.replace(out / n, stage / n)
+            except OSError:
+                failed.append(n)
+        for n in reversed(moved_aside):
+            try:
+                os.replace(prev / n, out / n)
+            except OSError:
+                failed.append(n)
+        if failed:
+            raise RuntimeError(f"publishing failed ({err}) and the rollback could not restore {failed}: the previous "
+                               f"release is in {prev}; copy it back into {out} by hand") from err
+        prev.rmdir()
+        raise RuntimeError(f"publishing failed ({err}); {out} still holds the previous release unchanged") from err
+    return prev
 
 if __name__ == "__main__":
     main()
