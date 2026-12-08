@@ -105,7 +105,7 @@ summary{cursor:pointer;font-weight:600}
   <div>
     <h1>Men in technology-intensive industries have fewer large earnings losses</h1>
     <p class="lede">PSID men aged 25-60, 1967-2022. The report measures an industry&rsquo;s technology investment in two ways, side by side: <b>R&amp;D/sales</b>, how much it spends on research and development relative to its sales (innovation), and <b>software/sales</b>, how much it invests in software relative to its sales (technology use). On both measures, men in more technology-intensive industries have fewer large two-year earnings losses, fewer large gains and less transitory earnings risk; average growth and permanent risk barely differ. This is a comparison across 76 industries, and it is a correlation: the same man is not measurably safer when he moves to a more technology-intensive industry.</p>
-    <p class="lede">Within an industry over time, higher technology intensity never goes with lower risk. Since 1990, rising software spending goes with somewhat more large losses. The matching result for R&amp;D rests on two or three industries and is not reliable.</p>
+    <p class="lede">Within an industry over time, higher technology intensity does not consistently go with lower risk. Since 1990, rising software spending goes with somewhat more large losses. The matching result for R&amp;D rests on two or three industries and is not reliable.</p>
     <p class="small" style="margin:12px 0 0;font-weight:600">High vs low R&amp;D/sales third (innovation), all years</p>
     <div class="figs">
       <div><b id="k1"></b><em id="k1b"></em><span>chance of losing 30+ log points relative to peers in 2 years</span><span class="gapci" id="k1c"></span></div>
@@ -697,7 +697,7 @@ summary{cursor:pointer;font-weight:600}
 <div class="band partband"><div class="wrap"><p class="part">Part 4. Within industries: when intensity changes</p></div></div>
 
 <section class="band" id="within" data-toc="Level and timing within an industry"><div class="wrap">
-  <h2>Within an industry over time: higher intensity never goes with lower risk, and the positive estimates rest on a few industries</h2>
+  <h2>Within an industry over time: no consistent link to lower risk, and the estimates rest on a few industries</h2>
   <div class="two">
     <div>
       <p>The comparisons so far are between industries. The within-industry specification (C) asks a different question: in years when an industry was more R&amp;D-intensive than its own average, were its workers safer than usual? It has a dummy for each of about 80 BEA industries plus the year, age and education dummies, and uses the intensity <i>level</i>, scaled so that the coefficient is the effect of one standard deviation across worker-years (1.65 percentage points of R&amp;D/sales, 10.1 points of R&amp;D stock share, 7.8 of ICT share). Everything fixed about an industry and every shock common to a year is removed.</p>
@@ -708,13 +708,13 @@ summary{cursor:pointer;font-weight:600}
         <li><b>The usual standard error is too small here.</b> Clustering by industry gives a standard error of 0.19 (t 2.5), half the 0.35 obtained when clustering by person (t 1.4). A clustered standard error that is smaller than the less clustered one is a sign that a few clusters carry the regressor, a case in which the formula is known to be biased down. A wild cluster bootstrap, which is designed for that case, gives a p-value of 0.21. Without computers the estimate is +0.47 with a standard error of 0.53 to 0.60; without the top three, +0.33 with a standard error of about 0.85 to 0.9.</li>
         <li><b>It depends on the era.</b> With windows from 1980 only the estimate is +0.14 (t 0.4), and with windows from 2000, including the odd years, it is -0.55 (t -1.5). The pooled figure reflects a comparison of the 1960s and 1970s with later decades inside a few industries, mainly the long rise in earnings risk in computers and electronics while its R&amp;D/sales climbed. It also leans on the splice of two data sources for R&amp;D/sales at 1997.</li>
       </ul>
-      <p><b>What does hold.</b> No specification, measure, period or timing shows <i>lower</i> risk in years when an industry is more intensive than usual. The cross-industry advantage belongs to the kind of industry, not to movements in its intensity. Whether rising intensity adds risk is taken up with changes instead of levels in {sec:chg10} and {sec:ai}; the software result there is sturdier than anything for R&amp;D.</p>
+      <p><b>What does hold.</b> Pooled over all years, no specification, measure or timing shows <i>lower</i> risk in years when an industry is more intensive than usual. There are exceptions after 2000, in windows from 2000 with the odd years added ({tab:t18}): one standard deviation more R&amp;D stock share goes with 2.5 percentage points less halving (SE 0.61), and one standard deviation more R&amp;D/sales with lower squared growth (-0.027, SE 0.008). Large losses do not show it with any measure (R&amp;D/sales -0.55, t -1.5), and software/sales shows no within-industry exception at all. These estimates come from the same few industries as the pooled ones, so their clustered standard errors are too small for the reason given above, and they do not show a protective effect; they show that after 2000 the within-industry pattern for R&amp;D is mixed rather than uniformly adverse. The cross-industry advantage belongs to the kind of industry, not to movements in its intensity. Whether rising intensity adds risk is taken up with changes instead of levels in {sec:chg10} and {sec:ai}; the software result there is sturdier than anything for R&amp;D.</p>
     </div>
     <div>
       <figure>
         <div class="ft" data-f="flev">Share of each estimate's identifying variation that comes from its most influential industries</div>
         <div class="key"><span><i style="background:var(--hi)"></i>Largest industry</span><span><i style="background:var(--mid)"></i>Second and third</span><span><i style="background:var(--lo)"></i>All other industries</span></div>
-        <div class="fig tall" id="flev"></div>
+        <div id="flev"></div>
         <figcaption>Each bar is 100% of the variation in the regressor that is left after the dummies of that specification, split by origin industry. A bar that is mostly one colour means one industry decides the estimate. Outcome: large loss. Code: <code>review_checks.py</code>.</figcaption>
       </figure>
     </div>
@@ -844,7 +844,7 @@ summary{cursor:pointer;font-weight:600}
     </div>
     <div>
       <div class="tt" data-t="t24">Model inputs by third: variances, shape of growth and welfare costs</div><div class="scroll"><table id="t24"></table></div>
-      <p class="small">Men, by third of the measure chosen at the top. Variances in log points squared, annual. 2-yr moments: the report&rsquo;s two-year moment estimator, all years. CS: Carroll-Samwick, all years. 1-yr: classic one-year moment estimator, 1968-1995. Welfare: life-cycle model described in the text (code <code>welfare.py</code>), consumption-equivalent cost of risk vs certain income; &ldquo;pays for high-third risk&rdquo; = share of consumption a man would give up to swap his third&rsquo;s variances for the high third&rsquo;s (negative: he would not swap). Household scale: the project&rsquo;s household process scaled by each third&rsquo;s variance relative to the private-third average (two-year moment ratios unless CS is named).</p>
+      <p class="small">Men, by third of the measure chosen at the top. Variances of natural-log earnings (log units squared, not log points squared: multiply by 10,000 for log points), annual. 2-yr moments: the report&rsquo;s two-year moment estimator, all years. CS: Carroll-Samwick, all years. 1-yr: classic one-year moment estimator, 1968-1995. Welfare: life-cycle model described in the text (code <code>welfare.py</code>), consumption-equivalent cost of risk vs certain income; &ldquo;pays for high-third risk&rdquo; = share of consumption a man would give up to swap his third&rsquo;s variances for the high third&rsquo;s (negative: he would not swap). Household scale: the project&rsquo;s household process scaled by each third&rsquo;s variance relative to the private-third average (two-year moment ratios unless CS is named).</p>
     </div>
   </div>
 </div></section>
@@ -1144,13 +1144,9 @@ function thours(){const T=b=>RV.hours.find(r=>r.kind==="third"&&r.measure===M&&r
   h+=`<tr><td colspan="4" style="font-weight:600;padding-top:12px">Rank coefficient, basic controls (A)</td></tr>`;
   [["hloss","Fall of 30+ log points in hours"],["wloss","Fall of 30+ log points in hourly earnings"],["eloss","Fall of 30+ log points in annual earnings"]].forEach(([o,l])=>{const r=A(o),t=r.coef/r.se;h+=`<tr><td>${l}</td><td colspan="3" class="${Math.abs(t)>=2?"sig":""}" style="text-align:center">${r.coef.toFixed(2)} <span class="small">(${r.se.toFixed(2)}), t ${t.toFixed(1)}</span></td></tr>`});
   $("thours").innerHTML=h+"</tbody>"}
-mount($("flev"),(el,W,H)=>{const rows=LVA.map(([a,l])=>{const t=RV.lev.filter(x=>x.analysis===a).sort((x,y)=>x.rank-y.rank);return{l,t,s:[t[0].share,t[1].share+t[2].share]}});
-  const rh=(H-6)/rows.length,x0=0,bw=W-2;let s="";
-  rows.forEach((r,i)=>{const y=6+i*rh,bh=Math.min(22,rh-46);const a=r.s[0]*bw,b=r.s[1]*bw;
-    s+=`<text class="lab" x="0" y="${y+12}">${r.l}</text>`;
-    s+=`<rect x="${x0}" y="${y+20}" width="${a}" height="${bh}" fill="var(--hi)"/><rect x="${x0+a+1}" y="${y+20}" width="${Math.max(b-1,0)}" height="${bh}" fill="var(--mid)"/><rect x="${x0+a+b+1}" y="${y+20}" width="${Math.max(bw-a-b-1,0)}" height="${bh}" fill="var(--lo)" opacity=".55"/>`;
-    s+=`<text x="0" y="${y+20+bh+16}">Largest: ${esc(r.t[0].bea_title.replace(/ \(excl.*$/,""))}, ${(r.s[0]*100).toFixed(0)}%. Next two: ${(r.s[1]*100).toFixed(0)}%.</text>`});
-  el.innerHTML=`<svg role="img" aria-label="Share of identifying variation by industry">${s}</svg>`});
+function flev(){$("flev").innerHTML=LVA.map(([a,l])=>{const t=RV.lev.filter(x=>x.analysis===a).sort((x,y)=>x.rank-y.rank),s0=t[0].share,s1=t[1].share+t[2].share;
+  return`<div style="margin:0 0 14px"><div class="lab" style="font-weight:600;margin-bottom:4px">${l}</div><div role="img" aria-label="${(s0*100).toFixed(0)}% largest industry, ${(s1*100).toFixed(0)}% next two" style="display:flex;height:20px;width:100%"><span style="width:${s0*100}%;background:var(--hi)"></span><span style="width:${s1*100}%;background:var(--mid);margin-left:1px"></span><span style="flex:1;background:var(--lo);opacity:.55;margin-left:1px"></span></div><div class="small" style="margin-top:3px">Largest: ${esc(t[0].bea_title.replace(/ \(excl.*$/,""))}, ${(s0*100).toFixed(0)}%. Next two: ${(s1*100).toFixed(0)}%.</div></div>`}).join("")}
+flev();
 function tables(){tsw();tgap();tcuts();tdoers();tloo();thours();t5();t6();t7();t8();t9();t10();t11();t12();t13();t14();t15();t16();t17();t18();t19();t20();t21();t22();t23();t24()}
 tables();
 document.querySelectorAll(".seg button[data-m]").forEach(b=>b.addEventListener("click",()=>{M=b.dataset.m;document.querySelectorAll(".seg button[data-m]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===M));$("mnote").hidden=M==="rdgo";redraw();tables()}));
