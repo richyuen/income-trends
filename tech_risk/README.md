@@ -44,7 +44,7 @@ An outside review found that PSID/Census industry codes that map to several BEA 
 - Caveat: every post-2000 one-year change crosses the two earnings sources, inflating transitory variance; compare thirds within an era, not levels across eras. 1997 and 1999 unavailable.
 
 ## Standard errors and overlapping windows (2026-12-04)
-- `scripts/clustering.py` (about 25 seconds) reruns specs A, B, C, E with SEs clustered by person, origin BEA industry (78), industry-year, and two-way person+industry; all windows and even-year windows only. Output `output/se_clustering.csv`.
+- `scripts/clustering.py` (about 25 seconds) reruns specs A, B, C, E with SEs clustered by person, origin BEA industry (76 clusters), industry-year, and two-way person+industry; all windows and even-year windows only. Output `output/se_clustering.csv`.
 - Industry clustering raises cross-industry SEs about fourfold (R&D large losses, A: t -7.5 by person, -1.95 by industry; E -2.2; gains A -2.05; halving A -2.4). Two-way equals industry; industry-year is close to person. Spec E growth effect stays significant (t 3.3). Tercile bootstrap intervals (resampling men) are too narrow in the same way.
 - Even-year windows only (non-overlapping; 42,262 vs 60,464 windows): same coefficients, person SEs about 5% larger.
 - Report: new section "How precise are these estimates?", floating R&D/ICT switch.
