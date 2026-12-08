@@ -1,0 +1,37 @@
+kind,measure,outcome,coef,se_person,se_industry,se_twoway,p_wild,n_obs,n_industry,eff_n,coef_wo_top1,se_wo_top1,coef_wo_top3,se_wo_top3,loo_min,loo_max,rank,bea_code,bea_title,share
+est,rd,drop_half,-2.5306,1.0721,0.58009,0.60205,0.019,38945,76,4.1627,-2.0316,0.95726,-2.0551,1.1265,-2.7899,-2.0316,,,,
+lev,rd,drop_half,,,,,,,,,,,,,,,1,5415,Computer systems design and related services,0.45648
+lev,rd,drop_half,,,,,,,,,,,,,,,2,336M,"Motor vehicles, bodies and trailers, and parts",0.096398
+lev,rd,drop_half,,,,,,,,,,,,,,,3,3250,Chemical products,0.083809
+lev,rd,drop_half,,,,,,,,,,,,,,,4,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.081267
+lev,rd,drop_half,,,,,,,,,,,,,,,5,3340,Computer and electronic products,0.064872
+est,rdgo,sq,-0.027236,0.013275,0.0076017,0.0076347,0.169,37474,76,1.7409,-0.049168,0.020643,-0.08089,0.035444,-0.049168,-0.024126,,,,
+lev,rdgo,sq,,,,,,,,,,,,,,,1,3340,Computer and electronic products,0.74812
+lev,rdgo,sq,,,,,,,,,,,,,,,2,5415,Computer systems design and related services,0.11544
+lev,rdgo,sq,,,,,,,,,,,,,,,3,336O,Other transportation equipment,0.025525
+lev,rdgo,sq,,,,,,,,,,,,,,,4,3250,Chemical products,0.016569
+lev,rdgo,sq,,,,,,,,,,,,,,,5,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.013469
+est,rdgo,drop_half,-0.69152,0.38967,0.38202,0.37902,0.117,38945,76,1.7421,-1.816,0.87085,-2.5358,1.3688,-1.816,-0.46299,,,,
+lev,rdgo,drop_half,,,,,,,,,,,,,,,1,3340,Computer and electronic products,0.74778
+lev,rdgo,drop_half,,,,,,,,,,,,,,,2,5415,Computer systems design and related services,0.116
+lev,rdgo,drop_half,,,,,,,,,,,,,,,3,336O,Other transportation equipment,0.0256
+lev,rdgo,drop_half,,,,,,,,,,,,,,,4,3250,Chemical products,0.016234
+lev,rdgo,drop_half,,,,,,,,,,,,,,,5,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.013533
+est,rd,sq,-0.073135,0.034369,0.025157,0.026098,0.028,37474,76,4.2099,-0.10446,0.037297,-0.09079,0.052559,-0.10446,-0.064124,,,,
+lev,rd,sq,,,,,,,,,,,,,,,1,5415,Computer systems design and related services,0.45302
+lev,rd,sq,,,,,,,,,,,,,,,2,336M,"Motor vehicles, bodies and trailers, and parts",0.095571
+lev,rd,sq,,,,,,,,,,,,,,,3,3250,Chemical products,0.086091
+lev,rd,sq,,,,,,,,,,,,,,,4,5412X,Prof. and technical services except scientific R&D (excl. RD70),0.081518
+lev,rd,sq,,,,,,,,,,,,,,,5,3340,Computer and electronic products,0.064713
+est,swgo,drop_half,0.26277,0.45598,0.37951,0.38013,0.506,38945,76,11.963,0.34341,0.48277,0.45234,0.56826,0.11198,0.43561,,,,
+lev,swgo,drop_half,,,,,,,,,,,,,,,1,5140,Information and data processing services,0.20677
+lev,swgo,drop_half,,,,,,,,,,,,,,,2,3340,Computer and electronic products,0.12219
+lev,swgo,drop_half,,,,,,,,,,,,,,,3,5130,Broadcasting and telecommunications,0.087169
+lev,swgo,drop_half,,,,,,,,,,,,,,,4,5610,Administrative and support services,0.064021
+lev,swgo,drop_half,,,,,,,,,,,,,,,5,5415,Computer systems design and related services,0.058163
+est,swgo,sq,0.0059999,0.01575,0.011071,0.011028,0.583,37474,76,11.661,0.0047636,0.014011,-0.00076807,0.017931,0.0021832,0.012484,,,,
+lev,swgo,sq,,,,,,,,,,,,,,,1,5140,Information and data processing services,0.21278
+lev,swgo,sq,,,,,,,,,,,,,,,2,3340,Computer and electronic products,0.12384
+lev,swgo,sq,,,,,,,,,,,,,,,3,5130,Broadcasting and telecommunications,0.085674
+lev,swgo,sq,,,,,,,,,,,,,,,4,5610,Administrative and support services,0.061358
+lev,swgo,sq,,,,,,,,,,,,,,,5,5415,Computer systems design and related services,0.058334

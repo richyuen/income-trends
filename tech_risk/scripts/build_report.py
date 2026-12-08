@@ -219,6 +219,11 @@ def main():
         lev=records(rd_("review_leverage.csv"), list(rd_("review_leverage.csv").columns)),
         loo=records(loo[~loo["variant"].str.startswith("loo:")], list(loo.columns)),
         hours=records(rd_("review_hours.csv"), list(rd_("review_hours.csv").columns)))
+    # ---- post-2000 within-industry exceptions (post2000_within.py)
+    pw = rd_("post2000_within.csv")
+    data["post"] = dict(est=records(pw[pw["kind"] == "est"], ["measure", "outcome", "coef", "se_twoway", "p_wild", "eff_n",
+                                                              "coef_wo_top1", "coef_wo_top3", "loo_min", "loo_max"]),
+                        lev=records(pw[pw["kind"] == "lev"], ["measure", "outcome", "rank", "bea_title", "share"]))
     # ---- software/sales next to R&D/sales (software_compare.py)
     sw = rd_("sw_compare.csv")
     data["swc"] = dict(corr=records(sw[sw["kind"] == "corr"], ["period", "what", "n", "pearson", "spearman"]),
