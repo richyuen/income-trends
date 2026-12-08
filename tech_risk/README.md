@@ -89,3 +89,6 @@ Software/sales is now a fourth measure (`swgo` = `sw_go`, software investment / 
 - Together (J): R&D/sales -4.3 (t -1.8), software/sales -5.5 (t -2.7); R&D keeps more of halving and squared growth. Low on both: 19.4% large losses; high on either: 12-15%. Not specific to R&D.
 - Software survives manufacturing/union/premium controls (-6.1, t -4.0) and holds outside manufacturing (-7.4, t -3.4); R&D/sales outside manufacturing is -5.3 (t -1.3).
 - Within industry (C +0.23, t 0.6) and within person (Dr -0.6): nothing protective, as for R&D.
+
+## Post-2000 within-industry exceptions (2026-12-08)
+`scripts/post2000_within.py` -> `output/post2000_within.csv`: industry-level checks (wild cluster bootstrap, effective industries, drop top 1/3, leave-one-out) on spec C in 2000-2022 windows with odd years. R&D stock share: halving -2.53 (wild p 0.019, ~4 effective industries, LOO -2.0 to -2.8), squared growth -0.073 (p 0.028). R&D/sales: squared growth -0.027 (p 0.17, 75% computers; -0.049 without it), halving -0.69 (p 0.12; -1.8 without computers). Software/sales: none (p 0.5-0.6). Report section "Level and timing within an industry" reports these; the within-industry picture after 2000 is not uniformly adverse for R&D.

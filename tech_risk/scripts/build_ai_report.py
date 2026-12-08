@@ -172,22 +172,40 @@ def barchart(points, label, ylab, w=640, h=260, cls="s1", shade=None, hline=None
     return "".join(s)
 
 
+def wrap(text, n):
+    """Split a label into lines of at most about n characters at word boundaries."""
+    lines, cur = [], ""
+    for w_ in str(text).split(" "):
+        if cur and len(cur) + 1 + len(w_) > n:
+            lines.append(cur)
+            cur = w_
+        else:
+            cur = f"{cur} {w_}".strip()
+    return lines + [cur]
+
+
 def hbars(rows, label, xlab, w=640, lw=280):
-    """rows: (label, value, cls). Horizontal bars from zero, positive and negative."""
-    rowh, top, bot = 24, 8, 40
-    h = top + bot + rowh * len(rows)
+    """rows: (label, value, cls). Horizontal bars from zero, positive and negative. Long labels wrap onto extra lines
+    (the full label is also in each row's tooltip)."""
+    rowh, top, bot, lh = 24, 8, 40, 13
+    wr = [wrap(lab, int((lw - 12) / 6.4)) for lab, _, _ in rows]
+    hs = [rowh + lh * (len(x) - 1) for x in wr]
+    h = top + bot + sum(hs)
     lo, hi = min(0, min(v for _, v, _ in rows)) * 1.5, max(0, max(v for _, v, _ in rows)) * 1.2
     X = lambda v: lw + (v - lo) / (hi - lo) * (w - lw - 50)
     s = [svg_open(w, h, label)]
     for t in ticks(lo, hi):
         s.append(f'<line class="grid" x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{top}" y2="{h - bot}"/>'
                  f'<text x="{X(t):.1f}" y="{h - bot + 16}" text-anchor="middle">{f(t, 1)}</text>')
-    for i, (lab, v, cls) in enumerate(rows):
-        y = top + rowh * i
+    y = top
+    for (lab, v, cls), lines, rh in zip(rows, wr, hs):
         a, b = sorted([X(0), X(v)])
-        s.append(f'<g><title>{H.escape(lab)}: {v:+.2f}</title><text x="{lw - 8}" y="{y + 16}" text-anchor="end">{H.escape(lab)}</text>'
-                 f'<rect class="bar {cls}" x="{a:.1f}" y="{y + 4}" width="{max(b - a, 1):.1f}" height="{rowh - 8}" rx="1.5"/>'
-                 f'<text class="val" x="{b + 6:.1f}" y="{y + 16}" text-anchor="start">{f(v, 2, True)}</text></g>')
+        yb = y + (rh - rowh) / 2
+        tl = "".join(f'<tspan x="{lw - 8}" dy="{0 if k == 0 else lh}">{H.escape(ln)}</tspan>' for k, ln in enumerate(lines))
+        s.append(f'<g><title>{H.escape(lab)}: {v:+.2f}</title><text x="{lw - 8}" y="{y + 16}" text-anchor="end">{tl}</text>'
+                 f'<rect class="bar {cls}" x="{a:.1f}" y="{yb + 4:.1f}" width="{max(b - a, 1):.1f}" height="{rowh - 8}" rx="1.5"/>'
+                 f'<text class="val" x="{b + 6:.1f}" y="{yb + 16:.1f}" text-anchor="start">{f(v, 2, True)}</text></g>')
+        y += rh
     s.append(f'<line class="axis" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="{top}" y2="{h - bot}"/>')
     s.append(f'<text x="{(lw + w) / 2:.0f}" y="{h - 6}" text-anchor="middle">{xlab}</text>')
     s.append("</svg>")
