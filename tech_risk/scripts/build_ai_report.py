@@ -205,8 +205,26 @@ SHORT = {"5230": "Securities and investments", "5140": "Information and data pro
          "5610": "Administrative and support services", "8100": "Other services", "3250": "Chemical products"}
 
 
+_TITLES = None
+
+
 def short(code, title):
-    return SHORT.get(code, re.sub(r"\s*\(.*?\)", "", str(title)))
+    """Display name. A mixed pseudo-industry (job code spanning several BEA industries, title 'Mix: 5223 50% / 5229 50%')
+    takes its members' common name when they share one (the banking lines), else the members' names joined by ' / '."""
+    global _TITLES
+    t = str(title)
+    if t.startswith("Mix:"):
+        if _TITLES is None:
+            T = pd.read_csv(os.path.join(os.path.dirname(os.path.dirname(HERE)), "psid", "tech", "bea_tech_intensity.csv"),
+                            usecols=["bea_code", "bea_title"]).drop_duplicates("bea_code")
+            _TITLES = dict(zip(T.bea_code.astype(str), T.bea_title))
+        names = []
+        for c in re.findall(r"([0-9A-Z]+) \d+%", t[4:]):
+            n = short(c, _TITLES.get(c, c))
+            if n not in names:
+                names.append(n)
+        return " / ".join(names)
+    return SHORT.get(code, re.sub(r"\s*\(.*?\)", "", t))
 
 
 def pf(p):
