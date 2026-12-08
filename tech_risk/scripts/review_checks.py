@@ -103,6 +103,8 @@ def leverage_block(H, titles):
     defs["C: R&D/sales level within industry, per SD"] = (D, D["z_rdgo_m2"].to_numpy(float), [], "bea")
     D = H[H["rank_rdgo_m2"].notna()].reset_index(drop=True)
     defs["A: R&D/sales rank across industries"] = (D, D["rank_rdgo_m2"].to_numpy(float), [], None)
+    D = H[H["rank_swgo_m2"].notna()].reset_index(drop=True)
+    defs["A: software/sales rank across industries"] = (D, D["rank_swgo_m2"].to_numpy(float), [], None)
     D = H[H["rdgo_c4"].notna()].reset_index(drop=True)
     c4 = D["rdgo_c4"].to_numpy(float)
     defs["Four-year rise in R&D/sales, per point"] = (D, np.maximum(c4, 0), [np.minimum(c4, 0)], "bea")
