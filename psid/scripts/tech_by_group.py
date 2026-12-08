@@ -26,9 +26,9 @@ from bea_mix import add_mix, mix_table  # noqa: E402
 from build_worker_panel import bea_pieces  # noqa: E402
 
 PANEL = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/psid")
-TECH = ["rd_stock_share", "rd_inv_share", "rd_go", "ict_stock_share", "ict_inv_share", "sw_inv_share"]
+TECH = ["rd_stock_share", "rd_inv_share", "rd_go", "sw_go", "ict_stock_share", "ict_inv_share", "sw_inv_share"]
 # components of the ratios (millions of current dollars), BEA-level file only: group values are means of ratios
-COMP = ["rd_inv", "tot_inv", "rd_stock", "tot_stock", "ict_inv", "ict_stock", "sw_inv", "rd_go_num", "go_den", "go",
+COMP = ["rd_inv", "tot_inv", "rd_stock", "tot_stock", "ict_inv", "ict_stock", "sw_inv", "rd_go_num", "sw_go_num", "go_den", "go",
         "go_group"]
 
 
