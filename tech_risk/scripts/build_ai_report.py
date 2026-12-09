@@ -258,6 +258,7 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     run = json.load(open(os.path.join(OUT, "ai_run.json")))
     V["d_est_date"] = max(r["finished"] for r in run.values())
     V["d_est_first"] = min(r["finished"] for r in run.values())
+    V["d_est_span"] = V["d_est_date"] if V["d_est_first"] == V["d_est_date"] else f"{V['d_est_first']} to {V['d_est_date']}"
     V["d_panel_date"] = sorted({r["panel_built"] for r in run.values()})[-1]
     V["d_built"] = datetime.date.today().isoformat()
     # ---- item 1: recovery in log points
