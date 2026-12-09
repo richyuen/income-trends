@@ -898,7 +898,7 @@ def main():
                       "Halving incl. exits", "Exit"], rows)
     B["tab_who"] = who_table()
 
-    CH = [("sw.loss30.rise", "Main estimate", "Rise over t-2 to t; industry, year, age and education dummies"),
+    CH = [("sw.loss30.rise", "Main estimate", "Rise over t-2 to t; industry, year, age and education dummies, plus occupation, state and industry union coverage at t-2"),
           ("sw.loss30.rise.notop3", "Without the three most influential industries", V["top3names_sw"].capitalize()),
           ("chk.sectoryear", "Sector-by-year dummies added", "Ten sectors; absorbs a bust that hits all of finance or all of information"),
           ("chk.nodot", "Without windows starting 1998-2002", "The dot-com boom and bust"),
