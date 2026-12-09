@@ -1014,6 +1014,81 @@ def rev_block(H):
     flush("rev")
 
 
+# ------------------------------------------------------------------ reader question: work span, exits, tenure
+def work_block(H, Gx):
+    """What happens to men's attachment to work after a large rise. From the worker panel: interview status at the end of
+    the window (row t+2; also t+4, t+6), annual hours of zero, and leaving the survey. Status codes (PSID): 1 working,
+    2 temporarily laid off, 3 unemployed, 4 retired, 5 disabled, 6 keeping house, 7 student, 8 other. Involuntary-ish
+    = laid off or unemployed (2, 3); voluntary-ish = retired, keeping house or student (4, 6, 7); disabled (5) apart.
+    Also years in the origin industry before t-2 (industry tenure; the PSID extracts carry no employer tenure) as a split."""
+    pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "emp_status_interview", "annual_hours", "bea_code"],
+                      low_memory=False)
+    pan = pan.drop_duplicates(["person_id", "year"]).set_index(["person_id", "year"])
+    D, dx, post = base(Gx, "sw")
+    pid = D["person_id"].to_numpy()
+    bc = band_cols(dx, post)
+    put("wk.n", int(post.sum()), k=0)
+    for h in (2, 4, 6):
+        key = pd.MultiIndex.from_arrays([pid, D["t"].to_numpy() + h])
+        st = pan["emp_status_interview"].reindex(key).to_numpy()
+        hr = pan["annual_hours"].reindex(key).to_numpy()
+        seen = ~np.isnan(st) | ~np.isnan(hr)
+        outs = {"left": (~seen).astype(float) if h > 2 else np.full(len(D), np.nan),
+                "notwork": np.where(np.isnan(st), np.nan, (~np.isin(st, [1, 2])).astype(float)),
+                "invol": np.where(np.isnan(st), np.nan, np.isin(st, [2, 3]).astype(float)),
+                "vol": np.where(np.isnan(st), np.nan, np.isin(st, [4, 6, 7]).astype(float)),
+                "retired": np.where(np.isnan(st), np.nan, (st == 4).astype(float)),
+                "disabled": np.where(np.isnan(st), np.nan, (st == 5).astype(float)),
+                "zerohrs": np.where(np.isnan(hr), np.nan, (hr <= 0).astype(float))}
+        for nm, y in outs.items():
+            if h > 2 and nm in ("disabled",):
+                continue
+            ok = ~np.isnan(y)
+            if not ok.any():
+                continue
+            Dk = D[ok].reset_index(drop=True)
+            yk = y[ok] * 100
+            dk, pk = dx[ok], post[ok]
+            boot = h == 2 and nm in ("notwork", "invol", "vol", "zerohrs")
+            est(f"wk.{nm}.{h}.rise", Dk, yk, rise_cols(dk, pk), boot=boot)
+            est(f"wk.{nm}.{h}.band", Dk, yk, band_cols(dk, pk))
+            if h in (2, 6) and nm in ("notwork", "invol", "vol", "retired"):
+                old = (Dk["age_0"].to_numpy(float) >= 50) if "age_0" in Dk else None
+                if old is not None and old.sum() > 500:
+                    Do = Dk[old].reset_index(drop=True)
+                    est(f"wk.{nm}.{h}.rise50", Do, yk[old], rise_cols(dk[old], pk[old]))
+        print("  work", h, flush=True)
+    # industry tenure before t-2: years the man was continuously in his t-2 industry (rows back while same bea_code)
+    ind = pan["bea_code"]
+    D2, dx2, post2 = base(H, "sw")
+    ten = np.zeros(len(D2))
+    cur = D2["t"].to_numpy() - 2
+    code = ind.reindex(pd.MultiIndex.from_arrays([D2["person_id"].to_numpy(), cur])).to_numpy()
+    alive = pd.notna(code)
+    for back in range(1, 31):
+        yr = cur - back
+        c = ind.reindex(pd.MultiIndex.from_arrays([D2["person_id"].to_numpy(), yr])).to_numpy()
+        missing = pd.isna(c)
+        same = (~missing) & (c == code)
+        ten = np.where(alive & same, back, ten)
+        alive = alive & (same | (missing & (yr >= 1997) & (yr % 2 == 1)))  # odd-year gaps after 1997 are not breaks
+        if not alive.any():
+            break
+    put("wk.ten.median", float(np.median(ten[post2 == 1])), k=0)
+    long_ = (ten >= 6).astype(float)
+    put("wk.ten.share_long", float(long_[post2 == 1].mean() * 100), k=0)
+    y = A.yv(D2, "loss30")
+    cb = band_cols(dx2, post2)
+    b, V = est("wk.ten.big_long", D2, y, [cb[0] * long_, cb[0] * (1 - long_)] + cb[1:] + [long_], i=0)
+    est("wk.ten.big_short", D2, y, [cb[0] * long_, cb[0] * (1 - long_)] + cb[1:] + [long_], i=1)
+    put("wk.ten.big_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+    cr = rise_cols(dx2, post2)
+    b, V = est("wk.ten.rise_long", D2, y, [cr[0] * long_, cr[0] * (1 - long_)] + cr[1:] + [long_], i=0)
+    est("wk.ten.rise_short", D2, y, [cr[0] * long_, cr[0] * (1 - long_)] + cr[1:] + [long_], i=1)
+    put("wk.ten.rise_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+    flush("work")
+
+
 def main():
     only = os.environ.get("ONLY", "")
     run = lambda k: not only or k in only.split(",")
@@ -1023,7 +1098,7 @@ def main():
                    ("sample", lambda: sample_block(H)), ("swtype", lambda: swtype_block(H, Gx)),
                    ("holdout", lambda: holdout_block(H)), ("returns", lambda: returns_block(H)),
                    ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H)), ("bargain", lambda: bargain_block(H, Gx)),
-                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H)), ("rev", lambda: rev_block(H))]:
+                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H)), ("rev", lambda: rev_block(H)), ("work", lambda: work_block(H, Gx))]:
         if run(nm):
             fn()
     if run("dollars"):

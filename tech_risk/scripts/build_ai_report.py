@@ -502,6 +502,18 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                 rows.append([td(f"{h} years, {lab}"), td(f"{left:.0f}% ({se(f'rc.{spec}.left.{h}') * 100:.0f})"),
                              td(pf(e(f"rev.pt.{spec}.{h}.zero"))), td(pf(e(f"rev.pt.{spec}.{h}.one"))),
                              td(f"{pf(e(f'rev.pt.{spec}.{h}.ord'))} ({e(f'rc.ord.left.{h}') * 100:.0f}%)")])
+        if "wk.notwork.2.rise" in E.index:
+            rows = []
+            for nm, lab in [("notwork", "Not working at interview"), ("invol", "Laid off or unemployed (involuntary)"),
+                            ("vol", "Retired, keeping house or in school (voluntary)"), ("retired", "Retired"),
+                            ("zerohrs", "No hours worked in the year")]:
+                rows.append([td(lab), td(f(E.loc[f"wk.{nm}.2.rise", "mean_y"], 1)), cc(f"wk.{nm}.2.rise"), pcell(f"wk.{nm}.2.rise"),
+                             cc(f"wk.{nm}.2.band"), cc(f"wk.{nm}.6.rise") if f"wk.{nm}.6.rise" in E.index else td("&ndash;"),
+                             cc(f"wk.{nm}.2.rise50") if f"wk.{nm}.2.rise50" in E.index else td("&ndash;")])
+            rows.append([td("Left the survey by t+4 / t+6"), td(f(E.loc["wk.left.6.rise", "mean_y"], 1) + " (t+6)"), cc("wk.left.4.rise"),
+                         td("&ndash;"), cc("wk.left.4.band"), cc("wk.left.6.rise"), td("&ndash;")])
+            B["tab_work"] = table(["Status (men working at t-2 and t)", "Share from 1990, % (t+2)", "Per 1-pt rise, t+2", "Bootstrap p",
+                                   "After a large rise, t+2", "Per 1-pt rise, t+6", "Per 1-pt rise, t+2, men 50+"], rows)
         B["tab_revpt"] = table(["Horizon and measure", "Share of the extra loss still there, log points (SE)",
                                 "p: all temporary (0%)", "p: all permanent (100%)", "p: same as ordinary losses (their share)"], rows)
         for k in ("rise", "band"):
