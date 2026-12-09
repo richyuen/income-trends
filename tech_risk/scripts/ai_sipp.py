@@ -37,7 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SIPPD = os.path.join(ROOT, "sipp", "data")
 put = A.put
 COLS = ["panel", "design", "pid", "year", "full_year", "earn_tot", "imp_share", "age", "sex", "educ4", "main_ind",
-        "main_cls", "main_se", "ind_vintage", "state"]
+        "main_cls", "main_se", "ind_vintage", "state", "months_obs", "months_emp"]
 
 
 def load():
@@ -124,6 +124,74 @@ def run(key, D, boot=False, outcomes=("loss30", "gain30", "g_ann")):
     put(f"{key}.share_big", float((x >= A.BIG).mean() * 100), k=1)
 
 
+# panels whose design keeps (nearly) the full sample through t+2, and their usable window start years
+ATTR_T = {1996: [1997], 2008: [2010], 2014: [2014], 2018: [2018], 2020: [2020], 2021: [2021], 2022: [2022]}
+
+
+def attrition(P):
+    """Who leaves before t+2, and did they show signs of a loss first? Universe: men 25-60 with a full-year record
+    and earnings above the floor in year t, origin industry (main job in t-1) private wage and salary with a BEA code,
+    in panels whose design runs through t+2 (ATTR_T). Outcomes (x 100): left = no full-year record at t+2 (gone
+    entirely, or a part-year record: left the survey during t+2); low = full-year record at t+2 below the floor;
+    signal = in year t+1, annualised real earnings 30+ log points below year t, or a month without a job; left with
+    signal; and 'loss or left after a loss signal' = large loss among the men in a window, or left with a signal."""
+    men = P[P["sex"] == 1].copy()
+    men["ann"] = men["e"] * 12 / men["months_obs"].where(men["months_obs"] > 0)
+    K = ["panel", "pid"]
+    cols = ["r", "ok", "age", "educ4", "bea", "private_ws", "main_ind", "full_year", "ann", "months_obs", "months_emp", "e"]
+    base = men[K + ["year"] + cols]
+    G = base.rename(columns={c: f"{c}_0" for c in cols})
+    for k, sfx in [(-1, "o"), (1, "1"), (2, "2")]:
+        B = base.copy()
+        B["year"] -= k
+        G = G.merge(B.rename(columns={c: f"{c}_{sfx}" for c in cols}), on=K + ["year"], how="left")
+    G["t"] = G["year"]
+    sel = G.apply(lambda r: r["t"] in ATTR_T.get(int(r["panel"]), []), axis=1)
+    G = G[sel & G["ok_0"].astype(bool) & G["age_0"].between(25, 60) & G["private_ws_o"].fillna(False).astype(bool)
+          & G["bea_o"].notna()].copy()
+    Sx, _ = ic.series()
+    at = lambda k: pd.Series(list(zip(G["bea_o"], G["t"] + k)), index=G.index).map(Sx["sw"])
+    G["dx"] = at(0) - at(-2)
+    G = G[G["dx"].notna() & ~G["bea_o"].isin(["GOV", "HH"])].copy()
+    full2 = G["full_year_2"].fillna(False).astype(bool)
+    G["in_window"] = full2 & G["ok_2"].fillna(False).astype(bool)
+    G["left"] = ~full2
+    G["low"] = full2 & ~G["ok_2"].fillna(False).astype(bool)
+    has1 = G["months_obs_1"].fillna(0) > 0
+    drop1 = np.log((G["ann_1"] / G["ann_0"]).where(G["ann_1"] > 0)) <= -0.3
+    nojob1 = G["months_emp_1"].fillna(0) < G["months_obs_1"].fillna(0)
+    G["signal"] = has1 & (drop1.fillna(False) | nojob1)
+    G["left_signal"] = G["left"] & G["signal"]
+    G["no_t1"] = G["left"] & ~has1
+    G["g"] = G["r_2"] - G["r_0"]
+    G["loss30w"] = G["in_window"] & (G["g"] <= -0.3)
+    G["loss_or_left"] = G["loss30w"] | G["left_signal"]
+    G["worst"] = G["loss30w"] | G["left_signal"] | G["no_t1"]          # bound: every man who vanished counted as a loss
+    G["person_id"] = G["panel"].astype(str) + "_" + G["pid"].astype(str)
+    G["bea_code_m2"], G["industry_code_m2"], G["educ4_m2"] = G["bea_o"], G["main_ind_o"], G["educ4_0"]
+    G["age_band"] = (G["age_0"] // 5 * 5).astype(int)
+    D = G.reset_index(drop=True)
+    x = D["dx"].to_numpy(float)
+    pan = pd.get_dummies(D["panel"], drop_first=True).to_numpy(float)
+    ex = [pan[:, j] for j in range(pan.shape[1])]
+    put("sipp.attr.n", len(D), k=0)
+    for oc in ["left", "low", "signal", "left_signal", "no_t1", "loss30w", "loss_or_left", "worst"]:
+        y = D[oc].to_numpy(float) * 100
+        b, V, n = A.reg(D, y, [np.maximum(x, 0), np.minimum(x, 0)] + ex)
+        put(f"sipp.attr.{oc}", b[0], np.sqrt(V[0, 0]), n=n, mean=float(y.mean()))
+        big = (x >= A.BIG).astype(float)
+        b, V, _ = A.reg(D, y, [big, np.minimum(x, 0)] + ex)
+        put(f"sipp.attr.{oc}.big", b[0], np.sqrt(V[0, 0]), n=int(big.sum()))
+    # among leavers: how often a loss signal, and among stayers
+    put("sipp.attr.signal_if_left", float(D.loc[D["left"] & (D["months_obs_1"].fillna(0) > 0), "signal"].mean() * 100), k=1)
+    put("sipp.attr.signal_if_stay", float(D.loc[~D["left"], "signal"].mean() * 100), k=1)
+    put("sipp.attr.loss_if_stay", float(D.loc[D["in_window"], "loss30w"].mean() * 100), k=1)
+    # does a loss signal in t+1 predict leaving? (unconditional share difference)
+    hs = D["months_obs_1"].fillna(0) > 0
+    put("sipp.attr.left_if_signal", float(D.loc[hs & D["signal"], "left"].mean() * 100), k=1)
+    put("sipp.attr.left_if_nosignal", float(D.loc[hs & ~D["signal"], "left"].mean() * 100), k=1)
+
+
 def main():
     os.makedirs(A.DL, exist_ok=True)
     P = load()
@@ -142,6 +210,7 @@ def main():
     run("sipp.one_year", windows(men, 1, 1), outcomes=("loss30",))
     run("sipp.one_year_orig_t", windows(men, 1, 0), outcomes=("loss30",))
     run("sipp.women", windows(P[P["sex"] == 2], 2, 1), outcomes=("loss30",))
+    attrition(P)
     A.flush("sipp")
     RV.stamp("ai_sipp.py")
 

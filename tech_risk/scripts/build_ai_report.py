@@ -378,6 +378,15 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                     ("both", "Both")]:
         rows.append([td(lab)] + [cc(f"st.{sv}.{g_}") for sv in ("psid", "sipp", "cps")])
     B["tab_stable"] = table(["Men", "PSID", "SIPP", "Matched CPS"], rows)
+    rows = []
+    for oc, lab in [("left", "Left before t+2 (no full-year record)"), ("no_t1", "Vanished with no record in t+1"),
+                    ("signal", "Loss sign in t+1, all men"), ("left_signal", "Left after a loss sign"),
+                    ("loss30w", "Large loss, men still in the panel"),
+                    ("loss_or_left", "Large loss, or left after a loss sign"),
+                    ("worst", "Bound: large loss, left after a loss sign, or vanished")]:
+        k = f"sipp.attr.{oc}"
+        rows.append([td(lab), td(f(E.loc[k, "mean_y"], 1)), cc(k), cc(k + ".big")])
+    B["tab_attr"] = table(["Outcome, % of eligible men", "Share, %", "Per 1-pt rise, pp", "After a large rise, pp"], rows)
     B["tab_recon"] = table(["Design", "Per 1-pt rise, pp", "After a large rise, pp", "Windows"], rows)
     V["d_cy_left6_tight"], V["d_cy_left6_slack"] = f(100 - e("cy.left6.tight") * 100, 0), f(100 - e("cy.left6.slack") * 100, 0)
     V["d_cy_left6_tight_se"], V["d_cy_left6_slack_se"] = f(se("cy.left6.tight") * 100, 0), f(se("cy.left6.slack") * 100, 0)
