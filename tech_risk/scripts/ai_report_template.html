@@ -645,11 +645,11 @@ earnings:              y(t) --> y(t+2)</p>
   </div>
 </div></section>
 
-<section class="band" id="rev" data-toc="Spending or sales, the window, lasting or not"><div class="wrap">
-  <h2>Three questions readers raise: is it software spending or falling sales, does the window matter, and are the losses permanent?</h2>
+<section class="band" id="rev" data-toc="Reader questions: spending or sales, window, lasting, exits"><div class="wrap">
+  <h2>Four questions readers raise: is it software spending or falling sales, does the window matter, are the losses permanent, and do men leave work?</h2>
   <div class="two">
     <div>
-      <p>Readers of earlier drafts asked three things: whether the result reflects software spending itself or changes in gross output, the denominator of software/sales; how sensitive it is to the window over which the rise is measured; and what the persistence estimates can say about permanent against transitory risk. This section answers each with checks built for the question. All use the main sample and controls.</p>
+      <p>Readers of earlier drafts asked four things: whether the result reflects software spending itself or changes in gross output, the denominator of software/sales; how sensitive it is to the window over which the rise is measured; and what the persistence estimates can say about permanent against transitory risk; and whether software rises shorten working lives or tenure. This section answers each with checks built for the question. All use the main sample and controls.</p>
       <h3>1. Software spending, not falling sales</h3>
       <p>Software/sales can rise because spending rises or because sales fall, and falling sales could cause job losses on their own. The two-year change in the ratio splits exactly into a spending part (the change in spending, divided by end-year sales) and a sales part (start-year spending times the change in 1/sales). Entered together, with rises and falls of each separate ({tab:revparts}):</p>
       <ul>
@@ -673,6 +673,16 @@ earnings:              y(t) --> y(t+2)</p>
         <li><b>Counting men instead of log points</b> gives a mixed picture. Of the extra men 30+ log points down at two years, about {v:d_last6_share}% are still that far down at six ({sec:persist}), which leans towards recovery. But the extra share of men 30+ down at six years, counting those who fall later, is about as large as at two ({v:rev_l6_band} against {v:rev_l2same_band} pp after a large rise; SE {v:rev_l6_band_se}), because some men without a loss at two years have one by six. Whether those later losses are a delayed effect of the same rise or noise cannot be told apart.</li>
       </ul>
       <p><b>Reading.</b> The point estimates lean towards mostly temporary, but the data cannot tell a mostly temporary loss from a mostly permanent one. For a life-cycle model this means the permanent part should be treated as a range, from none to the ordinary-loss share, which is why {sec:jump} reports both a recovering and a lasting path. Narrowing it needs more men followed for six or more years after large rises than the PSID has; administrative earnings records would do it.</p>
+      <h3>4. Working lives, exits and tenure: the extra losses fall on men who keep working</h3>
+      <p>Readers also asked whether software rises shorten working lives or job tenure, and whether any exits are voluntary or not. The PSID extracts used here carry no employer tenure and no reason for leaving a job, so this answer uses what they do have: each man&rsquo;s status at the interview at the end of the window and later (working, laid off, unemployed, retired, disabled, keeping house, in school), whether he worked any hours in the year, whether he left the survey, and how long he had been in his origin industry.</p>
+      <ul>
+        <li><b>No more exits from work.</b> Men in industries with a software rise are not more likely to be out of work at the end of the window: {v:wk_notwork_2_rise} pp per point (SE {v:wk_notwork_2_rise_se}; bootstrap p {v:wk_notwork_2_rise_p}) on a base of {v:wk_notwork_2_rise_mean}%, or to work no hours in the year ({v:wk_zerohrs_2_rise}). The earnings-based exit measure (leaving the sample or falling below the earnings floor) gives {v:sw_exit_rise} (SE {v:sw_exit_rise_se}).</li>
+        <li><b>Involuntary against voluntary.</b> Using interview status as a proxy: laid off or unemployed {v:wk_invol_2_rise} (SE {v:wk_invol_2_rise_se}); retired, keeping house or in school {v:wk_vol_2_rise} (SE {v:wk_vol_2_rise_se}). Neither is reliably different from zero. Six years on, the involuntary share leans up ({v:wk_invol_6_rise}, SE {v:wk_invol_6_rise_se}) and the voluntary one does not ({v:wk_vol_6_rise}); neither is reliable.</li>
+        <li><b>Older men.</b> For men 50 and over, the point estimates lean towards leaving work, mostly into retirement ({v:wk_notwork_2_rise50} pp not working per point, SE {v:wk_notwork_2_rise50_se}; retired {v:wk_retired_2_rise50}, SE {v:wk_retired_2_rise50_se}), but not reliably, and the lean is gone by six years.</li>
+        <li><b>Leaving the survey</b> by four or six years is not related to the rise ({v:wk_left_4_rise} and {v:wk_left_6_rise}).</li>
+        <li><b>Tenure in the industry.</b> The median man had been in his origin industry for {v:wk_ten_median} years before the window on the PSID&rsquo;s records ({v:wk_ten_share_long}% for six or more; a lower bound, since records start when he enters the survey). The large-rise effect is {v:wk_ten_big_long} for men with six or more years and {v:wk_ten_big_short} for the rest (difference {v:wk_ten_big_diff}, SE {v:wk_ten_big_diff_se}): not reliably different.</li>
+      </ul>
+      <p><b>Reading.</b> The extra large losses are not a story of men pushed out of work or into early retirement. They fall on men who keep working, consistent with lower hourly pay among those who stay in their industry ({sec:cycle}). What the PSID can add: its question on why a man left his last employer (laid off, plant closed, fired, quit) and his tenure with the current employer, which would separate displacement from quits among men who change jobs. Those items are not yet in the project&rsquo;s extracts.</p>
       <h3>Software against R&amp;D</h3>
       <p>The difference between software and R&amp;D is interesting in its own right: it may mean that adopting technology is more closely tied to worker adjustment risk than investing in innovation. With both rises in one regression, software keeps its effect ({v:rev_joint_sw}, SE {v:rev_joint_sw_se}) and R&amp;D adds nothing ({v:rev_joint_rd}, SE {v:rev_joint_rd_se}); the two rises are barely correlated (r {v:rev_corr_sw_rd}). But this does not establish that reading. R&amp;D rises are concentrated in a few industries, come after earnings were already falling, and are measured with less variation, so the R&amp;D null may reflect weak data rather than a different mechanism ({sec:alt}).</p>
     </div>
@@ -688,25 +698,6 @@ earnings:              y(t) --> y(t+2)</p>
       <div class="tt" data-t="revpt">Permanent or temporary: tests of the share still there</div>
       <div class="scroll">{block:tab_revpt}</div>
       <p class="small">Share still there: the extra men&rsquo;s average change from t to t+4 or t+6 divided by their change from t to t+2 (as in {sec:recov}); delta-method SE in brackets. p: wild cluster bootstrap test (industry clusters) that the share equals the benchmark. Ordinary: the share for all large two-year losses from 1990, in brackets. {v:rc_n} windows with the man observed at t+6.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="band" id="work" data-toc="Exits from work and tenure"><div class="wrap">
-  <h2>Exits from work, voluntary and involuntary, and tenure: the extra losses fall on men who keep working</h2>
-  <div class="two">
-    <div>
-      <p><b>The question.</b> Readers asked whether software rises shorten working lives or job tenure, and whether any exits are voluntary or not. The PSID extracts used here carry no employer tenure and no reason for leaving a job, so this section uses what they do have: each man&rsquo;s status at the interview at the end of the window and later (working, laid off, unemployed, retired, disabled, keeping house, in school), whether he worked any hours in the year, whether he left the survey, and how long he had been in his origin industry.</p>
-      <ul>
-        <li><b>No more exits from work.</b> Men in industries with a software rise are not more likely to be out of work at the end of the window: {v:wk_notwork_2_rise} pp per point (SE {v:wk_notwork_2_rise_se}; bootstrap p {v:wk_notwork_2_rise_p}) on a base of {v:wk_notwork_2_rise_mean}%, or to work no hours in the year ({v:wk_zerohrs_2_rise}). The earnings-based exit measure (leaving the sample or falling below the earnings floor) gives {v:sw_exit_rise} (SE {v:sw_exit_rise_se}).</li>
-        <li><b>Involuntary against voluntary.</b> Using interview status as a proxy: laid off or unemployed {v:wk_invol_2_rise} (SE {v:wk_invol_2_rise_se}); retired, keeping house or in school {v:wk_vol_2_rise} (SE {v:wk_vol_2_rise_se}). Neither is reliably different from zero. Six years on, the involuntary share leans up ({v:wk_invol_6_rise}, SE {v:wk_invol_6_rise_se}) and the voluntary one does not ({v:wk_vol_6_rise}); neither is reliable.</li>
-        <li><b>Older men.</b> For men 50 and over, the point estimates lean towards leaving work, mostly into retirement ({v:wk_notwork_2_rise50} pp not working per point, SE {v:wk_notwork_2_rise50_se}; retired {v:wk_retired_2_rise50}, SE {v:wk_retired_2_rise50_se}), but not reliably, and the lean is gone by six years.</li>
-        <li><b>Leaving the survey</b> by four or six years is not related to the rise ({v:wk_left_4_rise} and {v:wk_left_6_rise}).</li>
-        <li><b>Tenure in the industry.</b> The median man had been in his origin industry for {v:wk_ten_median} years before the window on the PSID&rsquo;s records ({v:wk_ten_share_long}% for six or more; a lower bound, since records start when he enters the survey). The large-rise effect is {v:wk_ten_big_long} for men with six or more years and {v:wk_ten_big_short} for the rest (difference {v:wk_ten_big_diff}, SE {v:wk_ten_big_diff_se}): not reliably different.</li>
-      </ul>
-      <p><b>Reading.</b> The extra large losses are not a story of men pushed out of work or into early retirement. They fall on men who keep working, consistent with lower hourly pay among those who stay in their industry ({sec:cycle}). What the PSID can add: its question on why a man left his last employer (laid off, plant closed, fired, quit) and his tenure with the current employer, which would separate displacement from quits among men who change jobs. Those items are not yet in the project&rsquo;s extracts.</p>
-    </div>
-    <div>
       <div class="tt" data-t="work">Work status after a software rise: men working at t-2 and t, 1990-2022</div>
       <div class="scroll">{block:tab_work}</div>
       <p class="small">pp of men per 1-pt rise (t-2 to t), and after a large rise against the flat group; same controls and SEs as {tab:main}. Status at the PSID interview after earnings year t+2 (or t+6). Involuntary: temporarily laid off or unemployed; voluntary: retired, keeping house or student; disabled and other kept apart. Men observed at t+2 regardless of earnings.</p>

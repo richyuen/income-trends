@@ -499,9 +499,12 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
         for h in (4, 6):
             for spec, lab in [("rise", "per 1-pt rise"), ("band", "after a large rise")]:
                 left = e(f"rc.{spec}.left.{h}") * 100
+                left = 0.0 if abs(left) < 0.5 else left
                 rows.append([td(f"{h} years, {lab}"), td(f"{left:.0f}% ({se(f'rc.{spec}.left.{h}') * 100:.0f})"),
                              td(pf(e(f"rev.pt.{spec}.{h}.zero"))), td(pf(e(f"rev.pt.{spec}.{h}.one"))),
                              td(f"{pf(e(f'rev.pt.{spec}.{h}.ord'))} ({e(f'rc.ord.left.{h}') * 100:.0f}%)")])
+        B["tab_revpt"] = table(["Horizon and measure", "Share of the extra loss still there, log points (SE)",
+                                "p: all temporary (0%)", "p: all permanent (100%)", "p: same as ordinary losses (their share)"], rows)
         if "wk.notwork.2.rise" in E.index:
             rows = []
             for nm, lab in [("notwork", "Not working at interview"), ("invol", "Laid off or unemployed (involuntary)"),
@@ -514,8 +517,6 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                          td("&ndash;"), cc("wk.left.4.band"), cc("wk.left.6.rise"), td("&ndash;")])
             B["tab_work"] = table(["Status (men working at t-2 and t)", "Share from 1990, % (t+2)", "Per 1-pt rise, t+2", "Bootstrap p",
                                    "After a large rise, t+2", "Per 1-pt rise, t+6", "Per 1-pt rise, t+2, men 50+"], rows)
-        B["tab_revpt"] = table(["Horizon and measure", "Share of the extra loss still there, log points (SE)",
-                                "p: all temporary (0%)", "p: all permanent (100%)", "p: same as ordinary losses (their share)"], rows)
         for k in ("rise", "band"):
             for h in (4, 6):
                 for t_ in ("zero", "one", "ord"):
