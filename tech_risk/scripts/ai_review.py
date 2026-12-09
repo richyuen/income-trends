@@ -1160,6 +1160,89 @@ def work_block(H, Gx):
     flush("work")
 
 
+# ------------------------------------------------------------------ open gaps: state unemployment; entrants against incumbents
+def gaps_block(H):
+    """(a) State unemployment (BLS LAUS annual averages, state of residence at t-2): as a control in the main estimate,
+    and the job-market split redone on the state rate (level, and relative to the national rate that year).
+    (b) Incumbents: the main estimate for men in the same industry at t-2 and t, and by industry tenure.
+    (c) Entrants: men whose industry at t differs from t-2, with the industry they joined as the industry (exposure,
+    dummies and clusters all on the joined industry), against entrants to other industries."""
+    su = pd.read_csv(os.path.join(tr.OUT, "state_unemp.csv")).set_index(["state_fips", "year"])["ur"]
+    nu = pd.read_csv(os.path.join(tr.OUT, "unrate_annual.csv")).set_index("year")["unrate"]
+    D, dx, post = base(H, "sw")
+    pm = post == 1
+    st = D["state_ctl"].to_numpy(float)
+    st = np.where(st > 0, st, np.nan)
+    Us = pd.Series(list(zip(st, D["t"])), index=D.index).map(su).to_numpy(float)
+    Us_m2 = pd.Series(list(zip(st, D["t"] - 2)), index=D.index).map(su).to_numpy(float)
+    Un = D["t"].map(nu).to_numpy(float)
+    has = np.isfinite(Us)
+    put("gp.su_cover", float(has[pm].mean() * 100), k=0)
+    put("gp.su_corr_nat", float(np.corrcoef(Us[has & pm], Un[has & pm])[0, 1]), k=2)
+    rel = Us - Un
+    put("gp.su_rel_sd", float(np.nanstd(rel[pm])), k=2)
+    # (a1) state rate at t and t-2 and its change as controls
+    ok = has & np.isfinite(Us_m2)
+    Dk, dk, pk = D[ok].reset_index(drop=True), dx[ok], post[ok]
+    ctl = [Us[ok], Us[ok] - Us_m2[ok]]
+    for oc in ["loss30", "g_ann"]:
+        y = A.yv(Dk, oc)
+        est(f"gp.sctl.{oc}.band", Dk, y, band_cols(dk, pk), boot=oc == "loss30", extra=ctl)
+        est(f"gp.sctl.{oc}.rise", Dk, y, rise_cols(dk, pk), boot=oc == "loss30", extra=ctl)
+        est(f"gp.sbase.{oc}.band", Dk, y, band_cols(dk, pk))
+        est(f"gp.sbase.{oc}.rise", Dk, y, rise_cols(dk, pk))
+    # (a2) the split on state slack: level above the median of window start years from 1990, and above the national rate
+    Dk2, dk2, pk2 = D[has].reset_index(drop=True), dx[has], post[has]
+    Uk, rk = Us[has], rel[has]
+    med = float(np.median(Uk[pk2 == 1]))
+    put("gp.su_median", med, k=1)
+    for nm, sl in [("lvl", (Uk >= med).astype(float)), ("rel", (rk >= 0).astype(float))]:
+        put(f"gp.{nm}.share_slack", float(sl[pk2 == 1].mean() * 100), k=0)
+        rise, fall, pre = rise_cols(dk2, pk2)
+        big = ((dk2 >= BIG) & (pk2 == 1)).astype(float)
+        for oc in ["loss30", "gain30", "g_ann"]:
+            y = A.yv(Dk2, oc)
+            b, V, n = reg(Dk2, y, [rise * (1 - sl), rise * sl, fall, pre, sl * pk2])
+            put(f"gp.{nm}.{oc}.tight", b[0], np.sqrt(V[0, 0]), n=int(((pk2 == 1) & (sl == 0)).sum()))
+            put(f"gp.{nm}.{oc}.slack", b[1], np.sqrt(V[1, 1]), n=int(((pk2 == 1) & (sl == 1)).sum()))
+            put(f"gp.{nm}.{oc}.diff", b[1] - b[0], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+            b, V, n = reg(Dk2, y, [big * (1 - sl), big * sl, pre, sl * pk2])
+            put(f"gp.{nm}.{oc}.big_tight", b[0], np.sqrt(V[0, 0]))
+            put(f"gp.{nm}.{oc}.big_slack", b[1], np.sqrt(V[1, 1]))
+            put(f"gp.{nm}.{oc}.big_diff", b[1] - b[0], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+    print("  gaps: state done", flush=True)
+    # (b) incumbents: same industry at t-2 and t
+    o, i0 = D["bea_code_m2"].astype(str), D["bea_code_0"]
+    inc = (i0.notna() & (i0.astype(str) == o)).to_numpy()
+    ent = (i0.notna() & (i0.astype(str) != o)).to_numpy()
+    put("gp.share_inc", float(inc[pm].mean() * 100), k=0)
+    put("gp.share_ent", float(ent[pm].mean() * 100), k=0)
+    Di, di, pi_ = D[inc].reset_index(drop=True), dx[inc], post[inc]
+    for oc in ["loss30", "gain30", "g_ann"]:
+        y = A.yv(Di, oc)
+        est(f"gp.inc.{oc}.band", Di, y, band_cols(di, pi_), boot=oc == "loss30")
+        est(f"gp.inc.{oc}.rise", Di, y, rise_cols(di, pi_))
+    # (c) entrants: the joined industry is the industry
+    S, _ = ic.series()
+    E = D[ent].copy()
+    E["bea_code_m2"] = E["bea_code_0"]
+    E = ic.attach(E, S)
+    E["dx_sw"] = E["sw_L0"]
+    De, de, pe = base(E, "sw")
+    put("gp.ent.n", int(pe.sum()), k=0)
+    put("gp.ent.n_big", int(((de >= BIG) & (pe == 1)).sum()), k=0)
+    for oc in ["loss30", "gain30", "g_ann"]:
+        y = A.yv(De, oc)
+        est(f"gp.ent.{oc}.band", De, y, band_cols(de, pe), boot=oc == "loss30")
+        est(f"gp.ent.{oc}.rise", De, y, rise_cols(de, pe), boot=oc == "loss30")
+    # entrants with the industry they left as the industry (the main design on the same men), for comparison
+    Do, do_, po = D[ent].reset_index(drop=True), dx[ent], post[ent]
+    for oc in ["loss30"]:
+        y = A.yv(Do, oc)
+        est(f"gp.entorig.{oc}.band", Do, y, band_cols(do_, po))
+    flush("gaps")
+
+
 def main():
     only = os.environ.get("ONLY", "")
     run = lambda k: not only or k in only.split(",")
@@ -1169,7 +1252,7 @@ def main():
                    ("sample", lambda: sample_block(H)), ("swtype", lambda: swtype_block(H, Gx)),
                    ("holdout", lambda: holdout_block(H)), ("returns", lambda: returns_block(H)),
                    ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H)), ("bargain", lambda: bargain_block(H, Gx)),
-                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H)), ("rev", lambda: rev_block(H)), ("work", lambda: work_block(H, Gx))]:
+                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H)), ("rev", lambda: rev_block(H)), ("work", lambda: work_block(H, Gx)), ("gaps", lambda: gaps_block(H))]:
         if run(nm):
             fn()
     if run("dollars"):
