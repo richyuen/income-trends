@@ -1,4 +1,16 @@
 {
+ "ai_changes.py": {
+  "finished": "2026-12-09",
+  "panel_built": "2026-12-08"
+ },
+ "ai_cps.py": {
+  "finished": "2026-12-09",
+  "panel_built": "2026-12-08"
+ },
+ "ai_jump.py": {
+  "finished": "2026-12-09",
+  "panel_built": "2026-12-08"
+ },
  "ai_review.py": {
   "finished": "2026-12-09",
   "panel_built": "2026-12-08"

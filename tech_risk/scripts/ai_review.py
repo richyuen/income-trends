@@ -73,7 +73,8 @@ def recov_block(H):
                 _, qv, fd = ex.rif(g[pm], q)                    # quantile and density of the post-1990 distribution
                 y = qv + (q - (g <= qv)) / fd
                 est(f"rc.{spec}.p{int(q * 100)}.{h}", D, y, cols, k=1)
-                put(f"rc.p{int(q * 100)}.{h}.q", qv, k=0)
+                if spec == "rise":
+                    put(f"rc.p{int(q * 100)}.{h}.q", qv, k=0)
             # average change of the extra losers: effect on (large loss at 2 yrs) x (change to h) / effect on the loss
             ratio(D, g * l2, l2, cols, f"rc.{spec}.depth.{h}", k=0)
         # share of the two-year loss regained by year h: 1 - depth_h / depth_2
@@ -621,6 +622,10 @@ def holdout_block(H):
     est("ho.test", D, A.yv(D, "loss30"), [np.maximum(x, 0), np.minimum(x, 0)], boot=True)
     big = (x >= BIG).astype(float)
     est("ho.test.big", D, A.yv(D, "loss30"), [big, np.minimum(x, 0)], boot=True)
+    # the PSID with one-year changes (annual interviews, windows starting 1990-1995), the horizon of the CPS test
+    D = H[H["d2a"].notna() & H["dx_sw"].notna() & H["t"].between(1990, 1995)].reset_index(drop=True)
+    x = D["dx_sw"].to_numpy(float)
+    est("ho.psid1yr", D, (D["d2a"] <= -0.3).to_numpy(float) * 100, [np.maximum(x, 0), np.minimum(x, 0)])
     flush("holdout")
 
 

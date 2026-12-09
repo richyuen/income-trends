@@ -270,6 +270,8 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
         V[f"d_rg{h}_lo"], V[f"d_rg{h}_hi"] = f(100 - hi * 100, 0), f(100 - lo * 100, 0)
         V[f"d_rg{h}_open"] = "yes" if (hi >= 1.99 or lo <= -0.99) else "no"
         V[f"d_rg{h}_se"] = f(se(f"rc.rise.left.{h}") * 100, 0)
+        _l, _s = e(f"rc.rise.left.{h}"), se(f"rc.rise.left.{h}")
+        V[f"d_rg{h}_dlo"], V[f"d_rg{h}_dhi"] = f(100 - (_l + 1.96 * _s) * 100, 0), f(100 - (_l - 1.96 * _s) * 100, 0)
     rows = []
     for h in (2, 4, 6):
         rows.append([td(f"{h} years"), cc(f"rc.rise.mean.{h}", 1), cc(f"rc.rise.p10.{h}", 1), cc(f"rc.rise.p25.{h}", 1),
@@ -379,6 +381,8 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
         rows.append([td(f"{h} years"), cc(f"hh.band.path.{h}", 0), cc(f"hh.rise.path.{h}", 0), td(f(e(f"hh.ord.path.{h}"), 0))])
     B["tab_hhpath"] = table(["Household income change from year t to", "Extra own-earnings losers (large rise vs flat)",
                              "Extra losers (slope)", "Ordinary large own-earnings losers"], rows)
+    V["d_bl_lower"] = f((1 - e("sw.cut.30") / e("sw.loss30.band.rise30")) * 100, 0)
+    V["d_j10_drop30"] = f(e("jump.g10.none.share30") - e("jump.g10.every_ordinary.share30"), 0)
     V["d_hh_cushion"] = f((1 - e("hh.rise.loss") / e("hh.rise.loss_own")) * 100, 0)
     SC = [("once40", "One large rise at 40; recovers after six years"), ("once40_lasting", "One large rise at 40; the six-year loss lasts"),
           ("once40_ordinary", "One large rise at 40; recovers like ordinary losses"),

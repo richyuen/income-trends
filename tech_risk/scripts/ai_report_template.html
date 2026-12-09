@@ -85,12 +85,12 @@ summary{cursor:pointer;font-weight:600}
   <p class="kick">Technology change and workers&rsquo; earnings risk &middot; PSID 1990-2022, BEA industry data to 2025</p>
   <h1>When an industry&rsquo;s technology intensity rises, what happens to its workers&rsquo; earnings risk?</h1>
   <p class="lede">AI adoption will make many industries more technology-intensive. This report asks two things about past episodes of that kind. Did the industry itself do well afterwards, in output, productivity and pay? And did its workers face more earnings risk: lower average growth, a wider spread, more large losses, losses that last? AI is too recent for the earnings data, which end in 2022. So the report studies what happened when an industry&rsquo;s spending on software <i>rose</i> relative to its sales, comparing each industry with itself over time and measuring the rise before the earnings change.</p>
-  <p class="lede">The short answer: since 1990, a jump in an industry&rsquo;s software spending was followed by more of its men having a large earnings loss over the next two years. The lower half of the distribution of earnings changes moved down; the top did not move. On the point estimates, about half of the extra losses were recovered within four years and about two-thirds within six, so most appear to be temporary, though the six-year share is imprecise. Low-paid and high-paid men both had more large losses. Women did too, but less; the point estimate is larger in office and administrative jobs. The industries themselves show no clear gain in output or productivity over the following two to four years; whether pay per hour rose depends on how industries are weighted. Past software differs from AI in what it does and in how it is bought, and none of this measures AI itself.</p>
+  <p class="lede">The short answer: since 1990, a jump in an industry&rsquo;s software spending was followed by more of its men having a large earnings loss over the next two years. The lower half of the distribution of earnings changes moved down; the top did not move. On the point estimates the men affected regained about half of the loss within four years and most of it within six, so most of it appears temporary, though the six-year figure is imprecise. Low-paid and high-paid men both had more large losses. Women did too, but less; the point estimate is larger in office and administrative jobs. The industries themselves show no clear gain in output or productivity over the following two to four years; whether pay per hour rose depends on how industries are weighted. Past software differs from AI in what it does and in how it is bought, and none of this measures AI itself. The result is found in the PSID and survives a holdout there, but a second survey, the matched Current Population Survey, does not show it. {sec:summary} gives the life-cycle takeaway on one page.</p>
   <div class="figs">
     <div><b>{v:sw_loss30_band_rise30}</b><em>pp of men, bootstrap p {v:sw_loss30_band_rise30_p}</em><span>more men with a large two-year loss after a large software rise (0.3+ pts of sales in two years, {v:d_band_men}% of men; base {v:sw_loss30_rise_mean}%)</span></div>
     <div><b>{v:sw_loss30_rise}</b><em>pp of men per 1-pt rise, bootstrap p {v:sw_loss30_rise_p}</em><span>the same result as a slope; a typical rise is {v:sw_mean_rise} pts, which gives about {v:d_typ} pp</span></div>
     <div><b>{v:sw_rif_p10_1}</b><em>log points per 1-pt rise (SE {v:sw_rif_p10_se1})</em><span>shift in the 10th percentile of two-year earnings changes; the median moves {v:sw_rif_p50_1}, the 90th {v:sw_rif_p90_1}</span></div>
-    <div><b>{v:d_rec6_share}%</b><em>of the extra losses are recovered within six years (95% interval {v:d_rec6_ci})</em><span>a point estimate; ordinary large losses: {v:d_ord_rec4}% within four years, {v:d_ord_rec6}% within six</span></div>
+    <div><b>{v:d_rg6}%</b><em>of the extra losers&rsquo; loss, in log points, is regained within six years</em><span>a point estimate with a wide interval ({v:d_rg4}% within four years); ordinary large losers regain {v:d_rg4_ord}% and {v:d_rg6_ord}%</span></div>
     <div><b>{v:ind_w_l_prod_next2_rise}</b><em>% a year (SE {v:ind_w_l_prod_next2_rise_se})</em><span>change in the industry&rsquo;s output per hour over the next two years per 1-pt rise: no measurable gain</span></div>
   </div>
   <p class="small"><b>Units.</b> &ldquo;pp of men&rdquo; are percentage points of men. &ldquo;pts of sales&rdquo; are percentage points of the industry&rsquo;s sales (software spending divided by sales). &ldquo;Log points&rdquo; measure earnings changes: 30 log points down is about &minus;26%, 30 up about +35%. A large loss (gain) is a fall (rise) of 30 log points or more in earnings relative to men of the same age, over two years. Standard errors (SE) allow for the same man and the same industry appearing many times. The bootstrap p-value is the stricter test used for every headline number; below 0.05 is the usual bar ({sec:data}).</p>
@@ -104,10 +104,11 @@ summary{cursor:pointer;font-weight:600}
         <li><b>Stage 2, dispersion.</b> The variance of earnings changes does not clearly rise, but the gap between the 90th and 10th percentiles widens by {v:sw_rif_p90_p10_abs1} log points per point (SE {v:sw_rif_p90_p10_se1}), almost all from the lower half moving down. {sec:disp}.</li>
         <li><b>Stage 3, large losses and gains.</b> Large losses rise by {v:sw_loss30_rise} pp of men per 1-pt rise (bootstrap p {v:sw_loss30_rise_p}), and by {v:sw_loss30_band_rise30} pp after a large rise. Falls in software/sales do nothing. Large gains, halving of earnings and exits from work do not change reliably. {sec:main}, {sec:dose}.</li>
         <li><b>Stage 4, across the distribution.</b> The 10th percentile falls by {v:sw_rif_p10_abs1} log points per point and the 25th by {v:sw_rif_p25_abs1}; the median by {v:sw_rif_p50_abs1}; the upper percentiles do not move reliably. {sec:quant}.</li>
-        <li><b>Stage 5, temporary or lasting.</b> The variance decomposition is inconclusive. Following the same men, the point estimates suggest {v:d_rec4_share}% of the extra losses are recovered within four years and {v:d_rec6_share}% within six (95% interval {v:d_rec6_ci}). Ordinary large losses recover about as often or less ({v:d_ord_rec4}% within four years, {v:d_ord_rec6}% within six). Men were not already losing before the rise. {sec:pt}, {sec:persist}.</li>
+        <li><b>Stage 5, temporary or lasting.</b> The variance decomposition is inconclusive. Following the same men, the point estimates suggest {v:d_rec4_share}% of the extra losses are recovered within four years and {v:d_rec6_share}% within six (95% interval {v:d_rec6_ci}). Ordinary large losses recover about as often or less ({v:d_ord_rec4}% within four years, {v:d_ord_rec6}% within six). Measured as the share of the loss regained in log points, the extra losers regain about {v:d_rg4}% by four years and {v:d_rg6}% by six, against {v:d_rg4_ord}% and {v:d_rg6_ord}% for ordinary large losers; the six-year figure cannot be pinned down. Men were not already losing before the rise. {sec:pt}, {sec:persist}, {sec:recov}.</li>
         <li><b>Stage 6, which workers.</b> Both the bottom and the top third of earners have more large losses ({v:sw_who_loss30_earn3_bottom} and {v:sw_who_loss30_earn3_top} pp), and the two are not reliably different. The clear difference between them is upside: the bottom third also has many more large gains ({v:sw_who_gain30_earn3_bottom}) and no lower average, while the top third has no extra gains and slower growth ({v:sw_who_g_ann_earn3_top}% a year). Education and age do not split it. Women show a smaller effect ({v:sw_women_loss30}; women minus men {v:d_women_minus_men}, bootstrap p {v:sw_women_minus_men_loss30_p}); the point estimate is larger in office and administrative support jobs, but not reliably so. {sec:who}, {sec:women}.</li>
-        <li><b>How sure.</b> The large-loss result holds in both halves of the period, with sector-by-year dummies, without the dot-com and financial-crisis years, without finance and information, and without the most influential industries (range {v:chk_lo} to {v:chk_hi}). It is specific to software: R&amp;D and capital-share measures show nothing reliable. {sec:robust}, {sec:alt}.</li>
-        <li><b>The first AI years.</b> In 2023-2025, industries with {v:big_2025}% of private output had large software rises, above the long-run average of {v:big_9022}% and below the 2000 and 2020 peaks. They employ {v:sc_2023_25_share_big}% of the sample men. {sec:now}, {sec:ai}.</li>
+        <li><b>How sure.</b> The large-loss result holds in both halves of the period, with sector-by-year dummies, without the dot-com and financial-crisis years, without finance and information, and without the most influential industries (range {v:chk_lo} to {v:chk_hi}). It holds for purchased software alone, without windows across the 2003 change in industry codes, and in a holdout (a timing rule fixed on 1990-2005 gives {v:ho_test} in 2006-2022, bootstrap p {v:ho_test_p}). It is larger, not reliably, when unemployment was high. It is specific to software: R&amp;D and capital-share measures show nothing reliable. <b>But the matched Current Population Survey does not show it</b> ({v:cps_main_loss30}, SE {v:cps_main_loss30_se}). {sec:robust}, {sec:swtype}, {sec:holdout}, {sec:cycle}, {sec:sample}, {sec:alt}.</li>
+        <li><b>The first AI years.</b> In 2023-2025, industries with {v:big_2025}% of private output had large software rises, above the long-run average of {v:big_9022}% and below the 2000 and 2020 peaks. They employ {v:sc_2023_25_share_big}% of the sample men. Past software-rise losses were not larger in the occupations most exposed to AI. {sec:now}, {sec:occ}, {sec:ai}.</li>
+        <li><b>For life-cycle saving and investing.</b> The spouse and transfers absorb about half of the extra large losses in household income. The extra losses are about {v:d_mdepth} log points deep, about {v:d_usd_pt_recovers_pv} to {v:d_usd_pt_lasts_pv} in present value for a typical man affected, and unrelated to stock returns. In a life-cycle portfolio model, one episode costs {v:jump_g5_once40_cost}-{v:jump_g5_once40_ordinary_cost}% of consumption and barely moves the stock share. {sec:size}, {sec:hh}, {sec:jump}, {sec:returns}.</li>
       </ol>
     </div>
     <nav class="toc" aria-label="Contents">
@@ -116,6 +117,34 @@ summary{cursor:pointer;font-weight:600}
     </nav>
   </div>
 </div></div>
+
+<div class="band partband"><div class="wrap"><p class="part">Summary</p></div></div>
+
+<section class="band" id="summary" data-toc="One-page summary"><div class="wrap">
+  <h2>One-page summary: what this means for life-cycle saving and investing</h2>
+  <div class="two">
+    <div>
+      <div class="card note" style="margin-top:0">
+        <p><b>The life-cycle takeaway.</b> Treat a large jump in an industry&rsquo;s software spending as a small, mostly temporary displacement risk for its workers, roughly independent of the stock market. In the PSID it shows up as about {v:sw_loss30_band_rise30_abs1} more men in every 100 with a large two-year earnings loss (base {v:sw_loss30_rise_mean}%). The men pushed into those losses fall about {v:d_mdepth} log points behind their peers and regain most of it: on the point estimates about {v:d_rg4}% of the two-year loss is back after four years and {v:d_rg6}% after six, against {v:d_rg4_ord}% and {v:d_rg6_ord}% for ordinary large losses, though the six-year figure is very imprecise. In household income, the spouse and transfers absorb about half of the extra large losses. Put into a standard life-cycle consumption and portfolio model, one such episode at 40 costs about {v:jump_g5_once40_cost}% of lifetime consumption ({v:jump_g5_once40_ordinary_cost}% if the losses recover only as ordinary losses do) and leaves the stock share almost unchanged. Only a worker hit again and again, with slow recovery, faces a material cost.</p>
+      </div>
+      <p><b>The main finding.</b> Since 1990, men whose industry raised software spending sharply had more large earnings losses over the next two years: {v:sw_loss30_band_rise30} pp after a rise of 0.3+ points of sales (bootstrap p {v:sw_loss30_band_rise30_p}), {v:sw_loss30_rise} pp per point of rise. Nothing happened before the rise, falls did nothing, and it holds for purchased software alone, without windows across the 2003 change in industry codes, and in a holdout: a timing rule fixed on 1990-2005 gives {v:ho_test} pp per point in 2006-2022 (bootstrap p {v:ho_test_p}).</p>
+      <p><b>The main warning.</b> The same test in the matched March Current Population Survey, a different survey with about three times as many windows, finds nothing ({v:cps_main_loss30} pp per point, SE {v:cps_main_loss30_se}). The CPS measures one-year changes, cannot follow men who move house, and codes industry from the year of the change, so it is not a clean replication. But the result has so far been found in one survey only, and should be held as a hypothesis for a life-cycle model, not as a calibrated input.</p>
+    </div>
+    <div>
+      <p><b>Numbers for a model</b> ({sec:jump}; file <code>dataset/tech_jump_scenario.json</code>):</p>
+      <ul>
+        <li><b>Probability:</b> {v:sw_loss30_band_rise30_abs1} pp more large losses in the two years after a large rise; large rises cover about {v:d_band_men}% of worker-years in 1990-2022.</li>
+        <li><b>Size:</b> about {v:d_mdepth} log points for the extra losses (ordinary large losses {v:d_odepth}); the extra losses are mostly 30-70 log points deep, not the deepest kind.</li>
+        <li><b>Recovery, household income:</b> {v:jump_hpath_0} log points down for two years, {v:jump_hpath_1} for the next two, {v:jump_hpath_2} for the two after that; whether the rest lasts cannot be told from these data.</li>
+        <li><b>Dollars:</b> for a man of {v:d_age_big} earning {v:d_earn_big}, one extra loss costs about {v:d_usd_pt_recovers_six} of earnings over six years, {v:d_usd_pt_recovers_pv} to {v:d_usd_pt_lasts_pv} in present value; spread over everyone in a large-rise industry, {v:d_usd_pt_recovers_exp} to {v:d_usd_pt_lasts_exp} a man.</li>
+        <li><b>Stock returns:</b> no link between the extra losses and market or industry stock returns, so the risk acts as independent background risk.</li>
+        <li><b>Who:</b> low and high earners both; low earners also gain more often, high earners grow more slowly. Past losses were not larger in the occupations most exposed to AI.</li>
+      </ul>
+      <p><b>The industry side.</b> The industries showed no clear output or productivity gain within four years, so the data offer no aggregate gain to set against the worker risk at that horizon.</p>
+      <p class="small">The rest of the report gives the evidence behind each line: the research plan and data (Part 1), the industry side (Part 2), the worker side (Parts 3-5), the checks (Part 6), the AI question (Part 7) and the life-cycle translation (Part 8).</p>
+    </div>
+  </div>
+</div></section>
 
 <div class="band partband"><div class="wrap"><p class="part">Part 1. The question, the plan and the data</p></div></div>
 
@@ -156,8 +185,8 @@ summary{cursor:pointer;font-weight:600}
   <div class="two">
     <div>
       <h3 style="margin-top:0">Workers and earnings</h3>
-      <p>Men aged 25-60 in the PSID, from its original nationally representative sample, heads and spouses, with annual labour earnings of at least $2,000 in 1992 dollars (about $4,600 in 2025 dollars), earnings years 1967-2022 ({v:n_persons} men, from the 1968 to the 2023 interviews), unweighted, as in Cocco, Gomes and Maenhout (2005). Labour earnings include the labour part of business and farm income, and the data have no flag for self-employment. Women are analysed separately ({sec:women}). Government workers and private households have no BEA technology measure and are left out.</p>
-      <p>The PSID interviewed every year until 1997 and every other year since, so changes are measured over two years throughout; stage 5 also uses one-year changes for 1968-1996. A <b>window</b> is one man&rsquo;s two-year earnings change, from year t to year t+2. There are {v:sw_n_all} windows with a known rise in industry intensity, {v:sw_n_post} of them starting in 1990 or later. A window needs the man in the sample at three dates, so men with broken work histories, who face the most risk, are under-represented, and the sample leaves out immigrants who arrived after 1968.</p>
+      <p>Men aged 25-60 in the PSID, from its original nationally representative sample, heads and spouses, with annual labour earnings of at least $2,000 in 1992 dollars (about $4,600 in 2025 dollars), earnings years 1967-2022 ({v:n_persons} men, from the 1968 to the 2023 interviews), unweighted, as in Cocco, Gomes and Maenhout (2005). Labour earnings include the labour part of business and farm income. The PSID asks whether a head works for someone else or for himself, but that item is not in the extracts used here, so the self-employed are not separated ({sec:sample} uses business labour income as a stand-in). Women are analysed separately ({sec:women}). Government workers and private households have no BEA technology measure and are left out.</p>
+      <p>The PSID interviewed every year until 1997 and every other year since, so changes are measured over two years throughout; stage 5 also uses one-year changes for 1968-1996. A <b>window</b> is one man&rsquo;s two-year earnings change, from year t to year t+2. There are {v:sw_n_all} windows with a known rise in industry intensity, {v:sw_n_post} of them starting in 1990 or later. A window needs the man in the sample at three dates, so men with broken work histories, who face the most risk, are under-represented ({sec:sample} shows who drops out), and the sample leaves out immigrants who arrived after 1968.</p>
       <h3>Adjustments</h3>
       <p><b>Relative earnings</b> are log earnings minus a year-specific cubic in age, which removes life-cycle profiles and everything common to all men in a year. Every regression also has a dummy (a yes/no variable) for each year, each five-year age band, each of four education groups and each industry. So each estimate compares an industry with itself in years of larger and smaller rises, after removing what happened to all industries that year.</p>
       <h3>Industries</h3>
@@ -339,7 +368,8 @@ earnings:              y(t) --> y(t+2)</p>
         <li><b>Small and medium rises</b> (0.03 to 0.3 pts): {v:sw_loss30_band_rise03} (SE {v:sw_loss30_band_rise03_se}) and {v:sw_loss30_band_rise10} (SE {v:sw_loss30_band_rise10_se}). Positive, about a point, borderline at best.</li>
         <li><b>Large rises</b> (0.3 pts or more; {v:d_band_men}% of windows, average rise {v:sw_loss30_band_rise30_chg} pts): {v:sw_loss30_band_rise30} pp more large losses (SE {v:sw_loss30_band_rise30_se}; bootstrap p {v:sw_loss30_band_rise30_p}).</li>
       </ul>
-      <p><b>Is 0.3 a special number?</b> No. {tab:cut} moves the cut-off from 0.2 to 0.5 pts. The estimate is between {v:sw_cut_25} and {v:sw_cut_50} for every cut-off from 0.25 up, with wider intervals as fewer windows qualify. 0.3 was picked as a round number that leaves about {v:d_band_men}% of windows.</p>
+      <p><b>Two baselines.</b> A large rise can be compared with the flat group (baseline A, used in this section, the headline and the scenarios: {v:sw_loss30_band_rise30}) or with all other windows from 1990, including small rises and falls (baseline B: {v:sw_cut_30}). Baseline B is smaller because small rises also carry a little extra risk. The life-cycle scenarios ({sec:jump}, {sec:ai}) use baseline A; with baseline B their extra-loss probabilities would be about {v:d_bl_lower}% lower.</p>
+      <p><b>Is 0.3 a special number?</b> No. {tab:cut} moves the cut-off from 0.2 to 0.5 pts. Against the flat group the estimate is between {v:cut_flat_25} and {v:cut_flat_50} for every cut-off from 0.25 up; against all other windows between {v:sw_cut_25} and {v:sw_cut_50}, with wider intervals as fewer windows qualify. 0.3 was picked as a round number that leaves about {v:d_band_men}% of windows.</p>
       <p><b>Who had the large rises.</b> By count of men, the large-rise windows are mostly in {v:band_top_list}. Windows starting 1998-2000 supply {v:band_9800}% of them and 2016-2020 another {v:band_1620}%. So the result is about men in a broad set of service industries during the two big software waves, not only about finance and technology firms. That helps the statistics, because many industries contribute. It also means the &ldquo;jumps in software spending&rdquo; behind the result include support services and schools, which are not obvious previews of AI adoption.</p>
       <p><b>Large gains</b> after a large rise: {v:sw_gain30_band_rise30} pp (SE {v:sw_gain30_band_rise30_se}), about half the size of the loss effect and less certain. <b>Halving including exits</b>: {v:sw_drop_half_band_rise30} (SE {v:sw_drop_half_band_rise30_se}).</p>
     </div>
@@ -351,7 +381,7 @@ earnings:              y(t) --> y(t+2)</p>
       </figure>
       <div class="tt" data-t="cut">Other definitions of a large rise</div>
       <div class="scroll">{block:tab_cut}</div>
-      <p class="small">Windows from 1990 with a two-year rise at or above the cut-off, against all other windows from 1990. Same dummies and SEs as {tab:main}.</p>
+      <p class="small">Windows from 1990 with a two-year rise at or above the cut-off. Baseline A: against windows where software/sales moved by less than 0.03 pts (falls of 0.03-0.1 and 0.1+ and rises from 0.03 to the cut-off have their own dummies). Baseline B: against all other windows from 1990 (one dummy). Same dummies and SEs as {tab:main}.</p>
     </div>
   </div>
 </div></section>
@@ -362,7 +392,7 @@ earnings:              y(t) --> y(t+2)</p>
     <div>
       <p><b>Not leaving work.</b> Exits do not rise ({v:sw_exit_rise} pp per point, SE {v:sw_exit_rise_se}), and halving of earnings including exits does not clearly rise ({v:sw_drop_half_rise}, SE {v:sw_drop_half_rise_se}). The exception is the bottom third of earners ({sec:who}).</p>
       <p><b>Hours and pay.</b> Splitting the change in annual earnings into annual hours and hourly earnings, a 1-pt rise goes with {v:sw_hrs_hloss} pp more men whose hours fall by 30+ log points (SE {v:sw_hrs_hloss_se}, base {v:sw_hrs_hloss_mean}%) and {v:sw_hrs_wloss} pp more whose hourly earnings fall that much (SE {v:sw_hrs_wloss_se}, base {v:sw_hrs_wloss_mean}%). Both parts move ({fig:hours}). Lost hours mean weeks out of work, short-time or part-time spells. Hourly earnings are earnings divided by reported hours, so errors in hours push the two parts in opposite directions; treat the split as indicative.</p>
-      <p><b>How big.</b> The men with a large loss lose {v:size_avg_loss_abs} log points on average relative to their peers (median {v:size_med_loss_abs}), about half their relative earnings. The threshold is not what drives the result: per 1-pt rise there are {v:size_loss20} pp more losses of 20+ log points (SE {v:size_loss20_se}, base {v:size_loss20_rate}%) and {v:size_loss50} pp more of 50+ (SE {v:size_loss50_se}, base {v:size_loss50_rate}%). Through large losses alone, a 1-pt rise lowers the average two-year change by {v:size_loss_part_abs} log points (SE {v:size_loss_part_se}).</p>
+      <p><b>How big.</b> The men with a large loss lose {v:size_avg_loss_abs} log points on average relative to their peers (median {v:size_med_loss_abs}), about half their relative earnings. The threshold is not what drives the result: per 1-pt rise there are {v:size_loss20} pp more losses of 20+ log points (SE {v:size_loss20_se}, base {v:size_loss20_rate}%) and {v:size_loss50} pp more of 50+ (SE {v:size_loss50_se}, base {v:size_loss50_rate}%). Through large losses alone, a 1-pt rise lowers the average two-year change by {v:size_loss_part_abs} log points (SE {v:size_loss_part_se}). The extra losses caused by rises are a little shallower than the average large loss, about {v:d_mdepth} log points ({sec:size}).</p>
       <p>The typical pattern is a shift down for some workers: more men end up well behind their peers, mostly in work, often with fewer hours. That fits displacement into lower-paid work or fewer hours better than job destruction.</p>
     </div>
     <div>
@@ -371,6 +401,25 @@ earnings:              y(t) --> y(t+2)</p>
         {block:fig_hours}
         <figcaption>pp of men per 1 pt of sales of two-year rise (falls entered separately). Changes relative to the year&rsquo;s average; men working at least 100 hours at both ends. Lines: 95% intervals.</figcaption>
       </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="size" data-toc="How deep are the extra losses, in dollars"><div class="wrap">
+  <h2>How deep are the extra losses? About {v:d_mdepth} log points, mostly 30-70 deep; {v:d_usd_pt_recovers_pv} to {v:d_usd_pt_lasts_pv} in present value per man affected</h2>
+  <div class="two">
+    <div>
+      <p><b>The extra losses, not all losses.</b> The {v:size_avg_loss_abs}-log-point average above is for every man with a large loss. The men pushed into one by a software rise can lose more or less. Their average depth is the effect of a rise on (large loss &times; change) divided by its effect on the large-loss share: {v:d_mdepth} log points per extra loser (SE {v:d_mdepth_se}) with the slope, {v:d_mdepth_band} after a large rise, against {v:d_odepth} for all large losers. So the extra losses are, if anything, a little shallower than ordinary ones.</p>
+      <p><b>Deeper thresholds.</b> {tab:size} moves the threshold from 20 to 100 log points. Effects fall with depth: losses of 70+ and 100+ log points rise by {v:sz_rise_loss70} and {v:sz_rise_loss100} pp per point (SEs {v:sz_rise_loss70_se} and {v:sz_rise_loss100_se}), not reliably, and after a large rise by {v:sz_band_loss70} and {v:sz_band_loss100} (bootstrap p {v:sz_band_loss70_p} and {v:sz_band_loss100_p}). By depth band, about {v:d_share_3070}% of the extra large losses after a large rise are 30-70 log points deep.</p>
+      <p><b>In dollars.</b> Take a man with the median earnings ({v:d_earn_big}, 2025 dollars) and age ({v:d_age_big}) of men in large-rise windows, and give him the average path of the extra losers from {sec:recov}. He loses about {v:d_usd_pt_recovers_six} of earnings over six years. In present value at 3% a year that is {v:d_usd_pt_recovers_pv} if nothing is lost after six years and {v:d_usd_pt_lasts_pv} if the six-year shortfall lasts to 65 ({v:d_usd_pt_recovers_pct}-{v:d_usd_pt_lasts_pct}% of the present value of his earnings to 65). If the extra losses recovered only as ordinary large losses do, the figure would be {v:d_usd_ord_lasts_pv}. Spread over every man in a large-rise industry ({v:sw_loss30_band_rise30_abs1}% become extra losers), the expected cost is {v:d_usd_pt_recovers_exp} to {v:d_usd_pt_lasts_exp} a man ({v:d_usd_ord_lasts_exp} on the ordinary-loss path). These are earnings relative to peers, before taxes, transfers and a spouse&rsquo;s earnings ({sec:hh}).</p>
+    </div>
+    <div>
+      <div class="tt" data-t="size">Extra losses by depth, 1990-2022</div>
+      <div class="scroll">{block:tab_size}</div>
+      <p class="small">pp of men. &ldquo;Per 1-pt rise&rdquo;: slope on the rise (falls and pre-1990 changes separately). &ldquo;After a large rise&rdquo;: a rise of 0.3+ pts against the flat group (baseline A, {sec:dose}). The &ldquo;only&rdquo; rows split the 30+ effect into depth bands; they add up to the 30+ row. Same dummies and SEs as {tab:main}; bootstrap p from 9,999 draws.</p>
+      <div class="tt" data-t="usd">The extra losses in dollars, one man with median earnings and age in large-rise windows</div>
+      <div class="scroll">{block:tab_usd}</div>
+      <p class="small">2025 dollars. Earnings path: years 1-2 at the two-year loss, 3-4 at the four-year loss, 5-6 at the six-year loss of the extra losers (point-estimate path, {tab:recov}) or of ordinary large losers; after six years either nothing is lost or the six-year loss lasts to 65. Relative to peers (so a general rise in pay is not counted), before taxes and transfers, discounted at 3% a year. Expected cost = {v:sw_loss30_band_rise30_abs1}% &times; present value.</p>
     </div>
   </div>
 </div></section>
@@ -432,6 +481,7 @@ earnings:              y(t) --> y(t+2)</p>
       </ul>
       <p><b>Compared with ordinary losses.</b> Among all large two-year losses in these data, {v:d_ord_rec4}% are recovered within four years and {v:d_ord_rec6}% within six ({v:sw_same_lastshare}% last); ordinary losses barely recover between the two dates, while the extra losses keep recovering. The point estimate for the extra losses that follow software rises is a higher recovery than that, though its interval (below) includes it. So this is not a specially permanent kind of loss. The point estimates suggest that for most of the men affected it is a deep, temporary setback: about two-thirds recovered within six years and roughly a third were still below the threshold.</p>
       <p><b>How precise is the share recovered?</b> It comes from dividing two estimates (the extra men still down at six years by the extra men down at two), so its uncertainty is not that of either one. The 95% interval for the share that lasts comes from inverting a wild cluster bootstrap test by industry over a grid of values (a Fieller-type interval): {v:d_ratio6_lo}% to {v:d_ratio6_hi}% at six years and {v:d_ratio4_lo}% to {v:d_ratio4_hi}% at four. As shares recovered, these are {v:d_rec6_lo}% to {v:d_rec6_hi}% and {v:d_rec4_lo}% to {v:d_rec4_hi}%; an upper end above 100% is a sampling artefact of the ratio, so in the text it is given as full recovery. The data cannot rule out that most of the six-year losses are recovered, or that most last. Two further limits: the shares come from men who can be followed for six years, and being below the threshold at four or six years does not show that earnings stayed down throughout; a man can recover and fall again between checkpoints.</p>
+      <p><b>A threshold count.</b> &ldquo;Recovered&rdquo; here means back above the 30-log-point line, so a man still 29 points down counts as recovered. {sec:recov} measures recovery as the share of the loss regained in log points instead.</p>
       <p><b>Placebo: earnings before the rise.</b> If industries raised software spending because they were already in trouble, their workers would show losses before the rise began. They do not: a 1-pt rise goes with {v:sw_per_pre_loss30} pp in large losses over the two years before it (SE {v:sw_per_pre_loss30_se}; bootstrap p {v:sw_per_pre_loss30_p}), and growth of {v:sw_per_pre_ann}% a year (SE {v:sw_per_pre_ann_se}). This is the most important check on the software result, and it passes.</p>
       <p><b>R&amp;D fails the same check.</b> A 1-pt R&amp;D/sales rise goes with {v:rdgo_per_pre_loss30} pp more large losses <i>before</i> it (SE {v:rdgo_per_pre_loss30_se}): R&amp;D/sales rises come where earnings were already falling.</p>
       <p class="small">Being observed six years later is unrelated to the rise ({v:sw_per_observed6} pp, SE {v:sw_per_observed6_se}), so men dropping out of the sample do not explain the pattern.</p>
@@ -442,6 +492,29 @@ earnings:              y(t) --> y(t+2)</p>
         {block:fig_persist}
         <figcaption>pp of men per 1 pt of sales of two-year rise (t-2 to t). Top rows: all windows. Lower rows: the {v:sw_same_l2_n} windows where the man is observed at t+4 and t+6; &ldquo;still down&rdquo; means relative earnings at that date are 30+ log points below year t. The lasting and recovered rows add up to the row above them. Lines: 95% intervals.</figcaption>
       </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="recov" data-toc="How much of the loss comes back"><div class="wrap">
+  <h2>How much of the loss comes back? Measured in log points, most of it on the point estimates, but with wide intervals and a lower tail that stays down</h2>
+  <div class="two">
+    <div>
+      <p><b>Why another measure.</b> The previous section counts a man as recovered when he is back above the 30-log-point line. A man who fell 80 points and is still 29 down counts as recovered. Here recovery is the share of the loss regained, in log points, for the same men followed for six years.</p>
+      <p><b>The extra losers.</b> The average change of the men pushed into a large loss by a rise (effect on large loss &times; change, divided by the effect on the large-loss share) is {v:rc_rise_depth_2} log points after two years, {v:rc_rise_depth_4} after four and {v:rc_rise_depth_6} after six ({tab:recov}, {fig:recpath}). So they regain about {v:d_rg4}% of the two-year loss by four years and {v:d_rg6}% by six. The large-rise version gives {v:d_rg4_band}% and {v:d_rg6_band}%. Ordinary large losers regain {v:d_rg4_ord}% and {v:d_rg6_ord}% ({v:rc_ord_depth_2}, {v:rc_ord_depth_4}, {v:rc_ord_depth_6}): they recover half and then stop.</p>
+      <p><b>How precise.</b> The share still lost at six years has an SE of {v:d_rg6_se} points. A delta-method 95% interval for the share regained is {v:d_rg6_dlo}% to {v:d_rg6_dhi}% at six years and {v:d_rg4_dlo}% to {v:d_rg4_dhi}% at four. The stricter test, a wild cluster bootstrap by industry inverted over a grid from fully lost (&minus;100% regained) to twice the loss regained (200%), rejects none of those values at either horizon, because the denominator (the number of extra losers) is itself imprecise in the bootstrap. So the share regained cannot be pinned down: the data are consistent with full recovery and with recovery no better than ordinary losses.</p>
+      <p><b>The whole distribution.</b> Across all men (not only the losers), a 1-pt rise moves the 10th percentile of the change from year t by {v:rc_rise_p10_2} log points at two years, {v:rc_rise_p10_4} at four and {v:rc_rise_p10_6} at six (SE {v:rc_rise_p10_6_se}); the 25th by {v:rc_rise_p25_2}, {v:rc_rise_p25_4} and {v:rc_rise_p25_6}; the mean by {v:rc_rise_mean_2}, {v:rc_rise_mean_4} and {v:rc_rise_mean_6} (bootstrap p at six years {v:rc_rise_mean_6_p}). The lower tail at six years is still lower on the point estimate, though not reliably: some of it comes from men who had no large loss at two years but have one later ({sec:persist}).</p>
+      <p><b>For a model.</b> The best single description is a deep fall that is mostly made up within four to six years, with an imprecise remainder: test both full recovery and a lasting part as large as for ordinary losses ({sec:jump}).</p>
+    </div>
+    <div>
+      <figure>
+        <div class="ft" data-f="recpath">Change in relative log earnings of the extra losers and of ordinary large losers, 2, 4 and 6 years after the start of the window, 1990-2022</div>
+        {block:fig_recpath}
+        <figcaption>Log points relative to peers, from year t. Extra losers: effect of a 1-pt rise on (large loss at two years &times; change to the date) divided by its effect on the large-loss share, with delta-method 95% intervals. Ordinary large losers: average over all men with a large loss at two years, from 1990. {v:rc_n} windows where the man is observed at t+4 and t+6.</figcaption>
+      </figure>
+      <div class="tt" data-t="recov">Recovery in log points: the same men at two, four and six years</div>
+      <div class="scroll">{block:tab_recov}</div>
+      <p class="small">Columns 2-4: effect of a 1-pt rise on the mean and on the 10th and 25th percentiles (unconditional quantile regressions) of the change in relative log earnings from year t. Columns 5-6: average change of the extra losers (slope, and large rise against the flat group). Same dummies and SEs as {tab:main}. Men who leave the sample or fall below the earnings floor at t+4 or t+6 are not in these windows.</p>
     </div>
   </div>
 </div></section>
@@ -535,6 +608,7 @@ earnings:              y(t) --> y(t+2)</p>
         <li><b>Not the kind of man.</b> With a fixed effect for each man, so that he is compared with himself in other windows: {v:chk_pfe_loss30} (SE {v:chk_pfe_loss30_se}). With his earlier earnings and earnings growth held fixed: {v:chk_hist} (SE {v:chk_hist_se}).</li>
         <li><b>Not the weighting or the start year.</b> With PSID sample weights: {v:chk_weighted} (SE {v:chk_weighted_se}). Starting the software era in 1985, 1995 or 2000 instead of 1990: {v:chk_split1985}, {v:chk_split1995}, {v:chk_split2000}.</li>
       </ul>
+      <p>Further checks have their own sections: purchased against own-account software ({sec:swtype}), a holdout and a second survey ({sec:holdout}), the job market at the start ({sec:cycle}) and the 2003 code change, drop-outs and self-employment ({sec:sample}).</p>
       <p>Across the checks that keep the same exposure, the estimate runs from {v:chk_lo} to {v:chk_hi}. The smallest values come from removing the most influential industries, which also removes much of the information.</p>
       <p><b>The check that changes the size.</b> With the four-year measure used in the first version of this analysis, the estimate is {v:chk_four} (SE {v:chk_four_se}; bootstrap p {v:chk_four_p}): the same sign, less than half the size. {sec:timing} explains why. Readers who distrust a measure chosen after seeing the data should take the four-year figure as the conservative one.</p>
       <p><b>How many tests.</b> The report gives a bootstrap p-value for {v:d_tests} estimates; {v:d_tests_sig} are below 0.05, where chance alone would be expected to give about {v:d_tests_chance}. The large-loss results are a connected family (slope, large-rise band, lower percentiles, same-men follow-up), not independent discoveries, so they should be counted as one finding seen from several sides. The group results in stage 6 involve many more comparisons, most without a bootstrap test, and deserve less weight one by one.</p>
@@ -543,7 +617,7 @@ earnings:              y(t) --> y(t+2)</p>
     <div>
       <div class="tt" data-t="checks">Checks on the large-loss estimate for software rises, 1990-2022</div>
       <div class="scroll">{block:tab_checks}</div>
-      <p class="small">pp of men with a 30+ log point loss per 1 pt of sales of two-year rise in the origin industry&rsquo;s software/sales, unless the row says otherwise. SEs clustered by man and industry in brackets; bold where the estimate is at least twice its SE. Bootstrap p shown where it was computed.</p>
+      <p class="small">pp of men with a 30+ log point loss per 1 pt of sales of two-year rise in the origin industry&rsquo;s software/sales, unless the row says otherwise. SEs clustered by man and industry in brackets; bold where the estimate is at least twice its SE. Bootstrap p shown where it was computed. &ldquo;Windows in the regression&rdquo; counts every window used, including those before 1990 or outside the tested period that only help estimate the dummies; &ldquo;windows the slope is estimated on&rdquo; counts the windows the tested slope applies to, where that differs.</p>
     </div>
   </div>
 </div></section>
@@ -581,6 +655,75 @@ earnings:              y(t) --> y(t+2)</p>
   <div class="tt" data-t="maind">Two-year change in R&amp;D/sales before the window and men&rsquo;s earnings outcomes, within industries</div>
       <div class="scroll">{block:tab_main_rd}</div>
       <p class="small">As {tab:main}, for R&amp;D investment relative to sales.</p>
+</div></section>
+
+<section class="band" id="swtype" data-toc="Purchased or own-account software"><div class="wrap">
+  <h2>Purchased or own-account software? The result holds for purchased software alone</h2>
+  <div class="two">
+    <div>
+      <p><b>Why check.</b> BEA measures software that firms write for themselves (own-account) largely from the pay of the programmers who write it. An industry that hires more programmers shows a rise in software/sales almost by construction, and that change in who works there could itself change earnings patterns. BEA publishes prepackaged, custom and own-account software separately, so the rise can be split.</p>
+      <p><b>Result.</b> Purchased software (prepackaged plus custom), which does not depend on the industry&rsquo;s own payroll, gives {v:swt_pur_loss30} pp more large losses per point of rise (SE {v:swt_pur_loss30_se}; bootstrap p {v:swt_pur_loss30_p}): the result does not rest on own-account software. Own-account software moves much less (typical two-year change {v:swt_sd_own} pts against {v:swt_sd_pur}), so its slope per point is larger ({v:swt_own_loss30}, SE {v:swt_own_loss30_se}); per typical change the two are of similar size ({v:d_swt_pur_sd} and {v:d_swt_own_sd} pp). Entered together they are correlated ({v:swt_corr}) and own-account takes more of the effect ({tab:swtype}). Own-account rises also go with more halving of earnings including exits ({v:swt_own_drop_half}, SE {v:swt_own_drop_half_se}).</p>
+      <p>So the workforce-mix concern does not explain the result away, but in-house software building is where the strongest association sits. Purchased software was {v:swt_pur_2022}% of private sales in 2022 and own-account {v:swt_own_2022}%.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="swtype">Software rises by type, men 1990-2022</div>
+      <div class="scroll">{block:tab_swtype}</div>
+      <p class="small">Per 1-pt rise over t-2 to t in each type&rsquo;s software/sales (falls and pre-1990 changes separately). BEA detailed fixed assets: prepackaged (ENS1) + custom (ENS2) = purchased; own-account (ENS3). Same denominators, dummies and SEs as {tab:main}.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="holdout" data-toc="A holdout and a second survey"><div class="wrap">
+  <h2>A holdout and a second survey: the timing rule survives a holdout in the PSID; the matched CPS shows nothing</h2>
+  <div class="two">
+    <div>
+      <p><b>A holdout for the choice of exposure.</b> The exposure (the rise over the two years before the window) was chosen after seeing results. A fair test fixes the rule on one period and applies it to another. The rule: among seven timings of the rise, take the one with the largest t-statistic for large losses in windows starting 1990-2005. That picks the rise over {v:d_ho_pick}. Applied only to windows starting 2006-2022, it gives {v:ho_test} pp per point (SE {v:ho_test_se}; bootstrap p {v:ho_test_p}) ({tab:holdout}). The large-rise dummy against all other windows is weaker in the holdout ({v:ho_test_big}, SE {v:ho_test_big_se}).</p>
+      <p><b>A second survey: the matched March CPS.</b> Households in the Current Population Survey are interviewed in two consecutive Marches, so one-year earnings changes can be built for men who stay at the same address (Madrian and Lefgren 2008; pairs exist for income years 1987-1992 and 1995-2013). The test uses men 25-60, private wage and salary workers, with earnings above the same floor in both years and no imputed earnings, their longest job&rsquo;s industry mapped to the same BEA industries, and the same exposure, dummies and clustering: {v:cps_main_n_post} windows from 1990, about three times the PSID&rsquo;s.</p>
+      <p><b>Result.</b> Nothing: {v:cps_main_loss30} pp per point (SE {v:cps_main_loss30_se}; bootstrap p {v:cps_main_loss30_p}) and {v:cps_main_loss30_band} after a large rise (SE {v:cps_main_loss30_band_se}), in both halves of the period, with or without imputed earnings and the self-employed ({tab:cps}). Other timings of the rise give nothing either. In the PSID, one-year changes in 1990-1995 do show the effect ({v:ho_psid1yr} pp per point, SE {v:ho_psid1yr_se}), so the difference is not only one year against two.</p>
+      <p><b>Why they may differ.</b> (1) The CPS loses men who move house, and men who lose a job are more likely to move. (2) Its industry is the longest job in the first year of the change, so a man already displaced that year can be coded to his new industry; the PSID uses the job held before the window. (3) CPS earnings are noisier and a fifth are imputed; dropping imputed records changes who is left. (4) The PSID result rests on about {v:sw_effn} effective industries. None of these is shown to be the reason. The honest reading is that the result is found in the PSID, passes a holdout there, and is not confirmed in the one other survey that can test it.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="holdout">Holdout: large losses per 1-pt rise, each timing, two halves estimated separately</div>
+      <div class="scroll">{block:tab_holdout}</div>
+      <p class="small">Each half has only its own windows (no pre-1990 term); rises and falls separately; same dummies and SEs as {tab:main}. The rule was applied to the first half only.</p>
+      <div class="tt" data-t="cps">The matched March CPS: one-year changes, men 1990-2013</div>
+      <div class="scroll">{block:tab_cps}</div>
+      <p class="small">Matched ASEC pairs (cps/data/asec_links.parquet). Men 25-60, class of worker private wage and salary (except the last row), earnings above $2,000 of 1992 in both years, no imputed earnings items (except where stated). Industry: Census 1980/2002/2007 codes to Census 2000 codes (Census crosswalk), then the PSID&rsquo;s BEA crosswalk. Relative earnings: log real earnings minus a year-specific age cubic. Industry, year, age-band and education dummies; SEs clustered by industry; wild bootstrap by industry. {v:cps_main_n_ind} industries.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cycle" data-toc="The job market at the start"><div class="wrap">
+  <h2>The job market at the start: losses larger and growth lower when unemployment was high, recovery not clearly slower</h2>
+  <div class="two">
+    <div>
+      <p><b>Why check.</b> Much of the large-rise evidence comes from 1998-2000 and 2016-2020, both tight labour markets. Displaced workers recover more slowly when jobs are scarce, so an AI wave in a slack market could do more harm than the average here suggests.</p>
+      <p><b>Measure.</b> National unemployment in the year the window starts; slack = at or above the median of the window start years from 1990 ({v:cy_u_median}%, {v:cy_n_slack_years} of {v:cy_n_years} years). {v:cy_share_big_slack}% of the large-rise windows start in slack years. (The PSID has the state, but state unemployment could not be downloaded here.)</p>
+      <p><b>Result</b> ({tab:cycle}). Per point of rise, large losses rise by {v:cy_loss30_slack} pp in slack markets and {v:cy_loss30_tight} in tight ones (difference {v:cy_loss30_diff}, SE {v:cy_loss30_diff_se}: not reliable). Average growth falls by {v:cy_g_ann_slack_abs}% a year in slack markets and does not fall in tight ones (difference {v:cy_g_ann_diff}, SE {v:cy_g_ann_diff_se}). Large gains rise only in tight markets. Recovery of the extra losses by six years (share of the log-point loss regained) is {v:d_cy_left6_slack}% in slack markets (SE {v:d_cy_left6_slack_se}) and {v:d_cy_left6_tight}% in tight ones (SE {v:d_cy_left6_tight_se}): no sign of slower recovery, but very imprecise.</p>
+      <p>So a software wave in a weak job market went with more harm on average, mostly through fewer upward moves and lower growth; the data cannot say whether the losses lasted longer.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="cycle">Effects by the job market at the start of the window, men 1990-2022</div>
+      <div class="scroll">{block:tab_cycle}</div>
+      <p class="small">Slopes per 1-pt rise (pp of men; growth % a year) estimated separately for windows starting in tight and slack years, in one regression with falls and pre-1990 changes; large rise = 0.3+ pts against all other windows. Last column: the rise slope interacted with unemployment at the start (centred), per point of unemployment. Year dummies absorb the level of unemployment.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="sample" data-toc="Who is in the sample"><div class="wrap">
+  <h2>Who is in the sample: the 2003 code change, men who drop out, and self-employment</h2>
+  <div class="two">
+    <div>
+      <p><b>The 2003 change in industry codes.</b> The PSID coded industries with 1970 Census codes to the 2001 interview and 2000 Census codes after. A window whose rows at t-2, t and t+2 use different code systems (windows starting 2000 and 2002, {v:smp_span_n} from 1990) could carry extra coding error. Without them the result is {v:smp_nospan_loss30} pp per point (SE {v:smp_nospan_loss30_se}; bootstrap p {v:smp_nospan_loss30_p}) and {v:smp_nospan_band} after a large rise. Dropping every window starting 1996-2002 gives {v:smp_no9602_loss30}.</p>
+      <p><b>Who drops out.</b> A window needs a man with earnings above the floor at t-2, t and t+2. Of men with such earnings at t (from 1990, aged 27-58), {v:smp_drop_in}% are in a window; {v:smp_drop_exit}% fall below the floor by t+2 (exits); {v:smp_drop_missing_t2}% are missing at t+2; {v:smp_drop_no_t2}% had no earnings above the floor at t-2; {v:smp_drop_no_origin}% have no private origin industry ({tab:drop}). Exits and men with a broken history before t are poorer, less often college graduates and more often in the bottom third: the sample under-represents the most precarious men. But among men with a private origin industry, a rise does not change who falls out: per point, {v:smp_dropreg_in} pp in the sample (SE {v:smp_dropreg_in_se}), {v:smp_dropreg_exit} exits (SE {v:smp_dropreg_exit_se}), {v:smp_dropreg_missing_t2} missing (SE {v:smp_dropreg_missing_t2_se}). So dropping out does not hide extra losses caused by the rise, though the level of risk for the most precarious men is understated.</p>
+      <p><b>Self-employment.</b> The PSID asks heads (and, in later waves, spouses) whether on their main job they work for someone else, for themselves, or both. That item is not in the extracts used here; it is on the list for the next extract. As a stand-in, from 1994 the PSID separates the labour part of business income: {v:smp_bus_share}% of windows from 1994 have a man with business labour income at t-2 or t. Without them the slope is {v:smp_nobus_loss30} (SE {v:smp_nobus_loss30_se}) against {v:smp_bus94_loss30} for all windows from 1994. In the CPS, which does record class of worker, adding the self-employed changes nothing ({sec:holdout}).</p>
+    </div>
+    <div>
+      <div class="tt" data-t="drop">Men with earnings at t: who ends up in a window</div>
+      <div class="scroll">{block:tab_drop}</div>
+      <p class="small">Men 27-58 with earnings above the $2,000-of-1992 floor in year t, t from 1990. Earnings third: within the year, by relative earnings at t. Median earnings in 2025 dollars.</p>
+    </div>
+  </div>
 </div></section>
 
 <div class="band partband"><div class="wrap"><p class="part">Part 7. The AI question</p></div></div>
@@ -642,6 +785,23 @@ earnings:              y(t) --> y(t+2)</p>
   </div>
 </div></section>
 
+<section class="band" id="occ" data-toc="AI-exposed occupations"><div class="wrap">
+  <h2>Did past software-rise losses fall on the occupations most exposed to AI? No: if anything on the least exposed</h2>
+  <div class="two">
+    <div>
+      <p><b>Why check.</b> Research on AI measures exposure by occupation and task, not by industry, and {sec:btos} shows that recent software rises are a weak guide to where AI is used. If past software-rise losses fell on the occupations that AI now reaches, the past would be a better preview of AI.</p>
+      <p><b>Measures.</b> Two published occupation scores: the AI Occupational Exposure index of Felten, Raj and Seamans (Strategic Management Journal 2021), and the exposure of occupations to large language models of Eloundou, Manning, Mishkin and Rock (&ldquo;GPTs are GPTs&rdquo;, Science 2024; human ratings, direct exposure plus half of exposure with added tools). Both are by 2010 SOC; they are mapped to Census 2010 occupation codes and then, through the Autor-Dorn crosswalks, to the PSID&rsquo;s 1970, 2000 and 2010 Census occupation codes. {v:occ_matched}% of windows from 1990 get a score; the two scores are highly correlated ({v:occ_corr}). Each man&rsquo;s occupation is the one held before the window; occupations are split into thirds within each year. Webb&rsquo;s (2020) software and AI exposure scores were not available for download here.</p>
+      <p><b>Result</b> ({tab:occ}). Within the same industries, the extra large losses per point were {v:occ_aioe_low} pp in the least AI-exposed third of occupations, {v:occ_aioe_mid} in the middle and {v:occ_aioe_high} in the most exposed (most minus least {v:occ_aioe_hml}, SE {v:occ_aioe_hml_se}). The language-model score gives the same pattern. The difference is not reliable, but the point estimates run the wrong way for the idea that past software losses preview AI exposure: past software rises hurt the less exposed, often manual and clerical-support jobs, at least as much.</p>
+      <p>So past software is a guide to how an industry-wide technology wave plays out for workers, not to which workers AI will reach.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="occ">Extra large losses by the AI exposure of the man&rsquo;s occupation, 1990-2022</div>
+      <div class="scroll">{block:tab_occ}</div>
+      <p class="small">Per 1-pt rise (and for a rise of 0.3+ pts against all other windows), slopes by third of the origin occupation&rsquo;s exposure, in one regression with the thirds&rsquo; own dummies, falls and pre-1990 changes; industry, year, age and education dummies; SEs clustered by man and industry.</p>
+    </div>
+  </div>
+</div></section>
+
 <section class="band" id="lit" data-toc="How this fits other research"><div class="wrap">
   <h2>How this fits other research on innovation, AI and workers</h2>
   <div class="two">
@@ -667,7 +827,8 @@ earnings:              y(t) --> y(t+2)</p>
       <h3 style="margin-top:0">What the evidence supports</h3>
       <ul>
         <li>In three decades of US data, a jump in an industry&rsquo;s software spending was followed by more large earnings losses among its men: about {v:sw_loss30_band_rise30_abs1} pp more after a large rise, on a base of {v:sw_loss30_rise_mean}%. Becoming more software-intensive did not make an industry&rsquo;s workers safer.</li>
-        <li>The losses were deep (about {v:size_avg_loss_abs} log points on average) and mostly temporary on the point estimates: about {v:d_rec4_share}% were recovered within four years and {v:d_rec6_share}% within six (95% interval {v:d_rec6_ci}), at least as much as ordinary large losses ({v:d_ord_rec4}% and {v:d_ord_rec6}%).</li>
+        <li>The extra losses were deep (about {v:d_mdepth} log points) and mostly temporary on the point estimates: the men affected regained about {v:d_rg4}% of the loss within four years and {v:d_rg6}% within six, more than ordinary large losers ({v:d_rg4_ord}% and {v:d_rg6_ord}%), though the six-year figure is very imprecise.</li>
+        <li>In household income the spouse and transfers absorbed about half of them, and they were unrelated to stock returns.</li>
         <li>They were not mainly exits from work. They came with fewer hours and lower hourly earnings, often with a change of industry.</li>
         <li>They reached low and high earners. Low earners also had more large gains; high earners did not, and their average growth was lower.</li>
         <li>Women showed a smaller effect; the point estimate is larger in office and administrative support jobs, but not reliably different from other jobs.</li>
@@ -675,15 +836,16 @@ earnings:              y(t) --> y(t+2)</p>
       </ul>
       <h3>What it does not support</h3>
       <ul>
-        <li><b>A proven effect of software.</b> The checks rule out several alternatives (earlier decline, falling sales, sector busts, a few industries). They cannot rule out other events that coincide with a jump in software spending.</li>
+        <li><b>A proven effect of software.</b> The checks rule out several alternatives (earlier decline, falling sales, sector busts, a few industries, the workforce mix behind own-account software). They cannot rule out other events that coincide with a jump in software spending.</li>
+        <li><b>A result confirmed in a second survey.</b> The matched March CPS shows no effect ({sec:holdout}). Until a second data set shows it, the result should be held as a well-checked finding in one survey.</li>
         <li><b>The opening question answered yes.</b> The report set out to see whether favourable industry outcomes coexist with more worker risk. It finds the worker risk and does not find the favourable outcomes at the horizon it can measure. Gains that arrive later, or that go to customers and other industries, are outside what it measures.</li>
         <li><b>A forecast for AI.</b> AI may differ from past software in the tasks it takes over, in who uses it, in speed, and in how it is bought (as a service, not as investment). The industries behind the result here include support services, schools and banks in the 1998-2000 and 2016-2020 software waves. Each difference could change who loses and how much.</li>
-        <li><b>A lasting change in earnings paths for most affected workers.</b> About two-thirds of the extra losses were gone within six years.</li>
-        <li><b>Effects by occupation within industries</b>, beyond the one office-work split for women. Industry averages blur the occupation and task exposure that AI research emphasises.</li>
-        <li><b>Anything about R&amp;D intensity</b>, or about workers outside the sample (later immigrants, government, and the self-employed as a separate group).</li>
+        <li><b>A lasting change in earnings paths for most affected workers.</b> On the point estimates most of the loss was made up within six years.</li>
+        <li><b>A preview of who AI will reach.</b> Past software-rise losses were not larger in the occupations most exposed to AI ({sec:occ}).</li>
+        <li><b>Anything about R&amp;D intensity</b>, or about workers outside the sample (later immigrants, government, and the self-employed as a separate group), or about the most precarious men, who drop out of the windows more often ({sec:sample}).</li>
       </ul>
       <div class="card warn">
-        <p><b>What would sharpen this.</b> (1) An occupation-level AI-exposure measure from published research, mapped to PSID occupation codes, to compare exposed and unexposed workers within the same industry. (2) The same analysis in a larger data set with industry codes, such as the matched Current Population Survey, to confirm the timing found here and to cover women and recent years better. (3) New PSID waves (2024 earnings onward) and BEA data as they come out, for a first direct look at the AI period. (4) Industry outcomes over horizons longer than four years, and for customers of the adopting industries.</p>
+        <p><b>What would sharpen this.</b> (1) A data set that follows displaced workers who move, with industry before displacement, such as Social Security earnings records linked to surveys or the Displaced Worker Supplement, to settle the difference between the PSID and the CPS. (2) The PSID&rsquo;s own self-employment item and state unemployment, in the next extract. (3) New PSID waves (2024 earnings onward) and BEA data as they come out, for a first direct look at the AI period. (4) Industry outcomes over horizons longer than four years, and for customers of the adopting industries.</p>
       </div>
     </div>
     <div>
@@ -709,6 +871,7 @@ earnings:              y(t) --> y(t+2)</p>
           <tr><td>The lower half moves down</td><td>10th percentile {v:sw_rif_p10_1} (p {v:sw_rif_p10_p}), 25th {v:sw_rif_p25_1}, median {v:sw_rif_p50_1}</td><td>Moderate</td></tr>
           <tr class="grp"><td colspan="3"><b>Stage 5. Temporary or lasting</b></td></tr>
           <tr><td>Variance decomposition separates the two</td><td>Transitory {v:sw_pt_two_tr} (SE {v:sw_pt_two_tr_se}), permanent {v:sw_pt_two_pm} (SE {v:sw_pt_two_pm_se})</td><td>Inconclusive</td></tr>
+          <tr><td>Most of the loss is regained (log points)</td><td>Extra losers regain {v:d_rg4}% by four years, {v:d_rg6}% by six (bootstrap interval {v:d_rg6_lo} to {v:d_rg6_hi}%); ordinary losers {v:d_rg4_ord}% and {v:d_rg6_ord}%; 10th percentile at six years {v:rc_rise_p10_6} (SE {v:rc_rise_p10_6_se})</td><td>Suggestive</td></tr>
           <tr><td>Many extra losses are recovered within six years</td><td>Same men, point estimates: {v:d_rec4_share}% recovered within four years (95% interval {v:d_rec4_lo} to {v:d_rec4_hi}%), {v:d_rec6_share}% within six ({v:d_rec6_lo} to {v:d_rec6_hi}%; ordinary large losses {v:d_ord_rec4}% and {v:d_ord_rec6}%; recovered estimate {v:sw_same_rec6} pp, bootstrap p {v:sw_same_rec6_p})</td><td>Moderate</td></tr>
           <tr class="grp"><td colspan="3"><b>Stage 6. Which workers</b></td></tr>
           <tr><td>Low earners: more losses and more gains</td><td>Losses {v:sw_who_loss30_earn3_bottom} (p {v:sw_who_loss30_earn3_bottom_p}), gains {v:sw_who_gain30_earn3_bottom} (p {v:sw_who_gain30_earn3_bottom_p})</td><td>Moderate</td></tr>
@@ -717,18 +880,30 @@ earnings:              y(t) --> y(t+2)</p>
           <tr><td>High earners: more losses, slower growth</td><td>Losses {v:sw_who_loss30_earn3_top} (p {v:sw_who_loss30_earn3_top_p}), growth {v:sw_who_g_ann_earn3_top} (SE {v:sw_who_g_ann_earn3_top_se})</td><td>Weak to moderate</td></tr>
           <tr><td>Women: a smaller effect than men</td><td>All women {v:sw_women_loss30} (SE {v:sw_women_loss30_se}); women minus men {v:d_women_minus_men} (pooled, p {v:sw_women_minus_men_loss30_p})</td><td>Weak to moderate</td></tr>
           <tr><td>Women: larger in office jobs</td><td>Office minus other {v:sw_women_office_minus_other} (SE {v:sw_women_office_minus_other_se}; p {v:sw_women_office_minus_other_p})</td><td>Not shown</td></tr>
+          <tr class="grp"><td colspan="3"><b>Further checks</b></td></tr>
+          <tr><td>Holds for purchased software</td><td>{v:swt_pur_loss30} per point (p {v:swt_pur_loss30_p})</td><td>Moderate</td></tr>
+          <tr><td>Holds in a holdout period</td><td>Rule fixed on 1990-2005; 2006-2022: {v:ho_test} (p {v:ho_test_p})</td><td>Moderate</td></tr>
+          <tr><td>Holds in a second survey (matched CPS)</td><td>{v:cps_main_loss30} per point (SE {v:cps_main_loss30_se}; p {v:cps_main_loss30_p})</td><td>Not confirmed</td></tr>
+          <tr><td>Larger in slack job markets</td><td>Slack {v:cy_loss30_slack}, tight {v:cy_loss30_tight} (difference SE {v:cy_loss30_diff_se}); growth difference {v:cy_g_ann_diff} (SE {v:cy_g_ann_diff_se})</td><td>Suggestive</td></tr>
+          <tr><td>Larger in AI-exposed occupations</td><td>Most minus least exposed {v:occ_aioe_hml} (SE {v:occ_aioe_hml_se})</td><td>No; if anything the reverse</td></tr>
+          <tr class="grp"><td colspan="3"><b>Life-cycle translation</b></td></tr>
+          <tr><td>Household income absorbs part of the losses</td><td>Large household losses {v:hh_rise_loss} (p {v:hh_rise_loss_p}) against own earnings {v:hh_rise_loss_own}, same men</td><td>Moderate</td></tr>
+          <tr><td>Losses tied to stock returns</td><td>Market high minus low {v:ret_w_mkt_diff} (SE {v:ret_w_mkt_diff_se}); industry returns around rises not different</td><td>No evidence</td></tr>
           <tr class="grp"><td colspan="3"><b>Other</b></td></tr>
           <tr><td>R&amp;D rises raise risk</td><td>{v:rdgo_loss30_rise} (p {v:rdgo_loss30_rise_p}); about {v:rdgo_effn} industries; losses before the rise</td><td>Not reliable</td></tr>
           <tr><td>AI-era software rises are beyond past experience</td><td>{v:big_2025}% of output with large rises in 2023-25, against {v:big_9022}% on average and {v:big_2020}% in 2020</td><td>Not so far</td></tr>
         </tbody>
       </table></div>
       <div class="card note" style="margin-top:16px">
-        <p><b>For a life-cycle model.</b> The level results ({sec:levels}) support a lower baseline of transitory risk in technology-intensive industries. This report supports adding, as a scenario and not as an estimate, an extra risk for workers whose industry has a large software rise (about {v:d_band_men}% of worker-years in 1990-2022):</p>
+        <p><b>For a life-cycle model.</b> The level results ({sec:levels}) support a lower baseline of transitory risk in technology-intensive industries. This report supports adding, as a scenario and not as an estimate, a displacement jump for workers whose industry has a large software rise (about {v:d_band_men}% of worker-years in 1990-2022; parameters in <code>dataset/tech_jump_scenario.json</code>, {sec:jump}):</p>
         <ul>
-          <li><b>Probability.</b> About {v:d_lc_band} more workers in every 1,000 have a large loss over the next two years.</li>
-          <li><b>Size.</b> A large loss averages about {v:size_avg_loss_abs} log points relative to peers (median {v:size_med_loss_abs}), roughly half of earnings.</li>
-          <li><b>Duration.</b> The point estimate is that about {v:d_rec6_share}% of the extra losses are recovered within six years (about {v:d_rec4_share}% within four), against {v:d_ord_rec6}% ({v:d_ord_rec4}%) for ordinary large losses; the other {v:d_last6_share}%, about {v:d_lc_last} in every 1,000 workers, are still there. That some are recovered is reliable (bootstrap p {v:sw_same_rec6_p}); how many is not. That is closer to a deep temporary shock with a persistent part than to a permanent shock. The six-year share is imprecise (95% interval for the share recovered {v:d_rec6_ci}), so a model should treat it as a range and test results across it, not as a fixed input.</li>
-          <li><b>Who.</b> Low and high earners both. No offsetting gain in average earnings.</li>
+          <li><b>Probability.</b> About {v:d_lc_band} more workers in every 1,000 have a large loss over the next two years (baseline A, against windows with flat software/sales; about {v:d_bl_lower}% fewer against all other windows).</li>
+          <li><b>Size.</b> The extra losses average about {v:d_mdepth} log points of own earnings relative to peers ({v:d_odepth} for all large losses), mostly 30-70 deep. In household income the men affected are about {v:jump_hpath_0} log points down after two years.</li>
+          <li><b>Duration.</b> In log points the men affected regain about {v:d_rg4}% of the loss within four years and {v:d_rg6}% within six, against {v:d_rg4_ord}% and {v:d_rg6_ord}% for ordinary large losers. Counting instead men back above the 30-point line, {v:d_rec6_share}% have recovered within six years (95% interval {v:d_rec6_ci}). Both six-year figures are imprecise, so a model should test full recovery and a lasting part as large as for ordinary losses, not fix one value.</li>
+          <li><b>Cost.</b> About {v:d_usd_pt_recovers_pv} to {v:d_usd_pt_lasts_pv} in present value per man affected (median earnings in large-rise industries), {v:d_usd_pt_recovers_exp} to {v:d_usd_pt_lasts_exp} for each man in such an industry. In the model, one episode costs {v:jump_g5_once40_cost}-{v:jump_g5_once40_ordinary_cost}% of consumption and barely moves the stock share.</li>
+          <li><b>Correlation with stocks.</b> None found: treat as independent background risk ({sec:returns}).</li>
+          <li><b>Who.</b> Low and high earners both have more large losses. Men as a whole have no offsetting gain in average earnings ({v:sw_g_ann_rise}% a year per point, SE {v:sw_g_ann_rise_se}), and high earners grow more slowly. Low earners are the exception: their average does not fall ({v:sw_who_g_ann_earn3_bottom}% a year, SE {v:sw_who_g_ann_earn3_bottom_se}) because they also have many more large gains. So for low earners the jump is better modelled as extra two-sided churn than as a pure downside.</li>
+          <li><b>Confidence.</b> Found in the PSID and in a holdout there; not found in the matched CPS ({sec:holdout}).</li>
         </ul>
         <p>Whether AI deserves a larger or smaller version of that component is a judgement the data cannot make.</p>
       </div>
@@ -736,7 +911,67 @@ earnings:              y(t) --> y(t+2)</p>
   </div>
 </div></section>
 
-<div class="band partband"><div class="wrap"><p class="part">Part 8. Method and code</p></div></div>
+<div class="band partband"><div class="wrap"><p class="part">Part 8. What it means for life-cycle saving and investing</p></div></div>
+
+<section class="band" id="hh" data-toc="Household income"><div class="wrap">
+  <h2>Household income: the spouse and transfers absorb about half of the extra large losses</h2>
+  <div class="two">
+    <div>
+      <p><b>Why.</b> The rest of the report uses a man&rsquo;s own earnings. The project&rsquo;s income process, like Cocco, Gomes and Maenhout (2005), uses household income: head and spouse earnings plus unemployment and workers&rsquo; compensation, Social Security, SSI, other welfare, child support and help from relatives. That is what a life-cycle model should feed on.</p>
+      <p><b>Sample.</b> Men who are the family head at t-2, t and t+2, household income above the same floor, relative household income = log real income minus a year-specific cubic in the head&rsquo;s age ({v:hh_n_post} windows from 1990).</p>
+      <p><b>Result</b> ({tab:hh}). In the same windows, large own-earnings losses rise by {v:hh_rise_loss_own} pp per point, but large household-income losses by only {v:hh_rise_loss} (SE {v:hh_rise_loss_se}; bootstrap p {v:hh_rise_loss_p}): about {v:d_hh_cushion}% of the extra large losses do not reach household income at the 30-log-point line. After a large rise: {v:hh_band_loss_own} and {v:hh_band_loss}. The average change in household income falls by {v:hh_rise_mean_abs} log points per point (SE {v:hh_rise_mean_se}).</p>
+      <p><b>The men who lose.</b> For the men pushed into a large own-earnings loss by a large rise, household income is {v:hh_band_path_2} log points below year t after two years, {v:hh_band_path_4} after four and {v:hh_band_path_6} after six ({tab:hhpath}); for ordinary large own-earnings losers, {v:hh_ord_path_2}, {v:hh_ord_path_4} and {v:hh_ord_path_6}. The household setback is a little smaller than the earnings setback and, on the point estimates, mostly made up within four years. All three extra-loser numbers have wide intervals.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="hh">Household income and own earnings, the same men, 1990-2022</div>
+      <div class="scroll">{block:tab_hh}</div>
+      <p class="small">Male heads at t-2, t and t+2. Household income: the project&rsquo;s CGM definition (cgm_inc). pp of men (rows 1-2) or log points (rows 3-4) per 1-pt rise, and after a rise of 0.3+ pts against the flat group. Same dummies and SEs as {tab:main}.</p>
+      <div class="tt" data-t="hhpath">Household income of the men pushed into a large own-earnings loss</div>
+      <div class="scroll">{block:tab_hhpath}</div>
+      <p class="small">Log points below year t, relative to households with a head of the same age. Extra losers: effect on (large own-earnings loss at two years &times; household change) divided by the effect on the loss share; delta-method SEs. {v:hh_path_n_post} windows from 1990 with the man followed to t+6.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="jump" data-toc="A jump in the income process"><div class="wrap">
+  <h2>A jump in the income process: small costs for one episode, a stock share that barely moves</h2>
+  <div class="two">
+    <div>
+      <p><b>The component.</b> The income process (log household income = age profile + permanent random walk + transitory shock, baseline variances {v:jump_s2p} and {v:jump_s2t}) has normal shocks; the finding here is a jump in the left tail. The added component: with probability {v:jump_p_big}% after a large software rise, household income falls by {v:jump_hpath_0} log points for two years, {v:jump_hpath_1} for the next two and {v:jump_hpath_2} for the two after that; then either nothing more is lost or the {v:jump_hpath_2} becomes permanent. A comparison path uses ordinary large losses ({v:jump_opath_0}, {v:jump_opath_1}, {v:jump_opath_2}, the last permanent). The parameters are in <code>dataset/tech_jump_scenario.json</code>.</p>
+      <p><b>The model.</b> A standard life-cycle consumption and portfolio model in the style of Cocco, Gomes and Maenhout (2005): work from 25 to 64, retire at 65 on 69% of permanent income, live to 90; CRRA utility with risk aversion 5 or 10, discount factor 0.96; a riskless asset at 2% and stocks with a 4% premium and 15.7% volatility, independent of labour income (as {sec:returns} finds); no borrowing. Welfare cost is the share of consumption in every period and state the household would give up to remove the jump.</p>
+      <p><b>Results</b> ({tab:jump}). One large rise at 40 costs {v:jump_g5_once40_cost}% of consumption with risk aversion 5 if the loss recovers, {v:jump_g5_once40_lasting_cost}% if the six-year part lasts and {v:jump_g5_once40_ordinary_cost}% if it recovers only as ordinary losses do. Average exposure in 1990-2022 (7% of worker-years) costs {v:jump_g5_avg_cost}%. A worker whose industry has a large rise every two years, an upper bound, would pay {v:jump_g5_every_cost}% ({v:jump_g5_every_ordinary_cost}% on the ordinary-loss path; {v:jump_g10_every_ordinary_cost}% with risk aversion 10). The stock share hardly moves: it is about {v:d_j5_base30}%, {v:d_j5_base45}% and {v:d_j5_base60}% at 30, 45 and 60 with risk aversion 5, and changes by at most a few points in every scenario except repeated slow-recovery jumps with risk aversion 10, where it falls by about {v:d_j10_drop30} points at 30.</p>
+      <p><b>Reading.</b> Because the jump is temporary on the point estimates and unrelated to stock returns, it works like extra idiosyncratic income risk that savings can buffer. It matters for portfolio choice only if it recurs and lasts. With risk aversion 10 a one-off loss that recovers costs less than with risk aversion 5, because the more risk-averse household already holds a larger precautionary buffer that absorbs a short loss; the costs rise steeply with risk aversion once losses last or recur. The model has no unemployment insurance, no housing and no mortality risk before 90, so treat the numbers as orders of magnitude; the inputs are point estimates with wide intervals.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="jump">The jump in a life-cycle consumption and portfolio model</div>
+      <div class="scroll">{block:tab_jump}</div>
+      <p class="small">Household income process: dataset/income_process_model.json, baseline 1969-2022, all. Jump probability = the large-rise estimate ({v:jump_p_big}%); &ldquo;average exposure&rdquo; multiplies it by 7% of worker-years; &ldquo;every two years&rdquo; applies it every other year from 25 to 63. Income lost: expected present value at 2% of working-life household income lost, against no jump. Stock share: average share of savings in stocks among simulated households with savings (20,000 lives); change against no jump, in percentage points. Solved on a grid normalized by permanent income (ai_jump.py).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="returns" data-toc="Stock returns"><div class="wrap">
+  <h2>Do the losses come when stocks do well or badly? Neither: no link with market or industry returns</h2>
+  <div class="two">
+    <div>
+      <p><b>Why it matters.</b> The portfolio answer depends on when labour-income losses arrive. If workers in exposed industries lose while the firms adopting the technology gain, their human capital is short that factor (as in the creative-destruction work of Kogan, Papanikolaou and coauthors). If losses cluster in downturns, they add to stock-market risk (countercyclical skewness, as in Catherine 2022). Either would change how much a worker should hold in stocks.</p>
+      <p><b>Data.</b> Annual value-weighted returns of the Fama-French 48 industry portfolios and the market (Ken French data library), each BEA industry matched to the portfolio that covers its activities ({v:ret_ind_n_port} portfolios).</p>
+      <p><b>Industry returns around a rise</b> ({tab:ret_ind}). Relative to the market, an industry&rsquo;s stocks earn {v:ret_ind_during_rise} log points per point of rise while software/sales rises (SE {v:ret_ind_during_rise_se}), {v:ret_ind_next2_rise} over the next two years (SE {v:ret_ind_next2_rise_se}) and {v:ret_ind_next4_rise} over the next four (SE {v:ret_ind_next4_rise_se}). None is reliable: the stock market did not reward or punish these industries for their software rises.</p>
+      <p><b>Worker losses and returns</b> ({tab:ret_w}). The extra large losses per point are {v:ret_w_mkt_up} pp when the market return over the window was above its median and {v:ret_w_mkt_down} when it was below (difference {v:ret_w_mkt_diff}, SE {v:ret_w_mkt_diff_se}); {v:ret_w_ind_up} and {v:ret_w_ind_down} when the man&rsquo;s own industry beat or trailed the market (difference {v:ret_w_ind_diff}, SE {v:ret_w_ind_diff_se}). {v:ret_share_big_up}% of the large-rise windows had an above-median market return.</p>
+      <p><b>Reading.</b> With 33 years of data the test is weak, but nothing points to these losses being tied to stock returns. For a portfolio model they are best treated as independent background risk, which is how {sec:jump} treats them.</p>
+    </div>
+    <div>
+      <div class="tt" data-t="ret_ind">Industry stock returns around a software rise, 1990-2022</div>
+      <div class="scroll">{block:tab_ret_ind}</div>
+      <p class="small">Portfolio-by-year panel: the portfolio&rsquo;s log return minus the market&rsquo;s, summed over the years shown, on the rise and fall of software/sales over t-2 to t (BEA industries sharing a portfolio averaged); portfolio and year dummies; SEs clustered by portfolio.</p>
+      <div class="tt" data-t="ret_w">Extra large losses by stock returns over the earnings window, men 1990-2022</div>
+      <div class="scroll">{block:tab_ret_w}</div>
+      <p class="small">Market and own-industry log returns over years t+1 and t+2, split at the median of the window years; the rise slope estimated separately for each half in one regression; last column: rise slope interacted with the return (per 10 log points).</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="band partband"><div class="wrap"><p class="part">Part 9. Method and code</p></div></div>
 
 <section class="band" id="method" data-toc="Method, limits and code"><div class="wrap">
   <h2>Method, limits and code</h2>
@@ -753,10 +988,11 @@ earnings:              y(t) --> y(t+2)</p>
       <ul>
         <li>Associations within industries over time, not proven causal effects ({sec:robust}).</li>
         <li>The exposure (the rise over the two years before the window) was chosen after an earlier version showed where the effect was. The original four-year measure gives the same sign at less than half the size ({v:chk_four}).</li>
-        <li>78 industry groups; the software result rests on about {v:sw_effn} effectively, the R&amp;D result on about {v:rdgo_effn}.</li>
+        <li>79 BEA industries (74 plus five splits), grouped into 76 clusters for the standard errors ({sec:data}); the software result rests on about {v:sw_effn} industries effectively, the R&amp;D result on about {v:rdgo_effn}.</li>
+        <li>Not confirmed in the matched March CPS, which has one-year changes, loses men who move and codes industry in the year of the change ({sec:holdout}).</li>
         <li>BEA allocates software and R&amp;D investment to industries partly by modelling, and builds in-house software from programmers&rsquo; pay; gross output before 1997 is extended with experimental data; men&rsquo;s industries are mapped from Census codes, a few split equally across BEA industries.</li>
-        <li>Unweighted original PSID sample (weights are a check), which leaves out later immigrants; no flag for self-employment, firm size or tenure.</li>
-        <li>Two-year windows; the four- and six-year follow-ups lose men who leave the sample, although leaving is unrelated to the rise.</li>
+        <li>Unweighted original PSID sample (weights are a check), which leaves out later immigrants; the PSID&rsquo;s self-employment item, firm size and tenure are not in the extracts used (business labour income stands in for self-employment, {sec:sample}); national, not state, unemployment.</li>
+        <li>Two-year windows; men with broken work histories are under-represented, and the four- and six-year follow-ups lose men who leave the sample, although leaving is unrelated to the rise ({sec:sample}).</li>
         <li>Industry outcomes cover {v:ind_n_ind} industries to {v:ind_last_year} and horizons up to four years.</li>
         <li>Many groups and outcomes are examined; {sec:robust} counts the formal tests.</li>
         <li>Departures from the plan: industry R&amp;D comes from BEA, which draws on the NSF surveys and covers every industry and year on one basis; patent-based measures are not used because industry-level patent values need licensed firm data; large changes use &plusmn;30 log points, with 20 and 50 as a check on losses.</li>
@@ -767,11 +1003,13 @@ earnings:              y(t) --> y(t+2)</p>
       <p>Repository <code>richyuen/income-trends</code>, folder <code>tech_risk/</code>:</p>
       <ul>
         <li><code>scripts/ai_changes.py</code> (about 8 minutes with 9,999 bootstrap draws): every estimate in this report, in blocks that can be run one at a time; writes <code>output/ai_est_*.csv</code> (one row per estimate: coefficient, SE, bootstrap p, windows, average of the outcome) and the supporting tables <code>ai_leverage.csv</code>, <code>ai_bandcomp.csv</code>, <code>ai_bea_*.csv</code>, <code>ai_industry_panel.csv</code>.</li>
+        <li><code>scripts/ai_review.py</code>: the follow-ups of the December 2026 review, in blocks (recovery in log points, size and dollars, baselines, job market, sample checks, software by type, holdout, stock returns, AI-exposed occupations, household income); same output format.</li>
+        <li><code>scripts/ai_cps.py</code>: the matched March CPS test (uses <code>cps/data</code>). <code>scripts/ai_jump.py</code>: the life-cycle consumption and portfolio model with the jump; writes <code>dataset/tech_jump_scenario.json</code>.</li>
         <li><code>scripts/intensity_changes.py</code>: the event study around the largest surges.</li>
         <li><code>scripts/build_ai_report.py</code> + <code>scripts/ai_report_template.html</code>: build this page; every number in the text, tables and charts is filled in from the output files.</li>
-        <li>Data: PSID worker panel (not in the repository, under the PSID terms of use); BEA intensity by industry <code>psid/tech/bea_tech_intensity.csv</code>; BEA-BLS integrated industry-level production account (downloaded by the script).</li>
+        <li>Data: PSID worker panel (not in the repository, under the PSID terms of use); BEA intensity by industry <code>psid/tech/bea_tech_intensity.csv</code>; BEA-BLS integrated industry-level production account, BEA detailed fixed-asset investment by type, Fama-French industry returns, Census and Autor-Dorn occupation crosswalks, and the Felten-Raj-Seamans and Eloundou et al. exposure scores (all downloaded by the scripts).</li>
       </ul>
-      <p class="small">Built 2026-12-04.</p>
+      <p class="small">Estimates computed {v:d_est_first} to {v:d_est_date} from the worker panel built {v:d_panel_date}; page built {v:d_built}.</p>
     </div>
   </div>
 </div></section>

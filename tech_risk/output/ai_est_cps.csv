@@ -2,7 +2,7 @@ key,coef,se,p_wild,n,mean_y,k
 cps.n_linked_men,238824,,,,,0
 cps.main.n,120791,,,,,0
 cps.main.n_post,102757,,,,,0
-cps.main.loss30,-0.22261,0.56914,0.715,120791,15.6369,2
+cps.main.loss30,-0.22261,0.56914,0.7027,120791,15.6369,2
 cps.main.loss30.band,-0.695918,0.535963,,8648,,2
 cps.main.gain30,-0.429699,0.591499,,120791,15.8111,2
 cps.main.gain30.band,-0.308073,0.519383,,8648,,2

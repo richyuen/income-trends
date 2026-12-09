@@ -202,8 +202,8 @@ def main():
             v, sh, inc = res[nm]
             cost = 1 - (v / v0) ** (1 / (1 - gamma))
             disc = (1 / RF) ** np.arange(1, len(inc) + 1)
-            put(f"jump.g{gamma}.{nm}.cost", cost * 100, k=3)
-            put(f"jump.g{gamma}.{nm}.incloss", (1 - (inc * disc).sum() / (inc0 * disc).sum()) * 100, k=3)
+            put(f"jump.g{gamma}.{nm}.cost", cost * 100, k=2)
+            put(f"jump.g{gamma}.{nm}.incloss", (1 - (inc * disc).sum() / (inc0 * disc).sum()) * 100, k=2)
             for age in (30, 45, 60):
                 put(f"jump.g{gamma}.{nm}.share{age}", sh[age - A0] * 100, k=1)
             for age, s_ in zip(range(A0, AD), sh):
