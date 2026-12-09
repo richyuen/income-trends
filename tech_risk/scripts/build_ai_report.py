@@ -249,6 +249,165 @@ def pf(p):
     return "&lt;0.001" if p < 0.001 else f"{p:.3f}"
 
 
+def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
+    """Tables, figures and values for the follow-ups of the 2026-12-09 review (ai_review.py, ai_cps.py, ai_jump.py)."""
+    import datetime
+    import json
+    has = lambda k: k in E.index
+    # ---- build and estimate dates (footer)
+    run = json.load(open(os.path.join(OUT, "ai_run.json")))
+    V["d_est_date"] = max(r["finished"] for r in run.values())
+    V["d_est_first"] = min(r["finished"] for r in run.values())
+    V["d_panel_date"] = sorted({r["panel_built"] for r in run.values()})[-1]
+    V["d_built"] = datetime.date.today().isoformat()
+    # ---- item 1: recovery in log points
+    reg_ = lambda h: 100 - e(f"rc.rise.left.{h}") * 100
+    V["d_rg4"], V["d_rg6"] = f(reg_(4), 0), f(reg_(6), 0)
+    V["d_rg4_band"], V["d_rg6_band"] = f(100 - e("rc.band.left.4") * 100, 0), f(100 - e("rc.band.left.6") * 100, 0)
+    V["d_rg4_ord"], V["d_rg6_ord"] = f(100 - e("rc.ord.left.4") * 100, 0), f(100 - e("rc.ord.left.6") * 100, 0)
+    for h in (4, 6):
+        lo, hi = e(f"rc.rise.left.{h}.lo"), e(f"rc.rise.left.{h}.hi")
+        V[f"d_rg{h}_lo"], V[f"d_rg{h}_hi"] = f(100 - hi * 100, 0), f(100 - lo * 100, 0)
+        V[f"d_rg{h}_open"] = "yes" if (hi >= 1.99 or lo <= -0.99) else "no"
+        V[f"d_rg{h}_se"] = f(se(f"rc.rise.left.{h}") * 100, 0)
+    rows = []
+    for h in (2, 4, 6):
+        rows.append([td(f"{h} years"), cc(f"rc.rise.mean.{h}", 1), cc(f"rc.rise.p10.{h}", 1), cc(f"rc.rise.p25.{h}", 1),
+                     cc(f"rc.rise.depth.{h}", 0), cc(f"rc.band.depth.{h}", 0), td(f(e(f"rc.ord.depth.{h}"), 0))])
+    B["tab_recov"] = table(["Change from year t to", "Mean, per 1-pt rise", "10th percentile, per 1-pt rise",
+                            "25th percentile, per 1-pt rise", "Extra losers: average change (slope)",
+                            "Extra losers: average change (large rise vs flat)", "Ordinary large losers: average change"], rows)
+    B["fig_recpath"] = dotwhisker(
+        [hdr("Men pushed into a large loss by a software rise (slope)")]
+        + [dict(label=f"Change to {h} years", est=e(f"rc.rise.depth.{h}"), se=se(f"rc.rise.depth.{h}"), series="s1") for h in (2, 4, 6)]
+        + [hdr("Ordinary large losers (no SE: a sample average)")]
+        + [dict(label=f"Change to {h} years", est=e(f"rc.ord.depth.{h}"), se=0.0001, series="s2") for h in (2, 4, 6)],
+        "Average change in relative log earnings of the extra losers and of ordinary large losers, 2, 4 and 6 years after the start",
+        "log points relative to peers, from year t", lw=300)
+    # ---- item 2: size, thresholds, dollars
+    rows = []
+    for c in (20, 30, 50, 70, 100):
+        rows.append([td(f"{c}+ log points"), td(V[f"sz_rate{c}"]), cc(f"sz.rise.loss{c}"), cc(f"sz.band.loss{c}"), pcell(f"sz.band.loss{c}")])
+    for lo, hi in [(30, 50), (50, 70), (70, 100), (100, None)]:
+        lab = f"{lo}-{hi} log points" if hi else f"{lo}+ log points"
+        rows.append([td(f"<i>Only</i> {lab}"), td(V[f"sz_ratebin{lo}"]), cc(f"sz.rise.bin{lo}"), cc(f"sz.band.bin{lo}"), td("&ndash;")])
+    B["tab_size"] = table(["Two-year loss of", "Share of men from 1990, %", "Per 1-pt rise, pp", "After a large rise, pp", "Bootstrap p (large rise)"], rows)
+    V["d_mdepth"] = f(-e("sz.rise.depth"), 0)
+    V["d_mdepth_se"] = f(se("sz.rise.depth"), 0)
+    V["d_mdepth_band"] = f(-e("sz.band.depth"), 0)
+    V["d_odepth"] = f(-e("sz.ord.depth"), 0)
+    V["d_share_3070"] = f((e("sz.band.bin30") + e("sz.band.bin50")) / e("sz.band.loss30") * 100, 0)
+    usd = lambda x: f"${x / 1000:,.0f}k" if x < 1e6 else f"${x / 1e6:.2f}m"
+    for k in ["pt.recovers", "pt.lasts", "ord.recovers", "ord.lasts"]:
+        for q in ["pv", "six", "exp"]:
+            V[f"d_usd_{k.replace('.', '_')}_{q}"] = usd(e(f"usd.{k}.{q}")) if q != "exp" else f"${e(f'usd.{k}.{q}'):,.0f}"
+        V[f"d_usd_{k.replace('.', '_')}_pct"] = f(e(f"usd.{k}.pct"), 0)
+    V["d_earn_big"] = f"${e('sz.earn_med_big') / 1000:,.0f}k"
+    V["d_age_big"] = f(e("sz.age_med_big"), 0)
+    rows = []
+    for k, lab in [("pt.recovers", "Point-estimate path; nothing lost after six years"),
+                   ("pt.lasts", "Point-estimate path; the six-year loss lasts to 65"),
+                   ("ord.recovers", "Path of ordinary large losses; nothing lost after six years"),
+                   ("ord.lasts", "Path of ordinary large losses; the six-year loss lasts to 65")]:
+        kk = k.replace(".", "_")
+        rows.append([td(lab), td(V[f"d_usd_{kk}_six"]), td(V[f"d_usd_{kk}_pv"]), td(V[f"d_usd_{kk}_pct"]), td(V[f"d_usd_{kk}_exp"])])
+    B["tab_usd"] = table(["Loss path of one extra loser", "Earnings lost in the first six years", "Present value to 65 (3% a year)",
+                          "Share of the present value of his earnings to 65, %", "Expected cost per man in a large-rise industry"], rows)
+    # ---- item 8: job market
+    rows = []
+    for oc, lab in [("loss30", "Large loss, pp"), ("gain30", "Large gain, pp"), ("g_ann", "Growth, % a year")]:
+        rows.append([td(lab), cc(f"cy.{oc}.tight"), cc(f"cy.{oc}.slack"), cc(f"cy.{oc}.diff"), cc(f"cy.{oc}.big_tight"),
+                     cc(f"cy.{oc}.big_slack"), cc(f"cy.{oc}.inter")])
+    B["tab_cycle"] = table(["Outcome", "Per 1-pt rise: tight market", "Slack market", "Slack minus tight", "Large rise: tight",
+                            "Large rise: slack", "Change in the slope per 1 pt of unemployment"], rows)
+    V["d_cy_left6_tight"], V["d_cy_left6_slack"] = f(100 - e("cy.left6.tight") * 100, 0), f(100 - e("cy.left6.slack") * 100, 0)
+    V["d_cy_left6_tight_se"], V["d_cy_left6_slack_se"] = f(se("cy.left6.tight") * 100, 0), f(se("cy.left6.slack") * 100, 0)
+    # ---- item 10: sample
+    rows = []
+    for s_, lab in [("in", "In the sample (earnings known at t+2)"), ("exit", "Exit: earnings below the floor at t+2"),
+                    ("missing_t2", "Missing at t+2 (left the survey, no interview, or earnings unknown)"),
+                    ("no_t2", "No earnings above the floor at t-2 (broken history before)"),
+                    ("no_origin", "No private origin industry at t-2 (government, private household, unknown)")]:
+        rows.append([td(lab), td(V[f"smp_drop_{s_}"]), td(V[f"smp_drop_{s_}_bottom"]), td(V[f"smp_drop_{s_}_college"]),
+                     td(V[f"smp_drop_{s_}_age"]), td(f"${e(f'smp.drop.{s_}.earn_med') / 1000:,.0f}k")])
+    B["tab_drop"] = table(["Men with earnings at t (from 1990, aged 27-58)", "Share, %", "In the bottom earnings third at t, %",
+                           "College degree, %", "Average age", "Median earnings at t"], rows)
+    # ---- item 6: software by type
+    rows = []
+    for oc in ["loss30", "gain30", "g_ann", "drop_half"]:
+        rows.append([td(OUTLAB[oc]), cc(f"swt.pur.{oc}"), pcell(f"swt.pur.{oc}"), cc(f"swt.own.{oc}"), pcell(f"swt.own.{oc}"),
+                     cc(f"swt.joint.pur.{oc}"), cc(f"swt.joint.own.{oc}")])
+    B["tab_swtype"] = table(["Outcome", "Purchased software (prepackaged + custom)", "Bootstrap p", "Own-account software",
+                             "Bootstrap p", "Both together: purchased", "Both together: own-account"], rows)
+    V["d_swt_pur_sd"] = f(e("swt.pur.loss30") * e("swt.sd.pur"), 1)
+    V["d_swt_own_sd"] = f(e("swt.own.loss30") * e("swt.sd.own"), 1)
+    # ---- item 7: holdout and CPS
+    TL = dict([("L2", "t-4 to t-2"), ("L0", "t-2 to t"), ("D", "t to t+2"), ("c4", "t-2 to t+2"), ("pre4", "t-4 to t"),
+               ("pre6", "t-6 to t"), ("lag4", "t-6 to t-2")])
+    rows = [[td(f"Rise over {lab}" + (" <b>(picked)</b>" if list(TL).index(k) == int(e("ho.pick")) else "")),
+             cc(f"ho.{k}.h1"), cc(f"ho.{k}.h2")] for k, lab in TL.items()]
+    B["tab_holdout"] = table(["Timing of the software/sales rise", "Windows starting 1990-2005 (used to pick)", "Windows starting 2006-2022 (holdout)"], rows)
+    V["d_ho_pick"] = list(TL.values())[int(e("ho.pick"))]
+    rows = []
+    for k, lab in [("cps.main.loss30", "Large loss (30+ log points)"), ("cps.main.gain30", "Large gain (30+ log points)"),
+                   ("cps.main.g_ann", "Average change, log points")]:
+        rows.append([td(lab), td(f(E.loc[k, "mean_y"], 1)), cc(k), pcell(k), cc(k + ".band")])
+    rows.append([td("Large loss, income years 1990-2001"), td("&ndash;"), cc("cps.main.loss30.h1"), td("&ndash;"), td("&ndash;")])
+    rows.append([td("Large loss, income years 2002-2013"), td("&ndash;"), cc("cps.main.loss30.h2"), td("&ndash;"), td("&ndash;")])
+    rows.append([td("Large loss, imputed earnings kept"), td(f(E.loc["cps.withimp.loss30", "mean_y"], 1)), cc("cps.withimp.loss30"), td("&ndash;"), td("&ndash;")])
+    rows.append([td("Large loss, self-employed included"), td(f(E.loc["cps.withself.loss30", "mean_y"], 1)), cc("cps.withself.loss30"), td("&ndash;"), td("&ndash;")])
+    B["tab_cps"] = table(["Matched March CPS, men 25-60, one-year change", "Average from 1990", "Per 1-pt rise", "Bootstrap p",
+                          "After a large rise (vs flat)"], rows)
+    # ---- item 5: occupations
+    rows = []
+    for m, nm in [("aioe", "AI exposure (Felten, Raj and Seamans)"), ("gpt", "Exposure to large language models (Eloundou and coauthors)")]:
+        for th, tl in [("low", "least exposed third"), ("mid", "middle third"), ("high", "most exposed third")]:
+            rows.append([td(f"{nm}: {tl}"), td(V[f"occ_{m}_{th}_n"]), td(V[f"occ_{m}_{th}_mean"]), cc(f"occ.{m}.{th}"), cc(f"occ.{m}.big.{th}")])
+        rows.append([td(f"<b>{nm}: most minus least exposed</b>"), td("&ndash;"), td("&ndash;"), cc(f"occ.{m}.hml"), td("&ndash;")])
+    B["tab_occ"] = table(["Origin occupation", "Windows from 1990", "Large-loss share, %", "Extra large losses per 1-pt rise", "After a large rise"], rows)
+    # ---- item 3: household income and the jump
+    rows = []
+    for k, lab in [("loss", "Large loss (30+ log points)"), ("loss70", "Loss of 70+ log points"), ("mean", "Average change, log points"),
+                   ("p10", "10th percentile of the change")]:
+        own = {"loss": "loss_own", "mean": "mean_own"}.get(k)
+        rows.append([td(lab), cc(f"hh.rise.{k}"), pcell(f"hh.rise.{k}"), cc(f"hh.rise.{own}") if own else td("&ndash;"),
+                     cc(f"hh.band.{k}"), cc(f"hh.band.{own}") if own else td("&ndash;")])
+    B["tab_hh"] = table(["Two-year change", "Household income: per 1-pt rise", "Bootstrap p", "His own earnings, same men: per 1-pt rise",
+                         "Household income: after a large rise", "His own earnings: after a large rise"], rows)
+    rows = []
+    for h in (2, 4, 6):
+        rows.append([td(f"{h} years"), cc(f"hh.band.path.{h}", 0), cc(f"hh.rise.path.{h}", 0), td(f(e(f"hh.ord.path.{h}"), 0))])
+    B["tab_hhpath"] = table(["Household income change from year t to", "Extra own-earnings losers (large rise vs flat)",
+                             "Extra losers (slope)", "Ordinary large own-earnings losers"], rows)
+    V["d_hh_cushion"] = f((1 - e("hh.rise.loss") / e("hh.rise.loss_own")) * 100, 0)
+    SC = [("once40", "One large rise at 40; recovers after six years"), ("once40_lasting", "One large rise at 40; the six-year loss lasts"),
+          ("once40_ordinary", "One large rise at 40; recovers like ordinary losses"),
+          ("avg", "Average exposure 1990-2022 (7% of years); lasting"),
+          ("every", "A large rise every two years (upper bound); lasting"),
+          ("every_ordinary", "A large rise every two years; ordinary-loss path")]
+    rows = []
+    for k, lab in SC:
+        rows.append([td(lab), td(f(e(f"jump.g5.{k}.incloss"), 2)), td(f(e(f"jump.g5.{k}.cost"), 2)), td(f(e(f"jump.g10.{k}.cost"), 2)),
+                     td(f(e(f"jump.g5.{k}.share45") - e("jump.g5.none.share45"), 1, True)),
+                     td(f(e(f"jump.g10.{k}.share45") - e("jump.g10.none.share45"), 1, True)),
+                     td(f(e(f"jump.g10.{k}.share30") - e("jump.g10.none.share30"), 1, True))])
+    B["tab_jump"] = table(["Scenario (household income jump)", "Expected income lost, % of PV of working-life income",
+                           "Welfare cost, % of consumption (risk aversion 5)", "Welfare cost (risk aversion 10)",
+                           "Stock share at 45, change in pp (5)", "Stock share at 45, change (10)", "Stock share at 30, change (10)"], rows)
+    for g in (5, 10):
+        for a in (30, 45, 60):
+            V[f"d_j{g}_base{a}"] = f(e(f"jump.g{g}.none.share{a}"), 0)
+    # ---- item 4: stock returns
+    rows = []
+    for nm, lab in [("during", "While software/sales rises (years t-1, t)"), ("next2", "The next two years (t+1, t+2)"),
+                    ("next4", "The next four years (t+1 to t+4)")]:
+        rows.append([td(lab), cc(f"ret.ind.{nm}.rise"), cc(f"ret.ind.{nm}.big")])
+    B["tab_ret_ind"] = table(["Industry stock return relative to the market, log points over", "Per 1-pt rise", "After a large rise"], rows)
+    rows = [[td("Market return over the window above / below its median"), cc("ret.w.mkt_up"), cc("ret.w.mkt_down"), cc("ret.w.mkt_diff"), cc("ret.w.mkt_inter")],
+            [td("Own industry&rsquo;s return relative to the market above / below its median"), cc("ret.w.ind_up"), cc("ret.w.ind_down"), cc("ret.w.ind_diff"), cc("ret.w.ind_inter")]]
+    B["tab_ret_w"] = table(["Extra large losses per 1-pt rise when", "Returns high", "Returns low", "High minus low", "Change per 10 log points of return"], rows)
+
+
 def main():
     E = pd.concat([pd.read_csv(fn) for fn in sorted(glob.glob(os.path.join(OUT, "ai_est_*.csv")))])
     assert E["key"].is_unique, E[E["key"].duplicated()]["key"].tolist()
@@ -457,9 +616,10 @@ def main():
     V["band_9800"] = f(cy.loc[1998:2000].sum() * 100, 0)
     V["band_1620"] = f(cy.loc[2016:2020].sum() * 100, 0)
 
-    rows = [[td(f"{c / 100:.2f}+ points"), td(V[f"sw_cut_{c}_n"]), td(V[f"sw_cut_{c}_mean"]), cc(f"sw.cut.{c}")] for c in (20, 25, 30, 40, 50)]
+    rows = [[td(f"{c / 100:.2f}+ points"), td(V[f"sw_cut_{c}_n"]), td(V[f"sw_cut_{c}_mean"]), cc(f"cut.flat.{c}"), cc(f"sw.cut.{c}")]
+            for c in (20, 25, 30, 40, 50)]
     B["tab_cut"] = table(["A large rise defined as", "Windows from 1990", "Average rise, pts of sales",
-                          "Extra large losses, pp of men"], rows)
+                          "Extra large losses against the flat group (baseline A)", "Against all other windows (baseline B)"], rows)
 
     rows = []
     for c, cl, unit in [("l_hrs", "Hours worked", "% a year"), ("l_q", "Real output", "% a year"), ("l_prod", "Output per hour", "% a year"),
@@ -536,8 +696,15 @@ def main():
           ("chk.pre4", "Four-year change before the window, t-4 to t", "A longer rise that still ends before the window"),
           ("chk.pre6", "Six-year change before the window, t-6 to t", ""),
           ("chk.lag4", "Four-year change, t-6 to t-2", "A long lag")]
-    rows = [[td(lab), cc(k), pcell(k), td(V[k.replace(".", "_") + "_n"] if k.replace(".", "_") + "_n" in V else "&ndash;"), td(note)] for k, lab, note in CH]
-    B["tab_checks"] = table(["Check", "Extra large losses per 1-point rise", "Bootstrap p", "Windows in the regression", "What it does"], rows, ' class="ev2"')
+    CNT = {"sw.loss30.rise": "cnt.post", "chk.h1": "cnt.h1", "chk.h2": "cnt.h2", "chk.split1985": "cnt.split1985",
+           "chk.split1995": "cnt.split1995", "chk.split2000": "cnt.split2000", "chk.nodot": "cnt.nodot",
+           "chk.nocrisis": "cnt.nocrisis", "chk.noboth": "cnt.noboth", "chk.sectoryear": "cnt.post",
+           "sw.loss30.rise_sales": "cnt.post", "chk.num": None, "chk.den": None}
+    nslope = lambda k: (f"{int(e(CNT[k])):,}" if CNT.get(k) else "&ndash;")
+    rows = [[td(lab), cc(k), pcell(k), td(V[k.replace(".", "_") + "_n"] if k.replace(".", "_") + "_n" in V else "&ndash;"),
+             td(nslope(k)), td(note)] for k, lab, note in CH]
+    B["tab_checks"] = table(["Check", "Extra large losses per 1-point rise", "Bootstrap p", "Windows in the regression",
+                             "Windows the slope is estimated on", "What it does"], rows, ' class="ev2"')
     V["chk_lo"] = f(min(e(k) for k, _, _ in CH[1:15]), 1)
     V["chk_hi"] = f(max(e(k) for k, _, _ in CH[1:15]), 1)
 
@@ -586,6 +753,7 @@ def main():
     B["tab_scen"] = table(["Two years", "Men in industries with a rise of 0.3+ points, %", "Implied extra large losses, large-rise method, pp of all men",
                            "Average rise (falls = 0), pts", "Implied, straight-line method, pp of all men"], rows)
 
+    review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr)
     html = open(TEMPLATE).read()
     html = re.sub(r"\{block:(\w+)\}", lambda m: B[m.group(1)], html)
     missing = sorted(set(re.findall(r"\{v:(\w+)\}", html)) - set(V))

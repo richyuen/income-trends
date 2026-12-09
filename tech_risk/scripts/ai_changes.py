@@ -861,6 +861,8 @@ def main():
                 extra_block(H, Hf)
     if run("scenario"):
         scenario_block()
+    import ai_review
+    ai_review.stamp("ai_changes.py")
 
 
 if __name__ == "__main__":

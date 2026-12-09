@@ -1,0 +1,17 @@
+key,coef,se,p_wild,n,mean_y,k
+usd.pt.recovers.pv,168392,,,,,0
+usd.pt.recovers.six,181116,,,,,0
+usd.pt.recovers.exp,5114.73,,,,,0
+usd.pt.recovers.pct,10.2832,,,,,1
+usd.pt.lasts.pv,245429,,,,,0
+usd.pt.lasts.six,181116,,,,,0
+usd.pt.lasts.exp,7454.62,,,,,0
+usd.pt.lasts.pct,14.9875,,,,,1
+usd.ord.recovers.pv,212989,,,,,0
+usd.ord.recovers.six,233602,,,,,0
+usd.ord.recovers.exp,6469.3,,,,,0
+usd.ord.recovers.pct,13.0065,,,,,1
+usd.ord.lasts.pv,598992,,,,,0
+usd.ord.lasts.six,233602,,,,,0
+usd.ord.lasts.exp,18193.7,,,,,0
+usd.ord.lasts.pct,36.5785,,,,,1
