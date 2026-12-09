@@ -36,7 +36,7 @@ SPLIT, BIG = A.SPLIT, A.BIG
 def band_cols(dx, post):
     """The band version: dummies for each band except the flat reference (from 1990) plus the pre-1990 slope. The
     large-rise dummy (0.3+) comes first."""
-    cols = [((dx > lo) & (dx <= hi)).astype(float) * post for lo, hi, nm in A.BANDS if nm != "ref"]
+    cols = [A.inband(dx, lo, hi).astype(float) * post for lo, hi, nm in A.BANDS if nm != "ref"]
     order = [4, 0, 1, 2, 3]                                   # rise30 first
     return [cols[i] for i in order] + [dx * (1 - post)]
 
@@ -101,7 +101,7 @@ def cut_block(H):
     D, dx, post = base(H, "sw")
     y = A.yv(D, "loss30")
     for c in (0.2, 0.25, 0.3, 0.4, 0.5):
-        b_ = lambda lo, hi: ((dx > lo) & (dx <= hi)).astype(float) * post
+        b_ = lambda lo, hi: A.inband(dx, lo, hi).astype(float) * post
         cols = [b_(c, 99), b_(0.03, 0.1), b_(0.1, c), b_(-0.1, -0.03), b_(-99, -0.1), dx * (1 - post)]
         b, V, n = reg(D, y, cols)
         put(f"cut.flat.{int(c * 100)}", b[0], np.sqrt(V[0, 0]), n=int(cols[0].sum()))
@@ -618,6 +618,12 @@ def hh_block(H):
     Relative household income = log real cgm_inc minus a year-specific cubic in the head's age (fitted on male heads
     25-60 with cgm_inc above the same $2,000-of-1992 floor). The man's own earnings change in the same windows is
     reported alongside, so the difference is what the spouse and transfers absorb."""
+    H, bus = hh_frame(H)
+    _hh_estimates(H, bus)
+
+
+def hh_frame(H):
+    """H with relative household income attached: gh, gh4, gh6 (changes from t to t+2/4/6) and lossh."""
     pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "survey_year", "fid", "role", "sex", "age"])
     pan = pan[(pan["sex"] == 1) & (pan["role"] == "head")]
     fam = pd.read_parquet(FAM, columns=["year", "income_year", "fid", "cgm_inc", "buslab_h"]).rename(columns={"year": "survey_year"})
@@ -641,6 +647,10 @@ def hh_block(H):
     H = H.assign(h_m2=at(-2), h_0=at(0), h_2=at(2), h_4=at(4), h_6=at(6))
     H["gh"], H["gh4"], H["gh6"] = H["h_2"] - H["h_0"], H["h_4"] - H["h_0"], H["h_6"] - H["h_0"]
     H["lossh"] = (H["gh"] <= -0.3).astype(float).where(H["gh"].notna())
+    return H, bus
+
+
+def _hh_estimates(H, bus):
     D, dx, post = base(H, "sw", ["gh", "h_m2"])
     pm = post == 1
     put("hh.n_post", int(pm.sum()), k=0)
@@ -976,7 +986,7 @@ def rev_block(H):
         c = BIG * k / 2                                       # same pace per year as 0.3 over two years
         flat = np.abs(x) <= 0.03 * k / 2
         bigk = (x >= c).astype(float) * post
-        oth = [((x > c * lo / BIG) & (x <= c * hi / BIG)).astype(float) * post for lo, hi in [(0.03, 0.1), (0.1, BIG)]] + \
+        oth = [A.inband(x, c * lo / BIG, c * hi / BIG).astype(float) * post for lo, hi in [(0.03, 0.1), (0.1, BIG)]] + \
               [((x < -0.03 * k / 2) & (x >= -0.1 * k / 2)).astype(float) * post, (x < -0.1 * k / 2).astype(float) * post]
         est(f"rev.winbig{k}", D, yk, [bigk] + oth + [x * (1 - post)])
         put(f"rev.winbig{k}.n", int(bigk.sum()), k=0)

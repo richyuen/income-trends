@@ -47,6 +47,12 @@ DEC = {"sq": 3}
 BANDS = [(-99, -0.1, "fall10"), (-0.1, -0.03, "fall03"), (-0.03, 0.03, "ref"), (0.03, 0.1, "rise03"),
          (0.1, 0.3, "rise10"), (0.3, 99, "rise30")]
 BIG = 0.3
+
+
+def inband(dx, lo, hi):
+    """Band membership with one convention everywhere: lo <= dx < hi, so the large-rise band is "0.3 or more" (as
+    dx >= BIG elsewhere). No window lies exactly on a cut-off, so this matches the earlier (lo, hi] coding."""
+    return (dx >= lo) & (dx < hi)
 NBOOT = int(os.environ.get("NBOOT", 9999))
 BEA = os.path.join(os.path.dirname(tr.TECH), "bea_tech_intensity.csv")
 KLEMS_URL = "https://www.bea.gov/sites/default/files/2020-11/KLEMS-Research-Tables-Underlying-Data_0.xlsx"
@@ -367,7 +373,7 @@ def dose_block(H, Gx):
             cols, names = [], []
             for lo, hi, nm in BANDS:
                 if nm != "ref":
-                    cols.append(((dx > lo) & (dx <= hi)).astype(float) * post)
+                    cols.append(inband(dx, lo, hi).astype(float) * post)
                     names.append(nm)
             b, V, n = reg(D, y, cols + [dx * (1 - post)])
             for i, nm in enumerate(names):
@@ -376,7 +382,7 @@ def dose_block(H, Gx):
                     p, _, _ = wild(D, y, cols[i], cols[:i] + cols[i + 1:] + [dx * (1 - post)], f"{m}.{oc}.band.{nm}")
                 put(f"{m}.{oc}.band.{nm}", b[i], np.sqrt(V[i, i]), p, n)
             for lo, hi, nm in BANDS:
-                sel = (post == 1) & (dx > lo) & (dx <= hi)
+                sel = (post == 1) & inband(dx, lo, hi)
                 put(f"{m}.{oc}.band.{nm}.n", int(sel.sum()), k=0)
                 put(f"{m}.{oc}.band.{nm}.chg", float(dx[sel].mean()))
                 put(f"{m}.{oc}.band.{nm}.rate", float(np.nanmean(y[sel])), k=1)
@@ -606,11 +612,19 @@ def timing_block(H, Gx):
 QS = [0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95]
 
 
+def rif_ref(g, q, ref):
+    """RIF of the q-quantile with the quantile and kernel density taken from the reference windows (from 1990, as the
+    report describes), applied to every window. Before 2026-12-09 the pooled 1968-2022 distribution was used.
+    Returns (rif, quantile, density) like extensions.rif."""
+    _, qv, fd = ex.rif(g[ref], q)
+    return qv + (q - (g <= qv)) / fd, qv, fd
+
+
 def rif_block(H):
     for m in MEAS:
         D, dx, post = base(H, m)
         g = D["g"].to_numpy(float)
-        R = {q: ex.rif(g, q) for q in QS}
+        R = {q: rif_ref(g, q, post == 1) for q in QS}
         Y = {f"p{int(q * 100)}": R[q][0] for q in QS}
         Y["p90_p10"], Y["p75_p25"] = R[0.9][0] - R[0.1][0], R[0.75][0] - R[0.25][0]
         for k, y in Y.items():
@@ -820,6 +834,26 @@ def industry_block():
     output per hour, labour compensation per hour, the labour share of value added and the college share of labour
     compensation. Same exposure as the worker analysis (the industry's rise over t-2 to t, rises and falls
     separately), industry and year dummies, clustered by industry, weighted by the industry's average hours."""
+    k = klems_frame()
+    outs = {"l_hrs": "hours", "l_q": "real output", "l_prod": "output per hour", "l_pay": "pay per hour",
+            "labshare": "labour share", "colshare": "college share of pay"}
+    g = k.groupby("indnum")
+    for c in outs:
+        logv = c.startswith("l_")
+        for nm, a, z in [("during", -2, 0), ("next2", 0, 2), ("next4", 0, 4)]:
+            ch = g[c].shift(-z) - (g[c].shift(-a) if a else k[c])
+            k[f"{c}_{nm}"] = ch * (100 / (z - a) if logv else 1)       # logs: % a year; shares: points over the span
+    P = k[(k["year"] >= SPLIT) & k["dx"].notna()].copy()
+    wts = P.groupby("indnum")["hrs"].transform("mean")
+    P["w"] = wts / wts.mean()
+    P.to_csv(os.path.join(tr.OUT, "ai_industry_panel.csv"), index=False, float_format="%.6g",
+             columns=["indnum", "Description", "year", "x", "dx", "w"] + [f"{c}_{nm}" for c in outs for nm in ["during", "next2", "next4"]])
+    _industry_fit(P, outs)
+
+
+def klems_frame():
+    """Industry-year frame of the 61 BEA-BLS industries with software/sales (x), its two-year change (dx) and the
+    level series used on the industry side (l_hrs, l_q, l_prod, l_pay in logs; labshare, colshare in %)."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "psid", "scripts"))
     from bea_tech_intensity import KLEMS_IND
     os.makedirs(DL, exist_ok=True)
@@ -842,19 +876,10 @@ def industry_block():
     k["labshare"], k["colshare"] = k["lab"] / k["va"] * 100, k["vlcol."] / k["lab"] * 100
     g = k.groupby("indnum")
     k["dx"] = k["x"] - g["x"].shift(2)
-    outs = {"l_hrs": "hours", "l_q": "real output", "l_prod": "output per hour", "l_pay": "pay per hour",
-            "labshare": "labour share", "colshare": "college share of pay"}
-    for c in outs:
-        logv = c.startswith("l_")
-        for nm, a, z in [("during", -2, 0), ("next2", 0, 2), ("next4", 0, 4)]:
-            ch = g[c].shift(-z) - (g[c].shift(-a) if a else k[c])
-            k[f"{c}_{nm}"] = ch * (100 / (z - a) if logv else 1)       # logs: % a year; shares: points over the span
-    P = k[(k["year"] >= SPLIT) & k["dx"].notna()].copy()
-    wts = P.groupby("indnum")["hrs"].transform("mean")
-    P["w"] = wts / wts.mean()
-    P.to_csv(os.path.join(tr.OUT, "ai_industry_panel.csv"), index=False, float_format="%.6g",
-             columns=["indnum", "Description", "year", "x", "dx", "w"] + [f"{c}_{nm}" for c in outs for nm in ["during", "next2", "next4"]])
+    return k
 
+
+def _industry_fit(P, outs):
     def fit(y, cols, ind, yr, w):
         ok = np.isfinite(y) & np.all(np.isfinite(np.column_stack(cols)), axis=1)
         X = np.column_stack([np.column_stack(cols)[ok], pd.get_dummies(ind[ok], drop_first=False).to_numpy(float),
