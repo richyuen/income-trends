@@ -515,6 +515,14 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                              cc(f"wk.{nm}.2.rise50") if f"wk.{nm}.2.rise50" in E.index else td("&ndash;")])
             rows.append([td("Left the survey by t+4 / t+6"), td(f(E.loc["wk.left.6.rise", "mean_y"], 1) + " (t+6)"), cc("wk.left.4.rise"),
                          td("&ndash;"), cc("wk.left.4.band"), cc("wk.left.6.rise"), td("&ndash;")])
+            if "jr.displaced.rise" in E.index:
+                rows2 = [[td("Job ended: laid off, fired, or employer closed or moved (involuntary)"), td(f(E.loc["jr.displaced.rise", "mean_y"], 1)), cc("jr.displaced.rise"), pcell("jr.displaced.rise"), cc("jr.displaced.band")],
+                         [td("Job ended: quit, resigned or retired (voluntary)"), td(f(E.loc["jr.quit.rise", "mean_y"], 1)), cc("jr.quit.rise"), pcell("jr.quit.rise"), cc("jr.quit.band")],
+                         [td("Any job ended"), td(f(E.loc["jr.job_ended.rise", "mean_y"], 1)), cc("jr.job_ended.rise"), pcell("jr.job_ended.rise"), cc("jr.job_ended.band")],
+                         [td("<b>Large loss together with an involuntary job end</b>"), td(f(E.loc["jr.loss_disp.rise", "mean_y"], 1)), cc("jr.loss_disp.rise"), pcell("jr.loss_disp.rise"), cc("jr.loss_disp.band")],
+                         [td("<b>Large loss without one</b>"), td(f(E.loc["jr.loss_nodisp.rise", "mean_y"], 1)), cc("jr.loss_nodisp.rise"), pcell("jr.loss_nodisp.rise"), cc("jr.loss_nodisp.band")],
+                         [td("Large loss, all (same male heads)"), td(f(E.loc["jr.loss_all.rise", "mean_y"], 1)), cc("jr.loss_all.rise"), td("&ndash;"), cc("jr.loss_all.band")]]
+                B["tab_jobend"] = table(["Male heads, during the window", "Share from 1990, %", "Per 1-pt rise", "Bootstrap p", "After a large rise (vs flat)"], rows2)
             B["tab_work"] = table(["Status (men working at t-2 and t)", "Share from 1990, % (t+2)", "Per 1-pt rise, t+2", "Bootstrap p",
                                    "After a large rise, t+2", "Per 1-pt rise, t+6", "Per 1-pt rise, t+2, men 50+"], rows)
         for k in ("rise", "band"):

@@ -1086,6 +1086,65 @@ def work_block(H, Gx):
     b, V = est("wk.ten.rise_long", D2, y, [cr[0] * long_, cr[0] * (1 - long_)] + cr[1:] + [long_], i=0)
     est("wk.ten.rise_short", D2, y, [cr[0] * long_, cr[0] * (1 - long_)] + cr[1:] + [long_], i=1)
     put("wk.ten.rise_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+    # extract 8 (J368180): reasons a job ended, employer tenure, own union coverage (heads)
+    jf = os.path.join(os.path.dirname(tr.PANEL), "psid_jobreasons_family_year.parquet")
+    if os.path.exists(jf):
+        jr = pd.read_parquet(jf).set_index(["survey_year", "fid"])
+        pw = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "fid", "survey_year", "role"], low_memory=False)
+        pw = pw.drop_duplicates(["person_id", "year"]).set_index(["person_id", "year"])
+
+        def fam(D_, k, col):
+            key = pd.MultiIndex.from_arrays([D_["person_id"].to_numpy(), D_["t"].to_numpy() + k])
+            r = pw.reindex(key)
+            head = (r["role"].astype(str).str.lower().str.startswith("head") | (r["role"].astype(str) == "1")).to_numpy()
+            v = jr[col].reindex(pd.MultiIndex.from_arrays([r["survey_year"].to_numpy(), r["fid"].to_numpy()])).to_numpy()
+            return np.where(head, v, np.nan)
+        D, dx, post = base(Gx, "sw")
+        for col in ("displaced", "quit", "job_ended"):
+            v = np.vstack([fam(D, k, col) for k in (0, 1, 2)])     # interviews after earnings years t, t+1, t+2
+            seen = ~np.isnan(v).all(axis=0)
+            y = np.where(seen, np.nanmax(np.where(np.isnan(v), -1, v), axis=0), np.nan) * 100
+            ok = ~np.isnan(y)
+            Dk, yk, dk, pk = D[ok].reset_index(drop=True), y[ok], dx[ok], post[ok]
+            est(f"jr.{col}.rise", Dk, yk, rise_cols(dk, pk), boot=True)
+            est(f"jr.{col}.band", Dk, yk, band_cols(dk, pk))
+        # large losses with and without a displacement (H windows)
+        D2, dx2, post2 = base(H, "sw")
+        v = np.vstack([fam(D2, k, "displaced") for k in (0, 1, 2)])
+        seen = ~np.isnan(v).all(axis=0)
+        dsp = np.where(seen, np.nanmax(np.where(np.isnan(v), -1, v), axis=0), np.nan)
+        ok = ~np.isnan(dsp)
+        D3, l = D2[ok].reset_index(drop=True), D2["loss30"].to_numpy(float)[ok]
+        d3, p3, ds = dx2[ok], post2[ok], dsp[ok]
+        put("jr.n_head_windows", int(p3.sum()), k=0)
+        put("jr.share_loss_disp", float(ds[(p3 == 1) & (l == 1)].mean() * 100), k=0)
+        for nm, y in [("loss_disp", l * ds * 100), ("loss_nodisp", l * (1 - ds) * 100), ("loss_all", l * 100)]:
+            est(f"jr.{nm}.rise", D3, y, rise_cols(d3, p3), boot=nm != "loss_all")
+            est(f"jr.{nm}.band", D3, y, band_cols(d3, p3))
+        # employer tenure and own union coverage at t-2 (interview after earnings year t-2)
+        ten = fam(D2.assign(t=D2["t"] - 2), 0, "tenure_years")
+        uc = fam(D2.assign(t=D2["t"] - 2), 0, "union_cov")
+        tt = ten[post2 == 1]
+        put("jr.ten_median", float(np.nanmedian(tt)), k=1), put("jr.ten_known", float(np.mean(~np.isnan(tt)) * 100), k=0)
+        y2 = A.yv(D2, "loss30")
+        cb = band_cols(dx2, post2)
+        okt = ~np.isnan(ten)
+        lg = (ten >= 5).astype(float)
+        Dt, yt = D2[okt].reset_index(drop=True), y2[okt]
+        cbt = [c[okt] for c in cb]
+        lgt = lg[okt]
+        put("jr.ten_share_long", float(lgt.mean() * 100), k=0)
+        b, V = est("jr.ten.big_long", Dt, yt, [cbt[0] * lgt, cbt[0] * (1 - lgt)] + cbt[1:] + [lgt], i=0)
+        est("jr.ten.big_short", Dt, yt, [cbt[0] * lgt, cbt[0] * (1 - lgt)] + cbt[1:] + [lgt], i=1)
+        put("jr.ten.big_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+        oku = ~np.isnan(uc)
+        Du, yu = D2[oku].reset_index(drop=True), y2[oku]
+        cbu, u = [c[oku] for c in cb], uc[oku]
+        put("jr.union_share", float(np.mean(u[post2[oku] == 1]) * 100), k=0)
+        b, V = est("jr.union.big_cov", Du, yu, [cbu[0] * u, cbu[0] * (1 - u)] + cbu[1:] + [u], i=0)
+        est("jr.union.big_not", Du, yu, [cbu[0] * u, cbu[0] * (1 - u)] + cbu[1:] + [u], i=1)
+        put("jr.union.big_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+        est("jr.union.ctl_band", Du, yu, cbu + [u], i=0, boot=True)
     flush("work")
 
 
