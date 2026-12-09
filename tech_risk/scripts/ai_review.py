@@ -855,6 +855,51 @@ def stamp(script):
     json.dump(d, open(f, "w"), indent=1, sort_keys=True)
 
 
+# ------------------------------------------------------------------ added controls (Richard, 2026-12-09)
+def controls_block(H):
+    """The headline large-rise estimate and slope with extra controls, each measured before the window (row t-2):
+    occupation (dummies for each Census occupation code within its coding vintage), union coverage of the origin
+    industry (share covered, nearest year from 1983), and state of residence (dummies; region = Census region).
+    Each alone and all together, on the windows where every control is known, with the baseline on that same sample."""
+    pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "occupation_code", "occupation_vintage", "fid", "survey_year"])
+    pan = pan.set_index(["person_id", "year"])
+    key = pd.Series(list(zip(H["person_id"], H["t"] - 2)), index=H.index)
+    occ = key.map(pan["occupation_code"])
+    vint = key.map(pan["occupation_vintage"]).astype(str)
+    H["occ_cell"] = (vint + ":" + occ.astype("Int64").astype(str)).where(occ.notna())
+    fam = pd.read_parquet(os.path.join(os.path.dirname(tr.PANEL), "psid_family_year.parquet"), columns=["year", "fid", "state_fips"])
+    st = fam.dropna().drop_duplicates(["year", "fid"]).set_index(["year", "fid"])["state_fips"]
+    fk = pd.Series(list(zip(key.map(pan["survey_year"]), key.map(pan["fid"]))), index=H.index)
+    H["state"] = fk.map(st)
+    un = pd.read_csv(os.path.join(tr.OUT, "union_density_bea.csv")).set_index(["bea_code", "year"])["union_cov"]
+    yr = (H["t"] - 2).clip(lower=1983)
+    H["union"] = pd.Series(list(zip(H["bea_code_m2"], yr)), index=H.index).map(un).astype(float)
+    REG = {**{s_: 1 for s_ in (9, 23, 25, 33, 44, 50, 34, 36, 42)}, **{s_: 2 for s_ in (17, 18, 26, 39, 55, 19, 20, 27, 29, 31, 38, 46)},
+           **{s_: 4 for s_ in (4, 8, 16, 30, 32, 35, 49, 56, 2, 6, 15, 41, 53)}}
+    H["region"] = H["state"].map(lambda v: REG.get(int(v), 3) if np.isfinite(v) else np.nan)
+    D, dx, post = base(H, "sw")
+    pm = post == 1
+    ok = D[["occ_cell", "state", "union"]].notna().all(axis=1).to_numpy()
+    put("ctl.share", float((ok & pm).sum() / pm.sum() * 100), k=1)          # windows from 1990 with every control known
+    for c in ["occ_cell", "state", "union"]:
+        put(f"ctl.known.{c}", float(D.loc[pm, c].notna().mean() * 100), k=1)
+    put("ctl.n_occ", int(D["occ_cell"].nunique()), k=0)
+    put("ctl.n_state", int(D["state"].nunique()), k=0)
+    # same windows as the headline: a missing control gets its own category (union: 0 plus a missing dummy)
+    dum = lambda c: [v for v in pd.get_dummies(D[c], drop_first=True, dummy_na=True, dtype=float).to_numpy().T]
+    um = D["union"].isna().to_numpy(float)
+    union = [D["union"].fillna(0).to_numpy(float), um]
+    sets = {"base": [], "occ": dum("occ_cell"), "union": union, "region": dum("region"), "state": dum("state"),
+            "all": dum("occ_cell") + union + dum("state")}
+    y = A.yv(D, "loss30")
+    for nm, ex_ in sets.items():
+        bc = band_cols(dx, post)
+        est(f"ctl.{nm}.band", D, y, bc, boot=(nm in ("base", "all")), extra=ex_)
+        est(f"ctl.{nm}.rise", D, y, rise_cols(dx, post), boot=(nm in ("base", "all")), extra=ex_)
+        print("  ", nm, flush=True)
+    flush("ctl")
+
+
 def main():
     only = os.environ.get("ONLY", "")
     run = lambda k: not only or k in only.split(",")
@@ -864,7 +909,7 @@ def main():
                    ("sample", lambda: sample_block(H)), ("swtype", lambda: swtype_block(H, Gx)),
                    ("holdout", lambda: holdout_block(H)), ("returns", lambda: returns_block(H)),
                    ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H)), ("bargain", lambda: bargain_block(H, Gx)),
-                   ("selfemp", lambda: se_block(H))]:
+                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H))]:
         if run(nm):
             fn()
     if run("dollars"):

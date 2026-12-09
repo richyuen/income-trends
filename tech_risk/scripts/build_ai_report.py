@@ -832,11 +832,16 @@ def main():
           ("chk.four", "Four-year change, t-2 to t+2", "The measure used in the first version of this analysis; overlaps the window"),
           ("chk.pre4", "Four-year change before the window, t-4 to t", "A longer rise that still ends before the window"),
           ("chk.pre6", "Six-year change before the window, t-6 to t", ""),
-          ("chk.lag4", "Four-year change, t-6 to t-2", "A long lag")]
+          ("chk.lag4", "Four-year change, t-6 to t-2", "A long lag"),
+          ("ctl.occ.rise", "Occupation held fixed", "Dummies for each Census occupation code at t-2 (within coding vintage)"),
+          ("ctl.union.rise", "Union coverage held fixed", "Share of the origin industry covered by a union contract at t-2"),
+          ("ctl.state.rise", "State held fixed", "Dummies for state of residence at t-2"),
+          ("ctl.all.rise", "Occupation, union coverage and state together", "All three")]
     CNT = {"sw.loss30.rise": "cnt.post", "chk.h1": "cnt.h1", "chk.h2": "cnt.h2", "chk.split1985": "cnt.split1985",
            "chk.split1995": "cnt.split1995", "chk.split2000": "cnt.split2000", "chk.nodot": "cnt.nodot",
            "chk.nocrisis": "cnt.nocrisis", "chk.noboth": "cnt.noboth", "chk.sectoryear": "cnt.post",
-           "sw.loss30.rise_sales": "cnt.post", "chk.num": None, "chk.den": None}
+           "sw.loss30.rise_sales": "cnt.post", "chk.num": None, "chk.den": None, "ctl.occ.rise": "cnt.post",
+           "ctl.union.rise": "cnt.post", "ctl.state.rise": "cnt.post", "ctl.all.rise": "cnt.post"}
     nslope = lambda k: (f"{int(e(CNT[k])):,}" if CNT.get(k) else "&ndash;")
     rows = [[td(lab), cc(k), pcell(k), td(V[k.replace(".", "_") + "_n"] if k.replace(".", "_") + "_n" in V else "&ndash;"),
              td(nslope(k)), td(note)] for k, lab, note in CH]
