@@ -401,7 +401,7 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     rows = []
     dash = td("&ndash;")
     for lab, kp, kc, ks, tag in [
-            ("Each survey&rsquo;s main test (two years; CPS one year by design)", "sw.loss30.rise", "cps.main.loss30",
+            ("Each survey&rsquo;s main test (two years; CPS one year by design)", "rc.seq.s0", "cps.main.loss30",
              "sipp.main.loss30", "main"),
             ("Men 35-60 attached to work, stable industry coding", "st.psid.both", "st.cps.both", "st.sipp.both", "both"),
             ("One-year changes", "rc.alone.s5b", "cps.main.loss30", "sipp.one_year.loss30", "one"),

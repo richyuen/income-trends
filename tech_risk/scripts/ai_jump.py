@@ -3,7 +3,7 @@
 
 Income process (household income, the project's Cocco-Gomes-Maenhout definition): log Y = f(age) + v + e + j, with
 v a random walk (annual variance s2_perm) and e transitory (s2_trans) from dataset/income_process_model.json
-(baseline 1969-2022, all), f the project's pooled profile, and j a displacement jump: with probability lam in a year,
+(baseline 1969-2022, all), f the project's pooled profile, and j a large-loss jump (mostly pay and hours cuts, not job loss): with probability lam in a year,
 household income falls by d2 log points for two years, d4 for the next two and d6 for the two after that; after six
 years d6 either stays as a permanent fall ('lasting' paths) or is gone. The jump's size and recovery come from
 ai_est_hh.csv (household income of the men pushed into a large own-earnings loss by a large software rise; band
@@ -237,7 +237,7 @@ def main():
               f"evidence (x {mult:.2f}) as a sensitivity. See the AI report, 'Summary for a life-cycle model' and the "
               f"reconciliation part.")
     spec = {
-        "description": ("Displacement jump to add to the household income process (log Y = f + v + e + j) for workers "
+        "description": ("Large-loss jump (mostly pay and hours cuts among men who keep working) to add to the household income process (log Y = f + v + e + j) for workers "
                         "whose industry has a large software rise (software investment up 0.3+ points of sales over "
                         "two years). Scenario, not a structural estimate: from the PSID 1990-2022 (men, origin "
                         "industry before the window), tech_risk/scripts/ai_review.py and ai_jump.py."),
