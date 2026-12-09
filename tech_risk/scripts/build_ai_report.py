@@ -528,7 +528,7 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                               [td("Years with current employer, four years later (average, years)"), td(f(E.loc["jr.tenend.years.6.rise", "mean_y"], 1)), cc("jr.tenend.years.6.rise"), td("&ndash;"), cc("jr.tenend.years.6.band")]]
                 B["tab_jobend"] = table(["Male heads, during the window", "Share from 1990, %", "Per 1-pt rise", "Bootstrap p", "After a large rise (vs flat)"], rows2)
             if "gp.ent.loss30.band" in E.index:
-                rows = []
+                rows_g = []
                 for lab, kb, kr, kg, kgr in [
                         ("Men in the same industry at t-2 and t (incumbents through the rise)", "gp.inc.loss30.band", "gp.inc.loss30.rise", "gp.inc.gain30.band", "gp.inc.g_ann.band"),
                         ("Incumbents by years in the industry: six or more", "wk.ten.big_long", "wk.ten.rise_long", None, None),
@@ -537,13 +537,13 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                         ("Male heads by years with the employer: fewer than five", "jr.ten.big_short", None, None, None),
                         ("<b>Entrants: men who joined the industry during the rise</b> (industry at t)", "gp.ent.loss30.band", "gp.ent.loss30.rise", "gp.ent.gain30.band", "gp.ent.g_ann.band"),
                         ("The same entrants, by the industry they left (main design)", "gp.entorig.loss30.band", None, None, None)]:
-                    rows.append([td(lab), cc(kb), pcell(kb), cc(kr) if kr else td("&ndash;"), cc(kg) if kg else td("&ndash;"), cc(kgr) if kgr else td("&ndash;")])
-                B["tab_entr"] = table(["Men", "Large loss after a large rise, pp", "Bootstrap p", "Large loss per 1-pt rise", "Large gain after a large rise", "Growth after a large rise, % a year"], rows)
-                rows = []
+                    rows_g.append([td(lab), cc(kb), pcell(kb), cc(kr) if kr else td("&ndash;"), cc(kg) if kg else td("&ndash;"), cc(kgr) if kgr else td("&ndash;")])
+                B["tab_entr"] = table(["Men", "Large loss after a large rise, pp", "Bootstrap p", "Large loss per 1-pt rise", "Large gain after a large rise", "Growth after a large rise, % a year"], rows_g)
+                rows_g = []
                 for lab, pre in [("National rate (main split)", "cy"), ("State rate, level", "gp.lvl"), ("State rate relative to the national rate", "gp.rel")]:
-                    rows.append([td(lab), cc(f"{pre}.loss30.slack"), cc(f"{pre}.loss30.tight"), cc(f"{pre}.loss30.diff"),
+                    rows_g.append([td(lab), cc(f"{pre}.loss30.slack"), cc(f"{pre}.loss30.tight"), cc(f"{pre}.loss30.diff"),
                                  cc(f"{pre}.g_ann.slack"), cc(f"{pre}.g_ann.tight"), cc(f"{pre}.g_ann.diff")])
-                B["tab_state"] = table(["Slack measured by", "Large loss: slack", "Large loss: tight", "Difference", "Growth: slack", "Growth: tight", "Difference"], rows)
+                B["tab_state"] = table(["Slack measured by", "Large loss: slack", "Large loss: tight", "Difference", "Growth: slack", "Growth: tight", "Difference"], rows_g)
             B["tab_work"] = table(["Status (men working at t-2 and t)", "Share from 1990, % (t+2)", "Per 1-pt rise, t+2", "Bootstrap p",
                                    "After a large rise, t+2", "Per 1-pt rise, t+6", "Per 1-pt rise, t+2, men 50+"], rows)
         for k in ("rise", "band"):
