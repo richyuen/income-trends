@@ -167,8 +167,20 @@ def simulate(pol, gamma, s2p, s2t, lam, d, n=20000, seed=1):
 def main():
     hh = json.load(open(os.path.join(ROOT, "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
     s2p, s2t = hh["s2_perm"], hh["s2_trans"]
-    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("hh", "dose")]).set_index("key")["coef"]
+    EE = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv"))
+                    for b in ("hh", "dose", "recon_psid", "cps", "sipp")]).set_index("key")
+    E = EE["coef"]
     p_big = E["sw.loss30.band.rise30"] / 100
+    # Central case: scale the PSID probability by how much of the PSID effect survives when the three surveys are put
+    # on one footing (one-year changes): inverse-variance pooled slope of PSID, matched CPS and SIPP divided by the
+    # PSID's own one-year slope. The upper end of the pooled 95% interval gives a high central case.
+    ks = ["rc.alone.s5b", "cps.main.loss30", "sipp.one_year.loss30"]
+    b_, s_ = EE.loc[ks, "coef"].to_numpy(float), EE.loc[ks, "se"].to_numpy(float)
+    w_ = 1 / s_ ** 2
+    pool, pool_se = float((w_ * b_).sum() / w_.sum()), float(np.sqrt(1 / w_.sum()))
+    mult = max(pool, 0.0) / E["rc.alone.s5b"]
+    mult_hi = (pool + 1.96 * pool_se) / E["rc.alone.s5b"]
+    p_cen = p_big * mult
     hpath = (-E["hh.band.path.2"], -E["hh.band.path.4"], -E["hh.band.path.6"])
     opath = (-E["hh.ord.path.2"], -E["hh.ord.path.4"], -E["hh.ord.path.6"])
     nW = AR - A0
@@ -176,13 +188,21 @@ def main():
     once40[40 - A0] = p_big
     every = np.full(nW, p_big / 2)                    # a large rise every two years: an upper bound
     avg = np.full(nW, p_big / 2 * 0.07)               # 7% of worker-years in large-rise industries
+    once40_c = once40 * mult                          # central case: the PSID probability scaled by the pooled evidence
+    avg_c = avg * mult
     scen = [("none", np.zeros(nW), (0, 0, 0, 0)),
             ("once40", once40, hpath + (0.0,)), ("once40_lasting", once40, hpath + (hpath[2],)),
             ("once40_ordinary", once40, opath + (opath[2],)),
             ("avg", avg, hpath + (hpath[2],)), ("every", every, hpath + (hpath[2],)),
-            ("every_ordinary", every, opath + (opath[2],))]
+            ("every_ordinary", every, opath + (opath[2],)),
+            ("once40_central", once40_c, hpath + (hpath[2],)), ("avg_central", avg_c, hpath + (hpath[2],))]
     put = A.put
     put("jump.p_big", p_big * 100)
+    put("jump.central.pool", pool, pool_se)
+    put("jump.central.mult", mult, k=2)
+    put("jump.central.mult_hi", mult_hi, k=2)
+    put("jump.central.p", p_cen * 100, k=2)
+    put("jump.central.p_hi", p_big * mult_hi * 100, k=2)
     for i, v in enumerate(hpath):
         put(f"jump.hpath.{i}", v, k=0)
     for i, v in enumerate(opath):
@@ -209,7 +229,15 @@ def main():
             for age, s_ in zip(range(A0, AD), sh):
                 rows.append(dict(gamma=gamma, scenario=nm, age=age, stock_share=s_))
     pd.DataFrame(rows).to_csv(os.path.join(tr.OUT, "ai_jump_shares.csv"), index=False, float_format="%.5g")
-    STATUS = "STRESS SCENARIO, NOT A CENTRAL CASE. The extra large losses are found in the PSID only; the same test finds nothing in the matched March CPS (+0.05 pp per 1-pt rise, SE 0.59) or the SIPP (-1.18, SE 1.31), and public LEHD data show only a small rise in industry job loss. With one-year changes in all three surveys the pooled slope is +0.49 pp per point (SE 0.45) against the PSID's +4.87, so the probability here is an upper end. Central case: no jump, or one about a tenth as likely. See the AI report, sections 'A holdout, two other surveys and administrative data' and 'Summary for a life-cycle model'."
+    STATUS = (f"extra_jump_probability_per_large_rise is a STRESS SCENARIO (the PSID upper end), NOT A CENTRAL CASE. The "
+              f"extra large losses are found in the PSID only; the same test finds nothing in the matched March CPS "
+              f"({E['cps.main.loss30']:+.2f} pp per 1-pt rise, SE {EE.loc['cps.main.loss30', 'se']:.2f}) or the SIPP "
+              f"({E['sipp.main.loss30']:+.2f}, SE {EE.loc['sipp.main.loss30', 'se']:.2f}), and public LEHD data show only a "
+              f"small rise in industry job loss. With one-year changes in all three surveys the pooled slope is "
+              f"{pool:+.2f} pp per point (SE {pool_se:.2f}) against the PSID's own one-year {E['rc.alone.s5b']:+.2f}. "
+              f"Use central_case for the central case (the PSID probability times {mult:.2f}); 0 (no jump) is "
+              f"also consistent with the evidence. See the AI report, 'What the evidence says' and 'Summary for a "
+              f"life-cycle model'.")
     spec = {
         "description": ("Displacement jump to add to the household income process (log Y = f + v + e + j) for workers "
                         "whose industry has a large software rise (software investment up 0.3+ points of sales over "
@@ -217,6 +245,15 @@ def main():
                         "industry before the window), tech_risk/scripts/ai_review.py and ai_jump.py."),
         "status": STATUS,
         "extra_jump_probability_per_large_rise": round(float(p_big), 4),
+        "central_case": {
+            "extra_jump_probability_per_large_rise": round(float(p_cen), 4),
+            "high_central_probability": round(float(p_big * mult_hi), 4),
+            "low": 0.0,
+            "how_sized": (f"PSID large-rise probability ({p_big:.4f}) x pooled one-year slope of PSID, matched CPS and "
+                          f"SIPP ({pool:+.2f}, SE {pool_se:.2f}) / PSID one-year slope ({E['rc.alone.s5b']:+.2f}) = "
+                          f"x {mult:.2f}; high = upper end of the pooled 95% interval (x {mult_hi:.2f}); low = no jump "
+                          f"(lower end of the interval is below zero). Same depth and recovery path as the stress case."),
+        },
         "share_of_worker_years_with_large_rise_1990_2022": 0.07,
         "household_income_depth_log_points": {"years_1_2": round(float(hpath[0]), 1), "years_3_4": round(float(hpath[1]), 1),
                                               "years_5_6": round(float(hpath[2]), 1)},
@@ -224,7 +261,7 @@ def main():
         "ordinary_large_loss_path_for_comparison": {"years_1_2": round(float(opath[0]), 1), "years_3_4": round(float(opath[1]), 1),
                                                     "years_5_6": round(float(opath[2]), 1)},
         "correlation_with_stock_returns": "none found (ai_review.py returns block); treat as independent",
-        "precision": "depths are point estimates with wide intervals (ai_est_hh.csv); probability bootstrap p 0.004",
+        "precision": f"depths are point estimates with wide intervals (ai_est_hh.csv); PSID probability bootstrap p {EE.loc['sw.loss30.band.rise30', 'p_wild']:.3f}",
         "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)"}
     json.dump(spec, open(os.path.join(ROOT, "dataset", "tech_jump_scenario.json"), "w"), indent=1)
     A.flush("jump")

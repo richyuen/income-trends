@@ -352,7 +352,7 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                      ("rc.alone.s3", "Alone: industry coded after year t"),
                      ("rc.alone.s4", "Alone: without interstate movers"),
                      ("rc.alone.s5b", "Alone: one-year changes (1990-1995 and 2000-2021)"),
-                     ("rc.cps.all", "Matched CPS, as in the table above"),
+                     ("rc.cps.all", "Matched CPS, windows from 1990 only (the main test, +0.05, also uses 1987-89 windows to fit its dummies)"),
                      ("rc.cps.heads", "Matched CPS, heads and husbands only"),
                      ("rc.cps.h1", "Matched CPS, income years 1990-1995")]:
         rows.append(rrow(lab, key))
@@ -503,7 +503,9 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
           ("once40_ordinary", "One large rise at 40; recovers like ordinary losses"),
           ("avg", "Average exposure 1990-2022 (7% of years); lasting"),
           ("every", "A large rise every two years (upper bound); lasting"),
-          ("every_ordinary", "A large rise every two years; ordinary-loss path")]
+          ("every_ordinary", "A large rise every two years; ordinary-loss path"),
+          ("once40_central", "<b>Central case:</b> one large rise at 40; probability scaled by the pooled evidence; lasting"),
+          ("avg_central", "<b>Central case:</b> average exposure; probability scaled by the pooled evidence; lasting")]
     rows = []
     for k, lab in SC:
         rows.append([td(lab), td(f(e(f"jump.g5.{k}.incloss"), 2)), td(f(e(f"jump.g5.{k}.cost"), 2)), td(f(e(f"jump.g10.{k}.cost"), 2)),
@@ -571,6 +573,22 @@ def main():
     boot = E[E["p_wild"].notna()]
     V["d_tests"], V["d_tests_sig"] = str(len(boot)), str(int((boot["p_wild"] < 0.05).sum()))
     V["d_tests_chance"] = f(len(boot) * 0.05, 1)
+    # exploratory comparisons without a bootstrap test: the job-market and bargaining splits (Sections 'job market' and
+    # its bargaining part) and the occupation thirds. Count each between-group difference once (cy.* repeat bg.t.*).
+    ex = E[E.index.str.match(r"^(bg\.|occ\.).*\.(diff|dd|inter|hml)$") | E.index.isin(["cy.loss30.big_diff", "cy.gain30.big_diff",
+                                                                                     "cy.g_ann.big_diff", "cy.loss30.inter",
+                                                                                     "cy.gain30.inter", "cy.g_ann.inter"])]
+    ex = ex[ex["se"].notna()]
+    tt = (ex["coef"] / ex["se"]).abs()
+    V["d_expl_n"], V["d_expl_sig"] = str(len(ex)), str(int((tt >= 1.96).sum()))
+    V["d_expl_chance"] = f(len(ex) * 0.05, 1)
+    V["d_all_tests"] = str(len(boot) + len(ex))
+    mult = e("jump.central.mult")
+    V["d_lc_band_c"] = f(e("sw.loss30.band.rise30") * mult / 100 * 1000, 0)
+    V["d_band_c"] = f(e("sw.loss30.band.rise30") * mult, 1)
+    V["d_mult_pct"] = f(mult * 100, 0)
+    V["d_mult_inv"] = f(1 / mult, 0)
+    V["d_mult_hi_pct"] = f(e("jump.central.mult_hi") * 100, 0)
     V["d_tests_sw_loss"] = str(int((boot[boot.index.str.contains("loss30|same|rif|chk.four")]["p_wild"] < 0.05).sum()))
     V["d_lc_band"] = f(e("sw.loss30.band.rise30") / 100 * 1000, 0)                  # extra losers per 1,000 men
     V["d_lc_last"] = f(e("sw.same.last6") / e("sw.same.l2") * e("sw.loss30.band.rise30") / 100 * 1000, 0)
@@ -867,10 +885,15 @@ def main():
     rows = []
     for per, lab in [("2019_21", "2019-2021"), ("2021_23", "2021-2023"), ("2023_25", "2023-2025")]:
         g_ = lambda k: V[f"sc_{per}_{k}"]
-        rows.append([f'<td style="white-space:nowrap">{lab}</td>', td(g_("share_big")), td(f"{g_('band_abs')} <span class='small'>({g_('band_se')})</span>"),
+        cen = e(f"sc.{per}.band") * e("jump.central.mult")
+        V[f"d_sc_{per}_central"] = f(cen, 2)
+        rows.append([f'<td style="white-space:nowrap">{lab}</td>', td(g_("share_big")), td(f"{f(cen, 2)}"),
+                     td(f"{g_('band_abs')} <span class='small'>({g_('band_se')})</span>"),
                      td(g_("mean_rise")), td(f"{g_('slope_abs')} <span class='small'>({g_('slope_se')})</span>")])
-    B["tab_scen"] = table(["Two years", "Men in industries with a rise of 0.3+ points, %", "Implied extra large losses, large-rise method, pp of all men",
-                           "Average rise (falls = 0), pts", "Implied, straight-line method, pp of all men"], rows)
+    B["tab_scen"] = table(["Two years", "Men in industries with a rise of 0.3+ points, %",
+                           "Central case: implied extra large losses, pp of all men",
+                           "Upper end (PSID), large-rise method, pp of all men",
+                           "Average rise (falls = 0), pts", "Upper end (PSID), straight-line method, pp of all men"], rows)
 
     review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr)
     html = open(TEMPLATE).read()

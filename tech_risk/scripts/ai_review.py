@@ -96,12 +96,13 @@ def recov_block(H):
 # ------------------------------------------------------------------ item 9: baselines and counts
 def cut_block(H):
     """Table 6 with both baselines: a rise of c or more against (a) all other windows from 1990 (one dummy) and (b)
-    the flat group (bands: falls of 0.1+, falls of 0.03-0.1, rises of 0.03 to c, rises of c+; flat is the base)."""
+    the flat group (bands as in the headline: falls of 0.1+, falls of 0.03-0.1, rises of 0.03-0.1, rises of 0.1 to c,
+    rises of c+; flat is the base). At c = 0.3 this is exactly the headline regression (sw.loss30.band.rise30)."""
     D, dx, post = base(H, "sw")
     y = A.yv(D, "loss30")
     for c in (0.2, 0.25, 0.3, 0.4, 0.5):
         b_ = lambda lo, hi: ((dx > lo) & (dx <= hi)).astype(float) * post
-        cols = [((dx >= c)).astype(float) * post, b_(0.03, c - 1e-12), b_(-0.1, -0.03), b_(-99, -0.1), dx * (1 - post)]
+        cols = [b_(c, 99), b_(0.03, 0.1), b_(0.1, c), b_(-0.1, -0.03), b_(-99, -0.1), dx * (1 - post)]
         b, V, n = reg(D, y, cols)
         put(f"cut.flat.{int(c * 100)}", b[0], np.sqrt(V[0, 0]), n=int(cols[0].sum()))
     # windows behind each check of Table 11 (the windows where the tested slope applies)
