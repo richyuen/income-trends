@@ -228,6 +228,103 @@ def cycle_block(H):
     flush("cycle")
 
 
+# ------------------------------------------------------------------ follow-up: bargaining power or displacement?
+def bargain_block(H, Gx):
+    """Where does the slack-vs-tight growth gap sit? (a) unemployment timing: at t-2, at t (main), averaged over t..t+2;
+    (b) growth split into additive parts by what happened to the man's industry over the window (stayed in the origin
+    industry, moved to another, industry unknown at t+2), plus exits from Gx; (c) growth among industry stayers only
+    (conditions on an outcome: descriptive); (d) union coverage of the origin industry (above/below median)."""
+    u = pd.read_csv(os.path.join(tr.OUT, "unrate_annual.csv")).set_index("year")["unrate"]
+    un = pd.read_csv(os.path.join(tr.OUT, "union_density_bea.csv")).set_index(["bea_code", "year"])["union_cov"]
+
+    def slack_of(D, when):
+        t = D["t"]
+        if when == "m2":
+            U = (t - 2).map(u)
+        elif when == "win":
+            U = (t.map(u) + (t + 1).map(u) + (t + 2).map(u)) / 3
+        else:
+            U = t.map(u)
+        U = U.to_numpy(float)
+        pm = (D["t"] >= SPLIT).to_numpy()
+        med = float(np.median(np.unique(U[pm & np.isfinite(U)])))
+        return (U >= med).astype(float), med
+
+    def split(key, D, y, dx, post, s, k=2):
+        rise, fall, pre = rise_cols(dx, post)
+        b, V, n = reg(D, y, [rise * (1 - s), rise * s, fall, pre])
+        put(f"{key}.tight", b[0], np.sqrt(V[0, 0]), n=int(((post == 1) & (s == 0)).sum()), k=k)
+        put(f"{key}.slack", b[1], np.sqrt(V[1, 1]), n=int(((post == 1) & (s == 1)).sum()), k=k)
+        put(f"{key}.diff", b[1] - b[0], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]), k=k)
+
+    D, dx, post = base(H, "sw")
+    # (a) timing of the unemployment measure
+    for when in ["m2", "t", "win"]:
+        s, med = slack_of(D, when)
+        put(f"bg.u_med.{when}", med, k=1)
+        for oc in ["loss30", "gain30", "g_ann"]:
+            split(f"bg.{when}.{oc}", D, A.yv(D, oc), dx, post, s)
+    s, _ = slack_of(D, "t")
+    # (b) additive parts of growth (% a year) by industry path over the window
+    o, e2 = D["bea_code_m2"].astype(str), D["bea_code_p2"]
+    stay = (e2.astype(str) == o).to_numpy()
+    unk = e2.isna().to_numpy()
+    move = ~stay & ~unk
+    g = A.yv(D, "g_ann")
+    pm = post == 1
+    for nm, m in [("stay", stay), ("move", move), ("unk", unk)]:
+        put(f"bg.share.{nm}", float(m[pm].mean() * 100), k=1)
+        split(f"bg.part.{nm}", D, g * m, dx, post, s)
+        split(f"bg.prob.{nm}", D, m.astype(float) * 100, dx, post, s)
+        for oc in ["loss30", "gain30"]:
+            split(f"bg.part.{nm}.{oc}", D, A.yv(D, oc) * m, dx, post, s)
+    # (c) stayers only: growth, losses, gains
+    Ds, dxs, ps = D[stay].reset_index(drop=True), dx[stay], post[stay]
+    ss = s[stay]
+    for oc in ["g_ann", "loss30", "gain30"]:
+        split(f"bg.stayers.{oc}", Ds, A.yv(Ds, oc), dxs, ps, ss)
+    # stayers: hours or hourly pay?
+    hrs = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "annual_hours"]).set_index(["person_id", "year"])["annual_hours"]
+    h0 = pd.Series(list(zip(Ds["person_id"], Ds["t"])), index=Ds.index).map(hrs)
+    h2 = pd.Series(list(zip(Ds["person_id"], Ds["t"] + 2)), index=Ds.index).map(hrs)
+    okh = ((h0 >= 100) & (h2 >= 100) & Ds["g_raw"].notna()).to_numpy()
+    Dh = Ds[okh].copy().reset_index(drop=True)
+    Dh["dh"] = (np.log(h2[okh].to_numpy()) - np.log(h0[okh].to_numpy()))
+    Dh["dw"] = Dh["g_raw"] - Dh["dh"]
+    for c in ["dh", "dw"]:
+        Dh[c + "_r"] = Dh[c] - Dh.groupby("t")[c].transform("mean")
+    for c, nm in [("dh_r", "hours"), ("dw_r", "wage")]:
+        split(f"bg.stayers.{nm}", Dh, Dh[c].to_numpy(float) * 50, dxs[okh], ps[okh], ss[okh])
+        split(f"bg.stayers.{nm}loss", Dh, (Dh[c] <= -0.3).to_numpy(float) * 100, dxs[okh], ps[okh], ss[okh])
+    # exits (Gx sample)
+    Dg, dxg, pg = base(Gx, "sw")
+    sg, _ = slack_of(Dg, "t")
+    for oc in ["exit", "drop_half"]:
+        split(f"bg.{oc}", Dg, A.yv(Dg, oc), dxg, pg, sg)
+    # (d) union coverage of the origin industry at t (nearest year from 1983)
+    yr = D["t"].clip(lower=1983)
+    cov = pd.Series(list(zip(D["bea_code_m2"], yr)), index=D.index).map(un).to_numpy(float)
+    ok = np.isfinite(cov)
+    medc = float(np.median(cov[ok & pm]))
+    put("bg.union_med", medc * 100, k=1)
+    put("bg.union_cover", float((ok & pm).sum() / pm.sum() * 100), k=1)
+    Du, dxu, pu, su = D[ok].reset_index(drop=True), dx[ok], post[ok], s[ok]
+    hi = (cov[ok] >= medc).astype(float)
+    rise, fall, pre = rise_cols(dxu, pu)
+    for oc in ["g_ann", "loss30", "gain30"]:
+        y = A.yv(Du, oc)
+        cols = [rise * (1 - hi) * (1 - su), rise * (1 - hi) * su, rise * hi * (1 - su), rise * hi * su, fall, pre]
+        b, V, n = reg(Du, y, cols)
+        nm = ["lo.tight", "lo.slack", "hi.tight", "hi.slack"]
+        for i, x in enumerate(nm):
+            put(f"bg.union.{oc}.{x}", b[i], np.sqrt(V[i, i]), k=2)
+        for grp, (i, j) in [("lo", (0, 1)), ("hi", (2, 3))]:
+            put(f"bg.union.{oc}.{grp}.diff", b[j] - b[i], np.sqrt(V[i, i] + V[j, j] - 2 * V[i, j]), k=2)
+        c = np.array([1, -1, -1, 1.0])   # (hi slack - hi tight) - (lo slack - lo tight)
+        put(f"bg.union.{oc}.dd", float(c @ b[:4]), float(np.sqrt(c @ V[:4, :4] @ c)), k=2)
+    flush("bargain")
+
+
 # ------------------------------------------------------------------ item 10: sample checks
 def sample_block(H):
     # (b) the 2003 change in industry codes: drop windows whose rows at t-2, t and t+2 do not share one vintage
@@ -726,7 +823,7 @@ def main():
     for nm, fn in [("cut", lambda: cut_block(H)), ("recov", lambda: recov_block(H)), ("sizeq", lambda: sizeq_block(H)), ("cycle", lambda: cycle_block(H)),
                    ("sample", lambda: sample_block(H)), ("swtype", lambda: swtype_block(H, Gx)),
                    ("holdout", lambda: holdout_block(H)), ("returns", lambda: returns_block(H)),
-                   ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H))]:
+                   ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H)), ("bargain", lambda: bargain_block(H, Gx))]:
         if run(nm):
             fn()
     if run("dollars"):

@@ -322,6 +322,22 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                      cc(f"cy.{oc}.big_slack"), cc(f"cy.{oc}.inter")])
     B["tab_cycle"] = table(["Outcome", "Per 1-pt rise: tight market", "Slack market", "Slack minus tight", "Large rise: tight",
                             "Large rise: slack", "Change in the slope per 1 pt of unemployment"], rows)
+    rows = []
+    for key, lab in [("bg.t.g_ann", "Growth, all men (% a year; main measure: unemployment at t)"),
+                     ("bg.m2.g_ann", "Growth, all men; unemployment at t-2 (start of the rise)"),
+                     ("bg.win.g_ann", "Growth, all men; unemployment averaged over t to t+2"),
+                     ("bg.part.stay", "Part of growth from men who stay in their origin industry"),
+                     ("bg.part.move", "Part of growth from men who move to another industry"),
+                     ("bg.prob.stay", "Stay in the origin industry, pp"),
+                     ("bg.exit", "Exit: earnings below the floor at t+2, pp"),
+                     ("bg.stayers.g_ann", "Men who stay: growth, % a year"),
+                     ("bg.stayers.hours", "Men who stay: hours, % a year"),
+                     ("bg.stayers.wage", "Men who stay: hourly pay, % a year"),
+                     ("bg.stayers.wageloss", "Men who stay: hourly pay down 30+ log points, pp"),
+                     ("bg.union.g_ann.hi", "Growth, origin industry with high union coverage"),
+                     ("bg.union.g_ann.lo", "Growth, origin industry with low union coverage")]:
+        rows.append([td(lab), cc(f"{key}.tight"), cc(f"{key}.slack"), cc(f"{key}.diff")])
+    B["tab_bargain"] = table(["Per 1-pt rise", "Tight market", "Slack market", "Slack minus tight"], rows)
     V["d_cy_left6_tight"], V["d_cy_left6_slack"] = f(100 - e("cy.left6.tight") * 100, 0), f(100 - e("cy.left6.slack") * 100, 0)
     V["d_cy_left6_tight_se"], V["d_cy_left6_slack_se"] = f(se("cy.left6.tight") * 100, 0), f(se("cy.left6.slack") * 100, 0)
     # ---- item 10: sample
