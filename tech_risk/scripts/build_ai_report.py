@@ -465,6 +465,52 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
              cc(f"ho.{k}.h1"), cc(f"ho.{k}.h2")] for k, lab in TL.items()]
     B["tab_holdout"] = table(["Timing of the software/sales rise", "Windows starting 1990-2005 (used to pick)", "Windows starting 2006-2022 (holdout)"], rows)
     V["d_ho_pick"] = list(TL.values())[int(e("ho.pick"))]
+    # ---- reviewer notes: spending vs gross output, the window, permanent vs temporary
+    if "rev.num_up" in E.index:
+        n = lambda k: f"{int(e(k)):,}"
+        rows = [[td("Spending part rises (software spending up, sales held at end level)"), cc("rev.num_up"), pcell("rev.num_up")],
+                [td("Sales part rises (sales down, spending held at start level)"), cc("rev.den_up"), pcell("rev.den_up")],
+                [td("Spending part falls"), cc("rev.num_dn"), td("&ndash;")],
+                [td("Sales part falls (sales up)"), cc("rev.den_dn"), td("&ndash;")],
+                [td("Log change in software spending, per 10 log points"), cc("rev.log_sw"), pcell("rev.log_sw")],
+                [td("Log change in gross output, per 10 log points"), cc("rev.log_go"), pcell("rev.log_go")],
+                [td(f"Large rise driven by spending ({n('rev.n_big_spend')} windows)"), cc("rev.big_spend"), pcell("rev.big_spend")],
+                [td(f"Large rise driven by falling sales ({n('rev.n_big_sales')} windows)"), cc("rev.big_sales"), td("&ndash;")],
+                [td(f"Large rise, output grew ({n('rev.n_big_grew')} windows)"), cc("rev.big_grew"), pcell("rev.big_grew")],
+                [td("Large rise, output fell"), cc("rev.big_fell"), td("&ndash;")],
+                [td("Large rise, output-growth fifths by year held fixed"), cc("rev.big_gofifths"), pcell("rev.big_gofifths")],
+                [td("Large rise, output growth and its square held fixed"), cc("rev.big_golin"), td("&ndash;")],
+                [td(f"Spending alone up 0.3+ pts of sales, against all other windows ({n('rev.n_numonly')} windows)"), cc("rev.big_numonly"), pcell("rev.big_numonly")],
+                [td("Software rise, with R&amp;D/sales rise in the same regression"), cc("rev.joint_sw"), pcell("rev.joint_sw")],
+                [td("R&amp;D/sales rise, with software rise in the same regression"), cc("rev.joint_rd"), pcell("rev.joint_rd")]]
+        B["tab_revparts"] = table(["Measure (men, windows from 1990)", "Extra men with a large loss, pp (SE)", "Bootstrap p"], rows)
+        rows = []
+        for k in range(1, 7):
+            lab = f"{k} year{'s' if k > 1 else ''} to t" + (" <b>(main)</b>" if k == 2 else "")
+            rows.append([td(lab), cc(f"rev.win{k}"), pcell(f"rev.win{k}") if k != 2 else pcell("sw.loss30.rise"),
+                         td(f(e(f"rev.winbig{k}.cut"), 2)), cc(f"rev.winbig{k}"), td(n(f"rev.winbig{k}.n"))])
+        B["tab_revwin"] = table(["Rise measured over", "Per 1-pt rise", "Bootstrap p", "Large rise = at least (pts)",
+                                 "After a large rise (vs flat)", "Large-rise windows"], rows)
+        rows = [[td(lab), cc(f"rev.place.{k}")] for k, lab in
+                [("m4m2", "t-4 to t-2 (ends two years before the window)"), ("m3m1", "t-3 to t-1"), ("m2m1", "t-2 to t-1 (one year)"),
+                 ("m1m0", "t-1 to t (one year, just before)"), ("m1p1", "t-1 to t+1 (straddles the start)"), ("p0p2", "t to t+2 (during the window)")]]
+        B["tab_revplace"] = table(["Rise measured over (window = t to t+2)", "Per 1-pt rise"], rows)
+        rows = []
+        for h in (4, 6):
+            for spec, lab in [("rise", "per 1-pt rise"), ("band", "after a large rise")]:
+                left = e(f"rc.{spec}.left.{h}") * 100
+                rows.append([td(f"{h} years, {lab}"), td(f"{left:.0f}% ({se(f'rc.{spec}.left.{h}') * 100:.0f})"),
+                             td(pf(e(f"rev.pt.{spec}.{h}.zero"))), td(pf(e(f"rev.pt.{spec}.{h}.one"))),
+                             td(f"{pf(e(f'rev.pt.{spec}.{h}.ord'))} ({e(f'rc.ord.left.{h}') * 100:.0f}%)")])
+        B["tab_revpt"] = table(["Horizon and measure", "Share of the extra loss still there, log points (SE)",
+                                "p: all temporary (0%)", "p: all permanent (100%)", "p: same as ordinary losses (their share)"], rows)
+        for k in ("rise", "band"):
+            for h in (4, 6):
+                for t_ in ("zero", "one", "ord"):
+                    V[f"d_pt_{k}_{h}_{t_}"] = pf(e(f"rev.pt.{k}.{h}.{t_}"))
+            V[f"d_left6_{k}"] = f(e(f"rc.{k}.left.6") * 100, 0)
+            V[f"d_left6_{k}_se"] = f(se(f"rc.{k}.left.6") * 100, 0)
+        V["d_revspend_share"] = f(e("rev.n_big_spend") / (e("rev.n_big_spend") + e("rev.n_big_sales")) * 100, 0)
     rows = []
     for k, lab in [("cps.main.loss30", "Large loss (30+ log points)"), ("cps.main.gain30", "Large gain (30+ log points)"),
                    ("cps.main.g_ann", "Average change, log points")]:

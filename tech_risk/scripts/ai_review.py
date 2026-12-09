@@ -902,6 +902,118 @@ def controls_block(H):
     flush("ctl")
 
 
+# ------------------------------------------------------------------ reviewer notes: numerator vs denominator, window, persistence
+def rev_block(H):
+    """Three checks asked for by readers. (1) Software spending against gross output (the denominator): the two-year
+    change split into a spending part and a sales part, each with rises and falls separate; the same in log changes;
+    large rises split by which part drove them; large rises with flexible output-growth controls. (2) The length and
+    placement of the window over which the rise is measured (1-6 years ending at t; windows ending before and after t).
+    (3) What the persistence estimates can say: bootstrap tests that the share of the extra loss still there at 4 and
+    6 years is 0 (all temporary), 1 (all permanent) or the ordinary losers' share."""
+    S, P = ic.series()
+    at = lambda D, ser, k: pd.Series(list(zip(D["bea_code_m2"], D["t"] + k)), index=D.index).map(ser)
+    # (1) numerator and denominator
+    D, dx, post = base(H, "sw", ["sw_num", "sw_den", "dlgo2"])
+    y = A.yv(D, "loss30")
+    num, den = D["sw_num"].to_numpy(float), D["sw_den"].to_numpy(float)
+    put("rev.n_parts", int(post.sum()), k=0)
+    put("rev.share_num", float(np.mean(np.abs(num[post == 1]) > np.abs(den[post == 1])) * 100), k=0)
+    cols = [np.maximum(num, 0) * post, np.minimum(num, 0) * post, np.maximum(den, 0) * post, np.minimum(den, 0) * post,
+            dx * (1 - post)]
+    b, V = est("rev.num_up", D, y, cols, i=0, boot=True)
+    est("rev.den_up", D, y, cols, i=2, boot=True)
+    put("rev.num_dn", b[1], np.sqrt(V[1, 1])), put("rev.den_dn", b[3], np.sqrt(V[3, 3]))
+    put("rev.num_minus_den", b[0] - b[2], np.sqrt(V[0, 0] + V[2, 2] - 2 * V[0, 2]))
+    # log changes of spending and of gross output (per 10 log points)
+    D2 = D.copy()
+    D2["dls"] = (at(D2, P["lsw"], 0) - at(D2, P["lsw"], -2)) * 100
+    D2 = D2[D2["dls"].notna() & np.isfinite(D2["dls"])].reset_index(drop=True)
+    dx2, p2 = D2["dx_sw"].to_numpy(float), (D2["t"] >= SPLIT).to_numpy(float)
+    ls, lg = D2["dls"].to_numpy(float) / 10, D2["dlgo2"].to_numpy(float) / 10
+    y2 = A.yv(D2, "loss30")
+    b, V = est("rev.log_sw", D2, y2, [ls * p2, lg * p2, dx2 * (1 - p2)], i=0, boot=True)
+    est("rev.log_go", D2, y2, [ls * p2, lg * p2, dx2 * (1 - p2)], i=1, boot=True)
+    put("rev.log_sum", b[0] + b[1], np.sqrt(V[0, 0] + V[1, 1] + 2 * V[0, 1]))
+    # large rises by what drove them, against the flat group (other bands as in the headline)
+    bc = band_cols(dx, post)
+    big = bc[0]
+    spend = big * (num >= den).astype(float)               # spending part at least as large as the sales part
+    sales = big * (num < den).astype(float)
+    put("rev.n_big_spend", int(spend.sum()), k=0), put("rev.n_big_sales", int(sales.sum()), k=0)
+    est("rev.big_spend", D, y, [spend, sales] + bc[1:], i=0, boot=True)
+    est("rev.big_sales", D, y, [spend, sales] + bc[1:], i=1)
+    # large rises where output grew; and with output-growth fifths (by year) as controls
+    grew = (D["dlgo2"].to_numpy(float) > 0).astype(float)
+    put("rev.n_big_grew", int((big * grew).sum()), k=0)
+    est("rev.big_grew", D, y, [big * grew, big * (1 - grew)] + bc[1:], i=0, boot=True)
+    est("rev.big_fell", D, y, [big * grew, big * (1 - grew)] + bc[1:], i=1)
+    q = D.groupby("t")["dlgo2"].transform(lambda v: pd.qcut(v.rank(method="first"), 5, labels=False))
+    Q = pd.get_dummies(q.astype(int), drop_first=True).to_numpy(float)
+    est("rev.big_gofifths", D, y, bc, i=0, boot=True, extra=[Q[:, j] for j in range(Q.shape[1])])
+    lgp = D["dlgo2"].to_numpy(float) / 10
+    est("rev.big_golin", D, y, bc, i=0, extra=[lgp * post, lgp ** 2 * post / 10, lgp * (1 - post)])
+    # spending-only large rise: spending up 0.3+ pts of (end-year) sales, whatever sales did
+    bn = ((num >= BIG).astype(float)) * post
+    put("rev.n_numonly", int(bn.sum()), k=0)
+    est("rev.big_numonly", D, y, [bn, dx * (1 - post)], i=0, boot=True)
+    # software and R&D rises in one regression (same windows)
+    Dj, dj, pj = base(H, "sw", ["dx_rdgo"])
+    dr = Dj["dx_rdgo"].to_numpy(float)
+    cj = rise_cols(dj, pj) + rise_cols(dr, pj)
+    est("rev.joint_sw", Dj, A.yv(Dj, "loss30"), cj, i=0, boot=True)
+    est("rev.joint_rd", Dj, A.yv(Dj, "loss30"), cj, i=3, boot=True)
+    put("rev.corr_sw_rd", float(np.corrcoef(dj[pj == 1], dr[pj == 1])[0, 1]), k=2)
+    print("  rev parts", flush=True)
+    # (2) window length and placement
+    lv = S["sw"]
+    for k in (1, 2, 3, 4, 5, 6):
+        H2 = H.copy()
+        H2["xk"] = at(H2, lv, 0) - at(H2, lv, -k)
+        D, _, post = base(H2, "sw", ["xk"])
+        x = D["xk"].to_numpy(float)
+        yk = A.yv(D, "loss30")
+        est(f"rev.win{k}", D, yk, [np.maximum(x, 0) * post, np.minimum(x, 0) * post, x * (1 - post)], boot=k in (1, 3))
+        c = BIG * k / 2                                       # same pace per year as 0.3 over two years
+        flat = np.abs(x) <= 0.03 * k / 2
+        bigk = (x >= c).astype(float) * post
+        oth = [((x > c * lo / BIG) & (x <= c * hi / BIG)).astype(float) * post for lo, hi in [(0.03, 0.1), (0.1, BIG)]] + \
+              [((x < -0.03 * k / 2) & (x >= -0.1 * k / 2)).astype(float) * post, (x < -0.1 * k / 2).astype(float) * post]
+        est(f"rev.winbig{k}", D, yk, [bigk] + oth + [x * (1 - post)])
+        put(f"rev.winbig{k}.n", int(bigk.sum()), k=0)
+        put(f"rev.winbig{k}.cut", c, k=2)
+        del H2
+    for nm, (a_, z_) in {"m3m1": (-3, -1), "m4m2": (-4, -2), "m1p1": (-1, 1), "p0p2": (0, 2), "m1m0": (-1, 0),
+                         "m2m1": (-2, -1)}.items():
+        H2 = H.copy()
+        H2["xk"] = at(H2, lv, z_) - at(H2, lv, a_)
+        D, _, post = base(H2, "sw", ["xk"])
+        x = D["xk"].to_numpy(float)
+        est(f"rev.place.{nm}", D, A.yv(D, "loss30"), [np.maximum(x, 0) * post, np.minimum(x, 0) * post, x * (1 - post)])
+        del H2
+    print("  rev windows", flush=True)
+    # (3) persistence tests (slope and large-rise versions)
+    D, dx, post = base(H, "sw", ["g4", "g6"])
+    l2 = D["loss30"].to_numpy(float)
+    g = {h: D[c].to_numpy(float) * 100 for h, c in [(2, "g"), (4, "g4"), (6, "g6")]}
+    o = (post == 1) & (l2 == 1)
+    for spec, cols in [("rise", rise_cols(dx, post)), ("band", band_cols(dx, post))]:
+        for h in (4, 6):
+            num_, den_ = g[h] * l2, g[2] * l2
+            ordl = float(g[h][o].mean() / g[2][o].mean())
+            for nm, r in [("zero", 0.0), ("one", 1.0), ("ord", ordl)]:
+                p, _, _ = A.wild(D, num_ - r * den_, cols[0], cols[1:], f"rev.pt.{spec}.{h}.{nm}")
+                put(f"rev.pt.{spec}.{h}.{nm}", p, k=3)
+            print("  rev persist", spec, h, flush=True)
+    # still 30+ below at 6 years (the probability), slope and large-rise
+    D6 = D[D["loss30_6"].notna()].reset_index(drop=True) if "loss30_6" in D else None
+    if D6 is not None:
+        d6, p6 = D6["dx_sw"].to_numpy(float), (D6["t"] >= SPLIT).to_numpy(float)
+        est("rev.l6.rise", D6, D6["loss30_6"].to_numpy(float) * 100, rise_cols(d6, p6), boot=True)
+        est("rev.l6.band", D6, D6["loss30_6"].to_numpy(float) * 100, band_cols(d6, p6), boot=True)
+        est("rev.l2same.band", D6, A.yv(D6, "loss30"), band_cols(d6, p6))
+    flush("rev")
+
+
 def main():
     only = os.environ.get("ONLY", "")
     run = lambda k: not only or k in only.split(",")
@@ -911,7 +1023,7 @@ def main():
                    ("sample", lambda: sample_block(H)), ("swtype", lambda: swtype_block(H, Gx)),
                    ("holdout", lambda: holdout_block(H)), ("returns", lambda: returns_block(H)),
                    ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H)), ("bargain", lambda: bargain_block(H, Gx)),
-                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H))]:
+                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H)), ("rev", lambda: rev_block(H))]:
         if run(nm):
             fn()
     if run("dollars"):
