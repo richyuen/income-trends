@@ -209,11 +209,13 @@ def main():
             for age, s_ in zip(range(A0, AD), sh):
                 rows.append(dict(gamma=gamma, scenario=nm, age=age, stock_share=s_))
     pd.DataFrame(rows).to_csv(os.path.join(tr.OUT, "ai_jump_shares.csv"), index=False, float_format="%.5g")
+    STATUS = "STRESS SCENARIO, NOT A CENTRAL CASE. The extra large losses are found in the PSID only; the same test finds nothing in the matched March CPS (+0.05 pp per 1-pt rise, SE 0.59) or the SIPP (-1.18, SE 1.31), and public LEHD data show only a small rise in industry job loss. With one-year changes in all three surveys the pooled slope is +0.49 pp per point (SE 0.45) against the PSID's +4.87, so the probability here is an upper end. Central case: no jump, or one about a tenth as likely. See the AI report, sections 'A holdout, two other surveys and administrative data' and 'Summary for a life-cycle model'."
     spec = {
         "description": ("Displacement jump to add to the household income process (log Y = f + v + e + j) for workers "
                         "whose industry has a large software rise (software investment up 0.3+ points of sales over "
                         "two years). Scenario, not a structural estimate: from the PSID 1990-2022 (men, origin "
                         "industry before the window), tech_risk/scripts/ai_review.py and ai_jump.py."),
+        "status": STATUS,
         "extra_jump_probability_per_large_rise": round(float(p_big), 4),
         "share_of_worker_years_with_large_rise_1990_2022": 0.07,
         "household_income_depth_log_points": {"years_1_2": round(float(hpath[0]), 1), "years_3_4": round(float(hpath[1]), 1),
