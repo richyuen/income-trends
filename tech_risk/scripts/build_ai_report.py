@@ -300,6 +300,17 @@ def main():
     V["d_women_minus_men_se"] = f(se("sw.women_minus_men.loss30"), 2)
     for nm in ["ratio6", "ratio4"]:
         V[f"d_{nm}_lo"], V[f"d_{nm}_hi"] = f(e(f"sw.{nm}.lo"), 0), f(e(f"sw.{nm}.hi"), 0)
+    # recovery framing: share of the extra losses recovered = 100 - share that lasts
+    V["d_rec4_share"] = f(e("sw.same.rec4") / e("sw.same.l2") * 100, 0)
+    V["d_ord_rec6"] = f(100 - e("sw.same.lastshare"), 0)                   # ordinary large losses
+    # four-year analogue from the same sample: mean_y is the post-1990 mean of each outcome (last6/l2 reproduces lastshare)
+    V["d_ord_rec4"] = f(100 - E.loc["sw.same.last4", "mean_y"] / E.loc["sw.same.l2", "mean_y"] * 100, 0)
+    for h in ["6", "4"]:
+        rlo, rhi = 100 - e(f"sw.ratio{h}.hi"), 100 - e(f"sw.ratio{h}.lo")
+        V[f"d_rec{h}_lo"], V[f"d_rec{h}_hi"] = f(rlo, 0), f(rhi, 0)            # exact interval (tables)
+        lo_t = f"{f(max(rlo, 0), 0)}%"
+        hi_t = "full recovery" if rhi >= 99.5 else f"{f(rhi, 0)}%"
+        V[f"d_rec{h}_ci"] = f"{lo_t} to {hi_t}" if rhi < 99.5 else f"{lo_t} up to {hi_t}"   # prose
     lev = rd("ai_leverage.csv")
     for m in ["sw", "rdgo"]:
         t3 = lev[(lev.measure == m) & (lev["rank"] == 0)]["bea_code"].iloc[0].split(";")

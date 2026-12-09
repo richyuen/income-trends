@@ -460,7 +460,7 @@ def persist_block(H):
         l2, l4, l6 = [D[c].to_numpy(float) for c in ["loss30", "loss30_4", "loss30_6"]]
         for nm, yy in [("l2", l2), ("l4", l4), ("l6", l6), ("last6", l2 * l6), ("rec6", l2 * (1 - l6)), ("new6", (1 - l2) * l6),
                        ("last4", l2 * l4), ("rec4", l2 * (1 - l4))]:
-            est(f"{m}.same.{nm}", D, yy * 100, rise_cols(dx, post), boot=(nm in ("l2", "last6") and m == "sw"))
+            est(f"{m}.same.{nm}", D, yy * 100, rise_cols(dx, post), boot=(nm in ("l2", "last6", "rec6") and m == "sw"))
         put(f"{m}.same.lastshare", (l2 * l6)[post == 1].sum() / l2[post == 1].sum() * 100, k=0)
         D, dx, post = base(H, m)
         est(f"{m}.per.observed6", D, D["g6"].notna().to_numpy(float) * 100, rise_cols(dx, post))
