@@ -48,6 +48,9 @@ PSID asks labor earnings, hours, occupation and industry only of the head and th
 | `emp_status_interview` | Employment status at the interview (first mention, 1976+ codes): 1 working, 2 temporarily laid off / sick or maternity leave, 3 unemployed, 4 retired, 5 disabled, 6 keeping house, 7 student, 8 other. Missing for heads before the 1976 survey (different codes) and spouses before 1976 and in 1977-1978. |
 | `working_at_interview` | 1 if `emp_status_interview` is 1 or 2. |
 | `weight_series`, `family_weight` | See `person_weight`. `family_weight` is the family weight of that wave (`fam_weight` in the family panel). |
+| `self_employment` | Main job at the interview (survey year): 1 works for someone else only, 2 both someone else and self, 3 self-employed only. PSID "Do you work for someone else, yourself, or what?". Heads every wave 1968-2023; spouses 1976 and 1979-2023 (not asked 1968-1975, 1977-1978). From extract 7 (J368162, `scripts/build_selfemp.py`). DK/NA and inapplicable (not working, no main job) are blank. Blank in `worker_panel_oddyears.csv`. |
+| `self_employment_src` | `current` (main job now, surveys to 2001), `last_job` (1984-2001: last main job of someone not working now, asked of the unemployed), `current_or_recent` (2003 on: current or most recent main job of anyone who worked for money in the last two years). In 1994-1996 people with two main jobs answer a follow-up for "that main job", which replaces a "both" answer. |
+| `incorporated` | For the self-employed: 1 unincorporated business, 2 corporation. Heads 1975-1976 and 1985-2023, spouses 2003-2023. |
 
 ## Harmonized industry
 The scheme is the 1990 Census industry classification (SIC-based) collapsed to 16 groups. The 1970 Census codes PSID used for surveys 1968-2001 map into it directly, and the Census 2000 and 2012 codes map through the Census Bureau's official crosswalk, which gives the 1990 code each 2000/2012 category came from.

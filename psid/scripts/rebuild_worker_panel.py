@@ -6,7 +6,8 @@ ZIP_DIR holds the zips from checking out the saved carts again (ASCII data with 
 numbers and file names do not matter: each zip is matched to its role by its variable list, compared with
 psid/extract_varlists/. Needed: the carts that were J366052, J366057, J366062 and J367939 (J366067, pensions,
 is recognized and skipped). If the zip for J367983 (two-years-back earnings) is there too, it also writes
-worker_panel_oddyears.csv (odd years 2001-2021). OUT_DIR gets the unzipped extracts (_raw/), the parquet panels and worker_panel.csv;
+worker_panel_oddyears.csv (odd years 2001-2021), and with the zip for J368162 (self-employment, extract 7) it
+fills the panel's self-employment columns. OUT_DIR gets the unzipped extracts (_raw/), the parquet panels and worker_panel.csv;
 keep it outside the repo (PSID conditions of use).
 
 Each run works in its own new folder, OUT_DIR/.rebuild-<time>-<random>/ (unzipped extracts in raw/, outputs in
@@ -39,11 +40,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "psid" / "scripts"
 NEEDED = {"366052": "raw1", "366057": "raw2", "366062": "raw3", "367939": "raw5"}
-OPTIONAL = {"367983": "raw6"}
+OPTIONAL = {"367983": "raw6", "368162": "raw7"}
 # every file a run can publish; a name missing from a run's output is removed from OUT_DIR (moved aside) with the rest
 RELEASE = ["psid_family_year.parquet", "psid_person_year.parquet",
            "psid_spouse_industry_family_year.parquet", "worker_panel.csv", "psid_t2_family_year.parquet",
-           "worker_panel_oddyears.csv"]
+           "worker_panel_oddyears.csv", "psid_selfemp_family_year.parquet"]
 WORK_PREFIXES = (".rebuild-", ".previous-", "_raw", "_staging")   # _raw/_staging: folders of earlier versions
 
 
@@ -113,6 +114,10 @@ def build_and_publish(zdir, out, work, ref):
     run = lambda *a: subprocess.run(py + [str(x) for x in a], check=True)
     run(SCRIPTS / "build.py", found["366052"], found["366057"], found["366062"], stage)
     run(SCRIPTS / "build_spouse_industry.py", found["367939"], stage)
+    if "368162" in found:
+        run(SCRIPTS / "build_selfemp.py", found["368162"], stage)
+    else:
+        print("no J368162 zip: self-employment columns left missing")
     run(SCRIPTS / "build_worker_panel.py", stage)
     odd = "367983" in found
     if odd:

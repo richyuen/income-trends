@@ -1,0 +1,5 @@
+key,coef,se,p_wild,n,mean_y,k
+rc.cps.match_rate,54.1682,,,,,1
+rc.cps.match,0.855206,0.953935,,284560,54.1682,2
+rc.cps.match.big,0.724978,0.413897,,23088,,2
+rc.cps.unmatched_earn_gap,-14.7049,,,,,1
