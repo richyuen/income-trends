@@ -358,6 +358,7 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
         rows.append(rrow(lab, key))
     rows.append([td("Matched CPS: chance of being matched to the next March, pp"), cc("rc.cps.match"), cc("rc.cps.match.big"),
                  td(f"{int(E.loc['rc.cps.match', 'n']):,}")])
+    B["tab_recon"] = table(["Design", "Per 1-pt rise, pp", "After a large rise, pp", "Windows"], rows)
     rows = []
     for key, lab in [("sipp.main", "Main: industry in year t-1, change t to t+2"),
                      ("sipp.noimp", "Without imputed earnings"),
@@ -387,7 +388,55 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
         k = f"sipp.attr.{oc}"
         rows.append([td(lab), td(f(E.loc[k, "mean_y"], 1)), cc(k), cc(k + ".big")])
     B["tab_attr"] = table(["Outcome, % of eligible men", "Share, %", "Per 1-pt rise, pp", "After a large rise, pp"], rows)
-    B["tab_recon"] = table(["Design", "Per 1-pt rise, pp", "After a large rise, pp", "Windows"], rows)
+    # ---- three surveys side by side: inverse-variance pooled estimate and a test of disagreement (Cochran's Q)
+    import math
+
+    def pool(keys):
+        b = np.array([E.loc[k, "coef"] for k in keys]); s_ = np.array([E.loc[k, "se"] for k in keys])
+        w = 1 / s_ ** 2
+        bp = float((w * b).sum() / w.sum()); sp = float(np.sqrt(1 / w.sum()))
+        Q = float((w * (b - bp) ** 2).sum()); dfq = len(keys) - 1
+        pq = math.exp(-Q / 2) if dfq == 2 else math.erfc(math.sqrt(Q / 2))
+        return bp, sp, pq
+    rows = []
+    dash = td("&ndash;")
+    for lab, kp, kc, ks, tag in [
+            ("Each survey&rsquo;s main test (two years; CPS one year by design)", "sw.loss30.rise", "cps.main.loss30",
+             "sipp.main.loss30", "main"),
+            ("Men 35-60 attached to work, stable industry coding", "st.psid.both", "st.cps.both", "st.sipp.both", "both"),
+            ("One-year changes", "rc.alone.s5b", "cps.main.loss30", "sipp.one_year.loss30", "one"),
+            ("PSID in the SIPP&rsquo;s start years", "rc.psid_sipp_years", None, "sipp.main.loss30", "years")]:
+        keys = [k for k in (kp, kc, ks) if k]
+        bp, sp, pq = pool(keys)
+        bo, so, _ = pool([k for k in (kc, ks) if k])
+        V[f"d_three_{tag}_pool"], V[f"d_three_{tag}_pool_se"], V[f"d_three_{tag}_q"] = f(bp, 2, True), f(sp, 2), pf(pq)
+        V[f"d_three_{tag}_others"], V[f"d_three_{tag}_others_se"] = f(bo, 2, True), f(so, 2)
+        V[f"d_three_{tag}_lo"], V[f"d_three_{tag}_hi"] = f(bp - 1.96 * sp, 1, True), f(bp + 1.96 * sp, 1, True)
+        rows.append([td(lab), cc(kp), cc(kc) if kc else dash, cc(ks), td(f"{f(bp, 2, True)} ({f(sp, 2)})"),
+                     td(f"{f(bo, 2, True)} ({f(so, 2)})"), td(pf(pq))])
+    B["tab_three"] = table(["Large loss per 1-pt rise, pp", "PSID", "Matched CPS", "SIPP", "All three pooled",
+                            "CPS and SIPP pooled", "Do they disagree? (p)"], rows)
+    # ---- LEHD QWI industry footprint
+    rows = []
+    for oc, lab in [("sep", "Separations, % of jobs at the start of the quarter"),
+                    ("fjl", "Jobs lost at shrinking employers, % of jobs"),
+                    ("hir", "New hires, % of jobs"),
+                    ("earn", "Pay of stable workers, log points"),
+                    ("hgap", "Pay of new hires relative to stable workers, log points")]:
+        k = f"lehd.men.post.{oc}"
+        mean = E.loc[k, "mean_y"]
+        rows.append([td(lab), td(f(mean, 1) if oc in ("sep", "fjl", "hir") else "&ndash;"), cc(k), pcell(k),
+                     cc(f"lehd.men.pre.{oc}"), cc(k + ".big"), cc(f"lehd.women.post.{oc}")])
+    B["tab_lehd"] = table(["Men, quarterly rate (QWI)", "Average", "Per 1-pt rise: years t+1 and t+2",
+                           "Industry bootstrap p", "Placebo: years t-3 and t-2", "After a large rise", "Women, per 1-pt rise"], rows)
+    V["d_lehd_fjl_rel"] = f(E.loc["lehd.men.post.fjl.rel", "coef"], 0)
+    V["d_lehd_fjl_2yr"] = f(E.loc["lehd.men.post.fjl", "coef"] * 8, 1)
+    V["d_lehd_sep_rel"] = f(E.loc["lehd.men.post.sep.rel", "coef"], 0)
+    for k in ["inds", "t0", "t1", "states"]:
+        V[f"d_lehd_{k}"] = f"{int(E.loc[f'lehd.{k}', 'coef'])}"
+    V["d_lehd_cells"] = f"{int(E.loc['lehd.cells', 'coef']):,}"
+    for k, kk in [("psid", "sw.loss30.rise"), ("cps", "cps.main.loss30"), ("sipp", "sipp.main.loss30")]:
+        V[f"d_n_{k}"] = f"{int(E.loc[kk, 'n']):,}"
     V["d_cy_left6_tight"], V["d_cy_left6_slack"] = f(100 - e("cy.left6.tight") * 100, 0), f(100 - e("cy.left6.slack") * 100, 0)
     V["d_cy_left6_tight_se"], V["d_cy_left6_slack_se"] = f(se("cy.left6.tight") * 100, 0), f(se("cy.left6.slack") * 100, 0)
     # ---- item 10: sample
