@@ -186,8 +186,8 @@ def main():
     nW = AR - A0
     once40 = np.zeros(nW)
     once40[40 - A0] = p_big
-    every = np.full(nW, p_big / 2)                    # a large rise every two years: an upper bound
-    avg = np.full(nW, p_big / 2 * 0.07)               # 7% of worker-years in large-rise industries
+    every = np.full(nW, p_big / 2)                    # repeated-exposure stress test: 2-yr probability spread as half a year, every year with no jump under way
+    avg = np.full(nW, p_big / 2 * 0.07)               # annual rate x 7% of worker-years in large-rise industries
     once40_c = once40 * mult                          # low case: the PSID probability scaled by the pooled survey evidence
     avg_c = avg * mult
     scen = [("none", np.zeros(nW), (0, 0, 0, 0)),
@@ -251,6 +251,12 @@ def main():
                           f"also includes zero. Same depth and recovery path as the main case."),
         },
         "share_of_worker_years_with_large_rise_1990_2022": 0.07,
+        "how_applied_in_report_model": ("extra_jump_probability_per_large_rise is per two-year window. The report's model "
+                                        "applies it as half that probability in each year with no jump under way (a new "
+                                        "jump cannot start during the six years of an earlier one): the 'repeated-exposure "
+                                        "stress test' rows use that annual rate at every age 25-63 (as if the industry had a "
+                                        "large rise in every window); 'average exposure' multiplies the annual rate by 0.07; "
+                                        "'one large rise at 40' applies the full two-year probability at 40 only."),
         "household_income_depth_log_points": {"years_1_2": round(float(hpath[0]), 1), "years_3_4": round(float(hpath[1]), 1),
                                               "years_5_6": round(float(hpath[2]), 1)},
         "after_six_years": "either recovered (0) or the years_5_6 depth becomes permanent; test both",

@@ -7,6 +7,7 @@
   "how_sized": "PSID large-rise probability (0.0328) x pooled one-year slope of PSID, matched CPS and SIPP (+0.49, SE 0.45) / PSID one-year slope (+2.90) = x 0.17. A sensitivity for readers who weight the CPS and SIPP fully; the pooled interval also includes zero. Same depth and recovery path as the main case."
  },
  "share_of_worker_years_with_large_rise_1990_2022": 0.07,
+ "how_applied_in_report_model": "extra_jump_probability_per_large_rise is per two-year window. The report's model applies it as half that probability in each year with no jump under way (a new jump cannot start during the six years of an earlier one): the 'repeated-exposure stress test' rows use that annual rate at every age 25-63 (as if the industry had a large rise in every window); 'average exposure' multiplies the annual rate by 0.07; 'one large rise at 40' applies the full two-year probability at 40 only.",
  "household_income_depth_log_points": {
   "years_1_2": 52.9,
   "years_3_4": 14.3,
