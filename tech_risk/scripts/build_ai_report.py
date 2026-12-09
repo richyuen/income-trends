@@ -522,6 +522,10 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                          [td("<b>Large loss together with an involuntary job end</b>"), td(f(E.loc["jr.loss_disp.rise", "mean_y"], 1)), cc("jr.loss_disp.rise"), pcell("jr.loss_disp.rise"), cc("jr.loss_disp.band")],
                          [td("<b>Large loss without one</b>"), td(f(E.loc["jr.loss_nodisp.rise", "mean_y"], 1)), cc("jr.loss_nodisp.rise"), pcell("jr.loss_nodisp.rise"), cc("jr.loss_nodisp.band")],
                          [td("Large loss, all (same male heads)"), td(f(E.loc["jr.loss_all.rise", "mean_y"], 1)), cc("jr.loss_all.rise"), td("&ndash;"), cc("jr.loss_all.band")]]
+                if "jr.tenend.years.2.rise" in E.index:
+                    rows2 += [[td("Years with current employer, end of window (average, years)"), td(f(E.loc["jr.tenend.years.2.rise", "mean_y"], 1)), cc("jr.tenend.years.2.rise"), pcell("jr.tenend.years.2.rise"), cc("jr.tenend.years.2.band")],
+                              [td("Started with current employer in the last three years"), td(f(E.loc["jr.tenend.new.2.rise", "mean_y"], 1)), cc("jr.tenend.new.2.rise"), pcell("jr.tenend.new.2.rise"), cc("jr.tenend.new.2.band")],
+                              [td("Years with current employer, four years later (average, years)"), td(f(E.loc["jr.tenend.years.6.rise", "mean_y"], 1)), cc("jr.tenend.years.6.rise"), td("&ndash;"), cc("jr.tenend.years.6.band")]]
                 B["tab_jobend"] = table(["Male heads, during the window", "Share from 1990, %", "Per 1-pt rise", "Bootstrap p", "After a large rise (vs flat)"], rows2)
             B["tab_work"] = table(["Status (men working at t-2 and t)", "Share from 1990, % (t+2)", "Per 1-pt rise, t+2", "Bootstrap p",
                                    "After a large rise, t+2", "Per 1-pt rise, t+6", "Per 1-pt rise, t+2, men 50+"], rows)

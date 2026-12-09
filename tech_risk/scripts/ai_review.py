@@ -1108,6 +1108,18 @@ def work_block(H, Gx):
             Dk, yk, dk, pk = D[ok].reset_index(drop=True), y[ok], dx[ok], post[ok]
             est(f"jr.{col}.rise", Dk, yk, rise_cols(dk, pk), boot=True)
             est(f"jr.{col}.band", Dk, yk, band_cols(dk, pk))
+        # does tenure with the employer fall after a rise? tenure reported at the interview after earnings year t+h
+        for h in (2, 6):
+            te = fam(D, h, "tenure_years")
+            for nm, y in [("years", te), ("new", np.where(np.isnan(te), np.nan, (te < 3).astype(float) * 100))]:
+                ok = ~np.isnan(y)
+                if ok.sum() < 500:
+                    continue
+                Dk, yk, dk, pk = D[ok].reset_index(drop=True), y[ok], dx[ok], post[ok]
+                est(f"jr.tenend.{nm}.{h}.rise", Dk, yk, rise_cols(dk, pk), boot=h == 2)
+                est(f"jr.tenend.{nm}.{h}.band", Dk, yk, band_cols(dk, pk))
+            if h == 2:
+                put("jr.tenend.median", float(np.nanmedian(te[post == 1])), k=1)
         # large losses with and without a displacement (H windows)
         D2, dx2, post2 = base(H, "sw")
         v = np.vstack([fam(D2, k, "displaced") for k in (0, 1, 2)])
