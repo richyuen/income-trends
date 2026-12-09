@@ -338,6 +338,27 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                      ("bg.union.g_ann.lo", "Growth, origin industry with low union coverage")]:
         rows.append([td(lab), cc(f"{key}.tight"), cc(f"{key}.slack"), cc(f"{key}.diff")])
     B["tab_bargain"] = table(["Per 1-pt rise", "Tight market", "Slack market", "Slack minus tight"], rows)
+    rows = []
+    def rrow(lab, key):
+        n = E.loc[key, "n"] if key in E.index else np.nan
+        return [td(lab), cc(key), cc(key + ".big"), td(f"{int(n):,}" if np.isfinite(n) else "&ndash;")]
+    for key, lab in [("rc.seq.s0", "PSID, main design rebuilt (two years, industry before the window, 1990-2022)"),
+                     ("rc.seq.s1", "+ windows starting 1990-2012"),
+                     ("rc.seq.s2", "+ without the self-employed"),
+                     ("rc.seq.s3", "+ industry coded after year t (no earnings needed at t-2)"),
+                     ("rc.seq.s4", "+ without interstate movers"),
+                     ("rc.seq.s5a", "+ one-year changes, 1990-1995 (annual interviews)"),
+                     ("rc.seq.s5b", "+ one-year changes, 1990-1995 and 2000-2012 (odd years from the two-years-back item)"),
+                     ("rc.alone.s3", "Alone: industry coded after year t"),
+                     ("rc.alone.s4", "Alone: without interstate movers"),
+                     ("rc.alone.s5b", "Alone: one-year changes (1990-1995 and 2000-2021)"),
+                     ("rc.cps.all", "Matched CPS, as in the table above"),
+                     ("rc.cps.heads", "Matched CPS, heads and husbands only"),
+                     ("rc.cps.h1", "Matched CPS, income years 1990-1995")]:
+        rows.append(rrow(lab, key))
+    rows.append([td("Matched CPS: chance of being matched to the next March, pp"), cc("rc.cps.match"), cc("rc.cps.match.big"),
+                 td(f"{int(E.loc['rc.cps.match', 'n']):,}")])
+    B["tab_recon"] = table(["Design", "Per 1-pt rise, pp", "After a large rise, pp", "Windows"], rows)
     V["d_cy_left6_tight"], V["d_cy_left6_slack"] = f(100 - e("cy.left6.tight") * 100, 0), f(100 - e("cy.left6.slack") * 100, 0)
     V["d_cy_left6_tight_se"], V["d_cy_left6_slack_se"] = f(se("cy.left6.tight") * 100, 0), f(se("cy.left6.slack") * 100, 0)
     # ---- item 10: sample
