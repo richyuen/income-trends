@@ -861,6 +861,7 @@ def controls_block(H):
     occupation (dummies for each Census occupation code within its coding vintage), union coverage of the origin
     industry (share covered, nearest year from 1983), and state of residence (dummies; region = Census region).
     Each alone and all together, on the windows where every control is known, with the baseline on that same sample."""
+    A.WORKER = False                                   # this block compares with and without the worker controls
     pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "occupation_code", "occupation_vintage", "fid", "survey_year"])
     pan = pan.set_index(["person_id", "year"])
     key = pd.Series(list(zip(H["person_id"], H["t"] - 2)), index=H.index)
@@ -897,6 +898,7 @@ def controls_block(H):
         est(f"ctl.{nm}.band", D, y, bc, boot=(nm in ("base", "all")), extra=ex_)
         est(f"ctl.{nm}.rise", D, y, rise_cols(dx, post), boot=(nm in ("base", "all")), extra=ex_)
         print("  ", nm, flush=True)
+    A.WORKER = True
     flush("ctl")
 
 

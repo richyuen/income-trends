@@ -72,20 +72,78 @@ def out(rows, name):
     print("wrote", name, flush=True)
 
 
+WORKER = os.environ.get("AI_WORKER", "1") == "1"      # worker controls (occupation, union coverage, state) on PSID data
+WCOLS = ("occ_cell", "state_ctl", "union_ctl")
+
+
+def controls(D, fe="bea"):
+    """Industry, year, age-band and education dummies (ex.controls) plus, on PSID windows and when WORKER is on, the
+    worker controls measured at t-2: a dummy for each occupation code within its Census coding vintage, a dummy for
+    each state of residence (a missing value is its own category) and the union coverage of the origin industry (0
+    plus a missing dummy where unknown)."""
+    C = ex.controls(D, fe)
+    if not WORKER or not all(c in D for c in WCOLS):
+        return C
+    dum = lambda c: pd.get_dummies(D[c], drop_first=True, dummy_na=True, dtype=np.float32).to_numpy()
+    u = D["union_ctl"].to_numpy(float)
+    return np.column_stack([C, dum("occ_cell"), dum("state_ctl"), np.nan_to_num(u), np.isnan(u).astype(float)])
+
+
+def add_worker_cols(D, pan, st, un):
+    """Attach the worker controls (measured at the interview row t-2) to a window frame."""
+    key = pd.Series(list(zip(D["person_id"], D["t"] - 2)), index=D.index)
+    occ = key.map(pan["occupation_code"])
+    vint = key.map(pan["occupation_vintage"]).astype(str)
+    D["occ_cell"] = (vint + ":" + occ.astype("Int64").astype(str)).where(occ.notna())
+    fk = pd.Series(list(zip(key.map(pan["survey_year"]), key.map(pan["fid"]))), index=D.index)
+    D["state_ctl"] = fk.map(st)
+    yr = (D["t"] - 2).clip(lower=1983)
+    D["union_ctl"] = pd.Series(list(zip(D["bea_code_m2"], yr)), index=D.index).map(un).astype(float)
+
+
+_QC = {}
+
+
+def _ctl_basis(D, fe):
+    """Orthonormal basis of [1, controls(D, fe)], cached by sample (the worker dummies make this the costly step)."""
+    import hashlib
+    h = hashlib.sha1()
+    for c in ("person_id", "t", "bea_code_m2"):
+        h.update(pd.util.hash_pandas_object(D[c], index=False).to_numpy().tobytes())
+    key = (fe, len(D), WORKER, h.hexdigest())
+    if key not in _QC:
+        if len(_QC) >= 3:
+            _QC.pop(next(iter(_QC)))
+        _QC[key] = rc.basis(np.column_stack([np.ones(len(D)), controls(D, fe)]))
+    return _QC[key]
+
+
 def reg(D, y, cols, fe="bea"):
-    """OLS of y on cols + industry, year, age and education dummies; two-way clustered. Returns b, V (cols), n."""
+    """OLS of y on cols + industry, year, age and education dummies (+ worker controls, see controls); two-way
+    clustered. The dummies are partialled out first (Frisch-Waugh-Lovell): same coefficients and sandwich as the full
+    regression, with the small-sample factor set for the full number of regressors. Returns b, V (cols), n."""
     k = len(cols)
-    X = np.column_stack(cols + [np.ones(len(D)), ex.controls(D, fe)])
-    b, V, n, _ = ex.ols_v(y, X, tr.clusters(D))
+    X = np.column_stack(cols).astype(float)
+    ok = np.isfinite(y) & np.isfinite(X).all(axis=1)
+    if not ok.all():
+        D, y, X = D[ok].reset_index(drop=True), y[ok], X[ok]
+    Q = _ctl_basis(D, fe)
+    M = lambda v: v - Q @ (Q.T @ v)
+    yt, Xt = M(y), M(X)
+    b, V, n, _ = ex.ols_v(yt, Xt, tr.clusters(D))
+    V = V * (n - k) / (n - k - Q.shape[1])
     return b[:k], V[:k, :k], n
 
 
 def wild(D, y, x, others, key, fe="bea"):
     """Coefficient of x with the other regressors and dummies partialled out; wild cluster bootstrap-t by origin
     industry with the null imposed (NBOOT draws, seed from the key). Returns p, the industry-clustered SE and each
-    industry's share of the identifying variation (the squared residualised regressor)."""
-    Z = np.column_stack([np.ones(len(D))] + list(others) + [ex.controls(D, fe)])
-    Q = rc.basis(Z)
+    industry's share of the identifying variation (the squared residualised regressor). The bootstrap works on
+    industry sums: with weights constant within an industry every draw's score is a small matrix product."""
+    Q0 = _ctl_basis(D, fe)
+    M0 = lambda v: v - Q0 @ (Q0.T @ v)
+    O = M0(np.column_stack(list(others))) if len(others) else np.zeros((len(D), 0))
+    Q = np.column_stack([Q0, rc.basis(O)]) if O.shape[1] else Q0
     yt, xt = y - Q @ (Q.T @ y), x - Q @ (Q.T @ x)
     sxx = xt @ xt
     b = xt @ yt / sxx
@@ -96,17 +154,18 @@ def wild(D, y, x, others, key, fe="bea"):
     csum = lambda A: np.add.reduceat(A[order], starts, axis=0)          # sums within industry
     v_i = (csum(xt * (yt - b * xt)) ** 2).sum() / sxx ** 2
     t0 = abs(b) / np.sqrt(v_i)
+    # bootstrap y* = yt * w_g (null imposed: yt is the residual without x); residualise on Q and regress on xt
+    xy, xx = csum(xt * yt), csum(xt * xt)
+    Agq = csum(Q * yt[:, None])                 # G x q: industry sums of Q * yt
+    Pgq = csum(Q * xt[:, None])                 # G x q: industry sums of Q * xt
+    Kmat = np.diag(xy) - Pgq @ Agq.T            # score of draw = Kmat @ w - xx * b*
     rng = np.random.default_rng(zlib.crc32(key.encode()))
     hits, done = 0, 0
-    Qf, xf, yf = Q.astype(np.float32), xt.astype(np.float32), yt.astype(np.float32)
     while done < NBOOT:
         nb = min(200, NBOOT - done)
-        Wm = rng.choice(np.array([-1.0, 1.0], dtype=np.float32), (G, nb))[ind]
-        Ys = yf[:, None] * Wm
-        Ys -= Qf @ (Qf.T @ Ys)
-        bs = (xf @ Ys / sxx).astype(np.float64)
-        Es = Ys - xf[:, None] * bs.astype(np.float32)
-        sc = csum((xf[:, None] * Es).astype(np.float64))
+        Wg = rng.choice(np.array([-1.0, 1.0], dtype=np.float32), (G, nb)).astype(float)
+        bs = xy @ Wg / sxx
+        sc = Kmat @ Wg - xx[:, None] * bs[None, :]
         ts = np.abs(bs) / np.sqrt((sc ** 2).sum(axis=0) / sxx ** 2)
         hits += int((ts >= t0).sum())
         done += nb
@@ -178,6 +237,13 @@ def extend(W, Gx, H):
         avg = (D["r_m2"] + rr(-4)) / 2                       # relative earnings averaged over t-2 and t-4
         D["earn3"] = avg.groupby(D["t"]).transform(lambda v: pd.qcut(v, 3, labels=["bottom", "middle", "top"]).astype(object)
                                                   if v.notna().sum() >= 30 else np.nan)
+    pw = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "occupation_code", "occupation_vintage", "fid", "survey_year"],
+                     low_memory=False).set_index(["person_id", "year"])
+    fam = pd.read_parquet(os.path.join(os.path.dirname(tr.PANEL), "psid_family_year.parquet"), columns=["year", "fid", "state_fips"])
+    st = fam.dropna().drop_duplicates(["year", "fid"]).set_index(["year", "fid"])["state_fips"]
+    un = pd.read_csv(os.path.join(tr.OUT, "union_density_bea.csv")).set_index(["bea_code", "year"])["union_cov"]
+    for D in (H, Gx):
+        add_worker_cols(D, pw, st, un)
     rr = lambda k: pd.Series(list(zip(H["person_id"], H["t"] + k)), index=H.index).map(r)
     H["d1a"], H["d2a"] = H["r_0"] - rr(-1), rr(1) - H["r_0"]
     H["switched"] = (H["switch"] == "switcher").astype(float).where(H["switch"].notna())
@@ -416,7 +482,7 @@ def checks_block(H):
     est("chk.hist", Dk, yv(Dk, "loss30"), rise_cols(dk, pk), extra=hist)
     for oc in ["loss30", "g_ann", "gain30"]:
         yy = yv(D, oc)
-        C = np.column_stack(rise_cols(dx, post) + [ex.controls(D, "bea")])
+        C = np.column_stack(rise_cols(dx, post) + [controls(D, "bea")])
         pid = pd.factorize(D["person_id"])[0]
         multi = np.bincount(pid)[pid] > 1
         Dm = D[multi].reset_index(drop=True)
@@ -428,7 +494,7 @@ def checks_block(H):
     ok = np.isfinite(w) & (w > 0)
     Dk = D[ok].reset_index(drop=True)
     sw_ = np.sqrt(w[ok] / w[ok].mean())
-    X = np.column_stack(rise_cols(dx[ok], post[ok]) + [np.ones(ok.sum()), ex.controls(Dk, "bea")]) * sw_[:, None]
+    X = np.column_stack(rise_cols(dx[ok], post[ok]) + [np.ones(ok.sum()), controls(Dk, "bea")]) * sw_[:, None]
     bb, V, n, _ = ex.ols_v(y[ok] * sw_, X, tr.clusters(Dk))
     put("chk.weighted", bb[0], np.sqrt(V[0, 0]), n=n)
     # other timings of the change (one at a time, rise slope) and the original four-year change
@@ -663,7 +729,7 @@ def extra_block(H, Hf):
         rc_ = rise_cols(dx, post)
         cols = rc_ + [c * f for c in rc_] + [f]
         Cf = ex.controls(D, "bea") * f[:, None]
-        X = np.column_stack(cols + [np.ones(len(D)), ex.controls(D, "bea"), Cf])
+        X = np.column_stack(cols + [np.ones(len(D)), controls(D, "bea"), Cf])
         b, V, n, _ = ex.ols_v(y, X, tr.clusters(D))
         p = wild(D, y, cols[3], [c for j, c in enumerate(cols) if j != 3] + [Cf], f"women_minus_men.{oc}")[0] if oc == "loss30" else np.nan
         put(f"sw.women_minus_men.{oc}", b[3], np.sqrt(V[3, 3]), p, n)

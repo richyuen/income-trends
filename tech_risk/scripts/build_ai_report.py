@@ -504,8 +504,8 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
           ("avg", "Average exposure 1990-2022 (7% of years); lasting"),
           ("every", "A large rise every two years (upper bound); lasting"),
           ("every_ordinary", "A large rise every two years; ordinary-loss path"),
-          ("once40_central", "<b>Central case:</b> one large rise at 40; probability scaled by the pooled evidence; lasting"),
-          ("avg_central", "<b>Central case:</b> average exposure; probability scaled by the pooled evidence; lasting")]
+          ("once40_low", "<i>Low case:</i> one large rise at 40; probability scaled by the pooled surveys; lasting"),
+          ("avg_low", "<i>Low case:</i> average exposure; probability scaled by the pooled surveys; lasting")]
     rows = []
     for k, lab in SC:
         rows.append([td(lab), td(f(e(f"jump.g5.{k}.incloss"), 2)), td(f(e(f"jump.g5.{k}.cost"), 2)), td(f(e(f"jump.g10.{k}.cost"), 2)),
@@ -583,12 +583,12 @@ def main():
     V["d_expl_n"], V["d_expl_sig"] = str(len(ex)), str(int((tt >= 1.96).sum()))
     V["d_expl_chance"] = f(len(ex) * 0.05, 1)
     V["d_all_tests"] = str(len(boot) + len(ex))
-    mult = e("jump.central.mult")
+    mult = e("jump.low.mult")
     V["d_lc_band_c"] = f(e("sw.loss30.band.rise30") * mult / 100 * 1000, 0)
     V["d_band_c"] = f(e("sw.loss30.band.rise30") * mult, 1)
     V["d_mult_pct"] = f(mult * 100, 0)
     V["d_mult_inv"] = f(1 / mult, 0)
-    V["d_mult_hi_pct"] = f(e("jump.central.mult_hi") * 100, 0)
+    V["d_mult_hi_pct"] = f(e("jump.low.mult_hi") * 100, 0)
     V["d_tests_sw_loss"] = str(int((boot[boot.index.str.contains("loss30|same|rif|chk.four")]["p_wild"] < 0.05).sum()))
     V["d_lc_band"] = f(e("sw.loss30.band.rise30") / 100 * 1000, 0)                  # extra losers per 1,000 men
     V["d_lc_last"] = f(e("sw.same.last6") / e("sw.same.l2") * e("sw.loss30.band.rise30") / 100 * 1000, 0)
@@ -833,15 +833,15 @@ def main():
           ("chk.pre4", "Four-year change before the window, t-4 to t", "A longer rise that still ends before the window"),
           ("chk.pre6", "Six-year change before the window, t-6 to t", ""),
           ("chk.lag4", "Four-year change, t-6 to t-2", "A long lag"),
-          ("ctl.occ.rise", "Occupation held fixed", "Dummies for each Census occupation code at t-2 (within coding vintage)"),
-          ("ctl.union.rise", "Union coverage held fixed", "Share of the origin industry covered by a union contract at t-2"),
-          ("ctl.state.rise", "State held fixed", "Dummies for state of residence at t-2"),
-          ("ctl.all.rise", "Occupation, union coverage and state together", "All three")]
+          ("ctl.base.rise", "Without the worker controls", "No occupation, union coverage or state dummies (age, education, industry and year only)"),
+          ("ctl.occ.rise", "Occupation only", "Occupation code at t-2 (within coding vintage), no union coverage or state"),
+          ("ctl.union.rise", "Union coverage only", "Share of the origin industry covered by a union contract at t-2"),
+          ("ctl.state.rise", "State only", "State of residence at t-2")]
     CNT = {"sw.loss30.rise": "cnt.post", "chk.h1": "cnt.h1", "chk.h2": "cnt.h2", "chk.split1985": "cnt.split1985",
            "chk.split1995": "cnt.split1995", "chk.split2000": "cnt.split2000", "chk.nodot": "cnt.nodot",
            "chk.nocrisis": "cnt.nocrisis", "chk.noboth": "cnt.noboth", "chk.sectoryear": "cnt.post",
            "sw.loss30.rise_sales": "cnt.post", "chk.num": None, "chk.den": None, "ctl.occ.rise": "cnt.post",
-           "ctl.union.rise": "cnt.post", "ctl.state.rise": "cnt.post", "ctl.all.rise": "cnt.post"}
+           "ctl.union.rise": "cnt.post", "ctl.state.rise": "cnt.post", "ctl.base.rise": "cnt.post"}
     nslope = lambda k: (f"{int(e(CNT[k])):,}" if CNT.get(k) else "&ndash;")
     rows = [[td(lab), cc(k), pcell(k), td(V[k.replace(".", "_") + "_n"] if k.replace(".", "_") + "_n" in V else "&ndash;"),
              td(nslope(k)), td(note)] for k, lab, note in CH]
@@ -890,15 +890,15 @@ def main():
     rows = []
     for per, lab in [("2019_21", "2019-2021"), ("2021_23", "2021-2023"), ("2023_25", "2023-2025")]:
         g_ = lambda k: V[f"sc_{per}_{k}"]
-        cen = e(f"sc.{per}.band") * e("jump.central.mult")
-        V[f"d_sc_{per}_central"] = f(cen, 2)
+        cen = e(f"sc.{per}.band") * e("jump.low.mult")
+        V[f"d_sc_{per}_low"] = f(cen, 2)
         rows.append([f'<td style="white-space:nowrap">{lab}</td>', td(g_("share_big")), td(f"{f(cen, 2)}"),
                      td(f"{g_('band_abs')} <span class='small'>({g_('band_se')})</span>"),
                      td(g_("mean_rise")), td(f"{g_('slope_abs')} <span class='small'>({g_('slope_se')})</span>")])
     B["tab_scen"] = table(["Two years", "Men in industries with a rise of 0.3+ points, %",
-                           "Central case: implied extra large losses, pp of all men",
-                           "Upper end (PSID), large-rise method, pp of all men",
-                           "Average rise (falls = 0), pts", "Upper end (PSID), straight-line method, pp of all men"], rows)
+                           "Low case (pooled surveys): implied extra large losses, pp of all men",
+                           "PSID, large-rise method, pp of all men",
+                           "Average rise (falls = 0), pts", "PSID, straight-line method, pp of all men"], rows)
 
     review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr)
     html = open(TEMPLATE).read()

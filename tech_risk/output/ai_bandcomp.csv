@@ -1,14 +1,14 @@
 measure,kind,rank,label,bea_code,share,n_post,var_share
-sw,industry,1,Administrative and support services,5610,0.127605,901,0.0527868
-sw,industry,2,Computer systems design and related services,5415,0.088473,666,0.0379297
-sw,industry,3,Insurance agencies and brokers and related services,5243,0.0825181,672,0.0320971
-sw,industry,4,Broadcasting and telecommunications,5130,0.0718843,680,0.109756
-sw,industry,5,Depository credit intermediation,5221,0.0672054,372,0.0445283
-sw,industry,6,Educational services except colleges (excl. RD91),6100X,0.0638026,1340,0.0222103
-sw,industry,7,Computer and electronic products,3340,0.0638026,494,0.136653
-sw,industry,8,Electric power,2211,0.0416844,425,0.0195972
-sw,industry,9,"Securities, commodity contracts, and investments",5230,0.0395576,314,0.0280635
-sw,industry,10,Durable goods,4210,0.0378562,1076,0.0138824
+sw,industry,1,Administrative and support services,5610,0.127605,901,0.0550711
+sw,industry,2,Computer systems design and related services,5415,0.088473,666,0.0347239
+sw,industry,3,Insurance agencies and brokers and related services,5243,0.0825181,672,0.0319566
+sw,industry,4,Broadcasting and telecommunications,5130,0.0718843,680,0.112239
+sw,industry,5,Depository credit intermediation,5221,0.0672054,372,0.0395023
+sw,industry,6,Educational services except colleges (excl. RD91),6100X,0.0638026,1340,0.0223424
+sw,industry,7,Computer and electronic products,3340,0.0638026,494,0.132814
+sw,industry,8,Electric power,2211,0.0416844,425,0.0190512
+sw,industry,9,"Securities, commodity contracts, and investments",5230,0.0395576,314,0.0314499
+sw,industry,10,Durable goods,4210,0.0378562,1076,0.014839
 sw,year,0,1990,,0.0276478,,
 sw,year,0,1991,,0.00850702,,
 sw,year,0,1992,,0.0208422,,
@@ -27,16 +27,16 @@ sw,year,0,2014,,0.0114845,,
 sw,year,0,2016,,0.0697575,,
 sw,year,0,2018,,0.0629519,,
 sw,year,0,2020,,0.135687,,
-rdgo,industry,1,Computer systems design and related services,5415,0.138164,666,0.184965
-rdgo,industry,2,Prof. and technical services except scientific R&D (excl. RD70),5412X,0.128263,1192,0.0316639
-rdgo,industry,3,Computer and electronic products,3340,0.121512,494,0.438795
-rdgo,industry,4,"Motor vehicles, bodies and trailers, and parts",336M,0.117462,723,0.0183295
-rdgo,industry,5,Machinery,3330,0.0648065,704,0.0142547
-rdgo,industry,6,Other transportation equipment,336O,0.0630063,345,0.048092
-rdgo,industry,7,Broadcasting and telecommunications,5130,0.060306,680,0.0326493
-rdgo,industry,8,Chemical products,3250,0.0405041,153,0.0904486
-rdgo,industry,9,"Electrical equipment, appliances, and components",3350,0.0387039,321,0.00609329
-rdgo,industry,10,"Other services, except government",8100,0.0369037,1382,0.00617441
+rdgo,industry,1,Computer systems design and related services,5415,0.138164,666,0.201584
+rdgo,industry,2,Prof. and technical services except scientific R&D (excl. RD70),5412X,0.128263,1192,0.0268225
+rdgo,industry,3,Computer and electronic products,3340,0.121512,494,0.404137
+rdgo,industry,4,"Motor vehicles, bodies and trailers, and parts",336M,0.117462,723,0.0203569
+rdgo,industry,5,Machinery,3330,0.0648065,704,0.0167371
+rdgo,industry,6,Other transportation equipment,336O,0.0630063,345,0.0423772
+rdgo,industry,7,Broadcasting and telecommunications,5130,0.060306,680,0.0396326
+rdgo,industry,8,Chemical products,3250,0.0405041,153,0.0829607
+rdgo,industry,9,"Electrical equipment, appliances, and components",3350,0.0387039,321,0.00727394
+rdgo,industry,10,"Other services, except government",8100,0.0369037,1382,0.00652616
 rdgo,year,0,1990,,0.0418542,,
 rdgo,year,0,1991,,0.0855086,,
 rdgo,year,0,1992,,0.0270027,,

@@ -1,18 +1,16 @@
 {
  "description": "Displacement jump to add to the household income process (log Y = f + v + e + j) for workers whose industry has a large software rise (software investment up 0.3+ points of sales over two years). Scenario, not a structural estimate: from the PSID 1990-2022 (men, origin industry before the window), tech_risk/scripts/ai_review.py and ai_jump.py.",
- "status": "extra_jump_probability_per_large_rise is a STRESS SCENARIO (the PSID upper end), NOT A CENTRAL CASE. The extra large losses are found in the PSID only; the same test finds nothing in the matched March CPS (+0.05 pp per 1-pt rise, SE 0.59) or the SIPP (-1.18, SE 1.31), and public LEHD data show only a small rise in industry job loss. With one-year changes in all three surveys the pooled slope is +0.49 pp per point (SE 0.45) against the PSID's own one-year +2.90. Use central_case for the central case (the PSID probability times 0.17); 0 (no jump) is also consistent with the evidence. See the AI report, 'What the evidence says' and 'Summary for a life-cycle model'.",
- "extra_jump_probability_per_large_rise": 0.0304,
- "central_case": {
-  "extra_jump_probability_per_large_rise": 0.0052,
-  "high_central_probability": 0.0145,
-  "low": 0.0,
-  "how_sized": "PSID large-rise probability (0.0304) x pooled one-year slope of PSID, matched CPS and SIPP (+0.49, SE 0.45) / PSID one-year slope (+2.90) = x 0.17; high = upper end of the pooled 95% interval (x 0.48); low = no jump (lower end of the interval is below zero). Same depth and recovery path as the stress case."
+ "status": "extra_jump_probability_per_large_rise is the PSID estimate (men 1990-2022; industry, year, age, education, occupation, state and union-coverage controls; bootstrap p 0.002): the report's main case. The matched March CPS (+0.05 pp per 1-pt rise) and the SIPP (-1.18) do not reproduce it, though both designs push towards zero; public LEHD data show a modest rise in industry job loss. low_case scales the probability by the pooled one-year survey evidence (x 0.17) as a sensitivity. See the AI report, 'Summary for a life-cycle model' and the reconciliation part.",
+ "extra_jump_probability_per_large_rise": 0.0328,
+ "low_case": {
+  "extra_jump_probability_per_large_rise": 0.0056,
+  "how_sized": "PSID large-rise probability (0.0328) x pooled one-year slope of PSID, matched CPS and SIPP (+0.49, SE 0.45) / PSID one-year slope (+2.90) = x 0.17. A sensitivity for readers who weight the CPS and SIPP fully; the pooled interval also includes zero. Same depth and recovery path as the main case."
  },
  "share_of_worker_years_with_large_rise_1990_2022": 0.07,
  "household_income_depth_log_points": {
-  "years_1_2": 59.9,
-  "years_3_4": 20.0,
-  "years_5_6": 7.6
+  "years_1_2": 52.9,
+  "years_3_4": 14.3,
+  "years_5_6": 3.4
  },
  "after_six_years": "either recovered (0) or the years_5_6 depth becomes permanent; test both",
  "ordinary_large_loss_path_for_comparison": {
@@ -21,6 +19,6 @@
   "years_5_6": 25.8
  },
  "correlation_with_stock_returns": "none found (ai_review.py returns block); treat as independent",
- "precision": "depths are point estimates with wide intervals (ai_est_hh.csv); PSID probability bootstrap p 0.004",
+ "precision": "depths are point estimates with wide intervals (ai_est_hh.csv); PSID probability bootstrap p 0.002",
  "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)"
 }
