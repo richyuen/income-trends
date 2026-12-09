@@ -358,6 +358,21 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
         rows.append(rrow(lab, key))
     rows.append([td("Matched CPS: chance of being matched to the next March, pp"), cc("rc.cps.match"), cc("rc.cps.match.big"),
                  td(f"{int(E.loc['rc.cps.match', 'n']):,}")])
+    rows = []
+    for key, lab in [("sipp.main", "Main: industry in year t-1, change t to t+2"),
+                     ("sipp.noimp", "Without imputed earnings"),
+                     ("sipp.movers_kept_only_stayers", "Without men who moved state (SIPP follows movers; check)"),
+                     ("sipp.orig_t", "Industry coded in year t"),
+                     ("sipp.one_year", "One-year change t to t+1"),
+                     ("sipp.h1", "Windows starting 1996-2005"),
+                     ("sipp.h2", "Windows starting 2009-2022"),
+                     ("sipp.women", "Women")]:
+        k = key + ".loss30"
+        rows.append([td(lab), cc(k), cc(k + ".big"), td(f"{int(E.loc[k, 'n']):,}"), td(f(E.loc[k, "mean_y"], 1))])
+    rows.append([td("PSID, main design, the SIPP&rsquo;s start years only"), cc("rc.psid_sipp_years"), cc("rc.psid_sipp_years.big"),
+                 td(f"{int(E.loc['rc.psid_sipp_years', 'n']):,}"), td(f(E.loc["rc.psid_sipp_years", "mean_y"], 1))])
+    B["tab_sipp"] = table(["SIPP sample", "Per 1-pt rise, pp", "After a large rise, pp", "Windows", "Large-loss share, %"], rows)
+    V["d_sipp_vs_psid"] = f(E.loc["sipp.main.loss30", "n"] / E.loc["sw.loss30.rise", "n"] * 100, 0)
     B["tab_recon"] = table(["Design", "Per 1-pt rise, pp", "After a large rise, pp", "Windows"], rows)
     V["d_cy_left6_tight"], V["d_cy_left6_slack"] = f(100 - e("cy.left6.tight") * 100, 0), f(100 - e("cy.left6.slack") * 100, 0)
     V["d_cy_left6_tight_se"], V["d_cy_left6_slack_se"] = f(se("cy.left6.tight") * 100, 0), f(se("cy.left6.slack") * 100, 0)

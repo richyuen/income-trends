@@ -146,6 +146,9 @@ def psid_block():
     slope("rc.alone.s5a", one_m2[annual(one_m2)])
     slope("rc.alone.s5b", one_m2[annual(one_m2) | ((one_m2["t"] >= 2000) & (one_m2["src_e"] == "odd"))])
     slope("rc.alone.s5c", two_m2[two_m2["t"].between(1990, 1995)])      # two-year changes, same start years as S5a
+    # the main design restricted to the SIPP's window start years
+    sy = [1996, 1997, 2004, 2005, 2009, 2010, 2014, 2018, 2020, 2021, 2022]
+    slope("rc.psid_sipp_years", two_m2[two_m2["t"].isin(sy)])
     top = top_industries()
     S4 = two_0[yrs(two_0) & ~two_0["self"] & ~two_0["mover"]]
     slope("rc.seq.s4.top10", S4[S4["orig_bea"].isin(top)])
