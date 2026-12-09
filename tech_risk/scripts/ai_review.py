@@ -590,6 +590,45 @@ def hh_block(H):
     flush("hh")
 
 
+# ------------------------------------------------------------------ item 10: the PSID self-employment item
+def se_block(H):
+    """Sample check with the PSID's own self-employment question (extract 7, J368162: "do you work for someone
+    else, yourself, or what?" on the main job, asked at the interview after each earnings year; heads every wave,
+    spouses 1976 and 1979 on). A window counts as self-employed if the man answered "self" or "both" at t-2 or at t.
+    The main slope and the large-rise band are re-estimated on the windows where the item is known, with and without
+    the self-employed, and with the earlier business-income proxy alongside on its own 1994+ head sample."""
+    pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "self_employment"]).set_index(["person_id", "year"])["self_employment"]
+    at = lambda k: pd.Series(list(zip(H["person_id"], H["t"] + k)), index=H.index).map(pan)
+    s0, sm2 = at(0), at(-2)
+    known = s0.notna() | sm2.notna()
+    H = H.assign(se=((s0 >= 2) | (sm2 >= 2)).astype(float).where(known), se_self_only=((s0 == 3) | (sm2 == 3)).astype(float).where(known))
+    D, dx, post = base(H, "sw")
+    pm = post == 1
+    put("se.known", float(D["se"].notna()[pm].mean() * 100), k=1)
+    D, dx, post = base(H, "sw", ["se"])
+    pm = post == 1
+    put("se.share", float(D["se"][pm].mean() * 100), n=int(pm.sum()), k=1)
+    put("se.share_self_only", float(D["se_self_only"][pm].mean() * 100), k=1)
+    put("se.rate_se", float(D["loss30"][pm & (D["se"] == 1).to_numpy()].mean() * 100), k=1)
+    put("se.rate_emp", float(D["loss30"][pm & (D["se"] == 0).to_numpy()].mean() * 100), k=1)
+    y = A.yv(D, "loss30")
+    est("se.all.slope", D, y, rise_cols(dx, post))
+    est("se.all.big", D, y, band_cols(dx, post))
+    keep = D["se"].to_numpy() == 0
+    Dk = D[keep].reset_index(drop=True)
+    yk = A.yv(Dk, "loss30")
+    est("se.emp.slope", Dk, yk, rise_cols(dx[keep], post[keep]), boot=True)
+    est("se.emp.big", Dk, yk, band_cols(dx[keep], post[keep]), boot=True)
+    keep = D["se_self_only"].to_numpy() == 0
+    Dk = D[keep].reset_index(drop=True)
+    est("se.noselfonly.big", Dk, A.yv(Dk, "loss30"), band_cols(dx[keep], post[keep]))
+    # the self-employed themselves: does the large-rise effect differ? (interaction on the band dummy)
+    sev = D["se"].to_numpy(float)
+    cols = band_cols(dx, post)
+    est("se.inter.big", D, y, [cols[0] * sev] + cols + [sev])
+    flush("selfemp")
+
+
 # ------------------------------------------------------------------ item 7: a holdout for the choice of exposure
 TIMINGS = [("L2", "t-4 to t-2"), ("L0", "t-2 to t"), ("D", "t to t+2"), ("c4", "t-2 to t+2"), ("pre4", "t-4 to t"),
            ("pre6", "t-6 to t"), ("lag4", "t-6 to t-2")]
@@ -726,7 +765,7 @@ def main():
     for nm, fn in [("cut", lambda: cut_block(H)), ("recov", lambda: recov_block(H)), ("sizeq", lambda: sizeq_block(H)), ("cycle", lambda: cycle_block(H)),
                    ("sample", lambda: sample_block(H)), ("swtype", lambda: swtype_block(H, Gx)),
                    ("holdout", lambda: holdout_block(H)), ("returns", lambda: returns_block(H)),
-                   ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H))]:
+                   ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H)), ("selfemp", lambda: se_block(H))]:
         if run(nm):
             fn()
     if run("dollars"):

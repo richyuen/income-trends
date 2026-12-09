@@ -2,7 +2,7 @@
 
 Usage: python3 -I psid/scripts/build_worker_panel.py [PANEL_DIR]
 Reads PANEL_DIR/psid_family_year.parquet and psid_person_year.parquet (default /mnt/project-files/psid,
-built by build.py), psid/crosswalks/industry_crosswalk.csv and cpi/data/price_indexes_annual.csv.
+built by build.py), psid_spouse_industry_family_year.parquet and psid_selfemp_family_year.parquet when present, psid/crosswalks/industry_crosswalk.csv and cpi/data/price_indexes_annual.csv.
 Writes PANEL_DIR/worker_panel.csv (person-level, never in the repo) and the aggregate checks
 psid/output/worker_panel_checks.csv and psid/output/worker_panel_industry_shares.csv.
 See psid/WORKER_PANEL.md for the codebook.
@@ -78,6 +78,19 @@ def main():
     else:
         print("no spouse industry file; spouse industry left missing")
     df = pd.concat([h, w], ignore_index=True)
+    # self-employment on the main job from extract 7 (build_selfemp.py), when it has been built
+    sef = PANEL / "psid_selfemp_family_year.parquet"
+    if sef.exists():
+        se = pd.read_parquet(sef).rename(columns={"year": "survey_year"})
+        long = pd.concat([se[["survey_year", "fid"]].assign(role=r, self_employment=se[f"selfemp_{k}"],
+                                                             self_employment_src=se[f"selfemp_{k}_src"],
+                                                             incorporated=se[f"corp_{k}"])
+                          for r, k in [("head", "h"), ("spouse", "w")]], ignore_index=True)
+        df = df.merge(long, on=["survey_year", "fid", "role"], how="left", validate="m:1")
+        print("self-employment merged from", sef.name)
+    else:
+        print("no self-employment file; self-employment left missing")
+        df["self_employment"], df["self_employment_src"], df["incorporated"] = np.nan, None, np.nan
     df["pid68"] = df.pid68.astype(int)
     df["pn"] = df.pn.astype(int)
     df["person_id"] = df.pid68 * 1000 + df.pn
@@ -170,7 +183,8 @@ def main():
             "labor_earnings_nominal", "labor_earnings_psiddef_nominal", "educ_src",
             "industry_label", "industry_code23", "industry_label23", "bea_code", "bea_title", "bea_split", "industry_src", "industry_code_orig", "industry_vintage", "industry_code_psid2d",
             "occupation_vintage", "occupation_code_psid_orig", "occupation_psid_orig_vintage",
-            "emp_status_interview", "working_at_interview", "weight_series", "family_weight"]
+            "emp_status_interview", "working_at_interview", "weight_series", "family_weight",
+            "self_employment", "self_employment_src", "incorporated"]
     df = df[cols].sort_values(["person_id", "year"]).reset_index(drop=True)
 
     # ---- integrity checks

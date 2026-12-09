@@ -52,8 +52,9 @@ def main():
     for c in ["industry_code", "occupation_code", "industry_label", "industry_code23", "industry_label23", "bea_code",
               "bea_title", "bea_split", "industry_src", "industry_code_orig", "industry_vintage", "industry_code_psid2d",
               "occupation_vintage", "occupation_code_psid_orig", "occupation_psid_orig_vintage", "emp_status_interview",
-              "working_at_interview"]:
-        df[c] = np.nan
+              "working_at_interview", "self_employment", "self_employment_src", "incorporated"]:
+        if c in df.columns:
+            df[c] = np.nan
     df["earnings_source"] = "t2_report"
     df["t2_unit"] = df.labinc_t2_unit
     df["t2_imputed"] = df.labinc_t2_imputed
