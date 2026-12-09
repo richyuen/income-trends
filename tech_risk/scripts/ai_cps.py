@@ -113,7 +113,7 @@ def build():
     C["e1"] = C["pearnval_1"] / C["income_year_1"].map(cpi)
     C["ok"] = (C["e0"] >= floor) & (C["e1"] >= floor)
     # industry -> Census 2000 code -> BEA
-    ind, ay = C["industry"].astype(int), C["asec_year"]
+    ind, ay = C["industry"].astype(int), C["asec_year_x"]   # industry is from the first-year file
     c00 = np.where(ay <= 2002, ind.map(m90), np.where(ay <= 2008, ind.map(m02), np.where(ay <= 2013, ind.map(m07), np.nan)))
     c00 = pd.Series(c00, index=C.index)
     bea = c00.map(lambda v: bm["census2000"].get(int(v)) if np.isfinite(v) else None)

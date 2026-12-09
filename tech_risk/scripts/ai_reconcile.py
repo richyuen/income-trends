@@ -224,15 +224,15 @@ def cps_heads():
     C = C[C["ok"]].reset_index(drop=True)
     # relationship comes from the first-year file
     rel = []
-    for t in sorted(C["asec_year"].unique()):
+    for t in sorted(C["asec_year_x"].unique()):
         fs = [os.path.join(CP.CPSD, f) for f in sorted(os.listdir(CP.CPSD))
               if f.startswith(f"asec_{t}_") and not any(s in f for s in ("research", "bridge"))]
         for f in fs:
             r = pd.read_parquet(f, columns=["ph_seq", "pppos", "a_exprrp", "file"])
-            r["asec_year"] = t
+            r["ay0"] = t
             rel.append(r)
     R = pd.concat(rel, ignore_index=True)
-    C = C.merge(R, on=["asec_year", "file", "ph_seq", "pppos"], how="left", suffixes=("", "_r"))
+    C = C.merge(R, left_on=["asec_year_x", "file", "ph_seq", "pppos"], right_on=["ay0", "file", "ph_seq", "pppos"], how="left", suffixes=("", "_r"))
     C = CP.resid(C)
     C["loss30"] = ((C["r1"] - C["r0"]) <= -0.3).astype(float) * 100
     S, _ = ic.series()

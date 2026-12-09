@@ -373,6 +373,11 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                  td(f"{int(E.loc['rc.psid_sipp_years', 'n']):,}"), td(f(E.loc["rc.psid_sipp_years", "mean_y"], 1))])
     B["tab_sipp"] = table(["SIPP sample", "Per 1-pt rise, pp", "After a large rise, pp", "Windows", "Large-loss share, %"], rows)
     V["d_sipp_vs_psid"] = f(E.loc["sipp.main.loss30", "n"] / E.loc["sw.loss30.rise", "n"] * 100, 0)
+    rows = []
+    for g_, lab in [("all", "All men in each survey&rsquo;s sample"), ("age", "Men 35-60"), ("att", "Attached, stable industry coding"),
+                    ("both", "Both")]:
+        rows.append([td(lab)] + [cc(f"st.{sv}.{g_}") for sv in ("psid", "sipp", "cps")])
+    B["tab_stable"] = table(["Men", "PSID", "SIPP", "Matched CPS"], rows)
     B["tab_recon"] = table(["Design", "Per 1-pt rise, pp", "After a large rise, pp", "Windows"], rows)
     V["d_cy_left6_tight"], V["d_cy_left6_slack"] = f(100 - e("cy.left6.tight") * 100, 0), f(100 - e("cy.left6.slack") * 100, 0)
     V["d_cy_left6_tight_se"], V["d_cy_left6_slack_se"] = f(se("cy.left6.tight") * 100, 0), f(se("cy.left6.slack") * 100, 0)

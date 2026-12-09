@@ -22,5 +22,9 @@
  "ai_sipp.py": {
   "finished": "2026-12-09",
   "panel_built": "2026-12-08"
+ },
+ "ai_stable.py": {
+  "finished": "2026-12-09",
+  "panel_built": "2026-12-08"
  }
 }
