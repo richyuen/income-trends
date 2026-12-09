@@ -56,6 +56,9 @@ def ratio(D, num, den, cols, key, k=1, boot=False, grid=None):
         acc = grid[ps > 0.05]
         put(key + ".lo", acc.min() if len(acc) else np.nan, k=k)
         put(key + ".hi", acc.max() if len(acc) else np.nan, k=k)
+        # an accepted set touching a grid end means the interval may be unbounded on that side
+        put(key + ".open_lo", float(len(acc) > 0 and acc.min() <= grid.min()), k=0)
+        put(key + ".open_hi", float(len(acc) > 0 and acc.max() >= grid.max()), k=0)
     return R
 
 
@@ -167,21 +170,30 @@ def pv_path(earn, depth, age, r=0.03, retire=65, persist=True):
 
 def dollars_block():
     """The extra losses in 2025 dollars: one extra loser with the median starting earnings and age of men in
-    large-rise windows, his loss path from the recov block (same men, log points below his start relative to
-    peers), discounted at 3% a year. 'Recovers' = nothing lost after six years; 'lasts' = the six-year loss stays to
-    65; 'ordinary' = the path of ordinary large losses (which mostly last). Expected cost per man in a large-rise
-    industry = the extra probability (large-rise band estimate) times the cost per extra loser."""
-    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("recov", "sizeq", "dose")]).set_index("key")["coef"]
+    large-rise windows, his loss path (same men, log points below his start relative to peers), discounted at 3% a
+    year. Paths: 'band' = the large-rise (band) estimates of the depth at 2, 4, 6 years, matching the band
+    probability used for the expected cost (main since 2026-12-09; the earlier version used the continuous-slope path
+    'pt'); 'pt' = continuous-slope path; 'mm' = moment-matched extra fall (ai_review2 mix: pi, delta_h); 'ordinary' =
+    the path of ordinary large losses. 'Recovers' = nothing lost after six years; 'lasts' = the six-year loss stays to
+    65. Expected cost per man in a large-rise industry = probability x cost per extra loser (band probability for
+    band, pt and ordinary; the fitted pi for mm). Reads the CURRENT dose/recov/sizeq/mix outputs; build_ai_report.py
+    checks exp = pv x p."""
+    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("recov", "sizeq", "dose", "mix")]).set_index("key")["coef"]
     earn, age = E["sz.earn_med_big"], E["sz.age_med_big"]
     p = E["sw.loss30.band.rise30"] / 100
-    paths = {"pt": {h: -E[f"rc.rise.depth.{h}"] for h in (2, 4, 6)}, "ord": {h: -E[f"rc.ord.depth.{h}"] for h in (2, 4, 6)}}
-    for nm, d in paths.items():
+    put("usd.p", p * 100, k=2)
+    put("usd.p_mm", E["mx.own.pi"], k=2)
+    paths = {"band": ({h: -E[f"rc.band.depth.{h}"] for h in (2, 4, 6)}, p),
+             "pt": ({h: -E[f"rc.rise.depth.{h}"] for h in (2, 4, 6)}, p),
+             "mm": ({h: E[f"mx.own.delta.{h}"] for h in (2, 4, 6)}, E["mx.own.pi"] / 100),
+             "ord": ({h: -E[f"rc.ord.depth.{h}"] for h in (2, 4, 6)}, p)}
+    for nm, (d, pr) in paths.items():
         for keep in (False, True):
             pv, l6 = pv_path(earn, d, age, persist=keep)
             tag = f"{nm}.{'lasts' if keep else 'recovers'}"
             put(f"usd.{tag}.pv", pv, k=0)
             put(f"usd.{tag}.six", l6, k=0)
-            put(f"usd.{tag}.exp", pv * p, k=0)
+            put(f"usd.{tag}.exp", pv * pr, k=0)
             put(f"usd.{tag}.pct", pv / sum(earn / 1.03 ** y for y in range(1, 65 - int(age) + 1)) * 100, k=1)
     flush("dollars")
 

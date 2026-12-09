@@ -33,7 +33,8 @@ import tech_risk as tr  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BETA, RF, MU, SIG, KAPPA = 0.96, 1.02, 0.04, 0.157, 0.69
 A0, AR, AD = 25, 65, 90
-ALPHAS = np.linspace(0, 1, 11)
+ALPHA_STEP = float(os.environ.get("ALPHA_STEP", 0.01))      # stock-share grid (was 0.10 before 2026-12-09)
+ALPHAS = np.round(np.arange(0, 1 + 1e-9, ALPHA_STEP), 4)
 XG = np.concatenate([[1e-6], np.geomspace(1e-3, 80, 160)])
 AG = np.concatenate([[0.0], np.geomspace(1e-3, 80, 150)])
 
@@ -56,14 +57,25 @@ def depth_of(k, d):
     return np.exp(-[d[0], d[0], d[1], d[1], d[2], d[2]][k - 1] / 100)
 
 
-def solve(gamma, s2p, s2t, lam, d):
-    """lam: array of jump probabilities by age 25..64 (the jump starts the next year). Returns policies per age and
-    jump state: (c(x), alpha(x)) on XG, and the value at 25."""
+def jump_weights(c, zr, wr):
+    """Relative jump probability by stock-return node: exp(-c z) normalised to mean 1 over the return distribution
+    (c > 0: jumps more likely after bad stock years; c = 0: independent)."""
+    w = np.exp(-c * zr)
+    return w / (wr * w).sum()
+
+
+def solve(gamma, s2p, s2t, lam, d, mult=None, c_ret=0.0):
+    """lam: array of jump probabilities by age 25..64 (the jump starts the next year). mult: optional income
+    multiplier for the income drawn in transition i (age A0+i+1; the pension in retirement transitions), used for the
+    deterministic and mean-preserving versions. c_ret: dependence of the jump on the stock return (jump_weights).
+    Returns policies per age and jump state: (c(x), alpha(x)) on XG, and the value at 25."""
     f = profile()
     G = np.exp(np.diff(f))
     zp, wp = nodes(5)
     ze, we = nodes(5)
     zr, wr = nodes(5)
+    mult = np.ones(AD - A0) if mult is None else np.asarray(mult, float)
+    rw = jump_weights(c_ret, zr, wr)
     psi = np.exp(np.sqrt(s2p) * zp - s2p / 2)
     eps = np.exp(np.sqrt(s2t) * ze - s2t / 2)
     Rp = RF + ALPHAS[:, None] * (MU + SIG * zr[None, :])            # (alpha, r)
@@ -83,28 +95,32 @@ def solve(gamma, s2p, s2t, lam, d):
         Wn = W.copy()
         C, AL, Wc = np.zeros((K, len(XG))), np.zeros((K, len(XG))), np.zeros((K, len(XG)))
         for k in range(K):
-            if retired_next:           # retired next year: pension KAPPA x permanent income at 64 (jump effects end)
-                trans = [(1.0, 0, np.ones(1), np.ones(1), np.ones(1) * KAPPA, np.ones(1))]
+            m_ = mult[i]
+            if retired_next:           # retired next year: pension KAPPA x permanent income at 64; a jump under way at
+                # 64 ends, but its lasting part is applied to permanent income first (fixed 2026-12-09: it used to vanish)
+                gr = np.ones(1) * (lasting if (k > 0 and age + 1 == AR) else 1.0)
+                trans = [(1.0, 0, gr, np.ones(1), np.ones(1) * KAPPA * m_, np.ones(1))]
             else:
                 g = G[i]
                 if k == 0:
-                    pj = lam[i]
-                    trans = [(1 - pj, 0, g * psi, wp, eps, we), (pj, 1, g * psi, wp, eps * depth_of(1, d), we)]
+                    pj = lam[i] * rw                                    # by return node
+                    trans = [(1 - pj, 0, g * psi, wp, eps * m_, we), (pj, 1, g * psi, wp, eps * depth_of(1, d) * m_, we)]
                 elif k < 6:
-                    trans = [(1.0, k + 1, g * psi, wp, eps * depth_of(k + 1, d), we)]
+                    trans = [(1.0, k + 1, g * psi, wp, eps * depth_of(k + 1, d) * m_, we)]
                 else:                  # six years after: back to state 0, the lasting part becomes permanent
-                    trans = [(1.0, 0, g * psi * lasting, wp, eps, we)]
+                    trans = [(1.0, 0, g * psi * lasting, wp, eps * m_, we)]
             EV = np.zeros((len(ALPHAS), len(AG)))
             for pr, kn, gg, gw, inc, iw in trans:
-                if pr == 0:
+                pr = np.broadcast_to(np.asarray(pr, float), zr.shape)
+                if not pr.any():
                     continue
                 # x' = a * Rp / gg + inc ; grid (alpha, a, r, psi, eps)
                 xp = (AG[None, :, None, None, None] * Rp[:, None, :, None, None] / gg[None, None, None, :, None]
                       + inc[None, None, None, None, :])
                 wv = np.interp(xp, XG, Wn[kn])
                 v = fwd(wv) * gg[None, None, None, :, None] ** (1 - gamma)
-                wt = wr[None, None, :, None, None] * gw[None, None, None, :, None] * iw[None, None, None, None, :]
-                EV += pr * (v * wt).sum(axis=(2, 3, 4))
+                wt = (wr * pr)[None, None, :, None, None] * gw[None, None, None, :, None] * iw[None, None, None, None, :]
+                EV += (v * wt).sum(axis=(2, 3, 4))
             # choose a (<= x) and alpha for each x
             cc = XG[:, None] - AG[None, :]                               # (x, a)
             ok = cc > 0
@@ -129,7 +145,7 @@ def value25(W, s2t, gamma):
     return (we * np.interp(eps, XG, W[0]) ** (1 - gamma) / (1 - gamma)).sum()
 
 
-def simulate(pol, gamma, s2p, s2t, lam, d, n=20000, seed=1):
+def simulate(pol, gamma, s2p, s2t, lam, d, n=20000, seed=1, mult=None, c_ret=0.0):
     rng = np.random.default_rng(seed)
     f = profile()
     G = np.exp(np.diff(f))
@@ -139,6 +155,9 @@ def simulate(pol, gamma, s2p, s2t, lam, d, n=20000, seed=1):
     x = np.exp(np.sqrt(s2t) * rng.standard_normal(n) - s2t / 2)
     shares, wealth, inc_path = [], [], []
     lasting = np.exp(-d[3] / 100)
+    mult = np.ones(T - 1) if mult is None else np.asarray(mult, float)
+    zr_, wr_ = nodes(5)
+    rw_norm = (wr_ * np.exp(-c_ret * zr_)).sum()
     for i in range(T - 1):
         age = A0 + i
         C, AL = pol[i]
@@ -147,30 +166,88 @@ def simulate(pol, gamma, s2p, s2t, lam, d, n=20000, seed=1):
         a = np.maximum(x - c, 0)
         shares.append(al[a > 0].mean() if (a > 0).any() else np.nan)
         wealth.append(np.median(a * P))
-        r = RF + al * (MU + SIG * rng.standard_normal(n))
+        z = rng.standard_normal(n)
+        r = RF + al * (MU + SIG * z)
         if age + 1 < AR:
-            hit = (k == 0) & (rng.random(n) < lam[i])
+            hit = (k == 0) & (rng.random(n) < lam[i] * np.exp(-c_ret * z) / rw_norm)
             kn = np.where(k == 0, hit.astype(int), np.where(k < 6, k + 1, 0))
             q = np.where(k == 6, lasting, 1.0)
             g = G[i] * np.exp(np.sqrt(s2p) * rng.standard_normal(n) - s2p / 2) * q
-            e = np.exp(np.sqrt(s2t) * rng.standard_normal(n) - s2t / 2) * np.array([depth_of(kk, d) for kk in range(7)])[kn]
+            e = np.exp(np.sqrt(s2t) * rng.standard_normal(n) - s2t / 2) * np.array([depth_of(kk, d) for kk in range(7)])[kn] * mult[i]
             P = P * g
             x = a * r / g + e
             k = kn
             inc_path.append((e * P).mean())
         else:
-            x = a * r + KAPPA
+            if age + 1 == AR:
+                P = P * np.where(k > 0, lasting, 1.0)      # lasting part of a jump under way at 64 enters the pension
+            x = a * r / (np.where(k > 0, lasting, 1.0) if age + 1 == AR else 1.0) + KAPPA * mult[i]
             k = np.zeros(n, int)
     return np.array(shares), np.array(inc_path)
+
+
+def jump_factor(lam, d, n=200000, seed=7):
+    """Expected income factor of the jump process alone (no other shocks), for the income drawn in each transition
+    (ages 26..64, then the pension): E[lasting^N x depth(state)]. Used for the deterministic and mean-preserving
+    versions. Same rules as simulate: no new jump while one is under way; lasting part applied after six years or at
+    retirement."""
+    rng = np.random.default_rng(seed)
+    T = AD - A0
+    lasting = np.exp(-d[3] / 100)
+    dep = np.array([depth_of(kk, d) for kk in range(7)])
+    k, Lf = np.zeros(n, int), np.ones(n)
+    out = np.ones(T)
+    for i in range(T):
+        age = A0 + i
+        if age + 1 < AR:
+            hit = (k == 0) & (rng.random(n) < lam[i])
+            Lf = Lf * np.where(k == 6, lasting, 1.0)
+            k = np.where(k == 0, hit.astype(int), np.where(k < 6, k + 1, 0))
+            out[i] = (Lf * dep[k]).mean()
+        elif age + 1 == AR:
+            Lf = Lf * np.where(k > 0, lasting, 1.0)
+            k = np.zeros(n, int)
+            out[i:] = Lf.mean()
+            break
+    return out
+
+
+def jump_log_moments(lam, d, n=100000, seed=11, max_d=22):
+    """Carroll-Samwick decomposition of the jump process alone: Var of d-year differences of the log income factor
+    (working ages), OLS on d as in incproc.cs_variances -> (added transitory variance, added permanent variance)."""
+    rng = np.random.default_rng(seed)
+    nW = AR - A0
+    lasting = d[3]
+    dep = np.array([0.0] + [d[0], d[0], d[1], d[1], d[2], d[2]])
+    k, L = np.zeros(n, int), np.zeros(n)
+    J = np.zeros((n, nW))
+    for i in range(nW):
+        J[:, i] = -(L + dep[k]) / 100
+        hit = (k == 0) & (rng.random(n) < lam[i])
+        L = L + np.where(k == 6, lasting, 0.0)
+        k = np.where(k == 0, hit.astype(int), np.where(k < 6, k + 1, 0))
+    ds = np.arange(1, max_d + 1)
+    v = np.array([(J[:, dd:] - J[:, :-dd]).var() for dd in ds])
+    X = np.column_stack([np.full(len(ds), 2.0), ds])
+    c = np.linalg.lstsq(X, v, rcond=None)[0]
+    return float(c[0]), float(c[1])
+
+
+def run(gamma, s2p, s2t, lam, d, mult=None, c_ret=0.0):
+    pol, W = solve(gamma, s2p, s2t, lam, d, mult, c_ret)
+    v = value25(W, s2t, gamma)
+    sh, inc = simulate(pol, gamma, s2p, s2t, lam, d, mult=mult, c_ret=c_ret)
+    return v, sh, inc
 
 
 def main():
     hh = json.load(open(os.path.join(ROOT, "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
     s2p, s2t = hh["s2_perm"], hh["s2_trans"]
     EE = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv"))
-                    for b in ("hh", "dose", "recon_psid", "cps", "sipp")]).set_index("key")
+                    for b in ("hh", "dose", "recon_psid", "cps", "sipp", "mix")]).set_index("key")
     E = EE["coef"]
     p_big = E["sw.loss30.band.rise30"] / 100
+    p_alt = E["sw.cut.30"] / 100                      # large rise against ALL other windows (not just flat ones)
     # Low case (sensitivity): scale the PSID probability by how much of the PSID effect survives when the three surveys are put
     # on one footing (one-year changes): inverse-variance pooled slope of PSID, matched CPS and SIPP divided by the
     # PSID's own one-year slope.
@@ -181,23 +258,69 @@ def main():
     mult = max(pool, 0.0) / E["rc.alone.s5b"]
     mult_hi = (pool + 1.96 * pool_se) / E["rc.alone.s5b"]
     p_cen = p_big * mult
+    P_STRESS = 0.05                                   # illustrative stress assumption, not an estimate
     hpath = (-E["hh.band.path.2"], -E["hh.band.path.4"], -E["hh.band.path.6"])
     opath = (-E["hh.ord.path.2"], -E["hh.ord.path.4"], -E["hh.ord.path.6"])
+    # moment-matched alternative (ai_review2 mix block): own-earnings shock pi, delta_h, scaled to household income by
+    # the household/own depth ratio of the extra losers (hh block)
+    cush = E["hh.band.depth_of_own"] / E["hh.band.own_depth"]
+    p_mm = E["mx.own.pi"] / 100
+    mpath = tuple(E[f"mx.own.delta.{h}"] * cush for h in (2, 4, 6))
     nW = AR - A0
     once40 = np.zeros(nW)
-    once40[40 - A0] = p_big
-    every = np.full(nW, p_big / 2)                    # repeated-exposure stress test: 2-yr probability spread as half a year, every year with no jump under way
+    once40[40 - A0] = 1.0
+    every = np.full(nW, p_big / 2)                    # annual hazard: the two-year probability spread as half a year
+    every2 = np.zeros(nW)
+    every2[1::2] = p_big                              # calendar episodes: a large rise in every other year (26, 28, ...)
     avg = np.full(nW, p_big / 2 * 0.07)               # annual rate x 7% of worker-years in large-rise industries
-    once40_c = once40 * mult                          # low case: the PSID probability scaled by the pooled survey evidence
-    avg_c = avg * mult
-    scen = [("none", np.zeros(nW), (0, 0, 0, 0)),
-            ("once40", once40, hpath + (0.0,)), ("once40_lasting", once40, hpath + (hpath[2],)),
-            ("once40_ordinary", once40, opath + (opath[2],)),
-            ("avg", avg, hpath + (hpath[2],)), ("every", every, hpath + (hpath[2],)),
-            ("every_ordinary", every, opath + (opath[2],)),
-            ("once40_low", once40_c, hpath + (hpath[2],)), ("avg_low", avg_c, hpath + (hpath[2],))]
     put = A.put
+    REC, LAST, ORD = hpath + (0.0,), hpath + (hpath[2],), opath + (opath[2],)
+    # historical-risk overlap (review item 3.3): how much transitory and permanent variance the jump adds at the
+    # historical average exposure; the 'net' baseline removes it so baseline + average-exposure jump reproduces history
+    dt_, dp_ = jump_log_moments(avg, LAST)
+    s2p_net, s2t_net = s2p - dp_, s2t - dt_
+    put("jump.avg.add_s2t", dt_, k=5), put("jump.avg.add_s2p", dp_, k=5)
+    put("jump.avg.add_s2t_pct", dt_ / s2t * 100, k=2), put("jump.avg.add_s2p_pct", dp_ / s2p * 100, k=2)
+    dte, dpe = jump_log_moments(every, LAST)
+    put("jump.every.add_s2t", dte, k=5), put("jump.every.add_s2p", dpe, k=5)
+    put("jump.every.add_s2t_pct", dte / s2t * 100, k=1), put("jump.every.add_s2p_pct", dpe / s2p * 100, k=1)
+    # scenarios: name, lam, depth path, income multiplier, return dependence, (s2p, s2t)
+    base_v = (s2p, s2t)
+    scen = [("none", np.zeros(nW), (0, 0, 0, 0), None, 0.0, base_v),
+            ("once40", once40 * p_big, REC, None, 0.0, base_v), ("once40_lasting", once40 * p_big, LAST, None, 0.0, base_v),
+            ("once40_ordinary", once40 * p_big, ORD, None, 0.0, base_v),
+            ("avg", avg, LAST, None, 0.0, base_v), ("every", every, LAST, None, 0.0, base_v),
+            ("every_ordinary", every, ORD, None, 0.0, base_v), ("every2", every2, LAST, None, 0.0, base_v),
+            ("once40_low", once40 * p_cen, LAST, None, 0.0, base_v), ("avg_low", avg * mult, LAST, None, 0.0, base_v),
+            ("once40_mm", once40 * p_mm, mpath + (mpath[2],), None, 0.0, base_v),
+            ("none_net", np.zeros(nW), (0, 0, 0, 0), None, 0.0, (s2p_net, s2t_net)),
+            ("avg_net", avg, LAST, None, 0.0, (s2p_net, s2t_net))]
+    # the scenario grid: probability x persistence, one large rise at 40
+    PROBS = {"zero": 0.0, "low": p_cen, "alt": p_alt, "psid": p_big, "stress": P_STRESS}
+    PERS = {"rec": REC, "last": LAST, "ord": ORD}
+    for pn, pv in PROBS.items():
+        if pn == "zero":
+            continue
+        for qn, qd in PERS.items():
+            scen.append((f"grid.{pn}.{qn}", once40 * pv, qd, None, 0.0, base_v))
+    # deterministic and mean-preserving versions (review item 7.2)
+    for nm, lam, d in [("once40_lasting", once40 * p_big, LAST), ("once40_ordinary", once40 * p_big, ORD),
+                       ("every", every, LAST), ("every_ordinary", every, ORD)]:
+        f = jump_factor(lam, d)
+        scen.append((f"{nm}.det", np.zeros(nW), (0, 0, 0, 0), f, 0.0, base_v))
+        scen.append((f"{nm}.mp", lam, d, 1 / f, 0.0, base_v))
+    # dependence on stock returns (review item 7.4): c > 0 = jumps likelier after bad stock years
+    for c in (0.5, -0.5):
+        tag = "neg" if c > 0 else "pos"
+        scen.append((f"once40_lasting.ret{tag}", once40 * p_big, LAST, None, c, base_v))
+        scen.append((f"every.ret{tag}", every, LAST, None, c, base_v))
     put("jump.p_big", p_big * 100)
+    put("jump.p_alt", p_alt * 100)
+    put("jump.p_stress", P_STRESS * 100, k=1)
+    put("jump.p_mm", p_mm * 100)
+    put("jump.cushion", cush, k=2)
+    for i, v in enumerate(mpath):
+        put(f"jump.mpath.{i}", v, k=0)
     put("jump.low.pool", pool, pool_se)
     put("jump.low.mult", mult, k=2)
     put("jump.low.mult_hi", mult_hi, k=2)
@@ -208,17 +331,17 @@ def main():
     for i, v in enumerate(opath):
         put(f"jump.opath.{i}", v, k=0)
     put("jump.s2p", s2p, k=4), put("jump.s2t", s2t, k=4)
+    put("jump.s2p_net", s2p_net, k=5), put("jump.s2t_net", s2t_net, k=5)
+    put("jump.alpha_step", ALPHA_STEP * 100, k=0)
     rows = []
     for gamma in (5, 10):
         res = {}
-        for nm, lam, d in scen:
-            pol, W = solve(gamma, s2p, s2t, lam, d)
-            v = value25(W, s2t, gamma)
-            sh, inc = simulate(pol, gamma, s2p, s2t, lam, d)
-            res[nm] = (v, sh, inc)
-            print("  ", gamma, nm, round(v, 6), np.round(sh[[5, 20, 35]], 3), flush=True)
-        v0, sh0, inc0 = res["none"]
-        for nm, lam, d in scen:
+        for nm, lam, d, mu, c, (sp, st) in scen:
+            res[nm] = run(gamma, sp, st, lam, d, mu, c)
+            print("  ", gamma, nm, round(res[nm][0], 6), np.round(res[nm][1][[5, 20, 35]], 3), flush=True)
+        for nm, lam, d, mu, c, (sp, st) in scen:
+            ref = "none_net" if nm == "avg_net" else "none"
+            v0, sh0, inc0 = res[ref]
             v, sh, inc = res[nm]
             cost = 1 - (v / v0) ** (1 / (1 - gamma))
             disc = (1 / RF) ** np.arange(1, len(inc) + 1)
@@ -228,13 +351,42 @@ def main():
                 put(f"jump.g{gamma}.{nm}.share{age}", sh[age - A0] * 100, k=1)
             for age, s_ in zip(range(A0, AD), sh):
                 rows.append(dict(gamma=gamma, scenario=nm, age=age, stock_share=s_))
+        # baseline with the jump netted out, plus the average-exposure jump, against the original baseline
+        v0 = res["none"][0]
+        put(f"jump.g{gamma}.avg_net.vs_hist", (1 - (res["avg_net"][0] / v0) ** (1 / (1 - gamma))) * 100, k=3)
+        put(f"jump.g{gamma}.none_net.vs_hist", (1 - (res["none_net"][0] / v0) ** (1 / (1 - gamma))) * 100, k=3)
+    # portfolio-grid convergence (review item 7.3): coarser grids, risk aversion 5
+    global ALPHAS
+    keep = ALPHAS
+    for step in (0.10, 0.05, 0.02):
+        ALPHAS = np.round(np.arange(0, 1 + 1e-9, step), 4)
+        r = {nm: run(5, s2p, s2t, lam, d) for nm, lam, d in [("none", np.zeros(nW), (0, 0, 0, 0)),
+                                                             ("once40_lasting", once40 * p_big, LAST),
+                                                             ("every", every, LAST), ("every_ordinary", every, ORD)]}
+        tag = f"{int(round(step * 100)):02d}"
+        for nm in ("once40_lasting", "every", "every_ordinary"):
+            put(f"jump.conv{tag}.{nm}.cost", (1 - (r[nm][0] / r["none"][0]) ** (1 / (1 - 5))) * 100, k=2)
+            for age in (30, 45, 60):
+                put(f"jump.conv{tag}.{nm}.share{age}", r[nm][1][age - A0] * 100, k=1)
+        for age in (30, 45, 60):
+            put(f"jump.conv{tag}.none.share{age}", r["none"][1][age - A0] * 100, k=1)
+        print("   conv", step, flush=True)
+    ALPHAS = keep
     pd.DataFrame(rows).to_csv(os.path.join(tr.OUT, "ai_jump_shares.csv"), index=False, float_format="%.5g")
-    STATUS = (f"extra_jump_probability_per_large_rise is the PSID estimate (men 1990-2022; industry, year, age, education, "
-              f"occupation, state and union-coverage controls; bootstrap p {EE.loc['sw.loss30.band.rise30', 'p_wild']:.3f}): the report's "
-              f"main case. The matched March CPS ({E['cps.main.loss30']:+.2f} pp per 1-pt rise) and the SIPP "
-              f"({E['sipp.main.loss30']:+.2f}) do not reproduce it, though both designs push towards zero; public LEHD data "
-              f"show a modest rise in industry job loss. low_case scales the probability by the pooled one-year survey "
-              f"evidence (x {mult:.2f}) as a sensitivity. See the AI report, 'Summary for a life-cycle model' and the "
+    import subprocess
+    try:
+        commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    except Exception:
+        commit = ""
+    pval = EE.loc["sw.loss30.band.rise30", "p_wild"]
+    STATUS = (f"extra_jump_probability_per_large_rise is the PSID estimate (men 25-60 in private industries, PSID SRC sample, "
+              f"1990-2022; industry, year, age, education, occupation, state and union-coverage controls; bootstrap p "
+              f"{pval:.3f}): the report's main case. Neither the matched March CPS ({E['cps.main.loss30']:+.2f} pp per 1-pt "
+              f"rise) nor the SIPP ({E['sipp.main.loss30']:+.2f}) reproduces it. Design differences (one-year changes, "
+              f"industry at the start) explain part of the CPS gap but not the SIPP's; public LEHD data show a modest rise "
+              f"in industry job loss, which does not measure pay cuts among men who keep working. low_case scales the "
+              f"probability by the pooled one-year survey evidence (x {mult:.2f}) as a sensitivity; scenario_grid lists "
+              f"the other probabilities to test. See the AI report, 'Summary for a life-cycle model' and the "
               f"reconciliation part.")
     spec = {
         "description": ("Large-loss jump (mostly pay and hours cuts among men who keep working) to add to the household income process (log Y = f + v + e + j) for workers "
@@ -242,29 +394,72 @@ def main():
                         "two years). Scenario, not a structural estimate: from the PSID 1990-2022 (men, origin "
                         "industry before the window), tech_risk/scripts/ai_review.py and ai_jump.py."),
         "status": STATUS,
+        "intended_use": ("INCREMENTAL risk on top of baseline_1969_2022, whose variances already contain historical "
+                         "technology episodes. For a scenario at the historical average exposure use the "
+                         "net_baseline_for_decomposition variances instead (baseline + average-exposure jump then "
+                         "reproduces the historical variance decomposition); for heavier exposure add only the excess "
+                         "over the historical average."),
+        "target_population": "men aged 25-60 in private industries, PSID SRC (original representative) sample, earnings above $2,000 of 1992",
+        "earnings_horizon": "two-year change in relative log earnings, t to t+2; industry = job held before the window (t-2)",
+        "exposure_measure": ("BEA software investment / gross output of the origin industry, rise over t-2..t, nominal, "
+                             "as now published (retrospective vintage; a real-time user would see earlier BEA vintages)"),
         "extra_jump_probability_per_large_rise": round(float(p_big), 4),
+        "comparison_baseline": "windows with roughly flat software/sales (change within +-0.03 points), other bands dummied",
+        "alternative_probabilities": {
+            "large_rise_vs_all_other_windows": round(float(p_alt), 4),
+            "pooled_survey_low_case": round(float(p_cen), 4),
+            "zero": 0.0,
+            "stress_assumption_not_estimate": P_STRESS},
         "low_case": {
             "extra_jump_probability_per_large_rise": round(float(p_cen), 4),
             "how_sized": (f"PSID large-rise probability ({p_big:.4f}) x pooled one-year slope of PSID, matched CPS and "
                           f"SIPP ({pool:+.2f}, SE {pool_se:.2f}) / PSID one-year slope ({E['rc.alone.s5b']:+.2f}) = "
-                          f"x {mult:.2f}. A sensitivity for readers who weight the CPS and SIPP fully; the pooled interval "
-                          f"also includes zero. Same depth and recovery path as the main case."),
+                          f"x {mult:.2f}. A calibration convention for readers who weight the CPS and SIPP fully, not a "
+                          f"confidence bound: the pooling assumes independent errors and one common effect, and the "
+                          f"PSID slope in the denominator is itself imprecise. The pooled interval includes zero. Same "
+                          f"depth and recovery path as the main case."),
         },
         "share_of_worker_years_with_large_rise_1990_2022": 0.07,
-        "how_applied_in_report_model": ("extra_jump_probability_per_large_rise is per two-year window. The report's model "
-                                        "applies it as half that probability in each year with no jump under way (a new "
-                                        "jump cannot start during the six years of an earlier one): the 'repeated-exposure "
-                                        "stress test' rows use that annual rate at every age 25-63 (as if the industry had a "
-                                        "large rise in every window); 'average exposure' multiplies the annual rate by 0.07; "
-                                        "'one large rise at 40' applies the full two-year probability at 40 only."),
+        "how_applied_in_report_model": ("extra_jump_probability_per_large_rise is per two-year window. 'one large rise at "
+                                        "40' applies it once, in the year the worker turns 40 (income falls from 41). "
+                                        "'repeated-exposure stress test (annual hazard)' applies half of it in each year "
+                                        "with no jump under way, ages 25-63; 'calendar episodes' applies the full "
+                                        "probability every other year (ages 26, 28, ...). In both a new jump cannot start "
+                                        "during the six years of an earlier one, so neither is an upper bound. 'average "
+                                        "exposure' multiplies the annual rate by 0.07. A lasting part still under way at "
+                                        "retirement is applied to the pension."),
         "household_income_depth_log_points": {"years_1_2": round(float(hpath[0]), 1), "years_3_4": round(float(hpath[1]), 1),
                                               "years_5_6": round(float(hpath[2]), 1)},
+        "depth_identification": ("The depths are ratios of regression effects (effect on loss x change / effect on the "
+                                 "loss rate): implied shock depths under an extensive-margin assumption (the rise adds "
+                                 "large losers without deepening existing losses). The individual shock size is not "
+                                 "separately identified. moment_matched_alternative fits the size to several loss "
+                                 "thresholds and the mean jointly."),
+        "moment_matched_alternative": {
+            "extra_jump_probability_per_large_rise": round(float(p_mm), 4),
+            "household_income_depth_log_points": {"years_1_2": round(float(mpath[0]), 1), "years_3_4": round(float(mpath[1]), 1),
+                                                  "years_5_6": round(float(mpath[2]), 1)},
+            "how_sized": (f"share pi and extra fall delta_h of own earnings fitted to the effects on 20-100 log point loss "
+                          f"shares and the mean at 2, 4 and 6 years (ai_review2.py mix), times the household/own depth "
+                          f"ratio {cush:.2f}; no recovery after six years")},
         "after_six_years": "either recovered (0) or the years_5_6 depth becomes permanent; test both",
         "ordinary_large_loss_path_for_comparison": {"years_1_2": round(float(opath[0]), 1), "years_3_4": round(float(opath[1]), 1),
                                                     "years_5_6": round(float(opath[2]), 1)},
-        "correlation_with_stock_returns": "none found (ai_review.py returns block); treat as independent",
-        "precision": f"depths are point estimates with wide intervals (ai_est_hh.csv); PSID probability bootstrap p {EE.loc['sw.loss30.band.rise30', 'p_wild']:.3f}",
-        "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)"}
+        "scenario_grid": {"probabilities": {k: round(float(v), 4) for k, v in PROBS.items()},
+                          "persistence": {"full_recovery": "years_1_2..5_6 path, nothing after six years",
+                                          "psid_path_lasting": "years_5_6 depth permanent",
+                                          "ordinary_loss_path": "ordinary_large_loss_path, years_5_6 permanent"},
+                          "results": "tech_risk/output/ai_est_jump.csv keys jump.g{5,10}.grid.<prob>.<persistence>.cost"},
+        "net_baseline_for_decomposition": {"s2_perm": round(float(s2p_net), 6), "s2_trans": round(float(s2t_net), 6),
+                                           "removed_s2_perm": round(float(dp_), 6), "removed_s2_trans": round(float(dt_), 6)},
+        "correlation_with_stock_returns": ("no reliable dependence found (ai_review.py returns block; the industry-return "
+                                           "difference has a wide interval). Treated as independent as a baseline "
+                                           "assumption; the report also runs jumps likelier after bad and after good "
+                                           "stock years."),
+        "precision": (f"depths and recovery are point estimates with wide intervals (ai_est_hh.csv; the recovery "
+                      f"bootstrap sets are unbounded on the tested grid); PSID probability bootstrap p {pval:.3f}"),
+        "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)",
+        "source_commit": commit}
     json.dump(spec, open(os.path.join(ROOT, "dataset", "tech_jump_scenario.json"), "w"), indent=1)
     A.flush("jump")
     import ai_review
