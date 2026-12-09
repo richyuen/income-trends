@@ -96,12 +96,13 @@ def recov_block(H):
 # ------------------------------------------------------------------ item 9: baselines and counts
 def cut_block(H):
     """Table 6 with both baselines: a rise of c or more against (a) all other windows from 1990 (one dummy) and (b)
-    the flat group (bands: falls of 0.1+, falls of 0.03-0.1, rises of 0.03 to c, rises of c+; flat is the base)."""
+    the flat group (bands as in the headline: falls of 0.1+, falls of 0.03-0.1, rises of 0.03-0.1, rises of 0.1 to c,
+    rises of c+; flat is the base). At c = 0.3 this is exactly the headline regression (sw.loss30.band.rise30)."""
     D, dx, post = base(H, "sw")
     y = A.yv(D, "loss30")
     for c in (0.2, 0.25, 0.3, 0.4, 0.5):
         b_ = lambda lo, hi: ((dx > lo) & (dx <= hi)).astype(float) * post
-        cols = [((dx >= c)).astype(float) * post, b_(0.03, c - 1e-12), b_(-0.1, -0.03), b_(-99, -0.1), dx * (1 - post)]
+        cols = [b_(c, 99), b_(0.03, 0.1), b_(0.1, c), b_(-0.1, -0.03), b_(-99, -0.1), dx * (1 - post)]
         b, V, n = reg(D, y, cols)
         put(f"cut.flat.{int(c * 100)}", b[0], np.sqrt(V[0, 0]), n=int(cols[0].sum()))
     # windows behind each check of Table 11 (the windows where the tested slope applies)
@@ -854,6 +855,394 @@ def stamp(script):
     json.dump(d, open(f, "w"), indent=1, sort_keys=True)
 
 
+# ------------------------------------------------------------------ added controls (Richard, 2026-12-09)
+def controls_block(H):
+    """The headline large-rise estimate and slope with extra controls, each measured before the window (row t-2):
+    occupation (dummies for each Census occupation code within its coding vintage), union coverage of the origin
+    industry (share covered, nearest year from 1983), and state of residence (dummies; region = Census region).
+    Each alone and all together, on the windows where every control is known, with the baseline on that same sample."""
+    A.WORKER = False                                   # this block compares with and without the worker controls
+    pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "occupation_code", "occupation_vintage", "fid", "survey_year"])
+    pan = pan.set_index(["person_id", "year"])
+    key = pd.Series(list(zip(H["person_id"], H["t"] - 2)), index=H.index)
+    occ = key.map(pan["occupation_code"])
+    vint = key.map(pan["occupation_vintage"]).astype(str)
+    H["occ_cell"] = (vint + ":" + occ.astype("Int64").astype(str)).where(occ.notna())
+    fam = pd.read_parquet(os.path.join(os.path.dirname(tr.PANEL), "psid_family_year.parquet"), columns=["year", "fid", "state_fips"])
+    st = fam.dropna().drop_duplicates(["year", "fid"]).set_index(["year", "fid"])["state_fips"]
+    fk = pd.Series(list(zip(key.map(pan["survey_year"]), key.map(pan["fid"]))), index=H.index)
+    H["state"] = fk.map(st)
+    un = pd.read_csv(os.path.join(tr.OUT, "union_density_bea.csv")).set_index(["bea_code", "year"])["union_cov"]
+    yr = (H["t"] - 2).clip(lower=1983)
+    H["union"] = pd.Series(list(zip(H["bea_code_m2"], yr)), index=H.index).map(un).astype(float)
+    REG = {**{s_: 1 for s_ in (9, 23, 25, 33, 44, 50, 34, 36, 42)}, **{s_: 2 for s_ in (17, 18, 26, 39, 55, 19, 20, 27, 29, 31, 38, 46)},
+           **{s_: 4 for s_ in (4, 8, 16, 30, 32, 35, 49, 56, 2, 6, 15, 41, 53)}}
+    H["region"] = H["state"].map(lambda v: REG.get(int(v), 3) if np.isfinite(v) else np.nan)
+    D, dx, post = base(H, "sw")
+    pm = post == 1
+    ok = D[["occ_cell", "state", "union"]].notna().all(axis=1).to_numpy()
+    put("ctl.share", float((ok & pm).sum() / pm.sum() * 100), k=1)          # windows from 1990 with every control known
+    for c in ["occ_cell", "state", "union"]:
+        put(f"ctl.known.{c}", float(D.loc[pm, c].notna().mean() * 100), k=1)
+    put("ctl.n_occ", int(D["occ_cell"].nunique()), k=0)
+    put("ctl.n_state", int(D["state"].nunique()), k=0)
+    # same windows as the headline: a missing control gets its own category (union: 0 plus a missing dummy)
+    dum = lambda c: [v for v in pd.get_dummies(D[c], drop_first=True, dummy_na=True, dtype=float).to_numpy().T]
+    um = D["union"].isna().to_numpy(float)
+    union = [D["union"].fillna(0).to_numpy(float), um]
+    sets = {"base": [], "occ": dum("occ_cell"), "union": union, "region": dum("region"), "state": dum("state"),
+            "all": dum("occ_cell") + union + dum("state")}
+    y = A.yv(D, "loss30")
+    for nm, ex_ in sets.items():
+        bc = band_cols(dx, post)
+        est(f"ctl.{nm}.band", D, y, bc, boot=(nm in ("base", "all")), extra=ex_)
+        est(f"ctl.{nm}.rise", D, y, rise_cols(dx, post), boot=(nm in ("base", "all")), extra=ex_)
+        print("  ", nm, flush=True)
+    A.WORKER = True
+    flush("ctl")
+
+
+# ------------------------------------------------------------------ reviewer notes: numerator vs denominator, window, persistence
+def rev_block(H):
+    """Three checks asked for by readers. (1) Software spending against gross output (the denominator): the two-year
+    change split into a spending part and a sales part, each with rises and falls separate; the same in log changes;
+    large rises split by which part drove them; large rises with flexible output-growth controls. (2) The length and
+    placement of the window over which the rise is measured (1-6 years ending at t; windows ending before and after t).
+    (3) What the persistence estimates can say: bootstrap tests that the share of the extra loss still there at 4 and
+    6 years is 0 (all temporary), 1 (all permanent) or the ordinary losers' share."""
+    S, P = ic.series()
+    at = lambda D, ser, k: pd.Series(list(zip(D["bea_code_m2"], D["t"] + k)), index=D.index).map(ser)
+    # (1) numerator and denominator
+    D, dx, post = base(H, "sw", ["sw_num", "sw_den", "dlgo2"])
+    y = A.yv(D, "loss30")
+    num, den = D["sw_num"].to_numpy(float), D["sw_den"].to_numpy(float)
+    put("rev.n_parts", int(post.sum()), k=0)
+    put("rev.share_num", float(np.mean(np.abs(num[post == 1]) > np.abs(den[post == 1])) * 100), k=0)
+    cols = [np.maximum(num, 0) * post, np.minimum(num, 0) * post, np.maximum(den, 0) * post, np.minimum(den, 0) * post,
+            dx * (1 - post)]
+    b, V = est("rev.num_up", D, y, cols, i=0, boot=True)
+    est("rev.den_up", D, y, cols, i=2, boot=True)
+    put("rev.num_dn", b[1], np.sqrt(V[1, 1])), put("rev.den_dn", b[3], np.sqrt(V[3, 3]))
+    put("rev.num_minus_den", b[0] - b[2], np.sqrt(V[0, 0] + V[2, 2] - 2 * V[0, 2]))
+    # log changes of spending and of gross output (per 10 log points)
+    D2 = D.copy()
+    D2["dls"] = (at(D2, P["lsw"], 0) - at(D2, P["lsw"], -2)) * 100
+    D2 = D2[D2["dls"].notna() & np.isfinite(D2["dls"])].reset_index(drop=True)
+    dx2, p2 = D2["dx_sw"].to_numpy(float), (D2["t"] >= SPLIT).to_numpy(float)
+    ls, lg = D2["dls"].to_numpy(float) / 10, D2["dlgo2"].to_numpy(float) / 10
+    y2 = A.yv(D2, "loss30")
+    b, V = est("rev.log_sw", D2, y2, [ls * p2, lg * p2, dx2 * (1 - p2)], i=0, boot=True)
+    est("rev.log_go", D2, y2, [ls * p2, lg * p2, dx2 * (1 - p2)], i=1, boot=True)
+    put("rev.log_sum", b[0] + b[1], np.sqrt(V[0, 0] + V[1, 1] + 2 * V[0, 1]))
+    # large rises by what drove them, against the flat group (other bands as in the headline)
+    bc = band_cols(dx, post)
+    big = bc[0]
+    spend = big * (num >= den).astype(float)               # spending part at least as large as the sales part
+    sales = big * (num < den).astype(float)
+    put("rev.n_big_spend", int(spend.sum()), k=0), put("rev.n_big_sales", int(sales.sum()), k=0)
+    est("rev.big_spend", D, y, [spend, sales] + bc[1:], i=0, boot=True)
+    est("rev.big_sales", D, y, [spend, sales] + bc[1:], i=1)
+    # large rises where output grew; and with output-growth fifths (by year) as controls
+    grew = (D["dlgo2"].to_numpy(float) > 0).astype(float)
+    put("rev.n_big_grew", int((big * grew).sum()), k=0)
+    est("rev.big_grew", D, y, [big * grew, big * (1 - grew)] + bc[1:], i=0, boot=True)
+    est("rev.big_fell", D, y, [big * grew, big * (1 - grew)] + bc[1:], i=1)
+    q = D.groupby("t")["dlgo2"].transform(lambda v: pd.qcut(v.rank(method="first"), 5, labels=False))
+    Q = pd.get_dummies(q.astype(int), drop_first=True).to_numpy(float)
+    est("rev.big_gofifths", D, y, bc, i=0, boot=True, extra=[Q[:, j] for j in range(Q.shape[1])])
+    lgp = D["dlgo2"].to_numpy(float) / 10
+    est("rev.big_golin", D, y, bc, i=0, extra=[lgp * post, lgp ** 2 * post / 10, lgp * (1 - post)])
+    # spending-only large rise: spending up 0.3+ pts of (end-year) sales, whatever sales did
+    bn = ((num >= BIG).astype(float)) * post
+    put("rev.n_numonly", int(bn.sum()), k=0)
+    est("rev.big_numonly", D, y, [bn, dx * (1 - post)], i=0, boot=True)
+    # software and R&D rises in one regression (same windows)
+    Dj, dj, pj = base(H, "sw", ["dx_rdgo"])
+    dr = Dj["dx_rdgo"].to_numpy(float)
+    cj = rise_cols(dj, pj) + rise_cols(dr, pj)
+    est("rev.joint_sw", Dj, A.yv(Dj, "loss30"), cj, i=0, boot=True)
+    est("rev.joint_rd", Dj, A.yv(Dj, "loss30"), cj, i=3, boot=True)
+    put("rev.corr_sw_rd", float(np.corrcoef(dj[pj == 1], dr[pj == 1])[0, 1]), k=2)
+    print("  rev parts", flush=True)
+    # (2) window length and placement
+    lv = S["sw"]
+    for k in (1, 2, 3, 4, 5, 6):
+        H2 = H.copy()
+        H2["xk"] = at(H2, lv, 0) - at(H2, lv, -k)
+        D, _, post = base(H2, "sw", ["xk"])
+        x = D["xk"].to_numpy(float)
+        yk = A.yv(D, "loss30")
+        est(f"rev.win{k}", D, yk, [np.maximum(x, 0) * post, np.minimum(x, 0) * post, x * (1 - post)], boot=k in (1, 3))
+        c = BIG * k / 2                                       # same pace per year as 0.3 over two years
+        flat = np.abs(x) <= 0.03 * k / 2
+        bigk = (x >= c).astype(float) * post
+        oth = [((x > c * lo / BIG) & (x <= c * hi / BIG)).astype(float) * post for lo, hi in [(0.03, 0.1), (0.1, BIG)]] + \
+              [((x < -0.03 * k / 2) & (x >= -0.1 * k / 2)).astype(float) * post, (x < -0.1 * k / 2).astype(float) * post]
+        est(f"rev.winbig{k}", D, yk, [bigk] + oth + [x * (1 - post)])
+        put(f"rev.winbig{k}.n", int(bigk.sum()), k=0)
+        put(f"rev.winbig{k}.cut", c, k=2)
+        del H2
+    for nm, (a_, z_) in {"m3m1": (-3, -1), "m4m2": (-4, -2), "m1p1": (-1, 1), "p0p2": (0, 2), "m1m0": (-1, 0),
+                         "m2m1": (-2, -1)}.items():
+        H2 = H.copy()
+        H2["xk"] = at(H2, lv, z_) - at(H2, lv, a_)
+        D, _, post = base(H2, "sw", ["xk"])
+        x = D["xk"].to_numpy(float)
+        est(f"rev.place.{nm}", D, A.yv(D, "loss30"), [np.maximum(x, 0) * post, np.minimum(x, 0) * post, x * (1 - post)])
+        del H2
+    print("  rev windows", flush=True)
+    # (3) persistence tests (slope and large-rise versions)
+    D, dx, post = base(H, "sw", ["g4", "g6"])
+    l2 = D["loss30"].to_numpy(float)
+    g = {h: D[c].to_numpy(float) * 100 for h, c in [(2, "g"), (4, "g4"), (6, "g6")]}
+    o = (post == 1) & (l2 == 1)
+    for spec, cols in [("rise", rise_cols(dx, post)), ("band", band_cols(dx, post))]:
+        for h in (4, 6):
+            num_, den_ = g[h] * l2, g[2] * l2
+            ordl = float(g[h][o].mean() / g[2][o].mean())
+            for nm, r in [("zero", 0.0), ("one", 1.0), ("ord", ordl)]:
+                p, _, _ = A.wild(D, num_ - r * den_, cols[0], cols[1:], f"rev.pt.{spec}.{h}.{nm}")
+                put(f"rev.pt.{spec}.{h}.{nm}", p, k=3)
+            print("  rev persist", spec, h, flush=True)
+    # still 30+ below at 6 years (the probability), slope and large-rise
+    D6 = D[D["loss30_6"].notna()].reset_index(drop=True) if "loss30_6" in D else None
+    if D6 is not None:
+        d6, p6 = D6["dx_sw"].to_numpy(float), (D6["t"] >= SPLIT).to_numpy(float)
+        est("rev.l6.rise", D6, D6["loss30_6"].to_numpy(float) * 100, rise_cols(d6, p6), boot=True)
+        est("rev.l6.band", D6, D6["loss30_6"].to_numpy(float) * 100, band_cols(d6, p6), boot=True)
+        est("rev.l2same.band", D6, A.yv(D6, "loss30"), band_cols(d6, p6))
+    flush("rev")
+
+
+# ------------------------------------------------------------------ reader question: work span, exits, tenure
+def work_block(H, Gx):
+    """What happens to men's attachment to work after a large rise. From the worker panel: interview status at the end of
+    the window (row t+2; also t+4, t+6), annual hours of zero, and leaving the survey. Status codes (PSID): 1 working,
+    2 temporarily laid off, 3 unemployed, 4 retired, 5 disabled, 6 keeping house, 7 student, 8 other. Involuntary-ish
+    = laid off or unemployed (2, 3); voluntary-ish = retired, keeping house or student (4, 6, 7); disabled (5) apart.
+    Also years in the origin industry before t-2 (industry tenure; the PSID extracts carry no employer tenure) as a split."""
+    pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "emp_status_interview", "annual_hours", "bea_code"],
+                      low_memory=False)
+    pan = pan.drop_duplicates(["person_id", "year"]).set_index(["person_id", "year"])
+    D, dx, post = base(Gx, "sw")
+    pid = D["person_id"].to_numpy()
+    bc = band_cols(dx, post)
+    put("wk.n", int(post.sum()), k=0)
+    for h in (2, 4, 6):
+        key = pd.MultiIndex.from_arrays([pid, D["t"].to_numpy() + h])
+        st = pan["emp_status_interview"].reindex(key).to_numpy()
+        hr = pan["annual_hours"].reindex(key).to_numpy()
+        seen = ~np.isnan(st) | ~np.isnan(hr)
+        outs = {"left": (~seen).astype(float) if h > 2 else np.full(len(D), np.nan),
+                "notwork": np.where(np.isnan(st), np.nan, (~np.isin(st, [1, 2])).astype(float)),
+                "invol": np.where(np.isnan(st), np.nan, np.isin(st, [2, 3]).astype(float)),
+                "vol": np.where(np.isnan(st), np.nan, np.isin(st, [4, 6, 7]).astype(float)),
+                "retired": np.where(np.isnan(st), np.nan, (st == 4).astype(float)),
+                "disabled": np.where(np.isnan(st), np.nan, (st == 5).astype(float)),
+                "zerohrs": np.where(np.isnan(hr), np.nan, (hr <= 0).astype(float))}
+        for nm, y in outs.items():
+            if h > 2 and nm in ("disabled",):
+                continue
+            ok = ~np.isnan(y)
+            if not ok.any():
+                continue
+            Dk = D[ok].reset_index(drop=True)
+            yk = y[ok] * 100
+            dk, pk = dx[ok], post[ok]
+            boot = h == 2 and nm in ("notwork", "invol", "vol", "zerohrs")
+            est(f"wk.{nm}.{h}.rise", Dk, yk, rise_cols(dk, pk), boot=boot)
+            est(f"wk.{nm}.{h}.band", Dk, yk, band_cols(dk, pk))
+            if h in (2, 6) and nm in ("notwork", "invol", "vol", "retired"):
+                old = (Dk["age_0"].to_numpy(float) >= 50) if "age_0" in Dk else None
+                if old is not None and old.sum() > 500:
+                    Do = Dk[old].reset_index(drop=True)
+                    est(f"wk.{nm}.{h}.rise50", Do, yk[old], rise_cols(dk[old], pk[old]))
+        print("  work", h, flush=True)
+    # industry tenure before t-2: years the man was continuously in his t-2 industry (rows back while same bea_code)
+    ind = pan["bea_code"]
+    D2, dx2, post2 = base(H, "sw")
+    ten = np.zeros(len(D2))
+    cur = D2["t"].to_numpy() - 2
+    code = ind.reindex(pd.MultiIndex.from_arrays([D2["person_id"].to_numpy(), cur])).to_numpy()
+    alive = pd.notna(code)
+    for back in range(1, 31):
+        yr = cur - back
+        c = ind.reindex(pd.MultiIndex.from_arrays([D2["person_id"].to_numpy(), yr])).to_numpy()
+        missing = pd.isna(c)
+        same = (~missing) & (c == code)
+        ten = np.where(alive & same, back, ten)
+        alive = alive & (same | (missing & (yr >= 1997) & (yr % 2 == 1)))  # odd-year gaps after 1997 are not breaks
+        if not alive.any():
+            break
+    put("wk.ten.median", float(np.median(ten[post2 == 1])), k=0)
+    long_ = (ten >= 6).astype(float)
+    put("wk.ten.share_long", float(long_[post2 == 1].mean() * 100), k=0)
+    y = A.yv(D2, "loss30")
+    cb = band_cols(dx2, post2)
+    b, V = est("wk.ten.big_long", D2, y, [cb[0] * long_, cb[0] * (1 - long_)] + cb[1:] + [long_], i=0)
+    est("wk.ten.big_short", D2, y, [cb[0] * long_, cb[0] * (1 - long_)] + cb[1:] + [long_], i=1)
+    put("wk.ten.big_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+    cr = rise_cols(dx2, post2)
+    b, V = est("wk.ten.rise_long", D2, y, [cr[0] * long_, cr[0] * (1 - long_)] + cr[1:] + [long_], i=0)
+    est("wk.ten.rise_short", D2, y, [cr[0] * long_, cr[0] * (1 - long_)] + cr[1:] + [long_], i=1)
+    put("wk.ten.rise_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+    # extract 8 (J368180): reasons a job ended, employer tenure, own union coverage (heads)
+    jf = os.path.join(os.path.dirname(tr.PANEL), "psid_jobreasons_family_year.parquet")
+    if os.path.exists(jf):
+        jr = pd.read_parquet(jf).set_index(["survey_year", "fid"])
+        pw = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "fid", "survey_year", "role"], low_memory=False)
+        pw = pw.drop_duplicates(["person_id", "year"]).set_index(["person_id", "year"])
+
+        def fam(D_, k, col):
+            key = pd.MultiIndex.from_arrays([D_["person_id"].to_numpy(), D_["t"].to_numpy() + k])
+            r = pw.reindex(key)
+            head = (r["role"].astype(str).str.lower().str.startswith("head") | (r["role"].astype(str) == "1")).to_numpy()
+            v = jr[col].reindex(pd.MultiIndex.from_arrays([r["survey_year"].to_numpy(), r["fid"].to_numpy()])).to_numpy()
+            return np.where(head, v, np.nan)
+        D, dx, post = base(Gx, "sw")
+        for col in ("displaced", "quit", "job_ended"):
+            v = np.vstack([fam(D, k, col) for k in (0, 1, 2)])     # interviews after earnings years t, t+1, t+2
+            seen = ~np.isnan(v).all(axis=0)
+            y = np.where(seen, np.nanmax(np.where(np.isnan(v), -1, v), axis=0), np.nan) * 100
+            ok = ~np.isnan(y)
+            Dk, yk, dk, pk = D[ok].reset_index(drop=True), y[ok], dx[ok], post[ok]
+            est(f"jr.{col}.rise", Dk, yk, rise_cols(dk, pk), boot=True)
+            est(f"jr.{col}.band", Dk, yk, band_cols(dk, pk))
+        # does tenure with the employer fall after a rise? tenure reported at the interview after earnings year t+h
+        for h in (2, 6):
+            te = fam(D, h, "tenure_years")
+            for nm, y in [("years", te), ("new", np.where(np.isnan(te), np.nan, (te < 3).astype(float) * 100))]:
+                ok = ~np.isnan(y)
+                if ok.sum() < 500:
+                    continue
+                Dk, yk, dk, pk = D[ok].reset_index(drop=True), y[ok], dx[ok], post[ok]
+                est(f"jr.tenend.{nm}.{h}.rise", Dk, yk, rise_cols(dk, pk), boot=h == 2)
+                est(f"jr.tenend.{nm}.{h}.band", Dk, yk, band_cols(dk, pk))
+            if h == 2:
+                put("jr.tenend.median", float(np.nanmedian(te[post == 1])), k=1)
+        # large losses with and without a displacement (H windows)
+        D2, dx2, post2 = base(H, "sw")
+        v = np.vstack([fam(D2, k, "displaced") for k in (0, 1, 2)])
+        seen = ~np.isnan(v).all(axis=0)
+        dsp = np.where(seen, np.nanmax(np.where(np.isnan(v), -1, v), axis=0), np.nan)
+        ok = ~np.isnan(dsp)
+        D3, l = D2[ok].reset_index(drop=True), D2["loss30"].to_numpy(float)[ok]
+        d3, p3, ds = dx2[ok], post2[ok], dsp[ok]
+        put("jr.n_head_windows", int(p3.sum()), k=0)
+        put("jr.share_loss_disp", float(ds[(p3 == 1) & (l == 1)].mean() * 100), k=0)
+        for nm, y in [("loss_disp", l * ds * 100), ("loss_nodisp", l * (1 - ds) * 100), ("loss_all", l * 100)]:
+            est(f"jr.{nm}.rise", D3, y, rise_cols(d3, p3), boot=nm != "loss_all")
+            est(f"jr.{nm}.band", D3, y, band_cols(d3, p3))
+        # employer tenure and own union coverage at t-2 (interview after earnings year t-2)
+        ten = fam(D2.assign(t=D2["t"] - 2), 0, "tenure_years")
+        uc = fam(D2.assign(t=D2["t"] - 2), 0, "union_cov")
+        tt = ten[post2 == 1]
+        put("jr.ten_median", float(np.nanmedian(tt)), k=1), put("jr.ten_known", float(np.mean(~np.isnan(tt)) * 100), k=0)
+        y2 = A.yv(D2, "loss30")
+        cb = band_cols(dx2, post2)
+        okt = ~np.isnan(ten)
+        lg = (ten >= 5).astype(float)
+        Dt, yt = D2[okt].reset_index(drop=True), y2[okt]
+        cbt = [c[okt] for c in cb]
+        lgt = lg[okt]
+        put("jr.ten_share_long", float(lgt.mean() * 100), k=0)
+        b, V = est("jr.ten.big_long", Dt, yt, [cbt[0] * lgt, cbt[0] * (1 - lgt)] + cbt[1:] + [lgt], i=0)
+        est("jr.ten.big_short", Dt, yt, [cbt[0] * lgt, cbt[0] * (1 - lgt)] + cbt[1:] + [lgt], i=1)
+        put("jr.ten.big_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+        oku = ~np.isnan(uc)
+        Du, yu = D2[oku].reset_index(drop=True), y2[oku]
+        cbu, u = [c[oku] for c in cb], uc[oku]
+        put("jr.union_share", float(np.mean(u[post2[oku] == 1]) * 100), k=0)
+        b, V = est("jr.union.big_cov", Du, yu, [cbu[0] * u, cbu[0] * (1 - u)] + cbu[1:] + [u], i=0)
+        est("jr.union.big_not", Du, yu, [cbu[0] * u, cbu[0] * (1 - u)] + cbu[1:] + [u], i=1)
+        put("jr.union.big_diff", b[0] - b[1], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+        est("jr.union.ctl_band", Du, yu, cbu + [u], i=0, boot=True)
+    flush("work")
+
+
+# ------------------------------------------------------------------ open gaps: state unemployment; entrants against incumbents
+def gaps_block(H):
+    """(a) State unemployment (BLS LAUS annual averages, state of residence at t-2): as a control in the main estimate,
+    and the job-market split redone on the state rate (level, and relative to the national rate that year).
+    (b) Incumbents: the main estimate for men in the same industry at t-2 and t, and by industry tenure.
+    (c) Entrants: men whose industry at t differs from t-2, with the industry they joined as the industry (exposure,
+    dummies and clusters all on the joined industry), against entrants to other industries."""
+    su = pd.read_csv(os.path.join(tr.OUT, "state_unemp.csv")).set_index(["state_fips", "year"])["ur"]
+    nu = pd.read_csv(os.path.join(tr.OUT, "unrate_annual.csv")).set_index("year")["unrate"]
+    D, dx, post = base(H, "sw")
+    pm = post == 1
+    st = D["state_ctl"].to_numpy(float)
+    st = np.where(st > 0, st, np.nan)
+    Us = pd.Series(list(zip(st, D["t"])), index=D.index).map(su).to_numpy(float)
+    Us_m2 = pd.Series(list(zip(st, D["t"] - 2)), index=D.index).map(su).to_numpy(float)
+    Un = D["t"].map(nu).to_numpy(float)
+    has = np.isfinite(Us)
+    put("gp.su_cover", float(has[pm].mean() * 100), k=0)
+    put("gp.su_corr_nat", float(np.corrcoef(Us[has & pm], Un[has & pm])[0, 1]), k=2)
+    rel = Us - Un
+    put("gp.su_rel_sd", float(np.nanstd(rel[pm])), k=2)
+    # (a1) state rate at t and t-2 and its change as controls
+    ok = has & np.isfinite(Us_m2)
+    Dk, dk, pk = D[ok].reset_index(drop=True), dx[ok], post[ok]
+    ctl = [Us[ok], Us[ok] - Us_m2[ok]]
+    for oc in ["loss30", "g_ann"]:
+        y = A.yv(Dk, oc)
+        est(f"gp.sctl.{oc}.band", Dk, y, band_cols(dk, pk), boot=oc == "loss30", extra=ctl)
+        est(f"gp.sctl.{oc}.rise", Dk, y, rise_cols(dk, pk), boot=oc == "loss30", extra=ctl)
+        est(f"gp.sbase.{oc}.band", Dk, y, band_cols(dk, pk))
+        est(f"gp.sbase.{oc}.rise", Dk, y, rise_cols(dk, pk))
+    # (a2) the split on state slack: level above the median of window start years from 1990, and above the national rate
+    Dk2, dk2, pk2 = D[has].reset_index(drop=True), dx[has], post[has]
+    Uk, rk = Us[has], rel[has]
+    med = float(np.median(Uk[pk2 == 1]))
+    put("gp.su_median", med, k=1)
+    for nm, sl in [("lvl", (Uk >= med).astype(float)), ("rel", (rk >= 0).astype(float))]:
+        put(f"gp.{nm}.share_slack", float(sl[pk2 == 1].mean() * 100), k=0)
+        rise, fall, pre = rise_cols(dk2, pk2)
+        big = ((dk2 >= BIG) & (pk2 == 1)).astype(float)
+        for oc in ["loss30", "gain30", "g_ann"]:
+            y = A.yv(Dk2, oc)
+            b, V, n = reg(Dk2, y, [rise * (1 - sl), rise * sl, fall, pre, sl * pk2])
+            put(f"gp.{nm}.{oc}.tight", b[0], np.sqrt(V[0, 0]), n=int(((pk2 == 1) & (sl == 0)).sum()))
+            put(f"gp.{nm}.{oc}.slack", b[1], np.sqrt(V[1, 1]), n=int(((pk2 == 1) & (sl == 1)).sum()))
+            put(f"gp.{nm}.{oc}.diff", b[1] - b[0], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+            b, V, n = reg(Dk2, y, [big * (1 - sl), big * sl, pre, sl * pk2])
+            put(f"gp.{nm}.{oc}.big_tight", b[0], np.sqrt(V[0, 0]))
+            put(f"gp.{nm}.{oc}.big_slack", b[1], np.sqrt(V[1, 1]))
+            put(f"gp.{nm}.{oc}.big_diff", b[1] - b[0], np.sqrt(V[0, 0] + V[1, 1] - 2 * V[0, 1]))
+    print("  gaps: state done", flush=True)
+    # (b) incumbents: same industry at t-2 and t
+    o, i0 = D["bea_code_m2"].astype(str), D["bea_code_0"]
+    inc = (i0.notna() & (i0.astype(str) == o)).to_numpy()
+    ent = (i0.notna() & (i0.astype(str) != o)).to_numpy()
+    put("gp.share_inc", float(inc[pm].mean() * 100), k=0)
+    put("gp.share_ent", float(ent[pm].mean() * 100), k=0)
+    Di, di, pi_ = D[inc].reset_index(drop=True), dx[inc], post[inc]
+    for oc in ["loss30", "gain30", "g_ann"]:
+        y = A.yv(Di, oc)
+        est(f"gp.inc.{oc}.band", Di, y, band_cols(di, pi_), boot=oc == "loss30")
+        est(f"gp.inc.{oc}.rise", Di, y, rise_cols(di, pi_))
+    # (c) entrants: the joined industry is the industry
+    S, _ = ic.series()
+    E = D[ent].copy()
+    E["bea_code_m2"] = E["bea_code_0"]
+    E = ic.attach(E, S)
+    E["dx_sw"] = E["sw_L0"]
+    De, de, pe = base(E, "sw")
+    put("gp.ent.n", int(pe.sum()), k=0)
+    put("gp.ent.n_big", int(((de >= BIG) & (pe == 1)).sum()), k=0)
+    for oc in ["loss30", "gain30", "g_ann"]:
+        y = A.yv(De, oc)
+        est(f"gp.ent.{oc}.band", De, y, band_cols(de, pe), boot=oc == "loss30")
+        est(f"gp.ent.{oc}.rise", De, y, rise_cols(de, pe), boot=oc == "loss30")
+    # entrants with the industry they left as the industry (the main design on the same men), for comparison
+    Do, do_, po = D[ent].reset_index(drop=True), dx[ent], post[ent]
+    for oc in ["loss30"]:
+        y = A.yv(Do, oc)
+        est(f"gp.entorig.{oc}.band", Do, y, band_cols(do_, po))
+    flush("gaps")
+
+
 def main():
     only = os.environ.get("ONLY", "")
     run = lambda k: not only or k in only.split(",")
@@ -863,7 +1252,7 @@ def main():
                    ("sample", lambda: sample_block(H)), ("swtype", lambda: swtype_block(H, Gx)),
                    ("holdout", lambda: holdout_block(H)), ("returns", lambda: returns_block(H)),
                    ("occ", lambda: occ_block(H)), ("hh", lambda: hh_block(H)), ("bargain", lambda: bargain_block(H, Gx)),
-                   ("selfemp", lambda: se_block(H))]:
+                   ("selfemp", lambda: se_block(H)), ("ctl", lambda: controls_block(H)), ("rev", lambda: rev_block(H)), ("work", lambda: work_block(H, Gx)), ("gaps", lambda: gaps_block(H))]:
         if run(nm):
             fn()
     if run("dollars"):

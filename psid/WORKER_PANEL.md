@@ -143,3 +143,7 @@ Concatenate with `worker_panel.csv` for an annual panel 1967-2022 without 1997 a
 - **The 2000→2002 retail step** in PSID (11.7% to 13.5%) also appears in the CPS (14.0% to 15.1%) when the CPS codes go through the same crosswalk, so it is mostly the 1990s-to-NAICS classification change, not a PSID problem.
 - **Trends match:** durable manufacturing falls from 12.7% to 7.8% in PSID and from 11.2% to 6.5% in the CPS (1987-2022); business services rise from 4.2% to 8.2% and from 6.0% to 8.3%; education converges to about 10% in both.
 - **Why they still differ:** PSID codes the job at the interview, the CPS the longest job of the year; the CPS group includes unrelated adults who share a home, while PSID covers only family heads and spouses; and PSID has fewer post-1968 immigrants before the 1997 and 2017 refresher samples.
+
+## Extract 8 (J368180, 2026-12-09): job-ending reasons, employer tenure, own union coverage
+
+`psid/scripts/build_jobreasons.py RAW_DIR8 [OUT_DIR]` writes `psid_jobreasons_family_year.parquet` (one row per survey year and family interview number, heads only): why_unemp, why_prev (1988-2001), why_job2-4 (2003-2023), displaced (folded/moved or laid off/fired), quit, job_ended, tenure_years with present employer, union_cov (main job covered by a union contract), union_mem. Merge to the worker panel on (survey_year, fid) for rows with role == head. Raw zip: /mnt/project-files/psid/raw_extracts/J368180_jobreasons_tenure_union.zip. Variable list in the script docstring.
