@@ -1,0 +1,194 @@
+{
+ "description": "Variance ratios by industry technology-intensity third (within-year rank of the man's origin industry), relative to the mean of the three private-sector thirds. Multiply a baseline household income process's permanent and transitory variances by these ratios. Descriptive cross-industry differences, not causal effects; historical baselines already contain past technology transitions, so use with the AI report's jump component only as incremental risk.",
+ "source": "tech_risk/output/model_ready.csv (build_report.py); estimates in tech_risk.py, level_review.py",
+ "reference_population": "PSID SRC men 25-60, earnings >= $2,000 of 1992, 1967-2022, private sector",
+ "baseline_household_process": {
+  "s2_perm": 0.0145619,
+  "s2_trans": 0.0931438,
+  "source": "dataset/income_process_model.json baseline_1969_2022.all"
+ },
+ "estimators": {
+  "two_year_moments": "men's own earnings, origin third, all years",
+  "carroll_samwick": "men's own earnings, modal third over 1967-2022",
+  "household_direct": "household income (CGM definition) of male heads, two-year moments, by the man's origin third; ratio SEs from a 200-draw man x industry bootstrap"
+ },
+ "recommended": "household_direct where available, else two_year_moments",
+ "measures": {
+  "ict": {
+   "label": "ICT share",
+   "thirds": {
+    "low": {
+     "two_year_moments": {
+      "perm_ratio": 1.058,
+      "trans_ratio": 1.0993
+     },
+     "carroll_samwick": {
+      "perm_ratio": 0.8926,
+      "trans_ratio": 1.1638
+     }
+    },
+    "mid": {
+     "two_year_moments": {
+      "perm_ratio": 0.9064,
+      "trans_ratio": 0.9708
+     },
+     "carroll_samwick": {
+      "perm_ratio": 0.9779,
+      "trans_ratio": 0.9207
+     }
+    },
+    "high": {
+     "two_year_moments": {
+      "perm_ratio": 1.0356,
+      "trans_ratio": 0.9298
+     },
+     "carroll_samwick": {
+      "perm_ratio": 1.1295,
+      "trans_ratio": 0.9155
+     }
+    }
+   }
+  },
+  "rd": {
+   "label": "R&D stock share",
+   "thirds": {
+    "low": {
+     "two_year_moments": {
+      "perm_ratio": 1.0538,
+      "trans_ratio": 1.1686
+     },
+     "carroll_samwick": {
+      "perm_ratio": 0.8732,
+      "trans_ratio": 1.204
+     }
+    },
+    "mid": {
+     "two_year_moments": {
+      "perm_ratio": 1.0709,
+      "trans_ratio": 1.048
+     },
+     "carroll_samwick": {
+      "perm_ratio": 1.1047,
+      "trans_ratio": 1.1649
+     }
+    },
+    "high": {
+     "two_year_moments": {
+      "perm_ratio": 0.8753,
+      "trans_ratio": 0.7834
+     },
+     "carroll_samwick": {
+      "perm_ratio": 1.0222,
+      "trans_ratio": 0.6311
+     }
+    }
+   }
+  },
+  "rdgo": {
+   "label": "R&D/sales",
+   "thirds": {
+    "low": {
+     "two_year_moments": {
+      "perm_ratio": 0.9912,
+      "trans_ratio": 1.3335
+     },
+     "carroll_samwick": {
+      "perm_ratio": 0.8699,
+      "trans_ratio": 1.3719
+     },
+     "household_direct": {
+      "perm_ratio": 1.0023,
+      "perm_ratio_se": 0.1062,
+      "trans_ratio": 1.3409,
+      "trans_ratio_se": 0.1361
+     }
+    },
+    "mid": {
+     "two_year_moments": {
+      "perm_ratio": 1.0779,
+      "trans_ratio": 0.9165
+     },
+     "carroll_samwick": {
+      "perm_ratio": 1.0566,
+      "trans_ratio": 0.9918
+     },
+     "household_direct": {
+      "perm_ratio": 1.0616,
+      "perm_ratio_se": 0.0966,
+      "trans_ratio": 0.9466,
+      "trans_ratio_se": 0.0965
+     }
+    },
+    "high": {
+     "two_year_moments": {
+      "perm_ratio": 0.9309,
+      "trans_ratio": 0.75
+     },
+     "carroll_samwick": {
+      "perm_ratio": 1.0735,
+      "trans_ratio": 0.6363
+     },
+     "household_direct": {
+      "perm_ratio": 0.9361,
+      "perm_ratio_se": 0.0853,
+      "trans_ratio": 0.7125,
+      "trans_ratio_se": 0.0933
+     }
+    }
+   }
+  },
+  "swgo": {
+   "label": "software/sales",
+   "thirds": {
+    "low": {
+     "two_year_moments": {
+      "perm_ratio": 0.9818,
+      "trans_ratio": 1.2861
+     },
+     "carroll_samwick": {
+      "perm_ratio": 0.8636,
+      "trans_ratio": 1.312
+     },
+     "household_direct": {
+      "perm_ratio": 0.966,
+      "perm_ratio_se": 0.105,
+      "trans_ratio": 1.3268,
+      "trans_ratio_se": 0.1056
+     }
+    },
+    "mid": {
+     "two_year_moments": {
+      "perm_ratio": 0.9663,
+      "trans_ratio": 0.894
+     },
+     "carroll_samwick": {
+      "perm_ratio": 1.0923,
+      "trans_ratio": 0.9316
+     },
+     "household_direct": {
+      "perm_ratio": 1.0299,
+      "perm_ratio_se": 0.0905,
+      "trans_ratio": 0.8511,
+      "trans_ratio_se": 0.0908
+     }
+    },
+    "high": {
+     "two_year_moments": {
+      "perm_ratio": 1.0518,
+      "trans_ratio": 0.8199
+     },
+     "carroll_samwick": {
+      "perm_ratio": 1.0441,
+      "trans_ratio": 0.7564
+     },
+     "household_direct": {
+      "perm_ratio": 1.0041,
+      "perm_ratio_se": 0.088,
+      "trans_ratio": 0.8221,
+      "trans_ratio_se": 0.0864
+     }
+    }
+   }
+  }
+ }
+}

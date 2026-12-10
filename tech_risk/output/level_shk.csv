@@ -1,0 +1,101 @@
+estimator,classify,sample,measure,key,coef,se,lo,hi,n
+two-year moments,origin,all,rdgo,perm.low,0.0329921,0.00477288,0.0238184,0.0435231,55959
+two-year moments,origin,all,rdgo,trans.low,0.113188,0.0144949,0.0894784,0.143497,55959
+two-year moments,origin,all,rdgo,perm.mid,0.0358798,0.00416421,0.0281508,0.0446066,55959
+two-year moments,origin,all,rdgo,trans.mid,0.077797,0.00831254,0.0629179,0.0960561,55959
+two-year moments,origin,all,rdgo,perm.high,0.0309862,0.00478695,0.0230142,0.0415054,55959
+two-year moments,origin,all,rdgo,trans.high,0.0636658,0.00776787,0.0481299,0.0768777,55959
+two-year moments,origin,all,rdgo,perm.high_minus_low,-0.0020059,0.00661561,-0.0148259,0.0116738,55959
+two-year moments,origin,all,rdgo,perm.high_over_low,0.939201,0.210129,0.636105,1.43946,55959
+two-year moments,origin,all,rdgo,trans.high_minus_low,-0.0495219,0.0168386,-0.0841691,-0.0218792,55959
+two-year moments,origin,all,rdgo,trans.high_over_low,0.56248,0.101093,0.390967,0.752169,55959
+two-year moments,modal,all,rdgo,perm.low,0.0332652,0.00475528,0.0261694,0.043874,55959
+two-year moments,modal,all,rdgo,trans.low,0.110297,0.0153929,0.0794037,0.139531,55959
+two-year moments,modal,all,rdgo,perm.mid,0.0363625,0.00420494,0.0289099,0.0455985,55959
+two-year moments,modal,all,rdgo,trans.mid,0.0794253,0.0094618,0.0627696,0.0970818,55959
+two-year moments,modal,all,rdgo,perm.high,0.0293996,0.00405997,0.0222451,0.0372819,55959
+two-year moments,modal,all,rdgo,trans.high,0.063061,0.00724411,0.0498095,0.0754746,55959
+two-year moments,modal,all,rdgo,perm.high_minus_low,-0.00386557,0.00625596,-0.0174819,0.00629742,55959
+two-year moments,modal,all,rdgo,perm.high_over_low,0.883795,0.171023,0.585074,1.21458,55959
+two-year moments,modal,all,rdgo,trans.high_minus_low,-0.0472358,0.0168804,-0.0789943,-0.0169199,55959
+two-year moments,modal,all,rdgo,trans.high_over_low,0.57174,0.108118,0.400884,0.794177,55959
+two-year moments,origin,employees,rdgo,perm.low,0.0275022,0.00451986,0.0190155,0.0372259,46529
+two-year moments,origin,employees,rdgo,trans.low,0.0698408,0.00813551,0.0522415,0.0853928,46529
+two-year moments,origin,employees,rdgo,perm.mid,0.0328711,0.0043952,0.0245439,0.0413816,46529
+two-year moments,origin,employees,rdgo,trans.mid,0.0562835,0.00610644,0.0445767,0.0676277,46529
+two-year moments,origin,employees,rdgo,perm.high,0.0282232,0.00495179,0.0188809,0.0392991,46529
+two-year moments,origin,employees,rdgo,trans.high,0.0556845,0.00646995,0.0435714,0.0674029,46529
+two-year moments,origin,employees,rdgo,perm.high_minus_low,0.000721032,0.00650079,-0.012628,0.0131942,46529
+two-year moments,origin,employees,rdgo,perm.high_over_low,1.02622,0.243359,0.625435,1.62065,46529
+two-year moments,origin,employees,rdgo,trans.high_minus_low,-0.0141562,0.0103628,-0.0320889,0.00757461,46529
+two-year moments,origin,employees,rdgo,trans.high_over_low,0.797307,0.137035,0.58608,1.12437,46529
+two-year moments,origin,se_known,rdgo,perm.low,0.0321339,0.0055899,0.0230027,0.045851,55696
+two-year moments,origin,se_known,rdgo,trans.low,0.11358,0.0154257,0.0802911,0.140815,55696
+two-year moments,origin,se_known,rdgo,perm.mid,0.0354105,0.00425314,0.0283272,0.0442738,55696
+two-year moments,origin,se_known,rdgo,trans.mid,0.077981,0.00756477,0.0611167,0.0913689,55696
+two-year moments,origin,se_known,rdgo,perm.high,0.0307035,0.0042937,0.0230445,0.0394917,55696
+two-year moments,origin,se_known,rdgo,trans.high,0.0633675,0.00751491,0.0478673,0.0796888,55696
+two-year moments,origin,se_known,rdgo,perm.high_minus_low,-0.00143037,0.00683497,-0.0157262,0.00941745,55696
+two-year moments,origin,se_known,rdgo,perm.high_over_low,0.955487,0.224586,0.65108,1.38158,55696
+two-year moments,origin,se_known,rdgo,trans.high_minus_low,-0.0502124,0.0173524,-0.0766491,-0.016795,55696
+two-year moments,origin,se_known,rdgo,trans.high_over_low,0.557911,0.116601,0.405087,0.828493,55696
+Carroll-Samwick,modal,all,rdgo,perm.low,0.0181147,0.0014273,0.014842,0.0205621,8800
+Carroll-Samwick,modal,all,rdgo,trans.low,0.132056,0.0157673,0.104647,0.165037,8800
+Carroll-Samwick,modal,all,rdgo,perm.mid,0.0220039,0.00151861,0.0187552,0.0246317,8800
+Carroll-Samwick,modal,all,rdgo,trans.mid,0.0954651,0.00836069,0.0774818,0.11018,8800
+Carroll-Samwick,modal,all,rdgo,perm.high,0.0223553,0.00207162,0.0187752,0.026693,8800
+Carroll-Samwick,modal,all,rdgo,trans.high,0.061252,0.00629058,0.0502956,0.0742197,8800
+Carroll-Samwick,modal,all,rdgo,perm.high_minus_low,0.0042406,0.00242053,0.000326302,0.00968808,8800
+Carroll-Samwick,modal,all,rdgo,perm.high_over_low,1.2341,0.156614,1.01695,1.55678,8800
+Carroll-Samwick,modal,all,rdgo,trans.high_minus_low,-0.0708037,0.0171655,-0.10607,-0.0392009,8800
+Carroll-Samwick,modal,all,rdgo,trans.high_over_low,0.463835,0.0749684,0.339987,0.639086,8800
+two-year moments,origin,all,swgo,perm.low,0.0325773,0.0047731,0.0244385,0.043673,55959
+two-year moments,origin,all,swgo,trans.low,0.109532,0.0116096,0.0846551,0.128422,55959
+two-year moments,origin,all,swgo,perm.mid,0.0320633,0.00453733,0.0227922,0.0409184,55959
+two-year moments,origin,all,swgo,trans.mid,0.0761368,0.00882878,0.0614422,0.0953495,55959
+two-year moments,origin,all,swgo,perm.high,0.0348992,0.00440726,0.0265142,0.043414,55959
+two-year moments,origin,all,swgo,trans.high,0.0698242,0.0076431,0.0569598,0.0856494,55959
+two-year moments,origin,all,swgo,perm.high_minus_low,0.00232196,0.0064906,-0.0113008,0.0141757,55959
+two-year moments,origin,all,swgo,perm.high_over_low,1.07128,0.211755,0.708662,1.56886,55959
+two-year moments,origin,all,swgo,trans.high_minus_low,-0.0397082,0.0138554,-0.0609362,-0.00995839,55959
+two-year moments,origin,all,swgo,trans.high_over_low,0.637475,0.103534,0.496321,0.888011,55959
+two-year moments,modal,all,swgo,perm.low,0.0311424,0.0044468,0.0233931,0.0413562,55959
+two-year moments,modal,all,swgo,trans.low,0.109642,0.0121208,0.0840297,0.129587,55959
+two-year moments,modal,all,swgo,perm.mid,0.0353195,0.00463869,0.0253657,0.0433464,55959
+two-year moments,modal,all,swgo,trans.mid,0.0733773,0.00818935,0.0584186,0.0897163,55959
+two-year moments,modal,all,swgo,perm.high,0.0323292,0.00466922,0.0239143,0.0416313,55959
+two-year moments,modal,all,swgo,trans.high,0.0708134,0.00871021,0.0562674,0.0890535,55959
+two-year moments,modal,all,swgo,perm.high_minus_low,0.00118684,0.00682284,-0.0120054,0.0131808,55959
+two-year moments,modal,all,swgo,perm.high_over_low,1.03811,0.229247,0.708954,1.56115,55959
+two-year moments,modal,all,swgo,trans.high_minus_low,-0.0388285,0.0150978,-0.0653426,-0.0070092,55959
+two-year moments,modal,all,swgo,trans.high_over_low,0.645861,0.113062,0.482206,0.907406,55959
+two-year moments,origin,employees,swgo,perm.low,0.0297249,0.00426606,0.0225641,0.039618,46529
+two-year moments,origin,employees,swgo,trans.low,0.0678111,0.0062561,0.054811,0.0796844,46529
+two-year moments,origin,employees,swgo,perm.mid,0.0300449,0.00440062,0.0224265,0.038171,46529
+two-year moments,origin,employees,swgo,trans.mid,0.0551882,0.0062309,0.0436324,0.0669887,46529
+two-year moments,origin,employees,swgo,perm.high,0.0285994,0.00420852,0.0213558,0.0371156,46529
+two-year moments,origin,employees,swgo,trans.high,0.0585818,0.00680555,0.0472691,0.0723668,46529
+two-year moments,origin,employees,swgo,perm.high_minus_low,-0.00112555,0.00601728,-0.012724,0.00979175,46529
+two-year moments,origin,employees,swgo,perm.high_over_low,0.962134,0.2025,0.616749,1.45221,46529
+two-year moments,origin,employees,swgo,trans.high_minus_low,-0.00922929,0.008868,-0.026079,0.00843993,46529
+two-year moments,origin,employees,swgo,trans.high_over_low,0.863897,0.12538,0.667535,1.15868,46529
+two-year moments,origin,se_known,swgo,perm.low,0.031721,0.00505297,0.023947,0.0436686,55696
+two-year moments,origin,se_known,swgo,trans.low,0.109956,0.0131914,0.0778341,0.130942,55696
+two-year moments,origin,se_known,swgo,perm.mid,0.0318333,0.0042021,0.0240357,0.0389909,55696
+two-year moments,origin,se_known,swgo,trans.mid,0.0758766,0.00837635,0.0611187,0.0940173,55696
+two-year moments,origin,se_known,swgo,perm.high,0.0343759,0.00444594,0.0261349,0.0443446,55696
+two-year moments,origin,se_known,swgo,trans.high,0.0699438,0.00899382,0.055192,0.089028,55696
+two-year moments,origin,se_known,swgo,perm.high_minus_low,0.00265495,0.00679244,-0.0108661,0.0153969,55696
+two-year moments,origin,se_known,swgo,perm.high_over_low,1.0837,0.223254,0.72461,1.55891,55696
+two-year moments,origin,se_known,swgo,trans.high_minus_low,-0.0400126,0.0163794,-0.0637136,0.00510416,55696
+two-year moments,origin,se_known,swgo,trans.high_over_low,0.636105,0.13421,0.456218,1.06371,55696
+Carroll-Samwick,modal,all,swgo,perm.low,0.0179098,0.00162719,0.014511,0.0210955,8800
+Carroll-Samwick,modal,all,swgo,trans.low,0.126837,0.0119219,0.100803,0.15062,8800
+Carroll-Samwick,modal,all,swgo,perm.mid,0.0226532,0.00175636,0.0193108,0.0263635,8800
+Carroll-Samwick,modal,all,swgo,trans.mid,0.0900659,0.00957705,0.0710942,0.106741,8800
+Carroll-Samwick,modal,all,swgo,perm.high,0.0216521,0.00181801,0.0184893,0.025804,8800
+Carroll-Samwick,modal,all,swgo,trans.high,0.0731278,0.00740359,0.0617882,0.0924098,8800
+Carroll-Samwick,modal,all,swgo,perm.high_minus_low,0.00374229,0.00231072,-0.000409416,0.00767738,8800
+Carroll-Samwick,modal,all,swgo,perm.high_over_low,1.20895,0.143343,0.979331,1.4941,8800
+Carroll-Samwick,modal,all,swgo,trans.high_minus_low,-0.053709,0.0144788,-0.075446,-0.0189282,8800
+Carroll-Samwick,modal,all,swgo,trans.high_over_low,0.57655,0.0880311,0.465421,0.831543,8800

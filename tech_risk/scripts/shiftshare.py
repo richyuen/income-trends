@@ -4,6 +4,8 @@ industries (between), and how much from risk changing inside industries (within)
 Risk R in a period = sum over industries of s_i (share of the period's two-year windows whose origin industry is i)
 times r_i (the outcome's mean in i). Between base period 0 and period 1:
     dR = sum s0 dr  (within)  +  sum ds r0  (between)  +  sum ds dr  (interaction).
+Also the symmetric split with average shares and risks, dR = sum sbar dr + sum rbar ds (within_sym, between_sym),
+which shares the interaction between the two (added 2026-12-10 after the ChatGPT review).
 Two levels:
   industry  every origin industry (BEA industry; government and private households by PSID code); industries seen in
             only one of the two periods are pooled into one "other" cell, so they count as between.
@@ -59,7 +61,9 @@ def components(y, cell, per, w):
     R0, R1 = (s[0] * r[0]).sum(), (s[1] * r[1]).sum()
     ds, dr = s[1] - s[0], r[1] - r[0]
     out.update(R0=R0, R1=R1, dR=R1 - R0, within=(s[0] * dr).sum(), between=(ds * r[0]).sum(),
-               interaction=(ds * dr).sum())
+               interaction=(ds * dr).sum(),
+               # symmetric split (average shares and risks of the two periods; no interaction term)
+               within_sym=((s[0] + s[1]) / 2 * dr).sum(), between_sym=(ds * (r[0] + r[1]) / 2).sum())
     return out, s, r
 
 

@@ -2,6 +2,16 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## ChatGPT review of the tech intensity report (2026-12-10)
+
+- Retitled *Technology Intensity and Earnings Risk: Evidence from the PSID, 1967-2022*; opens with the research question. Software/sales is now the sole lead measure (Richard's choice after the worker-control results); R&D/sales is secondary; charts open on software/sales.
+- `welfare.py` now uses `ai_jump.egm_state` (transformed-value endogenous grid) with the stock share fixed at zero. The old raw-value interpolation overstated individual costs at risk aversion 5 (low R&D third 88.0% -> 61.2%); household-scale costs changed by about 0.1-0.7 pp. `--grid` writes `output/welfare_grid.csv` (grids, minimum/maximum, quadrature nodes, plus a 400,000-life simulation check; all within 0.15 pp).
+- New `scripts/level_review.py`: nested worker controls (occupation, state, industry union coverage, employees only; A-A5, B4, J4) for software/sales and R&D/sales; household-income variances by third estimated directly; shock checks (common grouping, employees, industry-cluster Carroll-Samwick intervals); tail shares at 30/50/70/100 log points; 1997+ sample; refined inference (Webb weights, sector clusters, test-inversion intervals); self-employment shares.
+- `shiftshare.py` adds the symmetric decomposition (`within_sym`, `between_sym`).
+- `model_ready.csv` adds variance ratios by estimator (`perm_ratio_2yr`, `trans_ratio_2yr`, `perm_ratio_cs`, `trans_ratio_cs`), `hh_perm_cs`, `hh_trans_cs`, household-direct variances and ratios with SEs, and `cost_g5`; new `dataset/tech_level_calibration.json`.
+- Wording: permanent variance depends on the estimator; A and B are two descriptive comparisons, not bounds; within-person results not an industry-mover design; heterogeneity read from interaction tests; women's employment transitions "may contribute"; clustered-SE wording; cyclicality and shift-share headings; employment composition, not men moving; welfare illustrative; Section 15 timing (t-2 is two years before the window starts).
+- Makefile target `tech` for this report.
+
 ## Distribution of income changes: jump vs CGM stand-in (2026-12-10)
 
 - New `scripts/ai_dist.py` (about 30 s; `output/ai_est_dist.csv`, Makefile target, build dependency on cgmeq and jump): exact model distributions of household-income changes 2, 4 and 6 years after one large rise under the jump and its unscaled CGM stand-in (PSID and ordinary-loss paths), against the normal CGM baseline (the script also records the PSID's own changes, not shown in the report).

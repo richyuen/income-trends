@@ -68,6 +68,344 @@ def number(html):
     return html
 
 
+def direct(m, bn):
+    """Household income variances by third estimated directly (level_hh.csv), their ratios to the private-third
+    mean with bootstrap SEs, and the welfare costs under those ratios (welfare_household.csv)."""
+    keys = ["hh_direct_perm", "hh_direct_trans", "hh_direct_perm_ratio", "hh_direct_perm_ratio_se",
+            "hh_direct_trans_ratio", "hh_direct_trans_ratio_se", "ind_same_perm", "ind_same_trans",
+            "hh_direct_cost_trans_g2", "hh_direct_cost_trans_g5", "hh_direct_pay_high_g2", "hh_direct_pay_high_g5"]
+    out = dict.fromkeys(keys)
+    p = os.path.join(OUT, "level_hh.csv")
+    if not os.path.exists(p) or bn == "gov":
+        return out
+    L = pd.read_csv(p)
+    L = L[(L["sample"] == "all") & (L["measure"] == m)].set_index("key")
+    if not len(L):
+        return out
+    g = lambda k, c="coef": float(L.loc[k, c])
+    out.update(hh_direct_perm=g(f"household.perm.{bn}"), hh_direct_trans=g(f"household.trans.{bn}"),
+               hh_direct_perm_ratio=g(f"household.perm.{bn}.ratio_to_mean"),
+               hh_direct_perm_ratio_se=g(f"household.perm.{bn}.ratio_to_mean", "se"),
+               hh_direct_trans_ratio=g(f"household.trans.{bn}.ratio_to_mean"),
+               hh_direct_trans_ratio_se=g(f"household.trans.{bn}.ratio_to_mean", "se"),
+               ind_same_perm=g(f"individual.perm.{bn}"), ind_same_trans=g(f"individual.trans.{bn}"))
+    wh = pd.read_csv(os.path.join(OUT, "welfare_household.csv"))
+    w = wh[(wh["estimator"] == "household two-year moments") & (wh["measure"] == m) & (wh["bin"] == bn)]
+    if len(w):
+        for gm in (2, 5):
+            r = w[w["gamma"] == gm].iloc[0]
+            out[f"hh_direct_cost_trans_g{gm}"] = float(r["cost_trans_only"])
+            out[f"hh_direct_pay_high_g{gm}"] = float(r["pay_for_high"])
+    return out
+
+
+# ------------------------------------------------------------------ tables and numbers from the 2026-12-10 review
+ML = {"rdgo": "R&amp;D/sales", "swgo": "Software/sales"}
+
+
+def _f(v, dg=1):
+    """Fixed-point format without a negative zero."""
+    out = f"{v:.{dg}f}"
+    return out[1:] if out.startswith("-") and float(out) == 0 else out
+
+
+def _c(coef, se, dg=1, p=None):
+    t = coef / se if se and np.isfinite(se) and se > 0 else 0
+    v = _f(coef, dg)
+    v = f"<b>{v}</b>" if abs(t) >= 2 else v
+    extra = f"<br><span class=\"small\">p {p:.3f}</span>" if p is not None and np.isfinite(p) else ""
+    return f"{v}<br><span class=\"small\">({se:.{dg}f})</span>{extra}"
+
+
+def review_parts():
+    """HTML tables (placeholders <!--T:name-->) and prose numbers ({lv:name}) from the level_*.csv and welfare
+    outputs. Every {lv:...} token in the template must resolve, or the build stops."""
+    rd_ = lambda f: pd.read_csv(os.path.join(OUT, f))
+    T, V = {}, {}
+    # --- worker controls
+    C = rd_("level_ctl.csv")
+    SL = [("A_full", "A, all windows"), ("A", "A, common sample"), ("A1", "A1: + occupation"), ("A2", "A2: + state"),
+          ("A3", "A3: + industry union coverage"), ("A4", "A4: + all three"), ("A_emp", "A, employees only"),
+          ("A1_emp", "A1, employees only"), ("A5", "A5: A4, employees only"),
+          ("A5_any", "A5, self-employed at t-2 or t dropped"), ("B", "B: A + 16 industry groups"),
+          ("B4", "B4: A4 + 16 industry groups"), ("J4", "J4: A4, both ranks together")]
+    h = "<thead><tr><th>Specification</th>" + "".join(f"<th>{ML[m]}, {o}</th>" for o in ("large loss", "large gain") for m in ML) + \
+        "</tr></thead><tbody>"
+    for sp, lab in SL:
+        row = f"<tr><td>{lab}</td>"
+        for oc in ("loss30", "gain30"):
+            for m in ML:
+                r = C[(C["spec"] == sp) & (C["outcome"] == oc) & (C["measure"] == m)].iloc[0]
+                row += f"<td>{_c(r['coef'], r['se'], 1, r['p_wild'])}</td>"
+        h += row + "</tr>"
+    T["ctl"] = h + "</tbody>"
+    h = "<thead><tr><th>Specification</th>" + "".join(f"<th>{ML[m]}, {o}</th>" for o in ("squared growth", "halve") for m in ML) + "</tr></thead><tbody>"
+    for sp, lab in SL:
+        row = f"<tr><td>{lab}</td>"
+        for oc, dg in (("sq", 3), ("drop_half", 1)):
+            for m in ML:
+                r = C[(C["spec"] == sp) & (C["outcome"] == oc) & (C["measure"] == m)].iloc[0]
+                row += f"<td>{_c(r['coef'], r['se'], dg)}</td>"
+        h += row + "</tr>"
+    T["ctl2"] = h + "</tbody>"
+    for _, r in C.iterrows():
+        k = f"ctl.{r['outcome']}.{r['measure']}.{r['spec']}"
+        V[k] = _f(r["coef"], 1) if r["outcome"] != "sq" else _f(r["coef"], 3)
+        V[k + ".t"] = _f(r["coef"] / r["se"], 1)
+        if np.isfinite(r["p_wild"]):
+            V[k + ".p"] = f"{r['p_wild']:.3f}"
+    V["ctl.se_share"] = f"{C[C['spec'] == 'A']['se_share'].iloc[0]:.0f}"
+    V["ctl.n_common"] = f"{int(C[C['spec'] == 'A']['n'].iloc[0]):,}"
+    V["ctl.n_emp"] = f"{int(C[(C['spec'] == 'A5') & (C['outcome'] == 'loss30')]['n'].iloc[0]):,}"
+    # --- household variances
+    Hh = rd_("level_hh.csv")
+    hv = lambda smp, m, k, c="coef": float(Hh[(Hh["sample"] == smp) & (Hh["measure"] == m) & (Hh["key"] == k)][c].iloc[0])
+    h = "<thead><tr><th>Third</th><th>Permanent, own earnings</th><th>Permanent, household</th><th>Transitory, own earnings</th>" \
+        "<th>Transitory, household</th><th>Household / own, transitory</th><th>Household ratio to private mean, permanent</th>" \
+        "<th>Household ratio to private mean, transitory</th></tr></thead><tbody>"
+    for m in ML:
+        h += f"<tr><td colspan=\"8\" style=\"font-weight:600;padding-top:12px\">{ML[m]}</td></tr>"
+        for bn, lab in (("low", "Low"), ("mid", "Middle"), ("high", "High")):
+            g = lambda k: hv("all", m, k)
+            gs = lambda k: hv("all", m, k, "se")
+            h += (f"<tr><td>{lab}</td><td>{g(f'individual.perm.{bn}'):.4f}<br><span class=\"small\">({gs(f'individual.perm.{bn}'):.4f})</span></td>"
+                  f"<td>{g(f'household.perm.{bn}'):.4f}<br><span class=\"small\">({gs(f'household.perm.{bn}'):.4f})</span></td>"
+                  f"<td>{g(f'individual.trans.{bn}'):.3f}<br><span class=\"small\">({gs(f'individual.trans.{bn}'):.3f})</span></td>"
+                  f"<td>{g(f'household.trans.{bn}'):.3f}<br><span class=\"small\">({gs(f'household.trans.{bn}'):.3f})</span></td>"
+                  f"<td>{g(f'hh_over_ind.trans.{bn}'):.2f}</td>"
+                  f"<td>{g(f'household.perm.{bn}.ratio_to_mean'):.2f}<br><span class=\"small\">({gs(f'household.perm.{bn}.ratio_to_mean'):.2f})</span></td>"
+                  f"<td>{g(f'household.trans.{bn}.ratio_to_mean'):.2f}<br><span class=\"small\">({gs(f'household.trans.{bn}.ratio_to_mean'):.2f})</span></td></tr>")
+        for inc, lab in (("individual", "own earnings"), ("household", "household income")):
+            for comp in ("perm", "trans"):
+                k = f"{inc}.{comp}.high_over_low"
+                V[f"hh.{m}.{inc}.{comp}.hl"] = f"{hv('all', m, k):.2f}"
+                V[f"hh.{m}.{inc}.{comp}.hl_ci"] = f"{hv('all', m, k, 'lo'):.2f} to {hv('all', m, k, 'hi'):.2f}"
+                V[f"hh.{m}.{inc}.{comp}.hl_emp"] = f"{hv('employees', m, k):.2f}"
+        h += (f"<tr><td>High / low</td><td>{hv('all', m, 'individual.perm.high_over_low'):.2f}</td>"
+              f"<td>{hv('all', m, 'household.perm.high_over_low'):.2f}</td><td>{hv('all', m, 'individual.trans.high_over_low'):.2f}</td>"
+              f"<td>{hv('all', m, 'household.trans.high_over_low'):.2f}</td><td></td><td></td><td></td></tr>")
+        for bn in ("low", "mid", "high"):
+            V[f"hh.{m}.trans.{bn}"] = f"{hv('all', m, f'household.trans.{bn}'):.3f}"
+            V[f"hh.{m}.perm.{bn}"] = f"{hv('all', m, f'household.perm.{bn}'):.4f}"
+            V[f"hh.{m}.hhind.{bn}"] = f"{hv('all', m, f'hh_over_ind.trans.{bn}'):.2f}"
+    V["hh.n"] = f"{int(Hh['n'].iloc[0]):,}"
+    V["hh.persons"] = f"{int(Hh['n_persons'].iloc[0]):,}"
+    T["hh"] = h + "</tbody>"
+    # --- welfare: solver check and old vs new
+    G = rd_("welfare_grid.csv")
+    O = rd_("welfare_old_solver.csv")
+    cells = [("individual", "rdgo", "low"), ("individual", "rdgo", "high"), ("household-scaled", "rdgo", "low"),
+             ("household-scaled", "rdgo", "high"), ("household-scaled", "swgo", "low"), ("household-scaled", "swgo", "high")]
+    lab = lambda c: f"{'Individual' if c[0] == 'individual' else 'Household'}, {ML[c[1]]} {c[2]}"
+    h = "<thead><tr><th>Numerical setting</th>" + "".join(f"<th>{lab(c)}</th>" for c in cells) + "</tr></thead><tbody>"
+    row = "<tr><td>Published before (raw-value solver)</td>"
+    for c in cells:
+        o = O[(O["level"] == c[0]) & (O["measure"] == c[1]) & (O["bin"] == c[2]) & (O["gamma"] == 5)]
+        row += f"<td>{o['cost_total'].iloc[0] * 100:.1f}</td>"
+    h += row + "</tr>"
+    for gname in G["grid"].drop_duplicates():
+        row = f"<tr><td>{gname}</td>"
+        for c in cells:
+            x = G[(G["grid"] == gname) & (G["level"] == c[0]) & (G["measure"] == c[1]) & (G["bin"] == c[2]) & (G["gamma"] == 5)]
+            r = x.iloc[0]
+            v = f"{r['cost_total'] * 100:.1f}"
+            if gname.startswith("simulation"):
+                v += f"<br><span class=\"small\">({r['cost_lo'] * 100:.1f} to {r['cost_hi'] * 100:.1f})</span>"
+            row += f"<td>{v}</td>"
+        h += row + "</tr>"
+    T["wgrid"] = h + "</tbody>"
+    g5 = G[(G["gamma"] == 5) & ~G["grid"].str.startswith("simulation")]
+    spread = g5.groupby(["level", "measure", "bin"])["cost_total"].agg(lambda v: v.max() - v.min()).max() * 100
+    V["wg.spread"] = f"{spread:.2f}"
+    for c in cells:
+        o = O[(O["level"] == c[0]) & (O["measure"] == c[1]) & (O["bin"] == c[2]) & (O["gamma"] == 5)]
+        key = f"wg.{'ind' if c[0] == 'individual' else 'hh'}.{c[1]}.{c[2]}"
+        V[key + ".old"] = f"{o['cost_total'].iloc[0] * 100:.1f}"
+        x = G[(G["grid"] == "default") & (G["level"] == c[0]) & (G["measure"] == c[1]) & (G["bin"] == c[2]) & (G["gamma"] == 5)]
+        V[key] = f"{x['cost_total'].iloc[0] * 100:.1f}"
+    # --- shocks
+    S = rd_("level_shk.csv")
+    sv = lambda e, cl, smp, m, k, c="coef": float(S[(S["estimator"] == e) & (S["classify"] == cl) & (S["sample"] == smp)
+                                                   & (S["measure"] == m) & (S["key"] == k)][c].iloc[0])
+    od = rd_("odd_shocks2.csv")
+    h = "<thead><tr><th>Estimator, grouping, sample</th><th>Permanent, low</th><th>Permanent, high</th><th>Permanent, high minus low [95%]</th>" \
+        "<th>Transitory, low</th><th>Transitory, high</th><th>Transitory, high / low [95%]</th></tr></thead><tbody>"
+    rows = [("two-year moments", "origin", "all", "Two-year moments, origin third (report default)"),
+            ("two-year moments", "modal", "all", "Two-year moments, modal third (Carroll-Samwick grouping)"),
+            ("two-year moments", "origin", "se_known", "Two-year moments, origin third, self-employment known"),
+            ("two-year moments", "origin", "employees", "Two-year moments, origin third, employees only"),
+            ("Carroll-Samwick", "modal", "all", "Carroll-Samwick, modal third, industry-cluster intervals")]
+    for m in ML:
+        h += f"<tr><td colspan=\"7\" style=\"font-weight:600;padding-top:12px\">{ML[m]}</td></tr>"
+        for e, cl, smp, lab_ in rows:
+            g = lambda k, c="coef": sv(e, cl, smp, m, k, c)
+            h += (f"<tr><td>{lab_}</td><td>{g('perm.low'):.4f}</td><td>{g('perm.high'):.4f}</td>"
+                  f"<td>{g('perm.high_minus_low'):+.4f}<br><span class=\"small\">[{g('perm.high_minus_low', 'lo'):+.4f}, {g('perm.high_minus_low', 'hi'):+.4f}]</span></td>"
+                  f"<td>{g('trans.low'):.3f}</td><td>{g('trans.high'):.3f}</td>"
+                  f"<td>{g('trans.high_over_low'):.2f}<br><span class=\"small\">[{g('trans.high_over_low', 'lo'):.2f}, {g('trans.high_over_low', 'hi'):.2f}]</span></td></tr>")
+            tag = {"origin|all": "o", "modal|all": "mo", "origin|employees": "emp", "origin|se_known": "sek"}.get(f"{cl}|{smp}", "")
+            if e == "Carroll-Samwick":
+                tag = "cs"
+            for k in ("perm.high_minus_low", "trans.high_over_low", "perm.low", "perm.high", "trans.low", "trans.high"):
+                V[f"shk.{m}.{tag}.{k}"] = f"{g(k):.4f}" if k.startswith("perm") else f"{g(k):.3f}" if "over" not in k else f"{g(k):.2f}"
+                V[f"shk.{m}.{tag}.{k}.ci"] = f"{g(k, 'lo'):+.4f} to {g(k, 'hi'):+.4f}" if k.startswith("perm") else f"{g(k, 'lo'):.2f} to {g(k, 'hi'):.2f}"
+        for st, lab_ in (("2000-2022 even windows", "Even-year windows, 2000-2022 (main earnings question)"),
+                         ("2000-2022 odd windows", "Odd-year windows, 2000-2022 (two-years-back question)")):
+            q = od[(od["set"] == st) & (od["measure"] == m)].set_index("bin")
+            h += (f"<tr><td>{lab_}</td><td>{q.loc['low', 's2_perm']:.4f}</td><td>{q.loc['high', 's2_perm']:.4f}</td>"
+                  f"<td>{q.loc['high', 's2_perm'] - q.loc['low', 's2_perm']:+.4f}</td><td>{q.loc['low', 's2_trans']:.3f}</td>"
+                  f"<td>{q.loc['high', 's2_trans']:.3f}</td><td>{q.loc['high', 's2_trans'] / q.loc['low', 's2_trans']:.2f}</td></tr>")
+            V[f"odd.{m}.{st.split()[1]}.hl"] = f"{q.loc['high', 's2_trans'] / q.loc['low', 's2_trans']:.2f}"
+            V[f"odd.{m}.{st.split()[1]}.low"] = f"{q.loc['low', 's2_trans']:.3f}"
+            V[f"odd.{m}.{st.split()[1]}.high"] = f"{q.loc['high', 's2_trans']:.3f}"
+    T["shk"] = h + "</tbody>"
+    # --- tails
+    L = rd_("level_tail.csv")
+    tv = lambda m, k, c="coef": float(L[(L["measure"] == m) & (L["key"] == k)][c].iloc[0])
+    h = "<thead><tr><th>Two-year change</th>" + "".join(f"<th>{ML[m]}: low</th><th>high</th><th>gap [95%]</th><th>high / low</th>" for m in ML) + "</tr></thead><tbody>"
+    for side in ("loss", "gain"):
+        for c in (30, 50, 70, 100):
+            row = f"<tr><td>{'Loss' if side == 'loss' else 'Gain'} of {c}+ log points</td>"
+            for m in ML:
+                k = f"{side}{c}"
+                row += (f"<td>{tv(m, k + '.low'):.1f}</td><td>{tv(m, k + '.high'):.1f}</td>"
+                        f"<td>{tv(m, k + '.gap'):.1f}<br><span class=\"small\">[{tv(m, k + '.gap', 'lo'):.1f}, {tv(m, k + '.gap', 'hi'):.1f}]</span></td>"
+                        f"<td>{tv(m, k + '.rel'):.2f}</td>")
+                for x in ("low", "high", "gap", "rel"):
+                    V[f"tail.{m}.{k}.{x}"] = f"{tv(m, f'{k}.{x}'):.2f}" if x == "rel" else f"{tv(m, f'{k}.{x}'):.1f}"
+            h += row + "</tr>"
+    T["tail"] = h + "</tbody>"
+    # --- inference
+    I = rd_("level_inf.csv")
+    fp = lambda v: f"{v:.3f}" if np.isfinite(v) else "&ndash;"
+    fci = lambda lo, hi: f"{lo:.1f} to {hi:.1f}" if np.isfinite(lo) and np.isfinite(hi) else (f"{lo:.1f} to beyond" if np.isfinite(lo) else "&ndash;")
+    h = "<thead><tr><th>Outcome, measure</th><th>Coefficient</th><th>Two-way SE</th><th>Wild p, Rademacher</th><th>Wild p, Webb</th>" \
+        "<th>Sector clusters: SE, wild p (Webb)</th><th>95% interval, wild test inversion</th></tr></thead><tbody>"
+    for _, r in I.iterrows():
+        h += (f"<tr><td>{'Large loss' if r['outcome'] == 'loss30' else 'Large gain'}, {ML[r['measure']]}</td><td>{r['coef']:.1f}</td>"
+              f"<td>{r['se_twoway']:.2f}</td><td>{fp(r['p_rademacher'])}</td><td>{fp(r['p_webb'])}</td>"
+              f"<td>{r['se_sector_twoway']:.2f}; {fp(r['p_sector'])} ({int(r['n_sectors'])} sectors)</td><td>{fci(r['ci_lo'], r['ci_hi'])}</td></tr>")
+        k = f"inf.{r['outcome']}.{r['measure']}"
+        V[k + ".pr"], V[k + ".pw"], V[k + ".ps"] = fp(r["p_rademacher"]), fp(r["p_webb"]), fp(r["p_sector"])
+        V[k + ".ci"] = fci(r["ci_lo"], r["ci_hi"]).replace("&ndash;", "not bounded")
+        V[k + ".nsec"] = str(int(r["n_sectors"]))
+    T["inf"] = h + "</tbody>"
+    # --- 1997 onward
+    S9 = rd_("level_s97.csv")
+    h = "<thead><tr><th>Specification, outcome</th>" + "".join(f"<th>{ML[m]}, all years</th><th>{ML[m]}, origin 1997+</th>" for m in ML) + "</tr></thead><tbody>"
+    for oc, ol in (("loss30", "large loss"), ("gain30", "large gain"), ("drop_half", "halve")):
+        for sp in ("A", "B", "A4"):
+            row = f"<tr><td>{sp}, {ol}</td>"
+            for m in ML:
+                for per in ("all", "1997+"):
+                    r = S9[(S9["kind"] == "reg") & (S9["outcome"] == oc) & (S9["spec"] == sp) & (S9["measure"] == m) & (S9["period"] == per)].iloc[0]
+                    row += f"<td>{_c(r['coef'], r['se'], 1, r['p_wild'] if np.isfinite(r['p_wild']) else None)}</td>"
+                    V[f"s97.{oc}.{m}.{sp}.{per}"] = f"{r['coef']:.1f}"
+                    V[f"s97.{oc}.{m}.{sp}.{per}.t"] = f"{r['coef'] / r['se']:.1f}"
+            h += row + "</tr>"
+    T["s97"] = h + "</tbody>"
+    for m in ML:
+        q = S9[(S9["kind"] == "third") & (S9["measure"] == m)].set_index("key")
+        for k in ("loss30.low", "loss30.high", "loss30.high_minus_low", "trans.low", "trans.high", "perm.high_minus_low"):
+            V[f"s97.{m}.{k}"] = f"{q.loc[k, 'coef']:.1f}" if k.startswith("loss") else f"{q.loc[k, 'coef']:.3f}" if k.startswith("trans") else f"{q.loc[k, 'coef']:+.4f}"
+        V[f"s97.{m}.loss30.ci"] = f"{q.loc['loss30.high_minus_low', 'lo']:.1f} to {q.loc['loss30.high_minus_low', 'hi']:.1f}"
+    # --- welfare figures for the prose
+    est_ = {"two-year moments": "2yr", "Carroll-Samwick": "cs", "household two-year moments": "hhd"}
+    for f, lvl in (("welfare.csv", "ind"), ("welfare_household.csv", "hh")):
+        Wf = rd_(f)
+        for _, r in Wf.iterrows():
+            if r["measure"] not in ML:
+                continue
+            k = f"w.{lvl}.{est_[r['estimator']]}.{r['measure']}.{r['bin']}.g{int(r['gamma'])}"
+            for fld in ("cost_total", "cost_trans_only", "pay_for_high", "cost_perm_only"):
+                if fld in r and np.isfinite(r[fld]):
+                    V[f"{k}.{fld}"] = f"{r[fld] * 100:.1f}"
+            if lvl == "hh":
+                V[f"{k}.ratio_perm"], V[f"{k}.ratio_trans"] = f"{r['ratio_perm']:.2f}", f"{r['ratio_trans']:.2f}"
+        if lvl == "hh":
+            V["w.hh.avg.g2"] = f"{Wf[Wf['gamma'] == 2]['cost_avg_household'].iloc[0] * 100:.1f}"
+            V["w.hh.avg.g5"] = f"{Wf[Wf['gamma'] == 5]['cost_avg_household'].iloc[0] * 100:.1f}"
+    for lvl, f in (("ind", "welfare.csv"), ("hh", "welfare_household.csv")):
+        Wf = rd_(f)
+        for g in (2, 5):
+            x = Wf[(Wf["gamma"] == g) & (Wf["bin"] != "gov") & Wf["measure"].isin(list(ML)) & (Wf["estimator"] != "household two-year moments")]
+            V[f"w.{lvl}.range.g{g}"] = f"{x['cost_total'].min() * 100:.0f}-{x['cost_total'].max() * 100:.0f}"
+    for m in ML:
+        for g in (2, 5):
+            for est in ("2yr", "hhd"):
+                lo, hi = V[f"w.hh.{est}.{m}.low.g{g}.cost_trans_only"], V[f"w.hh.{est}.{m}.high.g{g}.cost_trans_only"]
+                V[f"w.hh.{est}.{m}.transadv.g{g}"] = f"{float(lo) - float(hi):.1f}"
+    # self-employment shares by third
+    if os.path.exists(os.path.join(OUT, "level_sesh.csv")):
+        for _, r in rd_("level_sesh.csv").iterrows():
+            V[f"sesh.{r['measure']}.{r['bin']}.{r['what']}"] = f"{r['value']:.1f}"
+    # --- shift-share, symmetric split
+    SS = rd_("shiftshare.csv")
+    for lvl in ("thirds", "industry"):
+        r = SS[(SS["level"] == lvl) & (SS["outcome"] == "loss30") & (SS["period"] == "2000-2022")].iloc[0]
+        V[f"ss.{lvl}.between_sym"] = f"{r['between_sym']:.2f}"
+        V[f"ss.{lvl}.between_sym_se"] = f"{r['between_sym_se']:.2f}"
+        V[f"ss.{lvl}.between"] = f"{r['between']:.2f}"
+        V[f"ss.{lvl}.between_ci"] = f"{r['between'] - 1.96 * r['between_se']:.2f} to {r['between'] + 1.96 * r['between_se']:.2f}"
+        V[f"ss.{lvl}.dR"] = f"{r['dR']:.2f}"
+    return T, V
+
+
+def fill_review(html):
+    import re
+    T, V = review_parts()
+    for k, v in T.items():
+        html = html.replace(f"<!--T:{k}-->", v)
+    miss = sorted(set(re.findall(r"\{lv:([\w.+-]+)\}", html)) - set(V))
+    if miss:
+        raise SystemExit(f"unresolved {{lv:}} tokens: {miss}")
+    left = re.findall(r"<!--T:(\w+)-->", html)
+    if left:
+        raise SystemExit(f"unfilled tables: {left}")
+    return re.sub(r"\{lv:([\w.+-]+)\}", lambda m: V[m.group(1)], html)
+
+
+def calibration_json(mr):
+    """dataset/tech_level_calibration.json: multiplicative adjustments to a household income process by technology
+    third (the level report's model-ready output; the AI report's dataset/tech_jump_scenario.json holds the additive
+    transition risk)."""
+    hh = json.load(open(os.path.join(os.path.dirname(TR), "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
+    out = {"description": ("Variance ratios by industry technology-intensity third (within-year rank of the man's origin "
+                           "industry), relative to the mean of the three private-sector thirds. Multiply a baseline "
+                           "household income process's permanent and transitory variances by these ratios. Descriptive "
+                           "cross-industry differences, not causal effects; historical baselines already contain past "
+                           "technology transitions, so use with the AI report's jump component only as incremental risk."),
+           "source": "tech_risk/output/model_ready.csv (build_report.py); estimates in tech_risk.py, level_review.py",
+           "reference_population": "PSID SRC men 25-60, earnings >= $2,000 of 1992, 1967-2022, private sector",
+           "baseline_household_process": {"s2_perm": hh["s2_perm"], "s2_trans": hh["s2_trans"],
+                                          "source": "dataset/income_process_model.json baseline_1969_2022.all"},
+           "estimators": {"two_year_moments": "men's own earnings, origin third, all years",
+                          "carroll_samwick": "men's own earnings, modal third over 1967-2022",
+                          "household_direct": ("household income (CGM definition) of male heads, two-year moments, "
+                                               "by the man's origin third; ratio SEs from a 200-draw man x industry "
+                                               "bootstrap")},
+           "recommended": "household_direct where available, else two_year_moments",
+           "measures": {}}
+    lab = {"rdgo": "R&D/sales", "swgo": "software/sales", "rd": "R&D stock share", "ict": "ICT share"}
+    rd = lambda v: None if v is None or not np.isfinite(v) else round(float(v), 4)
+    for m, D in mr.groupby("measure"):
+        bins = {}
+        for _, r in D.iterrows():
+            if r["bin"] == "gov":
+                continue
+            b = {"two_year_moments": {"perm_ratio": rd(r["perm_ratio_2yr"]), "trans_ratio": rd(r["trans_ratio_2yr"])},
+                 "carroll_samwick": {"perm_ratio": rd(r["perm_ratio_cs"]), "trans_ratio": rd(r["trans_ratio_cs"])}}
+            if r["hh_direct_perm_ratio"] is not None and np.isfinite(r["hh_direct_perm_ratio"]):
+                b["household_direct"] = {"perm_ratio": rd(r["hh_direct_perm_ratio"]),
+                                         "perm_ratio_se": rd(r["hh_direct_perm_ratio_se"]),
+                                         "trans_ratio": rd(r["hh_direct_trans_ratio"]),
+                                         "trans_ratio_se": rd(r["hh_direct_trans_ratio_se"])}
+            bins[r["bin"]] = b
+        out["measures"][m] = {"label": lab[m], "thirds": bins}
+    with open(os.path.join(os.path.dirname(TR), "dataset", "tech_level_calibration.json"), "w") as f:
+        json.dump(out, f, indent=1)
+
+
 def main():
     g = pd.read_csv(os.path.join(OUT, "growth_moments.csv"))
     s = pd.read_csv(os.path.join(OUT, "shocks_moments.csv"))
@@ -188,9 +526,18 @@ def main():
                 hh_cost_g2=wv(h2, 2, "cost_total"), hh_cost_trans_g2=wv(h2, 2, "cost_trans_only"),
                 hh_cost_g5=wv(h2, 5, "cost_total"), hh_cost_trans_g5=wv(h2, 5, "cost_trans_only"),
                 hh_pay_high_g2=wv(h2, 2, "pay_for_high"), hh_pay_high_g5=wv(h2, 5, "pay_for_high"),
-                hh_pay_high_g2_cs=wv(hc, 2, "pay_for_high"), hh_pay_high_g5_cs=wv(hc, 5, "pay_for_high")))
+                hh_pay_high_g2_cs=wv(hc, 2, "pay_for_high"), hh_pay_high_g5_cs=wv(hc, 5, "pay_for_high"),
+                # added 2026-12-10: the portable inputs (variance ratios to the private-third mean, by estimator), the
+                # household-scaled variances under Carroll-Samwick ratios, and household income variances estimated
+                # directly (level_review.py hh block; private thirds of R&D/sales and software/sales only)
+                cost_g5=wv(w2, 5, "cost_total"),
+                perm_ratio_2yr=wv(h2, 2, "ratio_perm"), trans_ratio_2yr=wv(h2, 2, "ratio_trans"),
+                perm_ratio_cs=wv(hc, 2, "ratio_perm"), trans_ratio_cs=wv(hc, 2, "ratio_trans"),
+                hh_perm_cs=wv(hc, 2, "s2_perm_hh"), hh_trans_cs=wv(hc, 2, "s2_trans_hh"),
+                **direct(m, bn)))
     mr = pd.DataFrame(mrows)
     mr.to_csv(os.path.join(OUT, "model_ready.csv"), index=False, float_format="%.5g")
+    calibration_json(mr)
     data["macro"] = dict(
         cyc=records(rd_("cyc_regressions.csv"), ["sample", "outcome", "measure", "spec", "rank", "rank_se", "rank_x_dU",
                                                  "rank_x_dU_se", "sd_dU"]),
@@ -230,7 +577,7 @@ def main():
                        cross=records(sw[sw["kind"] == "crosstab"], ["rd_third", "sw_third", "share", "n"]),
                        cell=records(sw[sw["kind"] == "loss_cell"], ["rd_third", "sw_third", "loss30", "n"]),
                        top=records(sw[sw["kind"] == "top"], ["bea_code", "bea_title", "n", "share", "sw_pct", "rdgo_pct"]))
-    html = number(open(TEMPLATE).read()).replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
+    html = number(fill_review(open(TEMPLATE).read())).replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     with open(PAGE, "w") as f:
         f.write(html)
     print(f"wrote {PAGE} ({len(html) / 1e3:.0f} KB)")
