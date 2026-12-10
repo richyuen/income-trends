@@ -872,8 +872,17 @@ def stamp(script):
     f = os.path.join(tr.OUT, "ai_run.json")
     d = json.load(open(f)) if os.path.exists(f) else {}
     man = os.path.join(os.path.dirname(tr.PANEL), "MANIFEST.json")
+    import subprocess
+    root = os.path.dirname(os.path.dirname(HERE))
+    commit = subprocess.run(["git", "-C", root, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "-C", root, "status", "--porcelain", "--", "tech_risk/scripts"], capture_output=True,
+                                text=True).stdout.strip())
     d[script] = dict(finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
-                     panel_built=json.load(open(man))["built"][:10] if os.path.exists(man) else "unknown")
+                     panel_built=json.load(open(man))["built"][:10] if os.path.exists(man) else "unknown",
+                     # provenance (review 2026-12-09): code commit, uncommitted script edits, blocks and run settings
+                     commit=commit + ("+dirty" if dirty else ""), only=os.environ.get("ONLY", "all"),
+                     nboot=os.environ.get("NBOOT", "9999"),
+                     at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     json.dump(d, open(f, "w"), indent=1, sort_keys=True)
 
 

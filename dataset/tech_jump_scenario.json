@@ -1,17 +1,38 @@
 {
  "description": "Large-loss jump (mostly pay and hours cuts among men who keep working) to add to the household income process (log Y = f + v + e + j) for workers whose industry has a large software rise (software investment up 0.3+ points of sales over two years). Scenario, not a structural estimate: from the PSID 1990-2022 (men, origin industry before the window), tech_risk/scripts/ai_review.py and ai_jump.py.",
- "status": "extra_jump_probability_per_large_rise is the PSID estimate (men 1990-2022; industry, year, age, education, occupation, state and union-coverage controls; bootstrap p 0.002): the report's main case. The matched March CPS (+0.05 pp per 1-pt rise) and the SIPP (-1.18) do not reproduce it, though both designs push towards zero; public LEHD data show a modest rise in industry job loss. low_case scales the probability by the pooled one-year survey evidence (x 0.17) as a sensitivity. See the AI report, 'Summary for a life-cycle model' and the reconciliation part.",
+ "status": "extra_jump_probability_per_large_rise is the PSID estimate (men 25-60 in private industries, PSID SRC sample, 1990-2022; industry, year, age, education, occupation, state and union-coverage controls; bootstrap p 0.002): the report's main case. Neither the matched March CPS (+0.05 pp per 1-pt rise) nor the SIPP (-1.18) reproduces it. Design differences (one-year changes, industry at the start) explain part of the CPS gap but not the SIPP's; public LEHD data show a modest rise in industry job loss, which does not measure pay cuts among men who keep working. low_case scales the probability by the pooled one-year survey evidence (x 0.17) as a sensitivity; scenario_grid lists the other probabilities to test. See the AI report, 'Summary for a life-cycle model' and the reconciliation part.",
+ "intended_use": "INCREMENTAL risk on top of baseline_1969_2022, whose variances already contain historical technology episodes. For a scenario at the historical average exposure use the net_baseline_for_decomposition variances instead (baseline + average-exposure jump then reproduces the historical variance decomposition); for heavier exposure add only the excess over the historical average.",
+ "target_population": "men aged 25-60 in private industries, PSID SRC (original representative) sample, earnings above $2,000 of 1992",
+ "earnings_horizon": "two-year change in relative log earnings, t to t+2; industry = job held before the window (t-2)",
+ "exposure_measure": "BEA software investment / gross output of the origin industry, rise over t-2..t, nominal, as now published (retrospective vintage; a real-time user would see earlier BEA vintages)",
  "extra_jump_probability_per_large_rise": 0.0328,
+ "comparison_baseline": "windows with roughly flat software/sales (change within +-0.03 points), other bands dummied",
+ "alternative_probabilities": {
+  "large_rise_vs_all_other_windows": 0.0245,
+  "pooled_survey_low_case": 0.0056,
+  "zero": 0.0,
+  "stress_assumption_not_estimate": 0.05
+ },
  "low_case": {
   "extra_jump_probability_per_large_rise": 0.0056,
-  "how_sized": "PSID large-rise probability (0.0328) x pooled one-year slope of PSID, matched CPS and SIPP (+0.49, SE 0.45) / PSID one-year slope (+2.90) = x 0.17. A sensitivity for readers who weight the CPS and SIPP fully; the pooled interval also includes zero. Same depth and recovery path as the main case."
+  "how_sized": "PSID large-rise probability (0.0328) x pooled one-year slope of PSID, matched CPS and SIPP (+0.49, SE 0.45) / PSID one-year slope (+2.90) = x 0.17. A calibration convention for readers who weight the CPS and SIPP fully, not a confidence bound: the pooling assumes independent errors and one common effect, and the PSID slope in the denominator is itself imprecise. The pooled interval includes zero. Same depth and recovery path as the main case."
  },
  "share_of_worker_years_with_large_rise_1990_2022": 0.07,
- "how_applied_in_report_model": "extra_jump_probability_per_large_rise is per two-year window. The report's model applies it as half that probability in each year with no jump under way (a new jump cannot start during the six years of an earlier one): the 'repeated-exposure stress test' rows use that annual rate at every age 25-63 (as if the industry had a large rise in every window); 'average exposure' multiplies the annual rate by 0.07; 'one large rise at 40' applies the full two-year probability at 40 only.",
+ "how_applied_in_report_model": "extra_jump_probability_per_large_rise is per two-year window. 'one large rise at 40' applies it once, in the year the worker turns 40 (income falls from 41). 'repeated-exposure stress test (annual hazard)' applies half of it in each year with no jump under way, ages 25-63; 'calendar episodes' applies the full probability every other year (ages 26, 28, ...). In both a new jump cannot start during the six years of an earlier one, so neither is an upper bound. 'average exposure' multiplies the annual rate by 0.07. A lasting part still under way at retirement is applied to the pension.",
  "household_income_depth_log_points": {
   "years_1_2": 52.9,
   "years_3_4": 14.3,
   "years_5_6": 3.4
+ },
+ "depth_identification": "The depths are ratios of regression effects (effect on loss x change / effect on the loss rate): implied shock depths under an extensive-margin assumption (the rise adds large losers without deepening existing losses). The individual shock size is not separately identified. moment_matched_alternative fits the size to several loss thresholds and the mean jointly.",
+ "moment_matched_alternative": {
+  "extra_jump_probability_per_large_rise": 0.0453,
+  "household_income_depth_log_points": {
+   "years_1_2": 30.7,
+   "years_3_4": 41.7,
+   "years_5_6": 33.0
+  },
+  "how_sized": "share pi and extra fall delta_h of own earnings fitted to the effects on 20-100 log point loss shares and the mean at 2, 4 and 6 years (ai_review2.py mix), times the household/own depth ratio 0.71; no recovery after six years"
  },
  "after_six_years": "either recovered (0) or the years_5_6 depth becomes permanent; test both",
  "ordinary_large_loss_path_for_comparison": {
@@ -19,7 +40,29 @@
   "years_3_4": 28.8,
   "years_5_6": 25.8
  },
- "correlation_with_stock_returns": "none found (ai_review.py returns block); treat as independent",
- "precision": "depths are point estimates with wide intervals (ai_est_hh.csv); PSID probability bootstrap p 0.002",
- "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)"
+ "scenario_grid": {
+  "probabilities": {
+   "zero": 0.0,
+   "low": 0.0056,
+   "alt": 0.0245,
+   "psid": 0.0328,
+   "stress": 0.05
+  },
+  "persistence": {
+   "full_recovery": "years_1_2..5_6 path, nothing after six years",
+   "psid_path_lasting": "years_5_6 depth permanent",
+   "ordinary_loss_path": "ordinary_large_loss_path, years_5_6 permanent"
+  },
+  "results": "tech_risk/output/ai_est_jump.csv keys jump.g{5,10}.grid.<prob>.<persistence>.cost"
+ },
+ "net_baseline_for_decomposition": {
+  "s2_perm": 0.01455,
+  "s2_trans": 0.092627,
+  "removed_s2_perm": 1.2e-05,
+  "removed_s2_trans": 0.000517
+ },
+ "correlation_with_stock_returns": "no reliable dependence found (ai_review.py returns block; the industry-return difference has a wide interval). Treated as independent as a baseline assumption; the report also runs jumps likelier after bad and after good stock years.",
+ "precision": "depths and recovery are point estimates with wide intervals (ai_est_hh.csv; the recovery bootstrap sets are unbounded on the tested grid); PSID probability bootstrap p 0.002",
+ "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)",
+ "source_commit": "f10cc0e"
 }

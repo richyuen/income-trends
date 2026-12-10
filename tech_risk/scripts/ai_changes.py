@@ -71,6 +71,23 @@ def flush(block):
     pd.DataFrame(EST).to_csv(os.path.join(tr.OUT, f"ai_est_{block}.csv"), index=False, float_format="%.6g")
     print("wrote", f"ai_est_{block}.csv", len(EST), flush=True)
     EST = []
+    _provenance(block)
+
+
+def _provenance(block):
+    """Record, per estimate block, when it was written, by which script and commit, and with what settings
+    (output/ai_blocks.json). build_ai_report.py uses it to refuse a build whose derived blocks are older than the
+    blocks they read (DEPS there)."""
+    import datetime
+    import json
+    f = os.path.join(tr.OUT, "ai_blocks.json")
+    d = json.load(open(f)) if os.path.exists(f) else {}
+    root = os.path.dirname(os.path.dirname(HERE))
+    commit = subprocess.run(["git", "-C", root, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    d[block] = dict(at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    script=os.path.basename(sys.argv[0]), commit=commit, nboot=NBOOT,
+                    worker_controls=WORKER, panel=os.path.basename(tr.PANEL))
+    json.dump(d, open(f, "w"), indent=1, sort_keys=True)
 
 
 def out(rows, name):

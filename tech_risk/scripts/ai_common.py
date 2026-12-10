@@ -140,6 +140,8 @@ def main():
         put(f"cm.educ_levels.{nm}", D["educ"].nunique(), k=0)
     compare("two", {"psid": psid2, "sipp": sipp2})
     compare("one", {"psid": psid1, "cps": cps1, "sipp": sipp1})
+    # SP.windows records its own sipp.* diagnostics in the shared list; keep only this block's rows
+    A.EST[:] = [r for r in A.EST if str(r["key"]).startswith("cm.")]
     A.flush("common")
     RV.stamp("ai_common.py")
 
