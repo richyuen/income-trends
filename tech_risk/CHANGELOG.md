@@ -2,6 +2,14 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Final-draft editorial review (2026-12-10)
+
+Text only, no reruns:
+- Ordinary-loss path described as a chosen scenario range for modelling, not an empirically established bound (Section 1 and the persistence section).
+- Section 11: bottom/top-third shares stated as an implied allocation on point estimates; median wording.
+- Section 1: "they hold fixed"; life-cycle costs material "particularly when" exposure is sustained; "How sure" adds the leave-one-wave-out result and the near-zero, imprecise within-wave estimates.
+- Low case described as the probability scaled using the pooled one-year survey estimates (Section 1 and Section 37).
+
 ## Section 11 wording (2026-12-10)
 - Stage 4 (quantiles) now says "upper tail of earnings changes", not "the top", and explains that the percentiles are of changes, not earnings levels: the extra large gains come mostly from the bottom earnings third, the extra large losses from both the bottom (about 55%) and top (about 40%) thirds (Richard's question).
 
