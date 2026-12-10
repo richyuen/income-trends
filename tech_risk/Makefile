@@ -80,5 +80,11 @@ tech: tech_risk_report.html
 $(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv &: $(S)/welfare.py $(S)/ai_jump.py $(O)/shocks_moments.csv $(O)/shocks_cs.csv $(O)/level_hh_variances.csv ../dataset/income_process_model.json ../dataset/age_profiles.csv
 	cd .. && $(PY) tech_risk/$(S)/welfare.py --grid
 
-tech_risk_report.html $(O)/model_ready.csv ../dataset/tech_level_calibration.json &: $(S)/build_report.py $(S)/report_template.html $(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv $(LEVEL) $(O)/shiftshare.csv
+# life-cycle comparisons of the thirds (and the pooled-k check) in the AI report's portfolio model; both passes run
+# together because the k check appends its keys to level_lifecycle_keys.csv
+LIFECYCLE = $(O)/level_lifecycle.csv $(O)/level_lifecycle_keys.csv $(O)/level_lifecycle_kcheck.csv
+$(LIFECYCLE) &: $(S)/level_lifecycle.py $(S)/ai_jump.py $(S)/ai_cgm_equiv.py $(O)/level_hh_variances.csv $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_cgmeq.csv ../dataset/income_process_model.json ../dataset/age_profiles.csv
+	cd .. && $(PY) tech_risk/$(S)/level_lifecycle.py && $(PY) tech_risk/$(S)/level_lifecycle.py --kcheck
+
+tech_risk_report.html $(O)/model_ready.csv ../dataset/tech_level_calibration.json &: $(S)/build_report.py $(S)/report_template.html $(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv $(LEVEL) $(LIFECYCLE) $(O)/shiftshare.csv
 	cd .. && $(PY) tech_risk/$(S)/build_report.py

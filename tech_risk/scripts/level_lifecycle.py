@@ -16,7 +16,13 @@ jump, so comparing it across thirds shows how much the cost of the AI report's j
 
 Outputs: tech_risk/output/level_lifecycle.csv (one row per baseline x case: value at 25, mean stock share by age) and
 level_lifecycle_keys.csv (report keys: lc.*). Runtime about 6 minutes on 4 cores.
-Usage: python3 -I tech_risk/scripts/level_lifecycle.py
+With --kcheck (about 8 minutes): direct test of the AI report's pooled welfare factor k on every third baseline. For
+the one-rise-at-40 and high-exposure-career mappings (PSID lasting path, risk aversion 5), the CGM-equivalent extras
+of ai_cgm_equiv.py, scaled by the pooled k from output/ai_est_cgmeq.csv, are added to each group baseline; their cost
+(against the same baseline without extras) is compared with the explicit jump's cost on that baseline. Output:
+level_lifecycle_kcheck.csv and lc.k.* keys appended to level_lifecycle_keys.csv.
+
+Usage: python3 -I tech_risk/scripts/level_lifecycle.py [--kcheck]
 """
 import json
 import os
@@ -129,5 +135,62 @@ def main():
     print(pd.DataFrame(K).round(3).to_string())
 
 
+def kwork(args):
+    import ai_cgm_equiv as Q
+    b, case, ex = args
+    Z = np.zeros(J.AD - J.A0)
+    if case == "none":
+        v = Q.value_cgm(GAMMA, b["s2_perm"], b["s2_trans"], Z, Z, Z, Z)
+    else:
+        v = Q.value_cgm(GAMMA, b["s2_perm"], b["s2_trans"], *ex)
+    return dict(set=b["set"], measure=b["measure"], bin=b["bin"], case=case, v=v)
+
+
+def kcheck():
+    import ai_cgm_equiv as Q
+    E = pd.concat([pd.read_csv(os.path.join(OUT, f"ai_est_{b}.csv")) for b in ("hh", "dose", "cgmeq")]).set_index("key")["coef"]
+    p = E["sw.loss30.band.rise30"] / 100
+    hpath = (-E["hh.band.path.2"], -E["hh.band.path.4"], -E["hh.band.path.6"])
+    last = hpath + (hpath[2],)
+    nW = J.AR - J.A0
+    k0 = {"once40": E[f"cgmeq.g{GAMMA}.once.last.scale"], "high": E[f"cgmeq.g{GAMMA}.high.last.scale"]}
+    raw = {"once40": Q.once_map(p, last), "high": Q.every_map(np.full(nW, p / 2 * J.HIGH_SHARE), last)[:4]}
+    ex = {c: (k0[c] * r[0], k0[c] * r[1], r[2], r[3]) for c, r in raw.items()}   # k scales the variances only
+    jobs = [(b, c, ex.get(c)) for b in baselines() for c in ("none", "once40", "high")]
+    with Pool(min(4, os.cpu_count() or 1)) as pl:
+        rows = pl.map(kwork, jobs)
+    R = pd.DataFrame(rows)
+    Kj = pd.read_csv(os.path.join(OUT, "level_lifecycle_keys.csv"))
+    Kj = Kj[~Kj["key"].str.startswith("lc.k.")]
+    KV = Kj.set_index("key")["value"]
+    N = R[R["case"] == "none"].set_index(["set", "measure", "bin"])["v"]
+    out = []
+    for _, r in R[R["case"] != "none"].iterrows():
+        idx = (r["set"], r["measure"], r["bin"])
+        pre = "lc.pooled" if r["set"] == "pooled" else f"lc.{r['set']}.{r['measure']}.{r['bin']}"
+        cc = ce(r["v"], N.loc[idx])
+        cj = KV[f"{pre}.jump.{r['case']}"]
+        out.append(dict(set=r["set"], measure=r["measure"], bin=r["bin"], case=r["case"], k_pooled=k0[r["case"]],
+                        cgm_cost=cc, jump_cost=cj, rel_error=cc / cj - 1))
+    O = pd.DataFrame(out)
+    O.to_csv(os.path.join(OUT, "level_lifecycle_kcheck.csv"), index=False, float_format="%.10g")
+    K = Kj.to_dict("records")
+    for c in ("once40", "high"):
+        x = O[O["case"] == c]
+        g = x[x["set"] != "pooled"]
+        K += [dict(key=f"lc.k.{c}.k0", value=k0[c], digits=2),
+              dict(key=f"lc.k.{c}.err_pooled", value=float(x[x["set"] == "pooled"]["rel_error"].iloc[0]) * 100, digits=1),
+              dict(key=f"lc.k.{c}.err_lo", value=g["rel_error"].min() * 100, digits=1),
+              dict(key=f"lc.k.{c}.err_hi", value=g["rel_error"].max() * 100, digits=1),
+              dict(key=f"lc.k.{c}.err_maxabs", value=g["rel_error"].abs().max() * 100, digits=1),
+              dict(key=f"lc.k.{c}.dev_lo", value=((g["rel_error"] - float(x[x["set"] == "pooled"]["rel_error"].iloc[0])).min()) * 100, digits=1),
+              dict(key=f"lc.k.{c}.dev_hi", value=((g["rel_error"] - float(x[x["set"] == "pooled"]["rel_error"].iloc[0])).max()) * 100, digits=1)]
+    pd.DataFrame(K).to_csv(os.path.join(OUT, "level_lifecycle_keys.csv"), index=False, float_format="%.6g")
+    print(O.round(4).to_string())
+
+
 if __name__ == "__main__":
-    main()
+    if "--kcheck" in sys.argv:
+        kcheck()
+    else:
+        main()

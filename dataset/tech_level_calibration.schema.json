@@ -9,6 +9,7 @@
   "baseline_household_process",
   "estimators",
   "recommended",
+  "recommended_permanent_treatment",
   "normalization",
   "permanent_risk_uncertainty",
   "relative_not_absolute",
@@ -587,6 +588,9 @@
    "items": {
     "type": "string"
    }
+  },
+  "recommended_permanent_treatment": {
+   "type": "string"
   }
  }
 }

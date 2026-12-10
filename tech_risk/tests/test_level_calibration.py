@@ -60,3 +60,13 @@ def test_employee_ratios_match_level_hh():
 def test_simulation_interval_ordered():
     w = pd.read_csv(os.path.join(OUT, "welfare_grid.csv")).dropna(subset=["cost_lo"])
     assert len(w) > 0 and (w["cost_lo"] <= w["cost_total"]).all() and (w["cost_total"] <= w["cost_hi"]).all()
+
+
+def test_pooled_k_carries_over():
+    """level_lifecycle.py --kcheck: the CGM welfare approximation with the pooled k stays close to the explicit jump's
+    cost on every third baseline (the claim in Sections 31-32 and the JSON)."""
+    import pandas as pd
+    p = os.path.join(ROOT, "tech_risk", "output", "level_lifecycle_kcheck.csv")
+    K = pd.read_csv(p)
+    assert len(K) == 32
+    assert K["rel_error"].abs().max() < 0.02
