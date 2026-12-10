@@ -144,9 +144,16 @@ def household_sets(sets):
     p = os.path.join(OUT, "level_hh_variances.csv")
     if os.path.exists(p):
         H = pd.read_csv(p)
-        H = H[(H["income"] == "household") & (H["classify"] == "origin") & (H["sample"] == "all")]
-        add = H[["measure", "bin", "s2_perm", "s2_trans"]].assign(estimator="household two-year moments")
-        S = pd.concat([S, add[add["measure"].isin(["rdgo", "swgo"])]], ignore_index=True)
+        H = H[(H["income"] == "household") & (H["classify"] == "origin") & H["measure"].isin(["rdgo", "swgo"])]
+        names = {"all": "household two-year moments", "employees": "household two-year moments, employees"}
+        for smp, name in names.items():
+            add = H[H["sample"] == smp][["measure", "bin", "s2_perm", "s2_trans"]].assign(estimator=name)
+            S = pd.concat([S, add], ignore_index=True)
+            # sensitivity for the CGM guide: permanent variance held at the pooled value (ratio 1 in every third),
+            # only the transitory ratio varies
+            fix = add.copy()
+            fix["s2_perm"] = fix.groupby("measure")["s2_perm"].transform("mean")
+            S = pd.concat([S, fix.assign(estimator=name + ", permanent fixed")], ignore_index=True)
     return S
 
 

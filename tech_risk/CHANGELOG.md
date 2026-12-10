@@ -2,6 +2,14 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## One-page summary, life-cycle implications and CGM guide in the tech intensity report (2026-12-10)
+
+- New Part 1 "One-page summary" (Section 1, Table 1): question, answer, seven findings, at-a-glance table (software and R&D), model guidance. Later parts renumbered 2-7.
+- New Section 31 "What the differences mean for life-cycle saving and investing" (Table 40) and Section 32 "How to use these numbers in a CGM-type income process" (Table 41, worked example).
+- New `level_lifecycle.py` (~7 min, 4 cores): each third's household process in the AI report's consumption and portfolio model (`ai_jump`, risk aversion 5), with and without the PSID jump; outputs `level_lifecycle.csv`, `level_lifecycle_keys.csv`. Permanent held fixed: low software third would give up 1.35% of consumption for the high third's transitory risk (0.72% employees); with estimated permanent ratios about zero. Stock shares 86-88% in every third. The jump's cost is 0.97-1.03 times its pooled-baseline cost on every third baseline.
+- `welfare.py`: household ratio sets for employees only and with permanent variance held at the pooled value (`welfare_household.csv`).
+- `dataset/tech_level_calibration.json`: `how_to_use` steps (schema updated) and the jump-cost check in `ai_jump_combination`.
+
 ## ChatGPT follow-up review of the tech intensity report (2026-12-10)
 
 - `welfare.py`: simulation interval endpoints were reversed (CRRA utilities are negative); fixed, and the existing `welfare_grid.csv` columns swapped (no rerun needed; point estimates unchanged).

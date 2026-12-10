@@ -31,6 +31,7 @@ Does working in a more technology-intensive industry change average earnings gro
 - Transitory variance is consistently lower in the high thirds; permanent-variance differences depend on the estimator. Estimated directly on household income, the transitory gradient survives almost in proportion (`output/level_hh.csv`).
 - Within industries over time and within the same man there is no protective effect; rising software investment goes with more large losses (AI report).
 - Welfare (`welfare.py`): solved with the AI report's endogenous-grid solver at zero stock share since 2026-12-10; the old raw-value solver overstated individual costs at risk aversion 5 (88% -> 61% for the low R&D third). Household-scale transitory advantage about 1-1.5% of consumption at risk aversion 2 (illustrative).
+- Life-cycle implications (`level_lifecycle.py`, 2026-12-10): thirds in the AI report's consumption and portfolio model; report Part 1 one-page summary, Section 31 (life cycle) and Section 32 (how to use the ratios in a CGM model; steps also in `dataset/tech_level_calibration.json` `how_to_use`).
 - Model inputs: `output/model_ready.csv` (variances, variance ratios by estimator, household-direct ratios, welfare) and `dataset/tech_level_calibration.json` (multiplicative ratios; the AI report's `dataset/tech_jump_scenario.json` holds the additive transition risk).
 - Build: `make -C tech_risk tech` (welfare, model-ready file and HTML in dependency order).
 

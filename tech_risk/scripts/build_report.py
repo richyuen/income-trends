@@ -313,7 +313,9 @@ def review_parts():
             V[f"s97.{m}.{k}"] = f"{q.loc[k, 'coef']:.1f}" if k.startswith("loss") else f"{q.loc[k, 'coef']:.3f}" if k.startswith("trans") else f"{q.loc[k, 'coef']:+.4f}"
         V[f"s97.{m}.loss30.ci"] = f"{q.loc['loss30.high_minus_low', 'lo']:.1f} to {q.loc['loss30.high_minus_low', 'hi']:.1f}"
     # --- welfare figures for the prose
-    est_ = {"two-year moments": "2yr", "Carroll-Samwick": "cs", "household two-year moments": "hhd"}
+    est_ = {"two-year moments": "2yr", "Carroll-Samwick": "cs", "household two-year moments": "hhd",
+            "household two-year moments, permanent fixed": "hhdpf", "household two-year moments, employees": "hhde",
+            "household two-year moments, employees, permanent fixed": "hhdepf"}
     for f, lvl in (("welfare.csv", "ind"), ("welfare_household.csv", "hh")):
         Wf = rd_(f)
         for _, r in Wf.iterrows():
@@ -331,13 +333,77 @@ def review_parts():
     for lvl, f in (("ind", "welfare.csv"), ("hh", "welfare_household.csv")):
         Wf = rd_(f)
         for g in (2, 5):
-            x = Wf[(Wf["gamma"] == g) & (Wf["bin"] != "gov") & Wf["measure"].isin(list(ML)) & (Wf["estimator"] != "household two-year moments")]
+            x = Wf[(Wf["gamma"] == g) & (Wf["bin"] != "gov") & Wf["measure"].isin(list(ML)) & Wf["estimator"].isin(["two-year moments", "Carroll-Samwick"])]
             V[f"w.{lvl}.range.g{g}"] = f"{x['cost_total'].min() * 100:.0f}-{x['cost_total'].max() * 100:.0f}"
     for m in ML:
         for g in (2, 5):
-            for est in ("2yr", "hhd"):
+            for est in ("2yr", "hhd", "hhde"):
                 lo, hi = V[f"w.hh.{est}.{m}.low.g{g}.cost_trans_only"], V[f"w.hh.{est}.{m}.high.g{g}.cost_trans_only"]
                 V[f"w.hh.{est}.{m}.transadv.g{g}"] = f"{float(lo) - float(hi):.1f}"
+    # life-cycle consumption and portfolio model by third (level_lifecycle.py)
+    if os.path.exists(os.path.join(OUT, "level_lifecycle_keys.csv")):
+        for _, r in rd_("level_lifecycle_keys.csv").iterrows():
+            V[r["key"]] = _f(r["value"], int(r["digits"]))
+        K_ = rd_("level_lifecycle_keys.csv")
+        rel_ = K_[K_["key"].str.endswith(".rel")]["value"]
+        sh_ = K_[K_["key"].str.endswith(".share_25_64") & ~K_["key"].str.startswith("lc.pooled")]["value"]
+        V["lc.share.lo"], V["lc.share.hi"] = f"{sh_.min():.1f}", f"{sh_.max():.1f}"
+        V["lc.jump.rel_lo"], V["lc.jump.rel_hi"] = f"{rel_.min():.2f}", f"{rel_.max():.2f}"
+        for c in ("once40", "high"):
+            x = K_[K_["key"].str.endswith(f".jump.{c}") & ~K_["key"].str.startswith("lc.pooled")]["value"]
+            V[f"lc.jump.{c}.range"] = f"{x.min():.{3 if c == 'once40' else 2}f}-{x.max():.{3 if c == 'once40' else 2}f}"
+        LC = rd_("level_lifecycle.csv")
+        Nn = LC[LC["case"] == "none"].set_index(["set", "measure", "bin"])
+        h = ("<thead><tr><th>Baseline</th><th>Variance ratio, permanent / transitory</th>"
+             "<th>Cost of the third&rsquo;s risk relative to the pooled baseline (% of consumption)</th>"
+             "<th>Mean stock share, ages 25-64 (%)</th><th>Stock share at 60 (%)</th>"
+             "<th>Cost of one large-loss jump at 40 (%)</th><th>Cost of a high-exposure career (%)</th></tr></thead><tbody>")
+
+        KV = K_.set_index("key")["value"]
+
+        def lrow(lab, idx):
+            # numbers from level_lifecycle_keys.csv (computed at full precision), ratios from level_lifecycle.csv
+            r = Nn.loc[idx]
+            pre = "lc.pooled" if idx[0] == "pooled" else f"lc.{idx[0]}.{idx[1]}.{idx[2]}"
+            vp = 0.0 if idx[0] == "pooled" else KV[pre + ".vs_pool"]
+            return (f"<tr><td>{lab}</td><td>{r['rp']:.2f} / {r['rt']:.2f}</td><td>{_f(vp, 2)}</td>"
+                    f"<td>{KV[pre + '.share_25_64']:.1f}</td><td>{KV[pre + '.share60']:.1f}</td>"
+                    f"<td>{KV[pre + '.jump.once40']:.3f}</td><td>{KV[pre + '.jump.high']:.2f}</td></tr>")
+        h += lrow("Pooled household process (all thirds)", ("pooled", "all", "pooled"))
+        for st, lab_ in (("hh", "Software/sales thirds, household ratios, all male heads"),
+                         ("hh_pfix", "Software/sales thirds, household ratios, permanent held at the pooled value"),
+                         ("emp", "Software/sales thirds, household ratios, employees only"),
+                         ("emp_pfix", "Software/sales thirds, employees only, permanent held at the pooled value")):
+            h += f"<tr><td colspan=\"7\" style=\"font-weight:600;padding-top:12px\">{lab_}</td></tr>"
+            for bn, bl in (("low", "Low"), ("mid", "Middle"), ("high", "High")):
+                h += lrow(bl, (st, "swgo", bn))
+        h += "<tr><td colspan=\"7\" style=\"font-weight:600;padding-top:12px\">R&amp;D/sales thirds, household ratios, all male heads</td></tr>"
+        for bn, bl in (("low", "Low"), ("mid", "Middle"), ("high", "High")):
+            h += lrow(bl, ("hh", "rdgo", bn))
+        T["lifecyc"] = h + "</tbody>"
+    # worked example for the CGM guide: group variances from dataset/tech_level_calibration.json
+    cj = os.path.join(os.path.dirname(TR), "dataset", "tech_level_calibration.json")
+    if os.path.exists(cj):
+        C = json.load(open(cj))
+        b0 = C["baseline_household_process"]
+        V["cg.s2p"], V["cg.s2t"] = f"{b0['s2_perm']:.4f}", f"{b0['s2_trans']:.3f}"
+        h = ("<thead><tr><th>Software/sales third</th><th>Ratio, permanent</th><th>Ratio, transitory</th>"
+             "<th>Permanent variance, scaled</th><th>Transitory variance, scaled</th>"
+             "<th>Transitory variance, permanent held fixed</th></tr></thead><tbody>")
+        for key, lab_ in (("household_direct", "Household ratios, all male heads (recommended)"),
+                          ("household_direct_employees", "Household ratios, employees only")):
+            h += f"<tr><td colspan=\"6\" style=\"font-weight:600;padding-top:12px\">{lab_}</td></tr>"
+            for bn, bl in (("low", "Low"), ("mid", "Middle"), ("high", "High")):
+                q = C["measures"]["swgo"]["thirds"][bn][key]
+                h += (f"<tr><td>{bl}</td><td>{q['perm_ratio']:.3f} <span class=\"small\">({q['perm_ratio_se']:.3f})</span></td>"
+                      f"<td>{q['trans_ratio']:.3f} <span class=\"small\">({q['trans_ratio_se']:.3f})</span></td>"
+                      f"<td>{q['perm_ratio'] * b0['s2_perm']:.4f}</td><td>{q['trans_ratio'] * b0['s2_trans']:.4f}</td>"
+                      f"<td>{b0['s2_perm']:.4f} and {q['trans_ratio'] * b0['s2_trans']:.4f}</td></tr>")
+                V[f"cg.{key}.{bn}.tr"] = f"{q['trans_ratio']:.3f}"
+                V[f"cg.{key}.{bn}.pr"] = f"{q['perm_ratio']:.3f}"
+                V[f"cg.{key}.{bn}.s2t"] = f"{q['trans_ratio'] * b0['s2_trans']:.4f}"
+                V[f"cg.{key}.{bn}.s2p"] = f"{q['perm_ratio'] * b0['s2_perm']:.4f}"
+        T["cgmex"] = h + "</tbody>"
     # self-employment shares by third
     if os.path.exists(os.path.join(OUT, "level_sesh.csv")):
         for _, r in rd_("level_sesh.csv").iterrows():
@@ -406,7 +472,31 @@ def calibration_json(mr):
                                    "transition risk; its welfare factors k were solved on the pooled baseline, so exact "
                                    "welfare equivalence under group-specific baselines would require re-solving k "
                                    "(variance matching with k = 1 still applies)."),
+           "how_to_use": [
+               "1. Start from your own household income process (permanent variance s2_P0, transitory s2_T0); "
+               "baseline_household_process is the project's pooled one.",
+               "2. Choose the ratio set: household_direct by default; household_direct_employees if the model "
+               "leaves out the self-employed; the individual-earnings estimators only as checks.",
+               "3. Decide how to treat permanent risk: scale it by perm_ratio, or (recommended sensitivity, since the "
+               "permanent ratios are close to one and imprecise) hold it at s2_P0 for every third.",
+               "4. Renormalize to your own employment mix if it is not one third each: r'_g = r_g / sum_h(w_h r_h), so "
+               "the weighted mean variance equals your baseline.",
+               "5. Set s2_P,g = r'_P,g x s2_P0 and s2_T,g = r'_T,g x s2_T0. Keep the same age profile and mean-one "
+               "shocks: the ratios change risk, not expected income.",
+               "6. Optional: add the AI report's transition risk (dataset/tech_jump_scenario.json: the jump, or its "
+               "cgm_equivalent variance additions and mean adjustments) on top, as incremental future risk: "
+               "s2_g + k x extra variance; apply mean drops unscaled.",
+               "7. Read the results as descriptive differences between industries, not effects of technology "
+               "investment; part of the transitory gap is self-employment and possibly reporting error."],
            "measures": {}}
+    lk = os.path.join(OUT, "level_lifecycle_keys.csv")
+    if os.path.exists(lk):
+        K = pd.read_csv(lk)
+        rel = K[K["key"].str.endswith(".rel")]["value"]
+        out["ai_jump_combination"] += (
+            f" Check (level_lifecycle.py, risk aversion 5): the welfare cost of the PSID jump, once at 40 or over a "
+            f"high-exposure career, is {rel.min():.2f}-{rel.max():.2f} times its cost on the pooled baseline across "
+            f"all third baselines, so using k from the pooled baseline is a close approximation.")
     HE = pd.read_csv(os.path.join(OUT, "level_hh.csv"))
     HE = HE[HE["sample"] == "employees"].set_index(["measure", "key"])
     lab = {"rdgo": "R&D/sales", "swgo": "software/sales", "rd": "R&D stock share", "ict": "ICT share"}

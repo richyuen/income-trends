@@ -17,7 +17,16 @@
  "permanent_risk_uncertainty": "Permanent ratios are point estimates close to one and their intervals are wide; they are not evidence that permanent variance differs reliably across thirds. Holding permanent variance at the baseline and scaling only transitory variance is a reasonable sensitivity case.",
  "relative_not_absolute": "Ratios transfer the relative gradient onto baseline_household_process (pooled Carroll-Samwick). They are not the absolute household variances of the level report's household table (two-year moments, a different level).",
  "employee_only": "household_direct_employees: the same household ratios for windows where the man was not self-employed at t-2; use for models that exclude the self-employed. Their transitory high/low intervals include one.",
- "ai_jump_combination": "If combined with dataset/tech_jump_scenario.json, the jump is incremental future transition risk; its welfare factors k were solved on the pooled baseline, so exact welfare equivalence under group-specific baselines would require re-solving k (variance matching with k = 1 still applies).",
+ "ai_jump_combination": "If combined with dataset/tech_jump_scenario.json, the jump is incremental future transition risk; its welfare factors k were solved on the pooled baseline, so exact welfare equivalence under group-specific baselines would require re-solving k (variance matching with k = 1 still applies). Check (level_lifecycle.py, risk aversion 5): the welfare cost of the PSID jump, once at 40 or over a high-exposure career, is 0.97-1.03 times its cost on the pooled baseline across all third baselines, so using k from the pooled baseline is a close approximation.",
+ "how_to_use": [
+  "1. Start from your own household income process (permanent variance s2_P0, transitory s2_T0); baseline_household_process is the project's pooled one.",
+  "2. Choose the ratio set: household_direct by default; household_direct_employees if the model leaves out the self-employed; the individual-earnings estimators only as checks.",
+  "3. Decide how to treat permanent risk: scale it by perm_ratio, or (recommended sensitivity, since the permanent ratios are close to one and imprecise) hold it at s2_P0 for every third.",
+  "4. Renormalize to your own employment mix if it is not one third each: r'_g = r_g / sum_h(w_h r_h), so the weighted mean variance equals your baseline.",
+  "5. Set s2_P,g = r'_P,g x s2_P0 and s2_T,g = r'_T,g x s2_T0. Keep the same age profile and mean-one shocks: the ratios change risk, not expected income.",
+  "6. Optional: add the AI report's transition risk (dataset/tech_jump_scenario.json: the jump, or its cgm_equivalent variance additions and mean adjustments) on top, as incremental future risk: s2_g + k x extra variance; apply mean drops unscaled.",
+  "7. Read the results as descriptive differences between industries, not effects of technology investment; part of the transitory gap is self-employment and possibly reporting error."
+ ],
  "measures": {
   "ict": {
    "label": "ICT share",
