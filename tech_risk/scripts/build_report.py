@@ -344,6 +344,8 @@ def review_parts():
     if os.path.exists(os.path.join(OUT, "level_lifecycle_keys.csv")):
         for _, r in rd_("level_lifecycle_keys.csv").iterrows():
             V[r["key"]] = _f(r["value"], int(r["digits"]))
+            if r["key"].startswith("lc.k.") and ".err" in r["key"]:
+                V[r["key"]] = f"{r['value']:+.2f}" if "maxabs" not in r["key"] else f"{r['value']:.2f}"
         K_ = rd_("level_lifecycle_keys.csv")
         rel_ = K_[K_["key"].str.endswith(".rel")]["value"]
         sh_ = K_[K_["key"].str.endswith(".share_25_64") & ~K_["key"].str.startswith("lc.pooled")]["value"]
@@ -385,14 +387,14 @@ def review_parts():
         if os.path.exists(kc):
             KC = pd.read_csv(kc).set_index(["set", "measure", "bin", "case"])
             h = ("<thead><tr><th>Baseline</th><th>One rise at 40: CGM with pooled k</th><th>One rise at 40: jump</th>"
-                 "<th>Error (%)</th><th>High-exposure career: CGM with pooled k</th><th>High-exposure career: jump</th>"
-                 "<th>Error (%)</th></tr></thead><tbody>")
+                 "<th>Relative error (%)</th><th>High-exposure career: CGM with pooled k</th><th>High-exposure career: jump</th>"
+                 "<th>Relative error (%)</th></tr></thead><tbody>")
 
             def krow(lab, idx):
                 a_, b_ = KC.loc[idx + ("once40",)], KC.loc[idx + ("high",)]
                 return (f"<tr><td>{lab}</td><td>{a_['cgm_cost']:.3f}</td><td>{a_['jump_cost']:.3f}</td>"
-                        f"<td>{_f(a_['rel_error'] * 100, 1)}</td><td>{b_['cgm_cost']:.3f}</td><td>{b_['jump_cost']:.3f}</td>"
-                        f"<td>{_f(b_['rel_error'] * 100, 1)}</td></tr>")
+                        f"<td>{a_['rel_error'] * 100:+.2f}</td><td>{b_['cgm_cost']:.3f}</td><td>{b_['jump_cost']:.3f}</td>"
+                        f"<td>{b_['rel_error'] * 100:+.2f}</td></tr>")
             h += krow("Pooled household process", ("pooled", "all", "pooled"))
             for st, m, lab_ in (("hh", "swgo", "Software/sales, household ratios, all male heads"),
                                 ("hh_pfix", "swgo", "Software/sales, permanent held at the pooled value"),
@@ -535,8 +537,10 @@ def calibration_json(mr):
             out["ai_jump_combination"] += (
                 f" Direct test (level_lifecycle.py --kcheck): the CGM welfare approximation with the pooled k on each "
                 f"third baseline is within {e1:.1f}% of the explicit jump's cost on that baseline for one rise at 40 "
-                f"and within {e2:.1f}% for a high-exposure career, so the pooled k can be used on group baselines; "
-                f"for other paths or risk aversions re-solve k with ai_cgm_equiv.py.")
+                f"and within {e2:.1f}% for a high-exposure career, so the pooled k can be used on the tested "
+                f"group baselines with negligible welfare error (validated with the unrounded k; the exported factors are "
+                f"rounded). Other persistence paths, risk aversion levels or materially different baseline processes may "
+                f"require recalibration with ai_cgm_equiv.py.")
     HE = pd.read_csv(os.path.join(OUT, "level_hh.csv"))
     HE = HE[HE["sample"] == "employees"].set_index(["measure", "key"])
     lab = {"rdgo": "R&D/sales", "swgo": "software/sales", "rd": "R&D stock share", "ict": "ICT share"}

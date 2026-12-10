@@ -2,6 +2,14 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Review of PR #42: last polish (2026-12-10)
+
+- Section 32: the CGM statistical approximation matches the jump's expected income level and its targeted log-income variance moments (marginal variance by age for one rise, Carroll-Samwick decomposition for careers), not the mean and variance of log income.
+- Pooled-k portability scoped to the tested baselines and scenarios (report and `ai_jump_combination` in the JSON, which also notes that the validation used the unrounded k).
+- Table 41: "Relative error (%)" to two decimals, defined in the caption; Section 31 quotes the 0.72-1.35% range (portfolio model, permanent fixed).
+- AI report Section 41 names the technology-level report (title only, no link) as having tested the pooled k on its fifteen baselines.
+- Makefile: shared `MODEL_INPUTS` (household baseline, age profile) on the ai_jump, ai_gauss, ai_cgm_equiv, welfare and level_lifecycle rules.
+
 ## Final review of the tech intensity report (2026-12-10)
 
 - Direct test of the AI report's pooled welfare factor k on the 15 third baselines (`level_lifecycle.py --kcheck`, `output/level_lifecycle_kcheck.csv`, report Table 41): the CGM welfare approximation with the pooled k is within 0.3% of the explicit jump's cost for one rise at 40 and within 1.1% for a high-exposure career (risk aversion 5, PSID lasting path). Text and JSON now say the pooled k carries over.
