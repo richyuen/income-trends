@@ -588,13 +588,16 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     V["d_bl_lower"] = f((1 - e("sw.cut.30") / e("sw.loss30.band.rise30")) * 100, 0)
     V["d_j10_drop30"] = f(e("jump.g10.none.share30") - e("jump.g10.every_ordinary.share30"), 0)
     V["d_hh_cushion"] = f((1 - e("hh.rise.loss") / e("hh.rise.loss_own")) * 100, 0)
+    V["d_jump_p_year"] = f(e("jump.p_big") / 2, 2)               # 'every' scenario: annual hazard while no jump is under way
+    V["d_jump_avg_p_year"] = f(e("jump.p_big") / 2 * 0.07, 3)    # 'avg' scenario: annual hazard x 7% of worker-years
+    V["d_jump_low_avg_p_year"] = f(e("jump.low.p") / 2 * 0.07, 3)
     SC = [("once40", "One large rise at 40; recovers after six years"), ("once40_lasting", "One large rise at 40; the six-year loss lasts"),
           ("once40_ordinary", "One large rise at 40; recovers like ordinary losses"),
-          ("avg", "Average exposure 1990-2022 (7% of years); lasting"),
-          ("every", "A large rise every two years (upper bound); lasting"),
-          ("every_ordinary", "A large rise every two years; ordinary-loss path"),
+          ("avg", f"Average exposure 1990-2022: {V['d_jump_avg_p_year']}% a year (7% of {V['d_jump_p_year']}%); lasting"),
+          ("every", f"<i>Repeated-exposure stress test:</i> {V['d_jump_p_year']}% a year whenever no jump is under way; lasting"),
+          ("every_ordinary", f"<i>Repeated-exposure stress test:</i> {V['d_jump_p_year']}% a year; ordinary-loss path"),
           ("once40_low", "<i>Low case:</i> one large rise at 40; probability scaled by the pooled surveys; lasting"),
-          ("avg_low", "<i>Low case:</i> average exposure; probability scaled by the pooled surveys; lasting")]
+          ("avg_low", f"<i>Low case:</i> average exposure ({V['d_jump_low_avg_p_year']}% a year); probability scaled by the pooled surveys; lasting")]
     rows = []
     for k, lab in SC:
         rows.append([td(lab), td(f(e(f"jump.g5.{k}.incloss"), 2)), td(f(e(f"jump.g5.{k}.cost"), 2)), td(f(e(f"jump.g10.{k}.cost"), 2)),
