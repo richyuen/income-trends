@@ -2,6 +2,14 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Software-first text throughout the tech intensity report (2026-12-10)
+
+- Every general section now quotes software/sales first with R&D/sales beside it (losses, gains, percentiles, volatility, growth, dispersion, shocks, regressions, confounders, hours, worker controls, worker history, heterogeneity, odd years, women, cycle, shift-share, model). R&D-specific sections (R&D levels behind the thirds, R&D share of capital, within-industry R&D) unchanged; the software section is now a short "Software and R&D compared".
+- Robustness table (`trob`) has software and R&D columns; regression table rows start with software, and J for software holds R&D/sales fixed. Build tables (`ML`) list software first.
+- `shiftshare.py` adds fixed software/sales thirds (`level = thirds_sw`; `measure` column in the thirds, composition and fixed-thirds files); the composition chart and Table 34 follow the measure. Employment moved toward software-intensive industries, so the software between part is about zero or negative (-0.16, SE 0.28).
+- `macro_checks.py` writes manufacturing/union/premium means by software third and the software rank's correlations (`conf_by_third.csv`, `conf_correlations.csv`).
+- New text findings: software deciles fall steadily with a rise in the top decile; the high software third is the most dispersed private third after 2000; software gradient is as large for college men; clear stayer-vs-switcher difference for software; women show a software gradient like men's.
+
 ## ChatGPT review of the tech intensity report (2026-12-10)
 
 - Retitled *Technology Intensity and Earnings Risk: Evidence from the PSID, 1967-2022*; opens with the research question. Software/sales is now the sole lead measure (Richard's choice after the worker-control results); R&D/sales is secondary; charts open on software/sales.

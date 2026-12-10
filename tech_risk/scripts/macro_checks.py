@@ -131,8 +131,9 @@ def confounders(H, Gx):
     C = pd.DataFrame(rows)
     # how the three confounders line up with R&D/sales: means by third
     S = H[H[["union", "prem"]].notna().all(axis=1)]
-    M = S.groupby("bin_rdgo_m2")[["manuf", "union", "prem"]].mean().reset_index().rename(columns={"bin_rdgo_m2": "bin"})
-    corr = S[["rank_rdgo_m2", "rank_rd_m2", "manuf", "union", "prem"]].corr().round(3)
+    M = pd.concat([S.groupby(f"bin_{m}_m2")[["manuf", "union", "prem"]].mean().reset_index()
+                   .rename(columns={f"bin_{m}_m2": "bin"}).assign(measure=m) for m in ("rdgo", "swgo")])
+    corr = S[["rank_swgo_m2", "rank_rdgo_m2", "rank_rd_m2", "manuf", "union", "prem"]].corr().round(3)
     return C, M, corr
 
 

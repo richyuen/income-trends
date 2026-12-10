@@ -100,7 +100,7 @@ def direct(m, bn):
 
 
 # ------------------------------------------------------------------ tables and numbers from the 2026-12-10 review
-ML = {"rdgo": "R&amp;D/sales", "swgo": "Software/sales"}
+ML = {"swgo": "Software/sales", "rdgo": "R&amp;D/sales"}
 
 
 def _f(v, dg=1):
@@ -341,7 +341,7 @@ def review_parts():
             V[f"sesh.{r['measure']}.{r['bin']}.{r['what']}"] = f"{r['value']:.1f}"
     # --- shift-share, symmetric split
     SS = rd_("shiftshare.csv")
-    for lvl in ("thirds", "industry"):
+    for lvl in ("thirds", "thirds_sw", "industry"):
         r = SS[(SS["level"] == lvl) & (SS["outcome"] == "loss30") & (SS["period"] == "2000-2022")].iloc[0]
         V[f"ss.{lvl}.between_sym"] = f"{r['between_sym']:.2f}"
         V[f"ss.{lvl}.between_sym_se"] = f"{r['between_sym_se']:.2f}"
@@ -545,7 +545,7 @@ def main():
                                                "gain30_se", "kelley", "kelley_se"]),
         conf=records(rd_("conf_regressions.csv"), list(rd_("conf_regressions.csv").columns)),
         ss=records(rd_("shiftshare.csv"), list(rd_("shiftshare.csv").columns)),
-        ssc=records(rd_("shiftshare_composition.csv"), ["t", "low", "mid", "high"]),
+        ssc=records(rd_("shiftshare_composition.csv"), ["measure", "t", "low", "mid", "high"]),
         ssg=records(rd_("shiftshare_thirds.csv"), list(rd_("shiftshare_thirds.csv").columns)),
         model=records(mr, list(mr.columns)))
     # ---- changes in R&D/sales and software/sales (intensity_changes.py)
