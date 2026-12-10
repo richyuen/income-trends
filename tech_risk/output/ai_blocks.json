@@ -59,6 +59,14 @@
   "at": "2026-12-09T23:29:51Z",
   "note": "backfilled from file modification time (run before provenance was recorded)"
  },
+ "gauss": {
+  "at": "2026-12-10T02:06:10Z",
+  "commit": "ee8315d",
+  "nboot": 9999,
+  "panel": "worker_panel.csv",
+  "script": "ai_gauss.py",
+  "worker_controls": true
+ },
  "hh": {
   "at": "2026-12-09T23:29:51Z",
   "note": "backfilled from file modification time (run before provenance was recorded)"

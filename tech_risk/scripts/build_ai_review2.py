@@ -128,6 +128,23 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
     for nm, lab in [("once40_lasting", "One large rise at 40, PSID path lasting"), ("every", "Repeated exposure, PSID path")]:
         rows.append([td(lab), td(V[f"jump_g5_{nm}_cost"]), td(V[f"jump_g5_{nm}_retneg_cost"]), td(V[f"jump_g5_{nm}_retpos_cost"]),
                      td(f"{V[f'jump_g5_{nm}_share45']} / {V[f'jump_g5_{nm}_retneg_share45']} / {V[f'jump_g5_{nm}_retpos_share45']}")])
+    # ---- normal alternative to the jump (ai_gauss.py)
+    if "gauss.p" in E.index:
+        rows = []
+        labs = {"rec": "Full recovery after six years", "last": "PSID path, six-year loss lasts", "ord": "Ordinary-loss path, lasts"}
+        for g in (5, 10):
+            for nm in ("rec", "last", "ord"):
+                rows.append([td(f"{labs[nm]}, risk aversion {g}"), td(V[f"gauss_g{g}_jump_{nm}_cost"]), td(V[f"gauss_g{g}_A_{nm}_cost"]),
+                             td(V[f"gauss_g{g}_jump_{nm}_incloss"]), td(V[f"gauss_g{g}_A_{nm}_incloss"])])
+        B["tab_gauss"] = table(["One large rise at 40", "Jump (3.3% chance of a deep loss)", "Normal shock, same mean and variance",
+                                "Expected income lost, %: jump", "Expected income lost, %: normal"], rows)
+        rows = []
+        for g in (5, 10):
+            for nm, lab in (("rec", "recovers after six years"), ("last", "six-year part lasts")):
+                rows.append([td(f"Normal shift for every exposed household, {lab}, risk aversion {g}"), td(V[f"gauss_g{g}_B_{nm}_cost"]),
+                             td(V[f"gauss_g{g}_B_{nm}_incloss"]), td(V[f"gauss_g{g}_B_{nm}_dshare45"])])
+        B["tab_gaussb"] = table(["Calibrated to the quantile effects", "Welfare cost, % of consumption", "Expected income lost, %",
+                                 "Stock share at 45, change in pp"], rows)
     B["tab_retdep"] = table(["Scenario (risk aversion 5)", "Independent of stock returns", "Jumps likelier after bad stock years",
                              "Jumps likelier after good stock years", "Stock share at 45: indep. / bad / good, %"], rows)
     rows = []

@@ -1024,7 +1024,8 @@ def main():
 # have been written after every block on the right; output/ai_blocks.json records when each block was written.
 DEPS = {"dollars": ["recov", "sizeq", "dose", "mix"],
         "jump": ["hh", "dose", "recon_psid", "cps", "sipp", "mix"],
-        "scenario": ["main", "dose"]}
+        "scenario": ["main", "dose"],
+        "gauss": ["hh", "dose", "recov"]}
 
 
 def validate(html, E):

@@ -62,6 +62,23 @@ def test_jump_moments_zero_without_jumps():
     assert abs(t) < 1e-12 and abs(p) < 1e-12
 
 
+def test_multi_type_solver_matches_jump():
+    """ai_gauss.solve_multi with one jump type reproduces ai_jump.solve (coarse stock grid for speed)."""
+    import ai_jump as J
+    import ai_gauss as G
+    keep = J.ALPHAS
+    J.ALPHAS = np.round(np.arange(0, 1 + 1e-9, 0.25), 4)
+    try:
+        lam = np.zeros(J.AR - J.A0)
+        lam[15] = 0.05
+        d = (50, 20, 5, 5)
+        _, W1 = J.solve(5, 0.015, 0.09, lam, d)
+        _, W2 = G.solve_multi(5, 0.015, 0.09, lam, [d], [1.0])
+        assert np.allclose(W1[0], W2[0])
+    finally:
+        J.ALPHAS = keep
+
+
 def test_scenario_json_fields():
     J = json.load(open(os.path.join(ROOT, "dataset", "tech_jump_scenario.json")))
     for k in ("extra_jump_probability_per_large_rise", "comparison_baseline", "target_population", "earnings_horizon",

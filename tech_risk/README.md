@@ -37,6 +37,7 @@ Environment: Python 3.13 with `requirements.txt` (`pip install -r tech_risk/requ
 | `scripts/ai_common.py` | PSID, SIPP and CPS on common years, cells and composition | `output/ai_est_common.csv` |
 | `scripts/ai_cps.py`, `ai_sipp.py`, `ai_reconcile.py`, `ai_stable.py`, `ai_lehd.py` | survey comparisons | `output/ai_est_{cps,sipp,recon_*,stable,lehd}.csv` |
 | `scripts/ai_jump.py` | life-cycle model: scenarios, probability x persistence grid, deterministic vs mean-preserving jump, return-dependent jump, grid convergence (`ALPHA_STEP`) | `output/ai_est_jump.csv`, `dataset/tech_jump_scenario.json` (schema `dataset/tech_jump_scenario.schema.json`) |
+| `scripts/ai_gauss.py` | normal-shock alternative to the jump (same mean and variance; quantile-calibrated), same model with several shock types | `output/ai_est_gauss.csv` |
 | `scripts/build_ai_report.py` (+ `build_ai_review2.py`, `ai_report_template.html`) | fills `{v:key}` tokens from every `ai_est_*.csv`, numbers sections/tables/figures | `ai_change_report.html` |
 
 Provenance: each block run records time, script, git commit, bootstrap draws and panel build in `output/ai_blocks.json`. The build refuses to write the report if a token is unresolved, a value is `nan`, a derived block (dollars, jump) is older than its inputs, or the dollar and model probabilities disagree with their sources.
