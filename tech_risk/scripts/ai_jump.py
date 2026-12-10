@@ -514,12 +514,9 @@ def main():
                       f"bootstrap sets are unbounded on the tested grid); PSID probability bootstrap p {pval:.3f}"),
         "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)",
         "source_commit": commit}
-    fn = os.path.join(ROOT, "dataset", "tech_jump_scenario.json")
-    if os.path.exists(fn):                            # keep the block written by ai_cgm_equiv.py
-        old = json.load(open(fn))
-        if "cgm_equivalent" in old:
-            spec["cgm_equivalent"] = old["cgm_equivalent"]
-    json.dump(spec, open(fn, "w"), indent=1)
+    # intermediate file: dataset/tech_jump_scenario.json has one writer, ai_cgm_equiv.py --json, which adds the
+    # cgm_equivalent block once both this run and the CGM run are complete
+    json.dump(spec, open(os.path.join(tr.OUT, "ai_jump_spec.json"), "w"), indent=1)
     A.flush("jump")
     import ai_review
     ai_review.stamp("ai_jump.py")

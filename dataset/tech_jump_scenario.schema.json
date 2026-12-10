@@ -2,23 +2,1007 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "Large-loss jump scenario for the household income process (tech_jump_scenario.json)",
  "type": "object",
- "required": ["description", "status", "intended_use", "target_population", "earnings_horizon", "exposure_measure",
-              "extra_jump_probability_per_large_rise", "comparison_baseline", "alternative_probabilities", "low_case",
-              "how_applied_in_report_model", "household_income_depth_log_points", "depth_identification",
-              "after_six_years", "ordinary_large_loss_path_for_comparison", "scenario_grid",
-              "net_baseline_for_decomposition", "correlation_with_stock_returns", "base_process", "source_commit"],
+ "required": [
+  "description",
+  "status",
+  "intended_use",
+  "target_population",
+  "earnings_horizon",
+  "exposure_measure",
+  "extra_jump_probability_per_large_rise",
+  "comparison_baseline",
+  "alternative_probabilities",
+  "low_case",
+  "how_applied_in_report_model",
+  "household_income_depth_log_points",
+  "depth_identification",
+  "after_six_years",
+  "ordinary_large_loss_path_for_comparison",
+  "scenario_grid",
+  "net_baseline_for_decomposition",
+  "correlation_with_stock_returns",
+  "base_process",
+  "source_commit",
+  "cgm_equivalent",
+  "high_exposure_share_of_windows",
+  "exposure_distribution_1990_2022"
+ ],
  "properties": {
-  "extra_jump_probability_per_large_rise": {"type": "number", "minimum": 0, "maximum": 1,
-    "description": "Extra probability of a large (30+ log point) two-year loss after a large software rise (0.3+ points of sales over two years), against flat windows; per two-year window"},
-  "alternative_probabilities": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
-  "low_case": {"type": "object", "required": ["extra_jump_probability_per_large_rise", "how_sized"]},
-  "household_income_depth_log_points": {"type": "object", "required": ["years_1_2", "years_3_4", "years_5_6"],
-    "additionalProperties": {"type": "number"}, "description": "Log points below the counterfactual, positive = loss"},
-  "ordinary_large_loss_path_for_comparison": {"type": "object", "required": ["years_1_2", "years_3_4", "years_5_6"]},
-  "moment_matched_alternative": {"type": "object"},
-  "net_baseline_for_decomposition": {"type": "object", "required": ["s2_perm", "s2_trans"]},
-  "share_of_worker_years_with_large_rise_1990_2022": {"type": "number"},
-  "scenario_grid": {"type": "object", "required": ["probabilities", "persistence"]},
-  "source_commit": {"type": "string"}
+  "extra_jump_probability_per_large_rise": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1,
+   "description": "Extra probability of a large (30+ log point) two-year loss after a large software rise (0.3+ points of sales over two years), against flat windows; per two-year window"
+  },
+  "alternative_probabilities": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+   }
+  },
+  "low_case": {
+   "type": "object",
+   "required": [
+    "extra_jump_probability_per_large_rise",
+    "how_sized"
+   ]
+  },
+  "household_income_depth_log_points": {
+   "type": "object",
+   "required": [
+    "years_1_2",
+    "years_3_4",
+    "years_5_6"
+   ],
+   "additionalProperties": {
+    "type": "number"
+   },
+   "description": "Log points below the counterfactual, positive = loss"
+  },
+  "ordinary_large_loss_path_for_comparison": {
+   "type": "object",
+   "required": [
+    "years_1_2",
+    "years_3_4",
+    "years_5_6"
+   ]
+  },
+  "moment_matched_alternative": {
+   "type": "object"
+  },
+  "net_baseline_for_decomposition": {
+   "type": "object",
+   "required": [
+    "s2_perm",
+    "s2_trans"
+   ]
+  },
+  "share_of_worker_years_with_large_rise_1990_2022": {
+   "type": "number"
+  },
+  "scenario_grid": {
+   "type": "object",
+   "required": [
+    "probabilities",
+    "persistence"
+   ]
+  },
+  "source_commit": {
+   "type": "string"
+  },
+  "cgm_equivalent": {
+   "type": "object",
+   "description": "Normal (CGM) stand-in for the jump; written by tech_risk/scripts/ai_cgm_equiv.py --json (the file's single writer)",
+   "required": [
+    "what",
+    "mean_adjustment_units",
+    "variance_scale_applies_to",
+    "reading_the_means",
+    "one_rise",
+    "average_exposure",
+    "high_exposure_career",
+    "welfare_scale_factor",
+    "source",
+    "source_commit",
+    "estimated_at"
+   ],
+   "properties": {
+    "one_rise": {
+     "type": "object",
+     "required": [
+      "regained_after_six_years",
+      "psid_path_lasting",
+      "ordinary_loss_path"
+     ],
+     "properties": {
+      "regained_after_six_years": {
+       "type": "object",
+       "required": [
+        "permanent_shock_at_rise",
+        "transitory_years_1_2",
+        "transitory_years_3_4",
+        "transitory_years_5_6",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "permanent_shock_at_rise": {
+         "type": "object",
+         "required": [
+          "extra_variance",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_1_2": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_3_4": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_5_6": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       }
+      },
+      "psid_path_lasting": {
+       "type": "object",
+       "required": [
+        "permanent_shock_at_rise",
+        "transitory_years_1_2",
+        "transitory_years_3_4",
+        "transitory_years_5_6",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "permanent_shock_at_rise": {
+         "type": "object",
+         "required": [
+          "extra_variance",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_1_2": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_3_4": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_5_6": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       }
+      },
+      "ordinary_loss_path": {
+       "type": "object",
+       "required": [
+        "permanent_shock_at_rise",
+        "transitory_years_1_2",
+        "transitory_years_3_4",
+        "transitory_years_5_6",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "permanent_shock_at_rise": {
+         "type": "object",
+         "required": [
+          "extra_variance",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_1_2": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_3_4": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "transitory_years_5_6": {
+         "type": "object",
+         "required": [
+          "extra_variance_per_year",
+          "mean_drop_log_points"
+         ],
+         "properties": {
+          "extra_variance_per_year": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mean_drop_log_points": {
+           "type": "number"
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "average_exposure": {
+     "type": "object",
+     "required": [
+      "regained_after_six_years",
+      "psid_path_lasting",
+      "ordinary_loss_path"
+     ],
+     "properties": {
+      "regained_after_six_years": {
+       "type": "object",
+       "required": [
+        "extra_transitory_variance_per_year",
+        "extra_permanent_variance_per_year",
+        "transitory_mean_drop_log_points_ages_31_64",
+        "permanent_drift_log_points_per_year",
+        "cumulative_permanent_drop_by_64_log_points",
+        "age_specific_means",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "extra_transitory_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "extra_permanent_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transitory_mean_drop_log_points_ages_31_64": {
+         "type": "number"
+        },
+        "permanent_drift_log_points_per_year": {
+         "type": "number"
+        },
+        "cumulative_permanent_drop_by_64_log_points": {
+         "type": "number"
+        },
+        "age_specific_means": {
+         "type": "object",
+         "required": [
+          "units",
+          "first_income_age",
+          "last_income_age",
+          "permanent_log_drift",
+          "transitory_log_mean"
+         ],
+         "properties": {
+          "first_income_age": {
+           "const": 26
+          },
+          "last_income_age": {
+           "const": 64
+          },
+          "permanent_log_drift": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          },
+          "transitory_log_mean": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "not": {
+        "anyOf": [
+         {
+          "required": [
+           "transitory_mean_drop_pct"
+          ]
+         },
+         {
+          "required": [
+           "permanent_mean_drop_pct_per_year"
+          ]
+         }
+        ]
+       }
+      },
+      "psid_path_lasting": {
+       "type": "object",
+       "required": [
+        "extra_transitory_variance_per_year",
+        "extra_permanent_variance_per_year",
+        "transitory_mean_drop_log_points_ages_31_64",
+        "permanent_drift_log_points_per_year",
+        "cumulative_permanent_drop_by_64_log_points",
+        "age_specific_means",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "extra_transitory_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "extra_permanent_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transitory_mean_drop_log_points_ages_31_64": {
+         "type": "number"
+        },
+        "permanent_drift_log_points_per_year": {
+         "type": "number"
+        },
+        "cumulative_permanent_drop_by_64_log_points": {
+         "type": "number"
+        },
+        "age_specific_means": {
+         "type": "object",
+         "required": [
+          "units",
+          "first_income_age",
+          "last_income_age",
+          "permanent_log_drift",
+          "transitory_log_mean"
+         ],
+         "properties": {
+          "first_income_age": {
+           "const": 26
+          },
+          "last_income_age": {
+           "const": 64
+          },
+          "permanent_log_drift": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          },
+          "transitory_log_mean": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "not": {
+        "anyOf": [
+         {
+          "required": [
+           "transitory_mean_drop_pct"
+          ]
+         },
+         {
+          "required": [
+           "permanent_mean_drop_pct_per_year"
+          ]
+         }
+        ]
+       }
+      },
+      "ordinary_loss_path": {
+       "type": "object",
+       "required": [
+        "extra_transitory_variance_per_year",
+        "extra_permanent_variance_per_year",
+        "transitory_mean_drop_log_points_ages_31_64",
+        "permanent_drift_log_points_per_year",
+        "cumulative_permanent_drop_by_64_log_points",
+        "age_specific_means",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "extra_transitory_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "extra_permanent_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transitory_mean_drop_log_points_ages_31_64": {
+         "type": "number"
+        },
+        "permanent_drift_log_points_per_year": {
+         "type": "number"
+        },
+        "cumulative_permanent_drop_by_64_log_points": {
+         "type": "number"
+        },
+        "age_specific_means": {
+         "type": "object",
+         "required": [
+          "units",
+          "first_income_age",
+          "last_income_age",
+          "permanent_log_drift",
+          "transitory_log_mean"
+         ],
+         "properties": {
+          "first_income_age": {
+           "const": 26
+          },
+          "last_income_age": {
+           "const": 64
+          },
+          "permanent_log_drift": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          },
+          "transitory_log_mean": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "not": {
+        "anyOf": [
+         {
+          "required": [
+           "transitory_mean_drop_pct"
+          ]
+         },
+         {
+          "required": [
+           "permanent_mean_drop_pct_per_year"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "high_exposure_career": {
+     "type": "object",
+     "required": [
+      "regained_after_six_years",
+      "psid_path_lasting",
+      "ordinary_loss_path"
+     ],
+     "properties": {
+      "regained_after_six_years": {
+       "type": "object",
+       "required": [
+        "extra_transitory_variance_per_year",
+        "extra_permanent_variance_per_year",
+        "transitory_mean_drop_log_points_ages_31_64",
+        "permanent_drift_log_points_per_year",
+        "cumulative_permanent_drop_by_64_log_points",
+        "age_specific_means",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "extra_transitory_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "extra_permanent_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transitory_mean_drop_log_points_ages_31_64": {
+         "type": "number"
+        },
+        "permanent_drift_log_points_per_year": {
+         "type": "number"
+        },
+        "cumulative_permanent_drop_by_64_log_points": {
+         "type": "number"
+        },
+        "age_specific_means": {
+         "type": "object",
+         "required": [
+          "units",
+          "first_income_age",
+          "last_income_age",
+          "permanent_log_drift",
+          "transitory_log_mean"
+         ],
+         "properties": {
+          "first_income_age": {
+           "const": 26
+          },
+          "last_income_age": {
+           "const": 64
+          },
+          "permanent_log_drift": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          },
+          "transitory_log_mean": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "not": {
+        "anyOf": [
+         {
+          "required": [
+           "transitory_mean_drop_pct"
+          ]
+         },
+         {
+          "required": [
+           "permanent_mean_drop_pct_per_year"
+          ]
+         }
+        ]
+       }
+      },
+      "psid_path_lasting": {
+       "type": "object",
+       "required": [
+        "extra_transitory_variance_per_year",
+        "extra_permanent_variance_per_year",
+        "transitory_mean_drop_log_points_ages_31_64",
+        "permanent_drift_log_points_per_year",
+        "cumulative_permanent_drop_by_64_log_points",
+        "age_specific_means",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "extra_transitory_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "extra_permanent_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transitory_mean_drop_log_points_ages_31_64": {
+         "type": "number"
+        },
+        "permanent_drift_log_points_per_year": {
+         "type": "number"
+        },
+        "cumulative_permanent_drop_by_64_log_points": {
+         "type": "number"
+        },
+        "age_specific_means": {
+         "type": "object",
+         "required": [
+          "units",
+          "first_income_age",
+          "last_income_age",
+          "permanent_log_drift",
+          "transitory_log_mean"
+         ],
+         "properties": {
+          "first_income_age": {
+           "const": 26
+          },
+          "last_income_age": {
+           "const": 64
+          },
+          "permanent_log_drift": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          },
+          "transitory_log_mean": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "not": {
+        "anyOf": [
+         {
+          "required": [
+           "transitory_mean_drop_pct"
+          ]
+         },
+         {
+          "required": [
+           "permanent_mean_drop_pct_per_year"
+          ]
+         }
+        ]
+       }
+      },
+      "ordinary_loss_path": {
+       "type": "object",
+       "required": [
+        "extra_transitory_variance_per_year",
+        "extra_permanent_variance_per_year",
+        "transitory_mean_drop_log_points_ages_31_64",
+        "permanent_drift_log_points_per_year",
+        "cumulative_permanent_drop_by_64_log_points",
+        "age_specific_means",
+        "welfare_scale_factor"
+       ],
+       "properties": {
+        "extra_transitory_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "extra_permanent_variance_per_year": {
+         "type": "number",
+         "minimum": 0
+        },
+        "transitory_mean_drop_log_points_ages_31_64": {
+         "type": "number"
+        },
+        "permanent_drift_log_points_per_year": {
+         "type": "number"
+        },
+        "cumulative_permanent_drop_by_64_log_points": {
+         "type": "number"
+        },
+        "age_specific_means": {
+         "type": "object",
+         "required": [
+          "units",
+          "first_income_age",
+          "last_income_age",
+          "permanent_log_drift",
+          "transitory_log_mean"
+         ],
+         "properties": {
+          "first_income_age": {
+           "const": 26
+          },
+          "last_income_age": {
+           "const": 64
+          },
+          "permanent_log_drift": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          },
+          "transitory_log_mean": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 39,
+           "maxItems": 39
+          }
+         }
+        },
+        "welfare_scale_factor": {
+         "type": "object",
+         "required": [
+          "risk_aversion_5",
+          "risk_aversion_10"
+         ],
+         "properties": {
+          "risk_aversion_5": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "risk_aversion_10": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "not": {
+        "anyOf": [
+         {
+          "required": [
+           "transitory_mean_drop_pct"
+          ]
+         },
+         {
+          "required": [
+           "permanent_mean_drop_pct_per_year"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "additionalProperties": false
+    }
+   }
+  },
+  "high_exposure_share_of_windows": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  }
  }
 }

@@ -2,6 +2,12 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Third ChatGPT review (2026-12-10)
+- Summary and life-cycle text: household losses described as about half as frequent (not half as large); welfare costs labelled ex ante per exposed household; repeated exposure no longer described as repeated hits; headline ranges labelled (risk aversion 5, main calibration; moment-matched alternative larger); lifetime jump odds and the CGM route in the one-page summary; "main PSID estimates" for the worker-control statement; comparison against flat windows stated.
+- Section 41: welfare factors k apply to the 1-22 lag decomposition only (other lag ranges are statistical calibrations); calibrations named statistical variance (marginal variance for one rise, Carroll-Samwick decomposition for careers) and welfare.
+- Wording: grid stability, stock-share changes, normal shock not a general lower bound, seven-node extremes, stock returns.
+- Engineering: `dataset/tech_jump_scenario.json` has one writer (`ai_cgm_equiv.py --json`; `ai_jump.py` writes `output/ai_jump_spec.json`); the CGM block carries its own provenance and a note on reading the mean units; schema covers the CGM block (39-element arrays, renamed keys) and tests validate it; `once_map` asserts each loss is at least its lasting part.
+
 ## Second ChatGPT review of the life-cycle part (2026-12-10)
 - One-rise CGM mapping now matches the total variance of log income at each age: transitory extra = p(1-p)(L_h^2 - Lp^2) (the lasting and fading parts of the jump hit the same households and covary). Welfare costs barely move; scale factors rerun.
 - Career mean paths computed exactly from the jump chain (no simulation noise); JSON exports the age-by-age permanent drift and transitory log mean (`age_specific_means`), states units (log points, apply as exp(-x/100)) and the two uses (incremental vs netted historical baseline). Keys `*_pct` renamed `*_log_points`.

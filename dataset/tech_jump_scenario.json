@@ -747,6 +747,9 @@
    }
   },
   "welfare_scale_factor": "multiply the extra variances (permanent and transitory alike) by this for the CGM model to cost the same as the jump; risk aversion 5 and 10. The mean drops are NEVER scaled: they keep expected income equal to the jump's (centre each extra shock with the -sigma^2/2 adjustment on the scaled variance).",
-  "source": "tech_risk/scripts/ai_cgm_equiv.py, tech_risk/output/ai_est_cgmeq.csv"
+  "source": "tech_risk/scripts/ai_cgm_equiv.py, tech_risk/output/ai_est_cgmeq.csv",
+  "source_commit": "02eb0e4",
+  "estimated_at": "2026-12-10T14:38:30Z",
+  "reading_the_means": "Summary values are positive log points: permanent log drift per year = -permanent_drift_log_points_per_year / 100. age_specific_means arrays are already signed natural logs: use permanent_log_drift[i] as is, do not divide by 100 again."
  }
 }
