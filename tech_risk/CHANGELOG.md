@@ -2,6 +2,21 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## One-page summary, life-cycle implications and CGM guide in the tech intensity report (2026-12-10)
+
+- New Part 1 "One-page summary" (Section 1, Table 1): question, answer, seven findings, at-a-glance table (software and R&D), model guidance. Later parts renumbered 2-7.
+- New Section 31 "What the differences mean for life-cycle saving and investing" (Table 40) and Section 32 "How to use these numbers in a CGM-type income process" (Table 41, worked example).
+- New `level_lifecycle.py` (~7 min, 4 cores): each third's household process in the AI report's consumption and portfolio model (`ai_jump`, risk aversion 5), with and without the PSID jump; outputs `level_lifecycle.csv`, `level_lifecycle_keys.csv`. Permanent held fixed: low software third would give up 1.35% of consumption for the high third's transitory risk (0.72% employees); with estimated permanent ratios about zero. Stock shares 86-88% in every third. The jump's cost is 0.97-1.03 times its pooled-baseline cost on every third baseline.
+- `welfare.py`: household ratio sets for employees only and with permanent variance held at the pooled value (`welfare_household.csv`).
+- `dataset/tech_level_calibration.json`: `how_to_use` steps (schema updated) and the jump-cost check in `ai_jump_combination`.
+
+## ChatGPT follow-up review of the tech intensity report (2026-12-10)
+
+- `welfare.py`: simulation interval endpoints were reversed (CRRA utilities are negative); fixed, and the existing `welfare_grid.csv` columns swapped (no rerun needed; point estimates unchanged).
+- Text: employee-only household ratios in software-first order (0.77 software, 0.74 R&D) with intervals that include one; welfare range quotes the direct household ratios (1.3 / 1.6 pp) and gives 1.2-1.9 across all ratio sets; worker-control results described as attenuation associated with composition, not a causal decomposition, and the residual software gradient as suggestive; common samples explained within each employment-status restriction; note that the AI jump's welfare factors k would need re-solving under group-specific baselines; normalization, relative-vs-absolute and permanent-uncertainty notes in "Which numbers to use".
+- `dataset/tech_level_calibration.json`: `household_direct_employees` ratios with SEs, and `normalization`, `permanent_risk_uncertainty`, `relative_not_absolute`, `employee_only`, `ai_jump_combination` notes. New `dataset/tech_level_calibration.schema.json` and `tests/test_level_calibration.py` (schema, ratios average to one, match model_ready.csv and level_hh.csv, simulation intervals ordered).
+- AI report Section 37 "The baseline" paragraph updated for the employee-only findings (refers to its own level section and to the technology-level report by title, no link; Richard now allows mentions).
+
 ## Software-first text throughout the tech intensity report (2026-12-10)
 
 - Every general section now quotes software/sales first with R&D/sales beside it (losses, gains, percentiles, volatility, growth, dispersion, shocks, regressions, confounders, hours, worker controls, worker history, heterogeneity, odd years, women, cycle, shift-share, model). R&D-specific sections (R&D levels behind the thirds, R&D share of capital, within-industry R&D) unchanged; the software section is now a short "Software and R&D compared".

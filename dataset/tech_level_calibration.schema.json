@@ -1,0 +1,592 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Variance ratios by technology-intensity third (tech_level_calibration.json)",
+ "type": "object",
+ "required": [
+  "description",
+  "source",
+  "reference_population",
+  "baseline_household_process",
+  "estimators",
+  "recommended",
+  "normalization",
+  "permanent_risk_uncertainty",
+  "relative_not_absolute",
+  "employee_only",
+  "ai_jump_combination",
+  "how_to_use",
+  "measures"
+ ],
+ "properties": {
+  "baseline_household_process": {
+   "type": "object",
+   "required": [
+    "s2_perm",
+    "s2_trans"
+   ],
+   "properties": {
+    "s2_perm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "s2_trans": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "source": {
+     "type": "string"
+    }
+   }
+  },
+  "measures": {
+   "type": "object",
+   "required": [
+    "swgo",
+    "rdgo"
+   ],
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "label",
+     "thirds"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "thirds": {
+      "type": "object",
+      "required": [
+       "low",
+       "mid",
+       "high"
+      ],
+      "properties": {
+       "low": {
+        "type": "object",
+        "required": [
+         "two_year_moments",
+         "carroll_samwick"
+        ],
+        "properties": {
+         "two_year_moments": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "carroll_samwick": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "household_direct": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "household_direct_employees": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       },
+       "mid": {
+        "type": "object",
+        "required": [
+         "two_year_moments",
+         "carroll_samwick"
+        ],
+        "properties": {
+         "two_year_moments": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "carroll_samwick": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "household_direct": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "household_direct_employees": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       },
+       "high": {
+        "type": "object",
+        "required": [
+         "two_year_moments",
+         "carroll_samwick"
+        ],
+        "properties": {
+         "two_year_moments": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "carroll_samwick": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "household_direct": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         },
+         "household_direct_employees": {
+          "type": "object",
+          "required": [
+           "perm_ratio",
+           "trans_ratio"
+          ],
+          "properties": {
+           "perm_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "perm_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           },
+           "trans_ratio_se": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 0
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   }
+  },
+  "description": {
+   "type": "string"
+  },
+  "source": {
+   "type": "string"
+  },
+  "reference_population": {
+   "type": "string"
+  },
+  "recommended": {
+   "type": "string"
+  },
+  "normalization": {
+   "type": "string"
+  },
+  "permanent_risk_uncertainty": {
+   "type": "string"
+  },
+  "relative_not_absolute": {
+   "type": "string"
+  },
+  "employee_only": {
+   "type": "string"
+  },
+  "ai_jump_combination": {
+   "type": "string"
+  },
+  "how_to_use": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

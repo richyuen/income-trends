@@ -13,6 +13,20 @@
   "household_direct": "household income (CGM definition) of male heads, two-year moments, by the man's origin third; ratio SEs from a 200-draw man x industry bootstrap"
  },
  "recommended": "household_direct where available, else two_year_moments",
+ "normalization": "Each ratio is the third's variance divided by the equally weighted arithmetic mean of the three private-sector thirds, so the three ratios average to one only with equal group weights. A model with a different employment mix may renormalize them to preserve its own pooled baseline.",
+ "permanent_risk_uncertainty": "Permanent ratios are point estimates close to one and their intervals are wide; they are not evidence that permanent variance differs reliably across thirds. Holding permanent variance at the baseline and scaling only transitory variance is a reasonable sensitivity case.",
+ "relative_not_absolute": "Ratios transfer the relative gradient onto baseline_household_process (pooled Carroll-Samwick). They are not the absolute household variances of the level report's household table (two-year moments, a different level).",
+ "employee_only": "household_direct_employees: the same household ratios for windows where the man was not self-employed at t-2; use for models that exclude the self-employed. Their transitory high/low intervals include one.",
+ "ai_jump_combination": "If combined with dataset/tech_jump_scenario.json, the jump is incremental future transition risk; its welfare factors k were solved on the pooled baseline, so exact welfare equivalence under group-specific baselines would require re-solving k (variance matching with k = 1 still applies). Check (level_lifecycle.py, risk aversion 5): the welfare cost of the PSID jump, once at 40 or over a high-exposure career, is 0.97-1.03 times its cost on the pooled baseline across all third baselines, so using k from the pooled baseline is a close approximation.",
+ "how_to_use": [
+  "1. Start from your own household income process (permanent variance s2_P0, transitory s2_T0); baseline_household_process is the project's pooled one.",
+  "2. Choose the ratio set: household_direct by default; household_direct_employees if the model leaves out the self-employed; the individual-earnings estimators only as checks.",
+  "3. Decide how to treat permanent risk: scale it by perm_ratio, or (recommended sensitivity, since the permanent ratios are close to one and imprecise) hold it at s2_P0 for every third.",
+  "4. Renormalize to your own employment mix if it is not one third each: r'_g = r_g / sum_h(w_h r_h), so the weighted mean variance equals your baseline.",
+  "5. Set s2_P,g = r'_P,g x s2_P0 and s2_T,g = r'_T,g x s2_T0. Keep the same age profile and mean-one shocks: the ratios change risk, not expected income.",
+  "6. Optional: add the AI report's transition risk (dataset/tech_jump_scenario.json: the jump, or its cgm_equivalent variance additions and mean adjustments) on top, as incremental future risk: s2_g + k x extra variance; apply mean drops unscaled.",
+  "7. Read the results as descriptive differences between industries, not effects of technology investment; part of the transitory gap is self-employment and possibly reporting error."
+ ],
  "measures": {
   "ict": {
    "label": "ICT share",
@@ -101,6 +115,12 @@
       "perm_ratio_se": 0.1062,
       "trans_ratio": 1.3409,
       "trans_ratio_se": 0.1361
+     },
+     "household_direct_employees": {
+      "perm_ratio": 0.9603,
+      "perm_ratio_se": 0.093,
+      "trans_ratio": 1.1609,
+      "trans_ratio_se": 0.1191
      }
     },
     "mid": {
@@ -117,6 +137,12 @@
       "perm_ratio_se": 0.0966,
       "trans_ratio": 0.9466,
       "trans_ratio_se": 0.0965
+     },
+     "household_direct_employees": {
+      "perm_ratio": 1.0845,
+      "perm_ratio_se": 0.0879,
+      "trans_ratio": 0.9752,
+      "trans_ratio_se": 0.102
      }
     },
     "high": {
@@ -133,6 +159,12 @@
       "perm_ratio_se": 0.0853,
       "trans_ratio": 0.7125,
       "trans_ratio_se": 0.0933
+     },
+     "household_direct_employees": {
+      "perm_ratio": 0.9553,
+      "perm_ratio_se": 0.0734,
+      "trans_ratio": 0.8639,
+      "trans_ratio_se": 0.0955
      }
     }
    }
@@ -154,6 +186,12 @@
       "perm_ratio_se": 0.105,
       "trans_ratio": 1.3268,
       "trans_ratio_se": 0.1056
+     },
+     "household_direct_employees": {
+      "perm_ratio": 0.9669,
+      "perm_ratio_se": 0.0977,
+      "trans_ratio": 1.1957,
+      "trans_ratio_se": 0.1028
      }
     },
     "mid": {
@@ -170,6 +208,12 @@
       "perm_ratio_se": 0.0905,
       "trans_ratio": 0.8511,
       "trans_ratio_se": 0.0908
+     },
+     "household_direct_employees": {
+      "perm_ratio": 1.0599,
+      "perm_ratio_se": 0.0926,
+      "trans_ratio": 0.8792,
+      "trans_ratio_se": 0.0881
      }
     },
     "high": {
@@ -186,6 +230,12 @@
       "perm_ratio_se": 0.088,
       "trans_ratio": 0.8221,
       "trans_ratio_se": 0.0864
+     },
+     "household_direct_employees": {
+      "perm_ratio": 0.9732,
+      "perm_ratio_se": 0.0796,
+      "trans_ratio": 0.9252,
+      "trans_ratio_se": 0.083
      }
     }
    }
