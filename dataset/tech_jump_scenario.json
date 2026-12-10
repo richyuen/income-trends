@@ -1,7 +1,7 @@
 {
  "description": "Large-loss jump (mostly pay and hours cuts among men who keep working) to add to the household income process (log Y = f + v + e + j) for workers whose industry has a large software rise (software investment up 0.3+ points of sales over two years). Scenario, not a structural estimate: from the PSID 1990-2022 (men, origin industry before the window), tech_risk/scripts/ai_review.py and ai_jump.py.",
  "status": "extra_jump_probability_per_large_rise is the PSID estimate (men 25-60 in private industries, PSID SRC sample, 1990-2022; industry, year, age, education, occupation, state and union-coverage controls; bootstrap p 0.002): the report's main case. Neither the matched March CPS (+0.05 pp per 1-pt rise) nor the SIPP (-1.18) reproduces it. Design differences (one-year changes, industry at the start) explain part of the CPS gap but not the SIPP's; public LEHD data show a modest rise in industry job loss, which does not measure pay cuts among men who keep working. low_case scales the probability by the pooled one-year survey evidence (x 0.17) as a sensitivity; scenario_grid lists the other probabilities to test. See the AI report, 'Summary for a life-cycle model' and the reconciliation part.",
- "intended_use": "INCREMENTAL risk on top of baseline_1969_2022, whose variances already contain historical technology episodes. For a scenario at the historical average exposure use the net_baseline_for_decomposition variances instead (baseline + average-exposure jump then reproduces the historical variance decomposition); for heavier exposure add only the excess over the historical average.",
+ "intended_use": "INCREMENTAL risk on top of baseline_1969_2022, whose variances already contain historical technology episodes. For a scenario at the historical average exposure use the net_baseline_for_decomposition variances instead (baseline + average-exposure jump then reproduces the historical variance decomposition); for a high-exposure career add only the excess over the historical average.",
  "target_population": "men aged 25-60 in private industries, PSID SRC (original representative) sample, earnings above $2,000 of 1992",
  "earnings_horizon": "two-year change in relative log earnings, t to t+2; industry = job held before the window (t-2)",
  "exposure_measure": "BEA software investment / gross output of the origin industry, rise over t-2..t, nominal, as now published (retrospective vintage; a real-time user would see earlier BEA vintages)",
@@ -18,7 +18,18 @@
   "how_sized": "PSID large-rise probability (0.0328) x pooled one-year slope of PSID, matched CPS and SIPP (+0.49, SE 0.45) / PSID one-year slope (+2.90) = x 0.17. A calibration convention for readers who weight the CPS and SIPP fully, not a confidence bound: the pooling assumes independent errors and one common effect, and the PSID slope in the denominator is itself imprecise. The pooled interval includes zero. Same depth and recovery path as the main case."
  },
  "share_of_worker_years_with_large_rise_1990_2022": 0.07,
- "how_applied_in_report_model": "extra_jump_probability_per_large_rise is per two-year window. 'one large rise at 40' applies it once, in the year the worker turns 40 (income falls from 41). 'repeated-exposure stress test (annual hazard)' applies half of it in each year with no jump under way, ages 25-63; 'calendar episodes' applies the full probability every other year (ages 26, 28, ...). In both a new jump cannot start during the six years of an earlier one, so neither is an upper bound. 'average exposure' multiplies the annual rate by 0.07. A lasting part still under way at retirement is applied to the pension.",
+ "high_exposure_share_of_windows": 0.25,
+ "exposure_distribution_1990_2022": {
+  "men_with_5plus_windows_share_in_large_rise_industries": {
+   "p50": 0.0,
+   "p75": 0.125,
+   "p90": 0.222,
+   "p95": 0.309,
+   "top_decile_mean": 0.335
+  },
+  "industry_share_at_90th_percentile_of_worker_years": 0.295
+ },
+ "how_applied_in_report_model": "extra_jump_probability_per_large_rise is per two-year window. 'one large rise at 40' applies it once, in the year the worker turns 40 (income falls from 41). Career exposure applies an annual hazard of half of it times the share of two-year windows spent in an industry with a large rise, in each year from 25 to 63 with no jump under way (a new jump cannot start during the six years of an earlier one): 'average exposure' uses 0.07 (the share of worker-years in large-rise industries, 1990-2022), 'high-exposure career' 0.25 (about the 90th-95th percentile of men's own careers). A lasting part still under way at retirement is applied to the pension.",
  "household_income_depth_log_points": {
   "years_1_2": 52.9,
   "years_3_4": 14.3,
@@ -64,7 +75,7 @@
  "correlation_with_stock_returns": "no reliable dependence found (ai_review.py returns block; the industry-return difference has a wide interval). Treated as independent as a baseline assumption; the report also runs jumps likelier after bad and after good stock years.",
  "precision": "depths and recovery are point estimates with wide intervals (ai_est_hh.csv; the recovery bootstrap sets are unbounded on the tested grid); PSID probability bootstrap p 0.002",
  "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)",
- "source_commit": "8423671",
+ "source_commit": "4e9a1ba",
  "cgm_equivalent": {
   "what": "Normal (CGM) stand-in for the jump: extra shock variances (log units) and mean drops (% of income) for a worker whose industry has a large software rise, on top of the baseline s2_perm and s2_trans. Expected income equals the jump's.",
   "one_rise": {
@@ -135,33 +146,62 @@
     }
    }
   },
-  "repeated_exposure": {
+  "average_exposure": {
    "regained_after_six_years": {
-    "extra_transitory_variance_per_year": 0.007069,
-    "extra_permanent_variance_per_year": 0.000163,
+    "extra_transitory_variance_per_year": 0.0005369,
+    "extra_permanent_variance_per_year": 1.49e-05,
     "welfare_scale_factor": {
-     "risk_aversion_5": 0.54,
-     "risk_aversion_10": 0.61
+     "risk_aversion_5": 0.53,
+     "risk_aversion_10": 0.62
     },
-    "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
    },
    "psid_path_lasting": {
-    "extra_transitory_variance_per_year": 0.006825,
-    "extra_permanent_variance_per_year": 0.000133,
+    "extra_transitory_variance_per_year": 0.0005171,
+    "extra_permanent_variance_per_year": 1.24e-05,
     "welfare_scale_factor": {
-     "risk_aversion_5": 0.92,
-     "risk_aversion_10": 1.1
+     "risk_aversion_5": 0.91,
+     "risk_aversion_10": 1.13
     },
-    "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
    },
    "ordinary_loss_path": {
-    "extra_transitory_variance_per_year": 0.004047,
-    "extra_permanent_variance_per_year": 0.000868,
+    "extra_transitory_variance_per_year": 0.0002904,
+    "extra_permanent_variance_per_year": 7.91e-05,
     "welfare_scale_factor": {
-     "risk_aversion_5": 1.43,
-     "risk_aversion_10": 1.88
+     "risk_aversion_5": 1.5,
+     "risk_aversion_10": 2.38
     },
-    "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+   }
+  },
+  "high_exposure_career": {
+   "regained_after_six_years": {
+    "extra_transitory_variance_per_year": 0.0018907,
+    "extra_permanent_variance_per_year": 5.06e-05,
+    "welfare_scale_factor": {
+     "risk_aversion_5": 0.54,
+     "risk_aversion_10": 0.63
+    },
+    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+   },
+   "psid_path_lasting": {
+    "extra_transitory_variance_per_year": 0.0018218,
+    "extra_permanent_variance_per_year": 4.21e-05,
+    "welfare_scale_factor": {
+     "risk_aversion_5": 0.93,
+     "risk_aversion_10": 1.13
+    },
+    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+   },
+   "ordinary_loss_path": {
+    "extra_transitory_variance_per_year": 0.0010372,
+    "extra_permanent_variance_per_year": 0.0002685,
+    "welfare_scale_factor": {
+     "risk_aversion_5": 1.49,
+     "risk_aversion_10": 2.24
+    },
+    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
    }
   },
   "welfare_scale_factor": "multiply the extra variances by this (expected income unchanged) for the CGM model to cost the same as the jump; risk aversion 5 and 10",

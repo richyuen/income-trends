@@ -596,16 +596,17 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     B["tab_hhpath"] = table(["Household income change from year t to", "Extra own-earnings losers (large rise vs flat)",
                              "Extra losers (slope)", "Ordinary large own-earnings losers"], rows)
     V["d_bl_lower"] = f((1 - e("sw.cut.30") / e("sw.loss30.band.rise30")) * 100, 0)
-    V["d_j10_drop30"] = f(e("jump.g10.none.share30") - e("jump.g10.every_ordinary.share30"), 0)
+    V["d_jump_p_year"] = f(e("jump.p_big") / 2, 2)               # annual hazard in a year with a large rise
+    V["d_jump_avg_p_year"] = f(e("jump.p_big") / 2 * 0.07, 3)    # 'avg': annual hazard x 7% of worker-years
+    V["d_jump_high_p_year"] = f(e("jump.p_big") / 2 * 0.25, 2)   # 'high': annual hazard x a quarter of windows
     V["d_hh_cushion"] = f((1 - e("hh.rise.loss") / e("hh.rise.loss_own")) * 100, 0)
-    V["d_jump_p_year"] = f(e("jump.p_big") / 2, 2)               # 'every' scenario: annual hazard while no jump is under way
-    V["d_jump_avg_p_year"] = f(e("jump.p_big") / 2 * 0.07, 3)    # 'avg' scenario: annual hazard x 7% of worker-years
     V["d_jump_low_avg_p_year"] = f(e("jump.low.p") / 2 * 0.07, 3)
     SC = [("once40", "One large rise at 40; recovers after six years"), ("once40_lasting", "One large rise at 40; the six-year loss lasts"),
           ("once40_ordinary", "One large rise at 40; recovers like ordinary losses"),
-          ("avg", f"Average exposure 1990-2022: {V['d_jump_avg_p_year']}% a year (7% of {V['d_jump_p_year']}%); lasting"),
-          ("every", f"<i>Repeated-exposure stress test:</i> {V['d_jump_p_year']}% a year whenever no jump is under way; lasting"),
-          ("every_ordinary", f"<i>Repeated-exposure stress test:</i> {V['d_jump_p_year']}% a year; ordinary-loss path"),
+          ("avg", f"Average exposure 1990-2022: {V['d_jump_avg_p_year']}% a year (7% of windows); lasting"),
+          ("avg_ordinary", f"Average exposure: {V['d_jump_avg_p_year']}% a year; ordinary-loss path"),
+          ("high", f"High-exposure career: {V['d_jump_high_p_year']}% a year (a quarter of windows); lasting"),
+          ("high_ordinary", f"High-exposure career: {V['d_jump_high_p_year']}% a year; ordinary-loss path"),
           ("once40_low", "<i>Low case:</i> one large rise at 40; probability scaled by the pooled surveys; lasting"),
           ("avg_low", f"<i>Low case:</i> average exposure ({V['d_jump_low_avg_p_year']}% a year); probability scaled by the pooled surveys; lasting")]
     rows = []
@@ -614,6 +615,8 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                      td(f(e(f"jump.g5.{k}.share45") - e("jump.g5.none.share45"), 1, True)),
                      td(f(e(f"jump.g10.{k}.share45") - e("jump.g10.none.share45"), 1, True)),
                      td(f(e(f"jump.g10.{k}.share30") - e("jump.g10.none.share30"), 1, True))])
+    V["d_jump_maxshare"] = f(max(abs(e(f"jump.g{g}.{k}.share{a}") - e(f"jump.g{g}.none.share{a}"))
+                                 for k, _ in SC for g in (5, 10) for a in (30, 45, 60)), 0)
     B["tab_jump"] = table(["Scenario (household income jump)", "Expected income lost, % of PV of working-life income",
                            "Welfare cost, % of consumption (risk aversion 5)", "Welfare cost (risk aversion 10)",
                            "Stock share at 45, change in pp (5)", "Stock share at 45, change (10)", "Stock share at 30, change (10)"], rows)

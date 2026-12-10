@@ -12,7 +12,7 @@ estimates) and its probability from ai_est_main/dose (3.04 pp more men with a la
 Model (Cocco, Gomes and Maenhout 2005 without housing or mortality): work 25-64, retire 65-90 on 0.69 x permanent
 income at 64; CRRA utility, beta 0.96; riskless return 2%, stock excess return 4% with SD 15.7%, independent of
 labour income (the review's returns block finds no link between the extra losses and stock returns); no borrowing,
-no short sales. Solved on a grid normalized by permanent income (consumption and stock share by grid search); the
+no short sales. Solved on a grid normalized by permanent income (saving by the endogenous grid method, stock share on a 1-point grid); the
 jump state is the years since a jump (0-6). Welfare cost = share of consumption in every period and state the
 household would give up to remove the jump; stock shares are averages over 20,000 simulated lives.
 
@@ -264,6 +264,26 @@ def run(gamma, s2p, s2t, lam, d, mult=None, c_ret=0.0):
     return v, sh, inc
 
 
+AVG_SHARE = 0.07     # share of worker-years in industries with a large rise, men 1990-2022
+HIGH_SHARE = 0.25    # high-exposure career: a large rise in a quarter of two-year windows (see exposure_shares)
+
+
+def exposure_shares():
+    """How often men's industries had a large rise, 1990-2022: the share of each man's two-year windows (origin
+    industry at t-2) with a rise of 0.3+ points, for men with 5+ windows; and the share of windows with a large rise in
+    the industry at the 90th percentile of worker-years. Sizes the high-exposure career."""
+    W, Gx, H = A.prepare_all()
+    D = H[H["t"].between(1990, 2022) & H["dx_sw"].notna()]
+    big = (D["dx_sw"] >= A.BIG).astype(float)
+    P = big.groupby(D["person_id"]).agg(["size", "mean"])
+    sh = P.loc[P["size"] >= 5, "mean"]
+    ind = big.groupby(D["bea_code_m2"]).agg(["size", "mean"]).sort_values("mean")
+    cum = (ind["size"] / ind["size"].sum()).cumsum()
+    return {"all": float(big.mean()), "p50": float(sh.quantile(.5)), "p75": float(sh.quantile(.75)),
+            "p90": float(sh.quantile(.9)), "p95": float(sh.quantile(.95)),
+            "top10": float(sh[sh >= sh.quantile(.9)].mean()), "ind90": float(ind["mean"][cum >= 0.9].iloc[0])}
+
+
 def main():
     hh = json.load(open(os.path.join(ROOT, "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
     s2p, s2t = hh["s2_perm"], hh["s2_trans"]
@@ -293,10 +313,13 @@ def main():
     nW = AR - A0
     once40 = np.zeros(nW)
     once40[40 - A0] = 1.0
-    every = np.full(nW, p_big / 2)                    # annual hazard: the two-year probability spread as half a year
-    every2 = np.zeros(nW)
-    every2[1::2] = p_big                              # calendar episodes: a large rise in every other year (26, 28, ...)
-    avg = np.full(nW, p_big / 2 * 0.07)               # annual rate x 7% of worker-years in large-rise industries
+    # exposure over a career: annual hazard = the two-year probability spread as half a year, times the share of
+    # two-year windows a worker spends in an industry with a large rise
+    ex_ = exposure_shares()
+    for k_, v_ in ex_.items():
+        A.put(f"jump.exp.{k_}", v_ * 100, k=1)
+    avg = np.full(nW, p_big / 2 * AVG_SHARE)          # average exposure: 7% of worker-years in large-rise industries
+    high = np.full(nW, p_big / 2 * HIGH_SHARE)        # high-exposure career: large rises in a quarter of windows
     put = A.put
     REC, LAST, ORD = hpath + (0.0,), hpath + (hpath[2],), opath + (opath[2],)
     # historical-risk overlap (review item 3.3): how much transitory and permanent variance the jump adds at the
@@ -305,16 +328,16 @@ def main():
     s2p_net, s2t_net = s2p - dp_, s2t - dt_
     put("jump.avg.add_s2t", dt_, k=5), put("jump.avg.add_s2p", dp_, k=5)
     put("jump.avg.add_s2t_pct", dt_ / s2t * 100, k=2), put("jump.avg.add_s2p_pct", dp_ / s2p * 100, k=2)
-    dte, dpe = jump_log_moments(every, LAST)
-    put("jump.every.add_s2t", dte, k=5), put("jump.every.add_s2p", dpe, k=5)
-    put("jump.every.add_s2t_pct", dte / s2t * 100, k=1), put("jump.every.add_s2p_pct", dpe / s2p * 100, k=1)
+    dte, dpe = jump_log_moments(high, LAST)
+    put("jump.high.add_s2t", dte, k=5), put("jump.high.add_s2p", dpe, k=5)
+    put("jump.high.add_s2t_pct", dte / s2t * 100, k=1), put("jump.high.add_s2p_pct", dpe / s2p * 100, k=1)
     # scenarios: name, lam, depth path, income multiplier, return dependence, (s2p, s2t)
     base_v = (s2p, s2t)
     scen = [("none", np.zeros(nW), (0, 0, 0, 0), None, 0.0, base_v),
             ("once40", once40 * p_big, REC, None, 0.0, base_v), ("once40_lasting", once40 * p_big, LAST, None, 0.0, base_v),
             ("once40_ordinary", once40 * p_big, ORD, None, 0.0, base_v),
-            ("avg", avg, LAST, None, 0.0, base_v), ("every", every, LAST, None, 0.0, base_v),
-            ("every_ordinary", every, ORD, None, 0.0, base_v), ("every2", every2, LAST, None, 0.0, base_v),
+            ("avg", avg, LAST, None, 0.0, base_v), ("avg_ordinary", avg, ORD, None, 0.0, base_v),
+            ("high", high, LAST, None, 0.0, base_v), ("high_ordinary", high, ORD, None, 0.0, base_v),
             ("once40_low", once40 * p_cen, LAST, None, 0.0, base_v), ("avg_low", avg * mult, LAST, None, 0.0, base_v),
             ("once40_mm", once40 * p_mm, mpath + (mpath[2],), None, 0.0, base_v),
             ("none_net", np.zeros(nW), (0, 0, 0, 0), None, 0.0, (s2p_net, s2t_net)),
@@ -329,7 +352,7 @@ def main():
             scen.append((f"grid.{pn}.{qn}", once40 * pv, qd, None, 0.0, base_v))
     # deterministic and mean-preserving versions (review item 7.2)
     for nm, lam, d in [("once40_lasting", once40 * p_big, LAST), ("once40_ordinary", once40 * p_big, ORD),
-                       ("every", every, LAST), ("every_ordinary", every, ORD)]:
+                       ("high", high, LAST), ("high_ordinary", high, ORD)]:
         f = jump_factor(lam, d)
         scen.append((f"{nm}.det", np.zeros(nW), (0, 0, 0, 0), f, 0.0, base_v))
         scen.append((f"{nm}.mp", lam, d, 1 / f, 0.0, base_v))
@@ -337,7 +360,7 @@ def main():
     for c in (0.5, -0.5):
         tag = "neg" if c > 0 else "pos"
         scen.append((f"once40_lasting.ret{tag}", once40 * p_big, LAST, None, c, base_v))
-        scen.append((f"every.ret{tag}", every, LAST, None, c, base_v))
+        scen.append((f"high.ret{tag}", high, LAST, None, c, base_v))
     put("jump.p_big", p_big * 100)
     put("jump.p_alt", p_alt * 100)
     put("jump.p_stress", P_STRESS * 100, k=1)
@@ -386,9 +409,9 @@ def main():
         ALPHAS = np.round(np.arange(0, 1 + 1e-9, step), 4)
         r = {nm: run(5, s2p, s2t, lam, d) for nm, lam, d in [("none", np.zeros(nW), (0, 0, 0, 0)),
                                                              ("once40_lasting", once40 * p_big, LAST),
-                                                             ("every", every, LAST), ("every_ordinary", every, ORD)]}
+                                                             ("high", high, LAST), ("high_ordinary", high, ORD)]}
         tag = f"{int(round(step * 100)):02d}"
-        for nm in ("once40_lasting", "every", "every_ordinary"):
+        for nm in ("once40_lasting", "high", "high_ordinary"):
             put(f"jump.conv{tag}.{nm}.cost", (1 - (r[nm][0] / r["none"][0]) ** (1 / (1 - 5))) * 100, k=2)
             for age in (30, 45, 60):
                 put(f"jump.conv{tag}.{nm}.share{age}", r[nm][1][age - A0] * 100, k=1)
@@ -421,8 +444,8 @@ def main():
         "intended_use": ("INCREMENTAL risk on top of baseline_1969_2022, whose variances already contain historical "
                          "technology episodes. For a scenario at the historical average exposure use the "
                          "net_baseline_for_decomposition variances instead (baseline + average-exposure jump then "
-                         "reproduces the historical variance decomposition); for heavier exposure add only the excess "
-                         "over the historical average."),
+                         "reproduces the historical variance decomposition); for a high-exposure career add only the "
+                         "excess over the historical average."),
         "target_population": "men aged 25-60 in private industries, PSID SRC (original representative) sample, earnings above $2,000 of 1992",
         "earnings_horizon": "two-year change in relative log earnings, t to t+2; industry = job held before the window (t-2)",
         "exposure_measure": ("BEA software investment / gross output of the origin industry, rise over t-2..t, nominal, "
@@ -443,15 +466,22 @@ def main():
                           f"PSID slope in the denominator is itself imprecise. The pooled interval includes zero. Same "
                           f"depth and recovery path as the main case."),
         },
-        "share_of_worker_years_with_large_rise_1990_2022": 0.07,
+        "share_of_worker_years_with_large_rise_1990_2022": AVG_SHARE,
+        "high_exposure_share_of_windows": HIGH_SHARE,
+        "exposure_distribution_1990_2022": {
+            "men_with_5plus_windows_share_in_large_rise_industries": {"p50": round(ex_["p50"], 3), "p75": round(ex_["p75"], 3),
+                                                                      "p90": round(ex_["p90"], 3), "p95": round(ex_["p95"], 3),
+                                                                      "top_decile_mean": round(ex_["top10"], 3)},
+            "industry_share_at_90th_percentile_of_worker_years": round(ex_["ind90"], 3)},
         "how_applied_in_report_model": ("extra_jump_probability_per_large_rise is per two-year window. 'one large rise at "
                                         "40' applies it once, in the year the worker turns 40 (income falls from 41). "
-                                        "'repeated-exposure stress test (annual hazard)' applies half of it in each year "
-                                        "with no jump under way, ages 25-63; 'calendar episodes' applies the full "
-                                        "probability every other year (ages 26, 28, ...). In both a new jump cannot start "
-                                        "during the six years of an earlier one, so neither is an upper bound. 'average "
-                                        "exposure' multiplies the annual rate by 0.07. A lasting part still under way at "
-                                        "retirement is applied to the pension."),
+                                        "Career exposure applies an annual hazard of half of it times the share of "
+                                        "two-year windows spent in an industry with a large rise, in each year from 25 to "
+                                        "63 with no jump under way (a new jump cannot start during the six years of an "
+                                        f"earlier one): 'average exposure' uses {AVG_SHARE} (the share of worker-years in "
+                                        f"large-rise industries, 1990-2022), 'high-exposure career' {HIGH_SHARE} (about "
+                                        "the 90th-95th percentile of men's own careers). A lasting part still under way "
+                                        "at retirement is applied to the pension."),
         "household_income_depth_log_points": {"years_1_2": round(float(hpath[0]), 1), "years_3_4": round(float(hpath[1]), 1),
                                               "years_5_6": round(float(hpath[2]), 1)},
         "depth_identification": ("The depths are ratios of regression effects (effect on loss x change / effect on the "

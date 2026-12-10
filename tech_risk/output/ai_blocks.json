@@ -12,8 +12,8 @@
   "note": "backfilled from file modification time (run before provenance was recorded)"
  },
  "cgmeq": {
-  "at": "2026-12-10T03:57:37Z",
-  "commit": "b6fc5e5",
+  "at": "2026-12-10T13:00:10Z",
+  "commit": "4e9a1ba",
   "nboot": 9999,
   "panel": "worker_panel.csv",
   "script": "ai_cgm_equiv.py",
@@ -100,8 +100,8 @@
   "note": "backfilled from file modification time (run before provenance was recorded)"
  },
  "jump": {
-  "at": "2026-12-10T11:39:04Z",
-  "commit": "8423671",
+  "at": "2026-12-10T13:15:08Z",
+  "commit": "4e9a1ba",
   "nboot": 9999,
   "panel": "worker_panel.csv",
   "script": "ai_jump.py",

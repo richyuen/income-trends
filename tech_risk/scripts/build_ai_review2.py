@@ -118,14 +118,14 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
     # ---- life-cycle checks
     rows = []
     for nm, lab in [("once40_lasting", "One large rise at 40, PSID path lasting"), ("once40_ordinary", "One large rise at 40, ordinary-loss path"),
-                    ("every", "Repeated exposure (annual hazard), PSID path"), ("every_ordinary", "Repeated exposure, ordinary-loss path")]:
+                    ("high", "High-exposure career, PSID path lasting"), ("high_ordinary", "High-exposure career, ordinary-loss path")]:
         for g in (5, 10):
             rows.append([td(f"{lab}, risk aversion {g}"), td(V[f"jump_g{g}_{nm}_cost"]), td(V[f"jump_g{g}_{nm}_det_cost"]),
                          td(V[f"jump_g{g}_{nm}_mp_cost"]), td(V[f"jump_g{g}_{nm}_incloss"])])
     B["tab_meanrisk"] = table(["Scenario", "Jump as estimated (lower mean + risk)", "Deterministic loss of the same expected size (mean only)",
                                "Mean-preserving jump (risk only)", "Expected income lost, % (PV)"], rows)
     rows = []
-    for nm, lab in [("once40_lasting", "One large rise at 40, PSID path lasting"), ("every", "Repeated exposure, PSID path")]:
+    for nm, lab in [("once40_lasting", "One large rise at 40, PSID path lasting"), ("high", "High-exposure career, PSID path lasting")]:
         rows.append([td(lab), td(V[f"jump_g5_{nm}_cost"]), td(V[f"jump_g5_{nm}_retneg_cost"]), td(V[f"jump_g5_{nm}_retpos_cost"]),
                      td(f"{V[f'jump_g5_{nm}_share45']} / {V[f'jump_g5_{nm}_retneg_share45']} / {V[f'jump_g5_{nm}_retpos_share45']}")])
     B["tab_retdep"] = table(["Scenario (risk aversion 5)", "Independent of stock returns", "Jumps likelier after bad stock years",
@@ -156,13 +156,18 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
         labs = {"rec": "PSID path, regained after six years", "last": "PSID path, six-year loss lasts",
                 "ord": "Ordinary-loss path, lasts"}
         v5 = lambda k: f(e(k), 5)
+        v6 = lambda k: f(e(k), 6)
+        for nm in ("rec", "last", "ord"):
+            kk = [e(f"cgmeq.g{g}.{c}.{nm}.scale") for g in (5, 10) for c in ("avg", "high")]
+            V[f"d_cgmeq_car_{nm}_lo"], V[f"d_cgmeq_car_{nm}_hi"] = f(min(kk), 2), f(max(kk), 2)
         rows = []
         for nm in ("rec", "last", "ord"):
             rows.append([td(labs[nm]), td(f"{v5(f'cgmeq.once.{nm}.dvp')} / {V[f'cgmeq_once_{nm}_mp']}"),
                          td(f"{v5(f'cgmeq.once.{nm}.dvt12')} / {V[f'cgmeq_once_{nm}_mt12']}"),
                          td(f"{v5(f'cgmeq.once.{nm}.dvt34')} / {V[f'cgmeq_once_{nm}_mt34']}"),
                          td(f"{v5(f'cgmeq.once.{nm}.dvt56')} / {V[f'cgmeq_once_{nm}_mt56']}"),
-                         td(f"{v5(f'cgmeq.every.{nm}.dvt')} ({V[f'cgmeq_every_{nm}_dvt_pct']}%) / {v5(f'cgmeq.every.{nm}.dvp')} ({V[f'cgmeq_every_{nm}_dvp_pct']}%)")])
+                         *[td(f"{v6(f'cgmeq.{c}.{nm}.dvt')} ({V[f'cgmeq_{c}_{nm}_dvt_pct']}%) / {v6(f'cgmeq.{c}.{nm}.dvp')} ({V[f'cgmeq_{c}_{nm}_dvp_pct']}%)")
+                           for c in ("avg", "high")]])
         gaps = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) for g in (5, 10) for nm in ("rec", "last", "ord")]
         rel = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) / e(f"cgmeq.g{g}.once.{nm}.jump_cost") * 100
                for g in (5, 10) for nm in ("rec", "last", "ord")]
@@ -172,9 +177,10 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
         V["d_cgmeq_once_k_lo"], V["d_cgmeq_once_k_hi"] = f(min(ks), 1), f(max(ks), 1)
         B["tab_cgmeq"] = table(["Persistence path", "One rise at 40: permanent shock at the rise, extra variance / mean drop %",
                                 "Transitory, ages 41-42: extra variance a year / mean drop %", "Ages 43-44", "Ages 45-46",
-                                "Repeated exposure: extra transitory / permanent variance a year (% of baseline)"], rows)
+                                "Average exposure: extra transitory / permanent variance a year (% of baseline)",
+                                "High-exposure career: the same"], rows)
         rows = []
-        for kind, kl in (("once", "One large rise at 40"), ("every", "Repeated exposure")):
+        for kind, kl in (("once", "One large rise at 40"), ("avg", "Average exposure"), ("high", "High-exposure career")):
             for nm in ("rec", "last", "ord"):
                 r = [td(f"{kl}; {labs[nm] if labs[nm].startswith('PSID') else labs[nm][0].lower() + labs[nm][1:]}")]
                 for g in (5, 10):
@@ -186,14 +192,14 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
                                  "CGM-equivalent (10)", "Scale factor (10)"], rows)
     rows = []
     for step in ("10", "05", "02"):
-        rows.append([td(f"{int(step)}% steps"), td(V[f"jump_conv{step}_once40_lasting_cost"]), td(V[f"jump_conv{step}_every_cost"]),
-                     td(V[f"jump_conv{step}_every_ordinary_cost"]),
+        rows.append([td(f"{int(step)}% steps"), td(V[f"jump_conv{step}_once40_lasting_cost"]), td(V[f"jump_conv{step}_high_cost"]),
+                     td(V[f"jump_conv{step}_high_ordinary_cost"]),
                      td(f"{V[f'jump_conv{step}_none_share30']} / {V[f'jump_conv{step}_none_share45']} / {V[f'jump_conv{step}_none_share60']}")])
-    rows.append([td(f"{V['jump_alpha_step']}% steps (used)"), td(V["jump_g5_once40_lasting_cost"]), td(V["jump_g5_every_cost"]),
-                 td(V["jump_g5_every_ordinary_cost"]),
+    rows.append([td(f"{V['jump_alpha_step']}% steps (used)"), td(V["jump_g5_once40_lasting_cost"]), td(V["jump_g5_high_cost"]),
+                 td(V["jump_g5_high_ordinary_cost"]),
                  td(f"{V['jump_g5_none_share30']} / {V['jump_g5_none_share45']} / {V['jump_g5_none_share60']}")])
-    B["tab_conv"] = table(["Stock-share grid", "Cost: one rise at 40, lasting, %", "Cost: repeated, PSID path, %",
-                           "Cost: repeated, ordinary path, %", "Stock share with no jump at 30 / 45 / 60, %"], rows)
+    B["tab_conv"] = table(["Stock-share grid", "Cost: one rise at 40, lasting, %", "Cost: high-exposure career, PSID path, %",
+                           "Cost: high-exposure career, ordinary path, %", "Stock share with no jump at 30 / 45 / 60, %"], rows)
     V["d_ret_ind_ci"] = f(1.96 * se("ret.w.ind_diff"), 1)
     V["d_net_avg_vs_hist5"] = f(e("jump.g5.avg_net.vs_hist"), 2)
     V["d_net_avg_vs_hist10"] = f(e("jump.g10.avg_net.vs_hist"), 2)

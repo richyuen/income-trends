@@ -13,8 +13,8 @@ ai_jump.py, and a welfare-equivalent scale factor for each:
    fading part (statistical match). CGM transitory shocks
    are independent from year to year, while the jump's fading loss stays on the same household for six years, so this
    match understates the jump's risk.
-2. Repeated exposure ('every'): a worker in an industry with a large rise in every two-year window (annual hazard p/2,
-   the report's repeated-exposure stress test). The extra variances are what the Carroll-Samwick estimator of the
+2. Career exposure ('avg', 'high'): annual hazard p/2 times the share of two-year windows spent in an industry with
+   a large rise (ai_jump.AVG_SHARE = average exposure, ai_jump.HIGH_SHARE = high-exposure career). The extra variances are what the Carroll-Samwick estimator of the
    baseline (variance of d-year differences regressed on d) reports for the jump process alone, ai_jump.jump_log_moments;
    the mean is the jump's mean log loss by age, split into its lasting (permanent) and fading (transitory) parts.
 
@@ -181,7 +181,7 @@ def main():
     nW = J.AR - J.A0
     once40 = np.zeros(nW)
     once40[40 - J.A0] = 1.0
-    every = np.full(nW, p / 2)
+    CAREER = {"avg": np.full(nW, p / 2 * J.AVG_SHARE), "high": np.full(nW, p / 2 * J.HIGH_SHARE)}
     T = J.AD - J.A0
     Z = np.zeros(T)
     put = A.put
@@ -196,13 +196,14 @@ def main():
         for h, j in (("12", 0), ("34", 2), ("56", 4)):
             put(f"cgmeq.once.{nm}.dvt{h}", ex[1][i0 + j], k=5)
             put(f"cgmeq.once.{nm}.mt{h}", -ex[3][i0 + j] * 100, k=2)
-        dvp, dvt, mp, mt, dt, dp = every_map(every, d)
-        maps[("every", nm)] = (dvp, dvt, mp, mt)
-        put(f"cgmeq.every.{nm}.dvt", dt, k=5)
-        put(f"cgmeq.every.{nm}.dvp", dp, k=5)
-        put(f"cgmeq.every.{nm}.dvt_pct", dt / s2t * 100, k=1)
-        put(f"cgmeq.every.{nm}.dvp_pct", dp / s2p * 100, k=1)
-        put(f"cgmeq.every.{nm}.mloss45", -(mp[:45 - J.A0].sum() + mt[45 - J.A0 - 1]) * 100, k=2)
+        for kind, lam in CAREER.items():
+            dvp, dvt, mp, mt, dt, dp = every_map(lam, d)
+            maps[(kind, nm)] = (dvp, dvt, mp, mt)
+            put(f"cgmeq.{kind}.{nm}.dvt", dt, k=6)
+            put(f"cgmeq.{kind}.{nm}.dvp", dp, k=6)
+            put(f"cgmeq.{kind}.{nm}.dvt_pct", dt / s2t * 100, k=2)
+            put(f"cgmeq.{kind}.{nm}.dvp_pct", dp / s2p * 100, k=2)
+            put(f"cgmeq.{kind}.{nm}.mloss45", -(mp[:45 - J.A0].sum() + mt[45 - J.A0 - 1]) * 100, k=2)
     put("cgmeq.s2p", s2p, k=4), put("cgmeq.s2t", s2t, k=4)
     for gamma in (5, 10):
         pol0, W0 = solve_cgm(gamma, s2p, s2t, Z, Z, Z, Z)
@@ -211,7 +212,7 @@ def main():
         vj0 = J.run(gamma, s2p, s2t, np.zeros(nW), (0, 0, 0, 0))[0]
         put(f"cgmeq.g{gamma}.base_check", (v0 / vj0 - 1) * 100, k=4)
         for (kind, nm), ex in maps.items():
-            lam = once40 * p if kind == "once" else every
+            lam = once40 * p if kind == "once" else CAREER[kind]
             vj = J.run(gamma, s2p, s2t, lam, PATHS[nm])[0]
             cj = (1 - (vj / vj0) ** (1 / (1 - gamma))) * 100
             pol, W = solve_cgm(gamma, s2p, s2t, *ex)
@@ -240,7 +241,7 @@ def write_json():
     blk = {"what": ("Normal (CGM) stand-in for the jump: extra shock variances (log units) and mean drops (% of income) "
                     "for a worker whose industry has a large software rise, on top of the baseline s2_perm and "
                     "s2_trans. Expected income equals the jump's."),
-           "one_rise": {}, "repeated_exposure": {},
+           "one_rise": {}, "average_exposure": {}, "high_exposure_career": {},
            "welfare_scale_factor": ("multiply the extra variances by this (expected income unchanged) for the CGM "
                                     "model to cost the same as the jump; risk aversion 5 and 10"),
            "source": "tech_risk/scripts/ai_cgm_equiv.py, tech_risk/output/ai_est_cgmeq.csv"}
@@ -255,12 +256,15 @@ def write_json():
             "transitory_years_5_6": {"extra_variance_per_year": round(float(E[f"cgmeq.once.{nm}.dvt56"]), 6),
                                      "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mt56"]), 3)},
             "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.once.{nm}.scale"]), 2) for g in (5, 10)}}
-        blk["repeated_exposure"][lab] = {
-            "extra_transitory_variance_per_year": round(float(E[f"cgmeq.every.{nm}.dvt"]), 6),
-            "extra_permanent_variance_per_year": round(float(E[f"cgmeq.every.{nm}.dvp"]), 6),
-            "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.every.{nm}.scale"]), 2) for g in (5, 10)},
-            "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age "
-                    "as for the jump (see ai_cgm_equiv.every_map)"}
+        for kind, bk, sh in (("avg", "average_exposure", "share_of_worker_years_with_large_rise_1990_2022"),
+                             ("high", "high_exposure_career", "high_exposure_share_of_windows")):
+            blk[bk][lab] = {
+                "extra_transitory_variance_per_year": round(float(E[f"cgmeq.{kind}.{nm}.dvt"]), 7),
+                "extra_permanent_variance_per_year": round(float(E[f"cgmeq.{kind}.{nm}.dvp"]), 7),
+                "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.{kind}.{nm}.scale"]), 2)
+                                         for g in (5, 10)},
+                "note": (f"annual hazard = half the per-rise probability x {sh} (top-level key) in each year from 25 to "
+                         "63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)")}
     spec["cgm_equivalent"] = blk
     json.dump(spec, open(fn, "w"), indent=1)
 
