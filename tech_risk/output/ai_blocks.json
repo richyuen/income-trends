@@ -11,6 +11,14 @@
   "at": "2026-12-09T23:29:51Z",
   "note": "backfilled from file modification time (run before provenance was recorded)"
  },
+ "cgmeq": {
+  "at": "2026-12-10T03:57:37Z",
+  "commit": "b6fc5e5",
+  "nboot": 9999,
+  "panel": "worker_panel.csv",
+  "script": "ai_cgm_equiv.py",
+  "worker_controls": true
+ },
  "checks": {
   "at": "2026-12-09T23:29:51Z",
   "note": "backfilled from file modification time (run before provenance was recorded)"
@@ -60,8 +68,8 @@
   "note": "backfilled from file modification time (run before provenance was recorded)"
  },
  "gauss": {
-  "at": "2026-12-10T02:06:10Z",
-  "commit": "ee8315d",
+  "at": "2026-12-10T11:41:46Z",
+  "commit": "8423671",
   "nboot": 9999,
   "panel": "worker_panel.csv",
   "script": "ai_gauss.py",
@@ -92,8 +100,12 @@
   "note": "backfilled from file modification time (run before provenance was recorded)"
  },
  "jump": {
-  "at": "2026-12-10T00:14:01Z",
-  "note": "backfilled from file modification time (run before provenance was recorded)"
+  "at": "2026-12-10T11:39:04Z",
+  "commit": "8423671",
+  "nboot": 9999,
+  "panel": "worker_panel.csv",
+  "script": "ai_jump.py",
+  "worker_controls": true
  },
  "lehd": {
   "at": "2026-12-09T23:29:51Z",

@@ -1025,7 +1025,8 @@ def main():
 DEPS = {"dollars": ["recov", "sizeq", "dose", "mix"],
         "jump": ["hh", "dose", "recon_psid", "cps", "sipp", "mix"],
         "scenario": ["main", "dose"],
-        "gauss": ["hh", "dose", "recov"]}
+        "gauss": ["hh", "dose", "recov"],
+        "cgmeq": ["hh", "dose"]}
 
 
 def validate(html, E):

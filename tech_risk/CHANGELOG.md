@@ -2,6 +2,11 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Life-cycle model: EGM solver, normal-shock and CGM-equivalent versions (2026-12-10)
+- The life-cycle model (`ai_jump.py`) now solves saving by the endogenous grid method; the old grid search made welfare costs depend on the wealth grid (a test now checks grid invariance). All life-cycle numbers were rerun. One large rise at 40: 0.09 / 0.12 / 0.45% of consumption (recover / PSID lasting / ordinary path, risk aversion 5), 0.08 / 0.11 / 0.48% (risk aversion 10). Risk aversion 10 no longer looks much costlier for one episode (ordinary path 0.48%, earlier 2.63% was a grid artefact). Repeated-exposure stress test 2.21% (7.79% ordinary path; 9.84% at risk aversion 10).
+- `ai_gauss.py`: normal shock with the jump's log mean and variance. Same cost while losses are regained; 6% (risk aversion 5) and 15% (10) cheaper than the jump on the ordinary-loss path. Quantile-calibrated normal: 0.10% if gone after six years, 0.98% if the six-year spread lasts.
+- `ai_cgm_equiv.py`: extra permanent/transitory variance and mean drop that carry the jump in a standard CGM process (`cgm_equivalent` block in `dataset/tech_jump_scenario.json`), with welfare scale factors (one rise 1.5-3.1, gap at most 0.12 points; repeated exposure 0.54-1.88).
+
 ## Split-code fix (2026-12-08)
 An outside review found that PSID/Census industry codes that map to several BEA industries were assigned to one of them, and with tied weights the choice was unstable across rows (2,212 false industry switches). The panel now gives such a code a mixed pseudo-industry (`M70-717` etc., `psid/scripts/bea_mix.py`, `psid/tech/crosswalks/bea_mix.csv`) whose intensity is the crosswalk-weighted mean of its members' (6.5% of the sample windows). In the analysis scripts a mix is its own industry for ranks, terciles and dummies, and is clustered with its largest member (`tech_risk.ind_key`), so there are 76 industry clusters. Everything was rerun. Main changes:
 - R&D/sales large losses, spec A -6.15 -> -6.38 (t -2.5); B -3.9 -> -4.4 (t -3.2); E -7.3 -> -7.6; wild bootstrap p 0.043 -> 0.052; leave-one-out range -5.1 to -8.6. High vs low third gap 4.5 -> 4.7 (95% interval 1.8 to 7.6); in 2000-2022 alone the interval now just touches zero.

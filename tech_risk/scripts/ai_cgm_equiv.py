@@ -231,5 +231,41 @@ def main():
     A.flush("cgmeq")
 
 
+def write_json():
+    """Add the cgm_equivalent block to dataset/tech_jump_scenario.json from output/ai_est_cgmeq.csv (ai_jump.py keeps
+    it when it rewrites the file)."""
+    E = pd.read_csv(os.path.join(tr.OUT, "ai_est_cgmeq.csv")).set_index("key")["coef"]
+    fn = os.path.join(J.ROOT, "dataset", "tech_jump_scenario.json")
+    spec = json.load(open(fn))
+    blk = {"what": ("Normal (CGM) stand-in for the jump: extra shock variances (log units) and mean drops (% of income) "
+                    "for a worker whose industry has a large software rise, on top of the baseline s2_perm and "
+                    "s2_trans. Expected income equals the jump's."),
+           "one_rise": {}, "repeated_exposure": {},
+           "welfare_scale_factor": ("multiply the extra variances by this (expected income unchanged) for the CGM "
+                                    "model to cost the same as the jump; risk aversion 5 and 10"),
+           "source": "tech_risk/scripts/ai_cgm_equiv.py, tech_risk/output/ai_est_cgmeq.csv"}
+    for nm, lab in (("rec", "regained_after_six_years"), ("last", "psid_path_lasting"), ("ord", "ordinary_loss_path")):
+        blk["one_rise"][lab] = {
+            "permanent_shock_at_rise": {"extra_variance": round(float(E[f"cgmeq.once.{nm}.dvp"]), 6),
+                                        "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mp"]), 3)},
+            "transitory_years_1_2": {"extra_variance_per_year": round(float(E[f"cgmeq.once.{nm}.dvt12"]), 6),
+                                     "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mt12"]), 3)},
+            "transitory_years_3_4": {"extra_variance_per_year": round(float(E[f"cgmeq.once.{nm}.dvt34"]), 6),
+                                     "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mt34"]), 3)},
+            "transitory_years_5_6": {"extra_variance_per_year": round(float(E[f"cgmeq.once.{nm}.dvt56"]), 6),
+                                     "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mt56"]), 3)},
+            "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.once.{nm}.scale"]), 2) for g in (5, 10)}}
+        blk["repeated_exposure"][lab] = {
+            "extra_transitory_variance_per_year": round(float(E[f"cgmeq.every.{nm}.dvt"]), 6),
+            "extra_permanent_variance_per_year": round(float(E[f"cgmeq.every.{nm}.dvp"]), 6),
+            "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.every.{nm}.scale"]), 2) for g in (5, 10)},
+            "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age "
+                    "as for the jump (see ai_cgm_equiv.every_map)"}
+    spec["cgm_equivalent"] = blk
+    json.dump(spec, open(fn, "w"), indent=1)
+
+
 if __name__ == "__main__":
-    main()
+    if "--json" not in sys.argv:
+        main()
+    write_json()

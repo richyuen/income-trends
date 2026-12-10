@@ -128,6 +128,8 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
     for nm, lab in [("once40_lasting", "One large rise at 40, PSID path lasting"), ("every", "Repeated exposure, PSID path")]:
         rows.append([td(lab), td(V[f"jump_g5_{nm}_cost"]), td(V[f"jump_g5_{nm}_retneg_cost"]), td(V[f"jump_g5_{nm}_retpos_cost"]),
                      td(f"{V[f'jump_g5_{nm}_share45']} / {V[f'jump_g5_{nm}_retneg_share45']} / {V[f'jump_g5_{nm}_retpos_share45']}")])
+    B["tab_retdep"] = table(["Scenario (risk aversion 5)", "Independent of stock returns", "Jumps likelier after bad stock years",
+                             "Jumps likelier after good stock years", "Stock share at 45: indep. / bad / good, %"], rows)
     # ---- normal alternative to the jump (ai_gauss.py)
     if "gauss.p" in E.index:
         rows = []
@@ -136,6 +138,10 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
             for nm in ("rec", "last", "ord"):
                 rows.append([td(f"{labs[nm]}, risk aversion {g}"), td(V[f"gauss_g{g}_jump_{nm}_cost"]), td(V[f"gauss_g{g}_A_{nm}_cost"]),
                              td(V[f"gauss_g{g}_jump_{nm}_incloss"]), td(V[f"gauss_g{g}_A_{nm}_incloss"])])
+        for g in (5, 10):
+            jo, ao = e(f"gauss.g{g}.jump.ord.cost"), e(f"gauss.g{g}.A.ord.cost")
+            V[f"d_gauss_under{g}"] = f((jo - ao) / jo * 100, 0)
+        V["d_gauss_maxshare"] = f(max(abs(e(k)) for k in E.index if k.startswith("gauss.g") and k.endswith("dshare45")), 1)
         B["tab_gauss"] = table(["One large rise at 40", "Jump (3.3% chance of a deep loss)", "Normal shock, same mean and variance",
                                 "Expected income lost, %: jump", "Expected income lost, %: normal"], rows)
         rows = []
@@ -145,8 +151,39 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
                              td(V[f"gauss_g{g}_B_{nm}_incloss"]), td(V[f"gauss_g{g}_B_{nm}_dshare45"])])
         B["tab_gaussb"] = table(["Calibrated to the quantile effects", "Welfare cost, % of consumption", "Expected income lost, %",
                                  "Stock share at 45, change in pp"], rows)
-    B["tab_retdep"] = table(["Scenario (risk aversion 5)", "Independent of stock returns", "Jumps likelier after bad stock years",
-                             "Jumps likelier after good stock years", "Stock share at 45: indep. / bad / good, %"], rows)
+    # ---- CGM-equivalent shocks (ai_cgm_equiv.py)
+    if "cgmeq.p" in E.index:
+        labs = {"rec": "PSID path, regained after six years", "last": "PSID path, six-year loss lasts",
+                "ord": "Ordinary-loss path, lasts"}
+        v5 = lambda k: f(e(k), 5)
+        rows = []
+        for nm in ("rec", "last", "ord"):
+            rows.append([td(labs[nm]), td(f"{v5(f'cgmeq.once.{nm}.dvp')} / {V[f'cgmeq_once_{nm}_mp']}"),
+                         td(f"{v5(f'cgmeq.once.{nm}.dvt12')} / {V[f'cgmeq_once_{nm}_mt12']}"),
+                         td(f"{v5(f'cgmeq.once.{nm}.dvt34')} / {V[f'cgmeq_once_{nm}_mt34']}"),
+                         td(f"{v5(f'cgmeq.once.{nm}.dvt56')} / {V[f'cgmeq_once_{nm}_mt56']}"),
+                         td(f"{v5(f'cgmeq.every.{nm}.dvt')} ({V[f'cgmeq_every_{nm}_dvt_pct']}%) / {v5(f'cgmeq.every.{nm}.dvp')} ({V[f'cgmeq_every_{nm}_dvp_pct']}%)")])
+        gaps = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) for g in (5, 10) for nm in ("rec", "last", "ord")]
+        rel = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) / e(f"cgmeq.g{g}.once.{nm}.jump_cost") * 100
+               for g in (5, 10) for nm in ("rec", "last", "ord")]
+        ks = [e(f"cgmeq.g{g}.once.{nm}.scale") for g in (5, 10) for nm in ("rec", "last", "ord")]
+        V["d_cgmeq_once_gap_lo"], V["d_cgmeq_once_gap_hi"] = f(min(rel), 0), f(max(rel), 0)
+        V["d_cgmeq_once_gap_max"] = f(max(gaps), 2)
+        V["d_cgmeq_once_k_lo"], V["d_cgmeq_once_k_hi"] = f(min(ks), 1), f(max(ks), 1)
+        B["tab_cgmeq"] = table(["Persistence path", "One rise at 40: permanent shock at the rise, extra variance / mean drop %",
+                                "Transitory, ages 41-42: extra variance a year / mean drop %", "Ages 43-44", "Ages 45-46",
+                                "Repeated exposure: extra transitory / permanent variance a year (% of baseline)"], rows)
+        rows = []
+        for kind, kl in (("once", "One large rise at 40"), ("every", "Repeated exposure")):
+            for nm in ("rec", "last", "ord"):
+                r = [td(f"{kl}; {labs[nm] if labs[nm].startswith('PSID') else labs[nm][0].lower() + labs[nm][1:]}")]
+                for g in (5, 10):
+                    k = f"cgmeq.g{g}.{kind}.{nm}"
+                    r += [td(V[f"cgmeq_g{g}_{kind}_{nm}_jump_cost"]), td(V[f"cgmeq_g{g}_{kind}_{nm}_cgm_cost"]),
+                          td(f(e(f"{k}.scale"), 2) if np.isfinite(e(f"{k}.scale")) else "&gt;40")]
+                rows.append(r)
+        B["tab_cgmeqw"] = table(["Scenario", "Jump (5)", "CGM-equivalent (5)", "Scale factor (5)", "Jump (10)",
+                                 "CGM-equivalent (10)", "Scale factor (10)"], rows)
     rows = []
     for step in ("10", "05", "02"):
         rows.append([td(f"{int(step)}% steps"), td(V[f"jump_conv{step}_once40_lasting_cost"]), td(V[f"jump_conv{step}_every_cost"]),

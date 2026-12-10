@@ -64,5 +64,107 @@
  "correlation_with_stock_returns": "no reliable dependence found (ai_review.py returns block; the industry-return difference has a wide interval). Treated as independent as a baseline assumption; the report also runs jumps likelier after bad and after good stock years.",
  "precision": "depths and recovery are point estimates with wide intervals (ai_est_hh.csv; the recovery bootstrap sets are unbounded on the tested grid); PSID probability bootstrap p 0.002",
  "base_process": "baseline_1969_2022 / all in income_process_model.json (s2_perm, s2_trans)",
- "source_commit": "f10cc0e"
+ "source_commit": "8423671",
+ "cgm_equivalent": {
+  "what": "Normal (CGM) stand-in for the jump: extra shock variances (log units) and mean drops (% of income) for a worker whose industry has a large software rise, on top of the baseline s2_perm and s2_trans. Expected income equals the jump's.",
+  "one_rise": {
+   "regained_after_six_years": {
+    "permanent_shock_at_rise": {
+     "extra_variance": 0.0,
+     "mean_drop_pct": -0.0
+    },
+    "transitory_years_1_2": {
+     "extra_variance_per_year": 0.008872,
+     "mean_drop_pct": 1.355
+    },
+    "transitory_years_3_4": {
+     "extra_variance_per_year": 0.000651,
+     "mean_drop_pct": 0.439
+    },
+    "transitory_years_5_6": {
+     "extra_variance_per_year": 3.7e-05,
+     "mean_drop_pct": 0.111
+    },
+    "welfare_scale_factor": {
+     "risk_aversion_5": 2.15,
+     "risk_aversion_10": 2.27
+    }
+   },
+   "psid_path_lasting": {
+    "permanent_shock_at_rise": {
+     "extra_variance": 3.7e-05,
+     "mean_drop_pct": 0.111
+    },
+    "transitory_years_1_2": {
+     "extra_variance_per_year": 0.007757,
+     "mean_drop_pct": 1.245
+    },
+    "transitory_years_3_4": {
+     "extra_variance_per_year": 0.000377,
+     "mean_drop_pct": 0.328
+    },
+    "transitory_years_5_6": {
+     "extra_variance_per_year": 0.0,
+     "mean_drop_pct": -0.0
+    },
+    "welfare_scale_factor": {
+     "risk_aversion_5": 2.85,
+     "risk_aversion_10": 3.09
+    }
+   },
+   "ordinary_loss_path": {
+    "permanent_shock_at_rise": {
+     "extra_variance": 0.002116,
+     "mean_drop_pct": 0.749
+    },
+    "transitory_years_1_2": {
+     "extra_variance_per_year": 0.002249,
+     "mean_drop_pct": 0.598
+    },
+    "transitory_years_3_4": {
+     "extra_variance_per_year": 2.8e-05,
+     "mean_drop_pct": 0.074
+    },
+    "transitory_years_5_6": {
+     "extra_variance_per_year": 0.0,
+     "mean_drop_pct": -0.0
+    },
+    "welfare_scale_factor": {
+     "risk_aversion_5": 1.46,
+     "risk_aversion_10": 1.79
+    }
+   }
+  },
+  "repeated_exposure": {
+   "regained_after_six_years": {
+    "extra_transitory_variance_per_year": 0.007069,
+    "extra_permanent_variance_per_year": 0.000163,
+    "welfare_scale_factor": {
+     "risk_aversion_5": 0.54,
+     "risk_aversion_10": 0.61
+    },
+    "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+   },
+   "psid_path_lasting": {
+    "extra_transitory_variance_per_year": 0.006825,
+    "extra_permanent_variance_per_year": 0.000133,
+    "welfare_scale_factor": {
+     "risk_aversion_5": 0.92,
+     "risk_aversion_10": 1.1
+    },
+    "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+   },
+   "ordinary_loss_path": {
+    "extra_transitory_variance_per_year": 0.004047,
+    "extra_permanent_variance_per_year": 0.000868,
+    "welfare_scale_factor": {
+     "risk_aversion_5": 1.43,
+     "risk_aversion_10": 1.88
+    },
+    "note": "annual hazard = half the per-rise probability in each year with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+   }
+  },
+  "welfare_scale_factor": "multiply the extra variances by this (expected income unchanged) for the CGM model to cost the same as the jump; risk aversion 5 and 10",
+  "source": "tech_risk/scripts/ai_cgm_equiv.py, tech_risk/output/ai_est_cgmeq.csv"
+ }
 }

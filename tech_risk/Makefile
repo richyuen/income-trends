@@ -50,9 +50,12 @@ $(O)/ai_est_jump.csv ../dataset/tech_jump_scenario.json &: $(S)/ai_jump.py $(O)/
 $(O)/ai_est_gauss.csv: $(S)/ai_gauss.py $(S)/ai_jump.py $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_recov.csv
 	cd .. && $(PY) tech_risk/$(S)/ai_gauss.py
 
+$(O)/ai_est_cgmeq.csv: $(S)/ai_cgm_equiv.py $(S)/ai_jump.py $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv
+	cd .. && $(PY) tech_risk/$(S)/ai_cgm_equiv.py
+
 EST = $(wildcard $(O)/ai_est_*.csv)
 ai_change_report.html: $(S)/build_ai_report.py $(S)/build_ai_review2.py $(S)/ai_report_template.html $(EST) \
-                       $(O)/ai_est_dollars.csv $(O)/ai_est_jump.csv $(O)/ai_est_gauss.csv $(O)/ai_est_common.csv \
+                       $(O)/ai_est_dollars.csv $(O)/ai_est_jump.csv $(O)/ai_est_gauss.csv $(O)/ai_est_cgmeq.csv $(O)/ai_est_common.csv \
                        $(addprefix $(O)/ai_est_,$(addsuffix .csv,$(REV2)))
 	cd .. && $(PY) tech_risk/$(S)/build_ai_report.py
 

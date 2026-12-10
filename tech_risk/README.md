@@ -38,9 +38,12 @@ Environment: Python 3.13 with `requirements.txt` (`pip install -r tech_risk/requ
 | `scripts/ai_cps.py`, `ai_sipp.py`, `ai_reconcile.py`, `ai_stable.py`, `ai_lehd.py` | survey comparisons | `output/ai_est_{cps,sipp,recon_*,stable,lehd}.csv` |
 | `scripts/ai_jump.py` | life-cycle model: scenarios, probability x persistence grid, deterministic vs mean-preserving jump, return-dependent jump, grid convergence (`ALPHA_STEP`) | `output/ai_est_jump.csv`, `dataset/tech_jump_scenario.json` (schema `dataset/tech_jump_scenario.schema.json`) |
 | `scripts/ai_gauss.py` | normal-shock alternative to the jump (same mean and variance; quantile-calibrated), same model with several shock types | `output/ai_est_gauss.csv` |
+| `scripts/ai_cgm_equiv.py` | CGM-equivalent extra permanent/transitory variances and mean drops for the jump, and welfare scale factors (`--json` only rewrites the JSON block) | `output/ai_est_cgmeq.csv`, `cgm_equivalent` in `dataset/tech_jump_scenario.json` |
 | `scripts/build_ai_report.py` (+ `build_ai_review2.py`, `ai_report_template.html`) | fills `{v:key}` tokens from every `ai_est_*.csv`, numbers sections/tables/figures | `ai_change_report.html` |
 
 Provenance: each block run records time, script, git commit, bootstrap draws and panel build in `output/ai_blocks.json`. The build refuses to write the report if a token is unresolved, a value is `nan`, a derived block (dollars, jump) is older than its inputs, or the dollar and model probabilities disagree with their sources.
+
+Life-cycle solver: saving by the endogenous grid method (`ai_jump.egm_state`, shared by `ai_gauss.py` and `ai_cgm_equiv.py`), stock share on a 1-point grid; welfare costs do not depend on the cash grid (test). Until 2026-12-10 saving was a grid search, which made costs of a few tenths of a percent depend on the grid, risk aversion 10 most.
 
 Conventions: a band is `lo <= rise < hi` (flat = `-0.1 <= rise < 0.1`); the "large rise" coefficient compares 0.3+ rises with all other windows; RIF quantiles and densities come from the post-1990 reference windows; jump probabilities in the model are per year while no jump is active.
 
