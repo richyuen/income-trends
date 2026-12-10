@@ -301,15 +301,25 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     V["d_odepth"] = f(-e("sz.ord.depth"), 0)
     V["d_share_3070"] = f((e("sz.band.bin30") + e("sz.band.bin50")) / e("sz.band.loss30") * 100, 0)
     usd = lambda x: f"${x / 1000:,.0f}k" if x < 1e6 else f"${x / 1e6:.2f}m"
-    for k in ["pt.recovers", "pt.lasts", "ord.recovers", "ord.lasts"]:
+    # arithmetic check (review 2026-12-09): every expected cost = probability x present value of the current run
+    for k in ["band", "pt", "mm", "ord"]:
+        for q in ["recovers", "lasts"]:
+            pr = e("usd.p_mm") if k == "mm" else e("sw.loss30.band.rise30")
+            assert abs(e(f"usd.{k}.{q}.exp") - pr / 100 * e(f"usd.{k}.{q}.pv")) <= 0.01 * e(f"usd.{k}.{q}.exp") + 1, f"stale dollars {k}.{q}"
+    assert abs(e("usd.p") - e("sw.loss30.band.rise30")) < 1e-6, "dollars block older than the dose block"
+    for k in ["band.recovers", "band.lasts", "pt.recovers", "pt.lasts", "mm.recovers", "mm.lasts", "ord.recovers", "ord.lasts"]:
         for q in ["pv", "six", "exp"]:
             V[f"d_usd_{k.replace('.', '_')}_{q}"] = usd(e(f"usd.{k}.{q}")) if q != "exp" else f"${e(f'usd.{k}.{q}'):,.0f}"
         V[f"d_usd_{k.replace('.', '_')}_pct"] = f(e(f"usd.{k}.pct"), 0)
     V["d_earn_big"] = f"${e('sz.earn_med_big') / 1000:,.0f}k"
     V["d_age_big"] = f(e("sz.age_med_big"), 0)
     rows = []
-    for k, lab in [("pt.recovers", "Point-estimate path; nothing lost after six years"),
-                   ("pt.lasts", "Point-estimate path; the six-year loss lasts to 65"),
+    for k, lab in [("band.recovers", "Large-rise path (main); nothing lost after six years"),
+                   ("band.lasts", "Large-rise path (main); the six-year loss lasts to 65"),
+                   ("pt.recovers", "Slope path; nothing lost after six years"),
+                   ("pt.lasts", "Slope path; the six-year loss lasts to 65"),
+                   ("mm.recovers", "Moment-matched shock; nothing lost after six years"),
+                   ("mm.lasts", "Moment-matched shock; the six-year loss lasts to 65"),
                    ("ord.recovers", "Path of ordinary large losses; nothing lost after six years"),
                    ("ord.lasts", "Path of ordinary large losses; the six-year loss lasts to 65")]:
         kk = k.replace(".", "_")
@@ -586,16 +596,17 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     B["tab_hhpath"] = table(["Household income change from year t to", "Extra own-earnings losers (large rise vs flat)",
                              "Extra losers (slope)", "Ordinary large own-earnings losers"], rows)
     V["d_bl_lower"] = f((1 - e("sw.cut.30") / e("sw.loss30.band.rise30")) * 100, 0)
-    V["d_j10_drop30"] = f(e("jump.g10.none.share30") - e("jump.g10.every_ordinary.share30"), 0)
+    V["d_jump_p_year"] = f(e("jump.p_big") / 2, 2)               # annual hazard in a year with a large rise
+    V["d_jump_avg_p_year"] = f(e("jump.p_big") / 2 * 0.07, 3)    # 'avg': annual hazard x 7% of worker-years
+    V["d_jump_high_p_year"] = f(e("jump.p_big") / 2 * 0.25, 2)   # 'high': annual hazard x a quarter of windows
     V["d_hh_cushion"] = f((1 - e("hh.rise.loss") / e("hh.rise.loss_own")) * 100, 0)
-    V["d_jump_p_year"] = f(e("jump.p_big") / 2, 2)               # 'every' scenario: annual hazard while no jump is under way
-    V["d_jump_avg_p_year"] = f(e("jump.p_big") / 2 * 0.07, 3)    # 'avg' scenario: annual hazard x 7% of worker-years
     V["d_jump_low_avg_p_year"] = f(e("jump.low.p") / 2 * 0.07, 3)
     SC = [("once40", "One large rise at 40; recovers after six years"), ("once40_lasting", "One large rise at 40; the six-year loss lasts"),
           ("once40_ordinary", "One large rise at 40; recovers like ordinary losses"),
-          ("avg", f"Average exposure 1990-2022: {V['d_jump_avg_p_year']}% a year (7% of {V['d_jump_p_year']}%); lasting"),
-          ("every", f"<i>Repeated-exposure stress test:</i> {V['d_jump_p_year']}% a year whenever no jump is under way; lasting"),
-          ("every_ordinary", f"<i>Repeated-exposure stress test:</i> {V['d_jump_p_year']}% a year; ordinary-loss path"),
+          ("avg", f"Average exposure 1990-2022: {V['d_jump_avg_p_year']}% a year (7% of windows); lasting"),
+          ("avg_ordinary", f"Average exposure: {V['d_jump_avg_p_year']}% a year; ordinary-loss path"),
+          ("high", f"High-exposure career: {V['d_jump_high_p_year']}% a year (a quarter of windows); lasting"),
+          ("high_ordinary", f"High-exposure career: {V['d_jump_high_p_year']}% a year; ordinary-loss path"),
           ("once40_low", "<i>Low case:</i> one large rise at 40; probability scaled by the pooled surveys; lasting"),
           ("avg_low", f"<i>Low case:</i> average exposure ({V['d_jump_low_avg_p_year']}% a year); probability scaled by the pooled surveys; lasting")]
     rows = []
@@ -604,6 +615,8 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
                      td(f(e(f"jump.g5.{k}.share45") - e("jump.g5.none.share45"), 1, True)),
                      td(f(e(f"jump.g10.{k}.share45") - e("jump.g10.none.share45"), 1, True)),
                      td(f(e(f"jump.g10.{k}.share30") - e("jump.g10.none.share30"), 1, True))])
+    V["d_jump_maxshare"] = f(max(abs(e(f"jump.g{g}.{k}.share{a}") - e(f"jump.g{g}.none.share{a}"))
+                                 for k, _ in SC for g in (5, 10) for a in (30, 45, 60)), 0)
     B["tab_jump"] = table(["Scenario (household income jump)", "Expected income lost, % of PV of working-life income",
                            "Welfare cost, % of consumption (risk aversion 5)", "Welfare cost (risk aversion 10)",
                            "Stock share at 45, change in pp (5)", "Stock share at 45, change (10)", "Stock share at 30, change (10)"], rows)
@@ -995,6 +1008,8 @@ def main():
                            "Average rise (falls = 0), pts", "PSID, straight-line method, pp of all men"], rows)
 
     review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr)
+    import build_ai_review2
+    build_ai_review2.blocks(E, V, B, e, se, cc, pcell, table, td, f)
     html = open(TEMPLATE).read()
     html = re.sub(r"\{block:(\w+)\}", lambda m: B[m.group(1)], html)
     missing = sorted(set(re.findall(r"\{v:(\w+)\}", html)) - set(V))
@@ -1002,9 +1017,49 @@ def main():
         raise SystemExit(f"unknown value keys: {missing}")
     html = re.sub(r"\{v:(\w+)\}", lambda m: V[m.group(1)], html)
     html = number(html)
+    validate(html, E)
     with open(PAGE, "w") as fh:
         fh.write(html)
     print(f"wrote {PAGE} ({len(html) / 1e3:.0f} KB)")
+
+
+# Which estimate blocks read which (review 2026-12-09: catch stale downstream outputs). A block listed on the left must
+# have been written after every block on the right; output/ai_blocks.json records when each block was written.
+DEPS = {"dollars": ["recov", "sizeq", "dose", "mix"],
+        "jump": ["hh", "dose", "recon_psid", "cps", "sipp", "mix"],
+        "scenario": ["main", "dose"],
+        "gauss": ["hh", "dose", "recov"],
+        "cgmeq": ["hh", "dose"]}
+
+
+def validate(html, E):
+    """Refuse to write a page with unresolved tokens or missing numbers, a derived block older than its inputs, or
+    derived numbers that do not match their sources."""
+    import json
+    left = re.findall(r"\{(?:v|sec|tab|fig|block):\w+\}", html)
+    if left:
+        raise SystemExit(f"unresolved tokens: {sorted(set(left))[:10]}")
+    body = re.sub(r"<script.*?</script>", "", html, flags=re.S)
+    if re.search(r">[^<]*\bnan\b[^<]*<", body):
+        raise SystemExit("a number rendered as nan")
+    f = os.path.join(OUT, "ai_blocks.json")
+    if os.path.exists(f):
+        B = json.load(open(f))
+        for blk, ups in DEPS.items():
+            for u in ups:
+                if blk in B and u in B and B[blk]["at"] < B[u]["at"]:
+                    raise SystemExit(f"stale output: {blk} ({B[blk]['at']}) is older than its input {u} ({B[u]['at']}); rerun it")
+    e = lambda k: float(E.loc[k, "coef"])
+    close = lambda a, b, tol=0.011: abs(a - b) <= tol * max(1.0, abs(b))
+    checks = [("jump.p_big", e("sw.loss30.band.rise30")), ("jump.p_alt", e("sw.cut.30")), ("jump.p_mm", e("mx.own.pi")),
+              ("jump.hpath.0", -e("hh.band.path.2")), ("jump.hpath.1", -e("hh.band.path.4")), ("jump.hpath.2", -e("hh.band.path.6")),
+              ("usd.p", e("sw.loss30.band.rise30"))]
+    for k, v in checks:
+        if not close(e(k), v):
+            raise SystemExit(f"stale derived number {k}: {e(k)} vs source {v}")
+    J = json.load(open(os.path.join(os.path.dirname(TR), "dataset", "tech_jump_scenario.json")))
+    if not close(J["extra_jump_probability_per_large_rise"] * 100, e("sw.loss30.band.rise30"), 0.01):
+        raise SystemExit("dataset/tech_jump_scenario.json is older than the estimates; rerun ai_jump.py")
 
 
 if __name__ == "__main__":

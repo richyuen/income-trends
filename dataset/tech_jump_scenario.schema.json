@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Large-loss jump scenario for the household income process (tech_jump_scenario.json)",
+ "type": "object",
+ "required": ["description", "status", "intended_use", "target_population", "earnings_horizon", "exposure_measure",
+              "extra_jump_probability_per_large_rise", "comparison_baseline", "alternative_probabilities", "low_case",
+              "how_applied_in_report_model", "household_income_depth_log_points", "depth_identification",
+              "after_six_years", "ordinary_large_loss_path_for_comparison", "scenario_grid",
+              "net_baseline_for_decomposition", "correlation_with_stock_returns", "base_process", "source_commit"],
+ "properties": {
+  "extra_jump_probability_per_large_rise": {"type": "number", "minimum": 0, "maximum": 1,
+    "description": "Extra probability of a large (30+ log point) two-year loss after a large software rise (0.3+ points of sales over two years), against flat windows; per two-year window"},
+  "alternative_probabilities": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+  "low_case": {"type": "object", "required": ["extra_jump_probability_per_large_rise", "how_sized"]},
+  "household_income_depth_log_points": {"type": "object", "required": ["years_1_2", "years_3_4", "years_5_6"],
+    "additionalProperties": {"type": "number"}, "description": "Log points below the counterfactual, positive = loss"},
+  "ordinary_large_loss_path_for_comparison": {"type": "object", "required": ["years_1_2", "years_3_4", "years_5_6"]},
+  "moment_matched_alternative": {"type": "object"},
+  "net_baseline_for_decomposition": {"type": "object", "required": ["s2_perm", "s2_trans"]},
+  "share_of_worker_years_with_large_rise_1990_2022": {"type": "number"},
+  "scenario_grid": {"type": "object", "required": ["probabilities", "persistence"]},
+  "source_commit": {"type": "string"}
+ }
+}

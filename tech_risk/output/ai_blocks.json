@@ -1,0 +1,226 @@
+{
+ "alt": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "bargain": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "bea": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "cgmeq": {
+  "at": "2026-12-10T13:50:25Z",
+  "commit": "a5253cd",
+  "nboot": 9999,
+  "panel": "--means",
+  "script": "ai_cgm_equiv.py",
+  "worker_controls": true
+ },
+ "checks": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "common": {
+  "at": "2026-12-09T23:46:28Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "cps": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "ctl": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "cut": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "cycle": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "decomp": {
+  "at": "2026-12-09T23:53:43Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "dollars": {
+  "at": "2026-12-09T23:57:49Z",
+  "commit": "f10cc0e",
+  "nboot": 9999,
+  "panel": "worker_panel.csv",
+  "script": "ai_review.py",
+  "worker_controls": true
+ },
+ "dose": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "extra": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "gaps": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "gauss": {
+  "at": "2026-12-10T11:41:46Z",
+  "commit": "8423671",
+  "nboot": 9999,
+  "panel": "worker_panel.csv",
+  "script": "ai_gauss.py",
+  "worker_controls": true
+ },
+ "hh": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "holdout": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "hours": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "ident": {
+  "at": "2026-12-09T23:49:07Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "industry": {
+  "at": "2026-12-08T17:40:23Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "infer": {
+  "at": "2026-12-09T23:52:20Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "jump": {
+  "at": "2026-12-10T13:15:08Z",
+  "commit": "4e9a1ba",
+  "nboot": 9999,
+  "panel": "worker_panel.csv",
+  "script": "ai_jump.py",
+  "worker_controls": true
+ },
+ "lehd": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "lev": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "level": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "main": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "mix": {
+  "at": "2026-12-09T23:54:35Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "mom": {
+  "at": "2026-12-09T23:53:18Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "occ": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "persist": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "pt": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "recon_cps": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "recon_cps2": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "recon_psid": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "recov": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "returns": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "rev": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "rif": {
+  "at": "2026-12-09T23:48:36Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "sample": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "scenario": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "selfemp": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "sipp": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "size": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "sizeq": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "stable": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "swtype": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "timing": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "wave": {
+  "at": "2026-12-09T23:52:54Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "who": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "women": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ },
+ "work": {
+  "at": "2026-12-09T23:29:51Z",
+  "note": "backfilled from file modification time (run before provenance was recorded)"
+ }
+}

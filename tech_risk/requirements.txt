@@ -1,0 +1,7 @@
+# Versions the AI-report pipeline was last run with (2026-12-09), Python 3.13
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+scipy==1.18.1
+xlrd==2.0.2
+openpyxl==3.1.5
