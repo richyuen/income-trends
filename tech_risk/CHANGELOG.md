@@ -2,6 +2,9 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Section 11 wording (2026-12-10)
+- Stage 4 (quantiles) now says "upper tail of earnings changes", not "the top", and explains that the percentiles are of changes, not earnings levels: the extra large gains come mostly from the bottom earnings third, the extra large losses from both the bottom (about 55%) and top (about 40%) thirds (Richard's question).
+
 ## Third ChatGPT review (2026-12-10)
 - Summary and life-cycle text: household losses described as about half as frequent (not half as large); welfare costs labelled ex ante per exposed household; repeated exposure no longer described as repeated hits; headline ranges labelled (risk aversion 5, main calibration; moment-matched alternative larger); lifetime jump odds and the CGM route in the one-page summary; "main PSID estimates" for the worker-control statement; comparison against flat windows stated.
 - Section 41: welfare factors k apply to the 1-22 lag decomposition only (other lag ranges are statistical calibrations); calibrations named statistical variance (marginal variance for one rise, Carroll-Samwick decomposition for careers) and welfare.
