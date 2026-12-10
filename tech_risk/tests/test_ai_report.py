@@ -79,6 +79,27 @@ def test_multi_type_solver_matches_jump():
         J.ALPHAS = keep
 
 
+def test_welfare_cost_does_not_depend_on_asset_grid():
+    """The endogenous-grid solver gives the same welfare cost on a coarse and a much wider, finer cash grid."""
+    import ai_jump as J
+    keep = (J.ALPHAS, J.XG, J.AG)
+    J.ALPHAS = np.round(np.arange(0, 1 + 1e-9, 0.25), 4)
+    nW, T = J.AR - J.A0, J.AD - J.A0
+    lam = np.zeros(nW)
+    lam[15] = 0.05
+    costs = []
+    try:
+        for lo, top, n in ((1e-3, 80, 120), (1e-4, 800, 220)):
+            J.XG = np.concatenate([[1e-6], np.geomspace(lo, top, n)])
+            J.AG = np.concatenate([[0.0], np.geomspace(lo, top, n - 10)])
+            v0 = J.value25(J.solve(10, 0.015, 0.09, np.zeros(nW), (0, 0, 0, 0))[1], 0.09, 10)
+            v1 = J.value25(J.solve(10, 0.015, 0.09, lam, (50, 30, 25, 25))[1], 0.09, 10)
+            costs.append((1 - (v1 / v0) ** (1 / (1 - 10))) * 100)
+    finally:
+        J.ALPHAS, J.XG, J.AG = keep
+    assert abs(costs[0] - costs[1]) < 0.02 * max(abs(costs[1]), 0.05), costs
+
+
 def test_scenario_json_fields():
     J = json.load(open(os.path.join(ROOT, "dataset", "tech_jump_scenario.json")))
     for k in ("extra_jump_probability_per_large_rise", "comparison_baseline", "target_population", "earnings_horizon",

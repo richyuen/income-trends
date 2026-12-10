@@ -57,16 +57,10 @@ def solve_multi(gamma, s2p, s2t, lam, D, w):
     nT = len(D)
     K = 1 + 6 * nT
     st = lambda j, k: 1 + 6 * j + (k - 1)
-    u = lambda c: c ** (1 - gamma) / (1 - gamma)
-    inv = lambda v: ((1 - gamma) * v) ** (1 / (1 - gamma))
-    fwd = lambda x: x ** (1 - gamma) / (1 - gamma)
     W = np.tile(J.XG, (K, 1))
     pol = [None] * T
     pol[-1] = (np.tile(J.XG, (K, 1)), np.zeros((K, len(J.XG))))
     last = [np.exp(-d[3] / 100) for d in D]
-    cc = J.XG[:, None] - J.AG[None, :]
-    ok = cc > 0
-    uu = np.where(ok, u(np.where(ok, cc, 1.0)), -np.inf)
     for i in range(T - 2, -1, -1):
         age = J.A0 + i
         retired_next = age + 1 >= J.AR
@@ -89,24 +83,7 @@ def solve_multi(gamma, s2p, s2t, lam, D, w):
                     trans = [(1.0, st(j, k + 1), g * psi, wp, eps * fac(k + 1, D[j]), we)]
                 else:
                     trans = [(1.0, 0, g * psi * last[j], wp, eps, we)]
-            EV = np.zeros((len(J.ALPHAS), len(J.AG)))
-            for pr, kn, gg, gw, inc, iw in trans:
-                if pr <= 0:
-                    continue
-                xp = (J.AG[None, :, None, None, None] * Rp[:, None, :, None, None] / gg[None, None, None, :, None]
-                      + inc[None, None, None, None, :])
-                wv = np.interp(xp, J.XG, Wn[kn])
-                v = fwd(wv) * gg[None, None, None, :, None] ** (1 - gamma)
-                wt = wr[None, None, :, None, None] * gw[None, None, None, :, None] * iw[None, None, None, None, :]
-                EV += pr * (v * wt).sum(axis=(2, 3, 4))
-            tot = uu[None, :, :] + J.BETA * EV[:, None, :]
-            flat = tot.reshape(len(J.ALPHAS), len(J.XG) * len(J.AG))
-            best_al = flat.argmax(axis=0).reshape(len(J.XG), len(J.AG))
-            bestv = flat.max(axis=0).reshape(len(J.XG), len(J.AG))
-            ja = bestv.argmax(axis=1)
-            C[s] = J.XG - J.AG[ja]
-            AL[s] = J.ALPHAS[best_al[np.arange(len(J.XG)), ja]]
-            Wc[s] = inv(bestv[np.arange(len(J.XG)), ja])
+            C[s], AL[s], Wc[s] = J.egm_state(gamma, trans, pol[i + 1][0], Wn, Rp, zr, wr)
         W = Wc
         pol[i] = (C, AL)
     return pol, W
@@ -238,7 +215,6 @@ def main():
         LOSS[f"B.{nm}"] = incloss(40, 1.0, D, wz)
     for gamma in (5, 10):
         v0, sh0, inc0 = J.run(gamma, s2p, s2t, np.zeros(nW), (0, 0, 0, 0))
-        disc = (1 / J.RF) ** np.arange(1, len(inc0) + 1)
         def rec(key, v, sh, inc):
             put(f"gauss.g{gamma}.{key}.cost", (1 - (v / v0) ** (1 / (1 - gamma))) * 100, k=2)
             put(f"gauss.g{gamma}.{key}.incloss", LOSS[key], k=2)

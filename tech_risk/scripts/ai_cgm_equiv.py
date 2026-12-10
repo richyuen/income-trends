@@ -1,0 +1,235 @@
+"""CGM-equivalent permanent and transitory shocks for the software large-loss jump (Richard, 2026-12-10).
+
+A model that keeps the Cocco-Gomes-Maenhout income process (normal permanent and transitory shocks, no jump state) can
+carry the software risk as extra shock variance and a mean drop. Two mappings, each checked in the life-cycle model of
+ai_jump.py, and a welfare-equivalent scale factor for each:
+
+1. One large rise at 40 ('once'). The jump's household-income loss L_h (years 1-2, 3-4, 5-6 after the rise) splits
+   into a part that lasts (Lp: the six-year loss on lasting paths, 0 if it is regained) and a part that fades (L_h - Lp).
+   With probability p the household is hit. The CGM version gives every exposed household
+   - a permanent shock at the rise (income from 41) with extra log variance p (1 - p) Lp^2, and
+   - extra transitory log variance p (1 - p) (L_h - Lp)^2 at ages 41-46,
+   with the jump's expected income (level) at every age and the variance of its log loss split into a lasting and a
+   fading part (statistical match). CGM transitory shocks
+   are independent from year to year, while the jump's fading loss stays on the same household for six years, so this
+   match understates the jump's risk.
+2. Repeated exposure ('every'): a worker in an industry with a large rise in every two-year window (annual hazard p/2,
+   the report's repeated-exposure stress test). The extra variances are what the Carroll-Samwick estimator of the
+   baseline (variance of d-year differences regressed on d) reports for the jump process alone, ai_jump.jump_log_moments;
+   the mean is the jump's mean log loss by age, split into its lasting (permanent) and fading (transitory) parts.
+
+Welfare-equivalent scale: the factor k on the extra variances (expected income unchanged) at which the CGM model gives the same
+welfare cost as the jump, by risk aversion and persistence path. k = 1: the statistical match already prices the jump;
+k > 1: the jump's concentration in a few households (and, for mapping 1, its persistence) costs more than normal shocks
+of the same size.
+
+Usage: python3 -I tech_risk/scripts/ai_cgm_equiv.py  -> tech_risk/output/ai_est_cgmeq.csv
+"""
+import json
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import ai_changes as A  # noqa: E402
+import ai_jump as J  # noqa: E402
+import tech_risk as tr  # noqa: E402
+
+
+def solve_cgm(gamma, s2p, s2t, dvp, dvt, mp, mt):
+    """CGM model with age-specific extras. For transition i (income drawn at age A0+i+1): permanent shock log-normal with
+    variance s2p + dvp[i] and level mean exp(mp[i]); transitory with variance s2t + dvt[i] and level mean exp(mt[i]).
+    So scaling the extra variances keeps expected income unchanged. Retirement: KAPPA x
+    permanent income at 64. Returns policies and the transformed value at 25 (as ai_jump.solve with no jump)."""
+    G = np.exp(np.diff(J.profile()))
+    z5, w5 = J.nodes(5)
+    zr, wr = J.nodes(5)
+    Rp = J.RF + J.ALPHAS[:, None] * (J.MU + J.SIG * zr[None, :])
+    T = J.AD - J.A0 + 1
+    W = J.XG.copy()
+    pol = [None] * T
+    pol[-1] = (J.XG.copy(), np.zeros(len(J.XG)))
+    for i in range(T - 2, -1, -1):
+        age = J.A0 + i
+        if age + 1 >= J.AR:
+            gg, gw, inc, iw = np.ones(1), np.ones(1), np.ones(1) * J.KAPPA, np.ones(1)
+        else:
+            gg = G[i] * np.exp(np.sqrt(s2p + dvp[i]) * z5 - (s2p + dvp[i]) / 2 + mp[i])
+            inc = np.exp(np.sqrt(s2t + dvt[i]) * z5 - (s2t + dvt[i]) / 2 + mt[i])
+            gw, iw = w5, w5
+        C1, AL1, W1 = J.egm_state(gamma, [(1.0, 0, gg, gw, inc, iw)], pol[i + 1][0][None, :], W[None, :], Rp, zr, wr)
+        pol[i] = (C1, AL1)
+        W = W1
+    return pol, W
+
+
+def value_cgm(gamma, s2p, s2t, dvp, dvt, mp, mt):
+    _, W = solve_cgm(gamma, s2p, s2t, dvp, dvt, mp, mt)
+    return J.value25(W[None, :], s2t, gamma)
+
+
+def shares_cgm(pol, s2p, s2t, dvp, dvt, mp, mt, n=20000, seed=1):
+    rng = np.random.default_rng(seed)
+    G = np.exp(np.diff(J.profile()))
+    T = J.AD - J.A0 + 1
+    x = np.exp(np.sqrt(s2t) * rng.standard_normal(n) - s2t / 2)
+    out = []
+    for i in range(T - 1):
+        C, AL = pol[i]
+        c = np.interp(x, J.XG, C)
+        al = np.interp(x, J.XG, AL)
+        a = np.maximum(x - c, 0)
+        out.append(al[a > 0].mean() if (a > 0).any() else np.nan)
+        r = J.RF + al * (J.MU + J.SIG * rng.standard_normal(n))
+        if J.A0 + i + 1 < J.AR:
+            g = G[i] * np.exp(np.sqrt(s2p + dvp[i]) * rng.standard_normal(n) - (s2p + dvp[i]) / 2 + mp[i])
+            e = np.exp(np.sqrt(s2t + dvt[i]) * rng.standard_normal(n) - (s2t + dvt[i]) / 2 + mt[i])
+            x = a * r / g + e
+        else:
+            x = a * r + J.KAPPA
+    return np.array(out)
+
+
+def once_map(p, d, age=40):
+    """Mapping 1: extras by transition for one large rise at `age` (income from age+1), path d = (L2, L4, L6, Lp)."""
+    T = J.AD - J.A0
+    dvp, dvt, mp, mt = (np.zeros(T) for _ in range(4))
+    Lp = d[3] / 100
+    i0 = age + 1 - J.A0 - 1                                  # transition that draws income for age+1
+    Ep = 1 - p * (1 - np.exp(-Lp))                          # level mean of the lasting part
+    dvp[i0], mp[i0] = p * (1 - p) * Lp ** 2, np.log(Ep)
+    for k in range(1, 7):
+        Lh = [d[0], d[0], d[1], d[1], d[2], d[2]][k - 1] / 100
+        Et = 1 - p * (1 - np.exp(-Lh))                       # level mean of the whole loss at that age
+        dvt[i0 + k - 1], mt[i0 + k - 1] = p * (1 - p) * (Lh - Lp) ** 2, np.log(Et / Ep)
+    return dvp, dvt, mp, mt
+
+
+def jump_paths(lam, d, n=100000, seed=11):
+    """Simulated jump factor (working ages), split into the lasting part (accumulated lasting losses plus the lasting
+    part of a jump under way) and the rest, as in ai_jump.jump_log_moments. Returns the level mean of the lasting factor
+    and of the whole factor relative to it, by age."""
+    rng = np.random.default_rng(seed)
+    nW = J.AR - J.A0
+    dep = np.array([0.0] + [d[0], d[0], d[1], d[1], d[2], d[2]])
+    k, L = np.zeros(n, int), np.zeros(n)
+    perm, fade = np.zeros(nW), np.zeros(nW)
+    for i in range(nW):
+        tot = L + dep[k]
+        lastk = np.where(k > 0, d[3], 0.0)                   # the part of a current jump that will last
+        perm[i] = np.exp(-(L + lastk) / 100).mean()         # level mean of the lasting part
+        fade[i] = np.exp(-tot / 100).mean() / perm[i]        # level mean of the whole loss relative to it
+        hit = (k == 0) & (rng.random(n) < lam[i])
+        L = L + np.where(k == 6, d[3], 0.0)
+        k = np.where(k == 0, hit.astype(int), np.where(k < 6, k + 1, 0))
+    return perm, fade
+
+
+def every_map(lam, d):
+    """Mapping 2: Carroll-Samwick extras (same every year) and the jump's mean path for repeated exposure. The mean path
+    at working age a applies to the income drawn at a (transition a - A0 - 1); the permanent part enters as the change
+    in the mean lasting loss."""
+    T = J.AD - J.A0
+    dt, dp = J.jump_log_moments(lam, d)
+    perm, fade = jump_paths(lam, d)
+    nW = J.AR - J.A0
+    dvp, dvt, mp, mt = (np.zeros(T) for _ in range(4))
+    dvp[:nW - 1], dvt[:nW - 1] = dp, dt
+    # income drawn in transition i is for age A0+i+1 = working index i+1
+    mp[:nW - 1] = np.log(perm[1:] / perm[:-1])
+    mt[:nW - 1] = np.log(fade[1:])
+    return dvp, dvt, mp, mt, dt, dp
+
+
+def scale_factor(gamma, s2p, s2t, ex, target_cost, v0, kmax=40.0):
+    """k such that the CGM cost with extras (k dvp, k dvt, mp, mt) equals target_cost (% of consumption)."""
+    dvp, dvt, mp, mt = ex
+    cost = lambda k: (1 - (value_cgm(gamma, s2p, s2t, k * dvp, k * dvt, mp, mt) / v0) ** (1 / (1 - gamma))) * 100
+    lo, hi = 0.0, 1.0
+    clo, chi = cost(lo), cost(hi)
+    if target_cost <= clo:
+        return 0.0, clo
+    while chi < target_cost and hi < kmax:
+        lo, clo = hi, chi
+        hi *= 2
+        chi = cost(hi)
+    if chi < target_cost:
+        return np.inf, chi
+    for _ in range(14):
+        mid = (lo + hi) / 2
+        cm = cost(mid)
+        if cm < target_cost:
+            lo = mid
+        else:
+            hi = mid
+        if hi - lo < 0.01 * max(1.0, lo):
+            break
+    return (lo + hi) / 2, None
+
+
+def main():
+    hh = json.load(open(os.path.join(J.ROOT, "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
+    s2p, s2t = hh["s2_perm"], hh["s2_trans"]
+    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("hh", "dose")]).set_index("key")["coef"]
+    p = E["sw.loss30.band.rise30"] / 100
+    hpath = (-E["hh.band.path.2"], -E["hh.band.path.4"], -E["hh.band.path.6"])
+    opath = (-E["hh.ord.path.2"], -E["hh.ord.path.4"], -E["hh.ord.path.6"])
+    PATHS = {"rec": hpath + (0.0,), "last": hpath + (hpath[2],), "ord": opath + (opath[2],)}
+    nW = J.AR - J.A0
+    once40 = np.zeros(nW)
+    once40[40 - J.A0] = 1.0
+    every = np.full(nW, p / 2)
+    T = J.AD - J.A0
+    Z = np.zeros(T)
+    put = A.put
+    put("cgmeq.p", p * 100)
+    maps = {}
+    for nm, d in PATHS.items():
+        ex = once_map(p, d)
+        maps[("once", nm)] = ex
+        i0 = 40 - J.A0
+        put(f"cgmeq.once.{nm}.dvp", ex[0][i0], k=5)
+        put(f"cgmeq.once.{nm}.mp", -ex[2][i0] * 100, k=2)
+        for h, j in (("12", 0), ("34", 2), ("56", 4)):
+            put(f"cgmeq.once.{nm}.dvt{h}", ex[1][i0 + j], k=5)
+            put(f"cgmeq.once.{nm}.mt{h}", -ex[3][i0 + j] * 100, k=2)
+        dvp, dvt, mp, mt, dt, dp = every_map(every, d)
+        maps[("every", nm)] = (dvp, dvt, mp, mt)
+        put(f"cgmeq.every.{nm}.dvt", dt, k=5)
+        put(f"cgmeq.every.{nm}.dvp", dp, k=5)
+        put(f"cgmeq.every.{nm}.dvt_pct", dt / s2t * 100, k=1)
+        put(f"cgmeq.every.{nm}.dvp_pct", dp / s2p * 100, k=1)
+        put(f"cgmeq.every.{nm}.mloss45", -(mp[:45 - J.A0].sum() + mt[45 - J.A0 - 1]) * 100, k=2)
+    put("cgmeq.s2p", s2p, k=4), put("cgmeq.s2t", s2t, k=4)
+    for gamma in (5, 10):
+        pol0, W0 = solve_cgm(gamma, s2p, s2t, Z, Z, Z, Z)
+        v0 = J.value25(W0[None, :], s2t, gamma)
+        sh0 = shares_cgm(pol0, s2p, s2t, Z, Z, Z, Z)
+        vj0 = J.run(gamma, s2p, s2t, np.zeros(nW), (0, 0, 0, 0))[0]
+        put(f"cgmeq.g{gamma}.base_check", (v0 / vj0 - 1) * 100, k=4)
+        for (kind, nm), ex in maps.items():
+            lam = once40 * p if kind == "once" else every
+            vj = J.run(gamma, s2p, s2t, lam, PATHS[nm])[0]
+            cj = (1 - (vj / vj0) ** (1 / (1 - gamma))) * 100
+            pol, W = solve_cgm(gamma, s2p, s2t, *ex)
+            vc = J.value25(W[None, :], s2t, gamma)
+            cc_ = (1 - (vc / v0) ** (1 / (1 - gamma))) * 100
+            sh = shares_cgm(pol, s2p, s2t, *ex)
+            kf, cap = scale_factor(gamma, s2p, s2t, ex, cj, v0)
+            key = f"cgmeq.g{gamma}.{kind}.{nm}"
+            put(f"{key}.jump_cost", cj, k=2)
+            put(f"{key}.cgm_cost", cc_, k=2)
+            put(f"{key}.scale", kf, k=2)
+            put(f"{key}.dshare45", (sh[45 - J.A0] - sh0[45 - J.A0]) * 100, k=1)
+            put(f"{key}.dshare30", (sh[30 - J.A0] - sh0[30 - J.A0]) * 100, k=1)
+            if cap is not None:
+                put(f"{key}.cap_cost", cap, k=2)
+            print("  ", gamma, kind, nm, round(cj, 3), round(cc_, 3), round(kf, 2), flush=True)
+    A.flush("cgmeq")
+
+
+if __name__ == "__main__":
+    main()

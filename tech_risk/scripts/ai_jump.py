@@ -64,6 +64,57 @@ def jump_weights(c, zr, wr):
     return w / (wr * w).sum()
 
 
+def lin_ext(xq, xg, y):
+    """np.interp with linear extrapolation above the grid (consumption and the consumption-scale value are close to
+    linear in cash on hand for large cash), clamped below."""
+    out = np.interp(xq, xg, y)
+    hi = xq > xg[-1]
+    if hi.any():
+        sl = (y[-1] - y[-2]) / (xg[-1] - xg[-2])
+        out = np.where(hi, y[-1] + sl * (xq - xg[-1]), out)
+    return out
+
+
+def egm_state(gamma, trans, Cn, Wn, Rp, zr, wr):
+    """One age and state of the household problem by the endogenous grid method (Carroll 2006) with the stock share
+    chosen on ALPHAS. For each end-of-period asset level a (AG): the stock share maximises expected continuation value;
+    consumption follows from the Euler equation c = (beta E[gg^-gamma Rp c'^-gamma])^(-1/gamma); cash on hand x = a + c.
+    Below the cash level at which a = 0 the household is constrained and consumes x. Policies and the value (in
+    consumption-equivalent scale) are then interpolated onto XG. trans: (prob [scalar or by return node], next state,
+    permanent growth nodes, weights, income nodes, weights). Cn, Wn: next-age consumption and value by state on XG.
+    Replaced a grid search over (x, a) on 2026-12-10: that search made welfare differences of a few tenths of a percent
+    depend on the asset grid."""
+    u = lambda c: c ** (1 - gamma) / (1 - gamma)
+    inv = lambda v: ((1 - gamma) * v) ** (1 / (1 - gamma))
+    fwd = lambda w: w ** (1 - gamma) / (1 - gamma)
+    EV = np.zeros((len(ALPHAS), len(AG)))
+    MV = np.zeros((len(ALPHAS), len(AG)))
+    for pr, kn, gg, gw, inc, iw in trans:
+        pr = np.broadcast_to(np.asarray(pr, float), zr.shape)
+        if not pr.any():
+            continue
+        xp = (AG[None, :, None, None, None] * Rp[:, None, :, None, None] / gg[None, None, None, :, None]
+              + inc[None, None, None, None, :])
+        wv = np.maximum(lin_ext(xp, XG, Wn[kn]), 1e-300)
+        cv = np.maximum(lin_ext(xp, XG, Cn[kn]), 1e-300)
+        wt = (wr * pr)[None, None, :, None, None] * gw[None, None, None, :, None] * iw[None, None, None, None, :]
+        g_ = gg[None, None, None, :, None]
+        EV += (fwd(wv) * g_ ** (1 - gamma) * wt).sum(axis=(2, 3, 4))
+        MV += (g_ ** (-gamma) * Rp[:, None, :, None, None] * cv ** (-gamma) * wt).sum(axis=(2, 3, 4))
+    ja = EV.argmax(axis=0)
+    ar = np.arange(len(AG))
+    ev, mv = EV[ja, ar], MV[ja, ar]
+    c = (BETA * mv) ** (-1 / gamma)
+    xe = AG + c
+    xe = np.maximum.accumulate(xe)
+    we = inv(u(c) + BETA * ev)
+    con = XG < xe[0]
+    C = np.where(con, XG, lin_ext(XG, xe, c))
+    W = np.where(con, inv(u(np.where(con, XG, 1.0)) + BETA * ev[0]), lin_ext(XG, xe, we))
+    AL = np.interp(np.maximum(XG - C, 0), AG, ALPHAS[ja])
+    return C, AL, W
+
+
 def solve(gamma, s2p, s2t, lam, d, mult=None, c_ret=0.0):
     """lam: array of jump probabilities by age 25..64 (the jump starts the next year). mult: optional income
     multiplier for the income drawn in transition i (age A0+i+1; the pension in retirement transitions), used for the
@@ -81,9 +132,6 @@ def solve(gamma, s2p, s2t, lam, d, mult=None, c_ret=0.0):
     Rp = RF + ALPHAS[:, None] * (MU + SIG * zr[None, :])            # (alpha, r)
     T = AD - A0 + 1
     K = 7
-    u = lambda c: c ** (1 - gamma) / (1 - gamma)
-    inv = lambda v: ((1 - gamma) * v) ** (1 / (1 - gamma))           # value -> consumption-equivalent scale
-    fwd = lambda w: w ** (1 - gamma) / (1 - gamma)
     # last age: consume everything (retired: only state 0 matters)
     W = np.tile(XG, (K, 1))                                          # transformed value, per state
     pol = [None] * T
@@ -109,31 +157,7 @@ def solve(gamma, s2p, s2t, lam, d, mult=None, c_ret=0.0):
                     trans = [(1.0, k + 1, g * psi, wp, eps * depth_of(k + 1, d) * m_, we)]
                 else:                  # six years after: back to state 0, the lasting part becomes permanent
                     trans = [(1.0, 0, g * psi * lasting, wp, eps * m_, we)]
-            EV = np.zeros((len(ALPHAS), len(AG)))
-            for pr, kn, gg, gw, inc, iw in trans:
-                pr = np.broadcast_to(np.asarray(pr, float), zr.shape)
-                if not pr.any():
-                    continue
-                # x' = a * Rp / gg + inc ; grid (alpha, a, r, psi, eps)
-                xp = (AG[None, :, None, None, None] * Rp[:, None, :, None, None] / gg[None, None, None, :, None]
-                      + inc[None, None, None, None, :])
-                wv = np.interp(xp, XG, Wn[kn])
-                v = fwd(wv) * gg[None, None, None, :, None] ** (1 - gamma)
-                wt = (wr * pr)[None, None, :, None, None] * gw[None, None, None, :, None] * iw[None, None, None, None, :]
-                EV += (v * wt).sum(axis=(2, 3, 4))
-            # choose a (<= x) and alpha for each x
-            cc = XG[:, None] - AG[None, :]                               # (x, a)
-            ok = cc > 0
-            uu = np.where(ok, u(np.where(ok, cc, 1.0)), -np.inf)
-            tot = uu[None, :, :] + BETA * EV[:, None, :]                  # (alpha, x, a)
-            flat = tot.reshape(len(ALPHAS), len(XG) * len(AG))
-            best_al = flat.argmax(axis=0).reshape(len(XG), len(AG))
-            bestv = flat.max(axis=0).reshape(len(XG), len(AG))
-            ja = bestv.argmax(axis=1)
-            vbest = bestv[np.arange(len(XG)), ja]
-            C[k] = XG - AG[ja]
-            AL[k] = ALPHAS[best_al[np.arange(len(XG)), ja]]
-            Wc[k] = inv(vbest)
+            C[k], AL[k], Wc[k] = egm_state(gamma, trans, pol[i + 1][0], Wn, Rp, zr, wr)
         W = Wc
         pol[i] = (C, AL)
     return pol, W
