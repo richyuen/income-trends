@@ -219,19 +219,19 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
             for q in (50, 25, 10, 5, 1):
                 lab = f"<b>{h} years</b>: " if q == 50 else f"{h} years: "
                 lab += "median" if q == 50 else f"{q}th percentile" if q != 1 else "1st percentile"
-                rows.append([td(lab), cell(f"dist.h{h}.data.q{q}"), cell(f"dist.h{h}.base.q{q}"),
+                rows.append([td(lab), cell(f"dist.h{h}.base.q{q}"),
                              cell(f"dist.h{h}.last.jump.q{q}"), cell(f"dist.h{h}.last.cgm.q{q}"),
                              cell(f"dist.h{h}.ord.jump.q{q}"), cell(f"dist.h{h}.ord.cgm.q{q}")])
-        B["tab_cgmdist"] = table(["Change in household income since the year before the rise", "PSID data, windows without a large rise",
+        B["tab_cgmdist"] = table(["Change in household income since the year before the rise",
                                   "CGM baseline, no rise", "PSID path: jump", "PSID path: CGM stand-in",
                                   "Ordinary-loss path: jump", "Ordinary-loss path: CGM stand-in"], rows)
         rows = []
         for h in (2, 4, 6):
             for c in (30, 50, 75, 100):
                 lab = (f"<b>{h} years</b>: " if c == 30 else f"{h} years: ") + f"{c}+ log points ({f(100 * (1 - np.exp(-c / 100)), 0)}%+ fall)"
-                rows.append([td(lab), td(f(e(f"dist.h{h}.data.loss{c}"), 1)), td(f(e(f"dist.h{h}.base.loss{c}"), 1)),
+                rows.append([td(lab), td(f(e(f"dist.h{h}.base.loss{c}"), 1)),
                              *[td(f(e(f"dist.h{h}.{nm}.{m}.loss{c}"), 2, True)) for nm in ("last", "ord") for m in ("jump", "cgm")]])
-        B["tab_cgmprob"] = table(["Two-, four- or six-year change", "PSID data, no large rise, %", "CGM baseline, no rise, %",
+        B["tab_cgmprob"] = table(["Two-, four- or six-year change", "CGM baseline, no rise, %",
                                   "PSID path: jump adds, pp", "PSID path: CGM adds, pp",
                                   "Ordinary-loss path: jump adds, pp", "Ordinary-loss path: CGM adds, pp"], rows)
         for k in ["dist.h2.base.q1", "dist.h2.last.jump.q1", "dist.h2.last.cgm.q1", "dist.h2.base.q5", "dist.h2.last.jump.q5",
