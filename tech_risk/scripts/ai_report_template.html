@@ -103,7 +103,7 @@ summary{cursor:pointer;font-weight:600}
     <div>
       <h3 style="margin-top:0">In brief</h3>
       <ol>
-        <li><b>The finding.</b> In the PSID, {v:sw_loss30_band_rise30} pp more men have a large two-year loss after a large software rise in their industry; the lower tail of earnings changes moves down and the top does not; no reliable relationship is detected for falls ({sec:main}, {sec:dose}, {sec:quant}).</li>
+        <li><b>The finding.</b> In the PSID, {v:sw_loss30_band_rise30} pp more men have a large two-year loss after a large software rise in their industry; the lower tail of earnings changes moves down and the upper tail does not; no reliable relationship is detected for falls ({sec:main}, {sec:dose}, {sec:quant}).</li>
         <li><b>Worker controls.</b> The main PSID estimates hold fixed occupation, state and industry union coverage as well as age and education; without them the result is slightly smaller ({v:ctl_base_band} pp) ({sec:robust}).</li>
         <li><b>The shape.</b> The extra losses are roughly 45-70 log points deep, depending on how the depth is identified; point estimates suggest substantial recovery within six years, but persistence is uncertain; extra large household-income losses are about half as frequent as extra large own-earnings losses ({v:hh_rise_loss} against {v:hh_rise_loss_own} pp per point), though those that occur can still be deep; no reliable dependence on stock returns is detected ({sec:size}, {sec:recov}, {sec:hh}, {sec:returns}).</li>
         <li><b>The industry side.</b> No measurable gain in output or productivity is detected within four years; the pay result depends on weighting ({sec:industry}).</li>
@@ -419,17 +419,18 @@ earnings:              y(t) --> y(t+2)</p>
 </div></section>
 
 <section class="band" id="quant" data-toc="Stage 4. Across the distribution"><div class="wrap">
-  <h2>Stage 4. Across the distribution: the lower half moves down, the top does not move</h2>
+  <h2>Stage 4. Across the distribution: the lower tail of earnings changes moves down, the upper tail does not</h2>
   <div class="two">
     <div>
       <p>Unconditional quantile regressions estimate how each percentile of the distribution of two-year earnings changes shifts when the industry&rsquo;s software/sales rises by 1 pt, with the same dummies as before. (They are also called RIF regressions, after the recentred influence function of Firpo, Fortin and Lemieux, 2009.) A coefficient of &minus;10 at the 10th percentile means the change that only 10% of men do worse than is 10 log points lower.</p>
       <ul>
         <li><b>Lower tail:</b> the 5th percentile falls by {v:sw_rif_p5_abs1} log points per point (SE {v:sw_rif_p5_se1}; bootstrap p {v:sw_rif_p5_p}), the 10th by {v:sw_rif_p10_abs1} (SE {v:sw_rif_p10_se1}; p {v:sw_rif_p10_p}) and the 25th by {v:sw_rif_p25_abs1} (SE {v:sw_rif_p25_se1}).</li>
         <li><b>Median:</b> {v:sw_rif_p50_1} (SE {v:sw_rif_p50_se1}). The typical worker loses a little.</li>
-        <li><b>Upper tail:</b> 75th {v:sw_rif_p75_1} (SE {v:sw_rif_p75_se1}), 90th {v:sw_rif_p90_1} (SE {v:sw_rif_p90_se1}), 95th {v:sw_rif_p95_1} (SE {v:sw_rif_p95_se1}). Positive at the very top, but not reliably.</li>
+        <li><b>Upper tail:</b> 75th {v:sw_rif_p75_1} (SE {v:sw_rif_p75_se1}), 90th {v:sw_rif_p90_1} (SE {v:sw_rif_p90_se1}), 95th {v:sw_rif_p95_1} (SE {v:sw_rif_p95_se1}). Positive for the largest gains, but not reliably.</li>
       </ul>
       <p>These are per 1 pt, a very large rise; for a typical rise divide by about seven. The 5th percentile is the least certain: without the three most influential industries it is {v:sw_rif_p5_notop3_1} (SE {v:sw_rif_p5_notop3_se1}). The 10th and 25th percentiles are the firmer evidence.</p>
       <p>So software rises mainly affected the workers with the worst outcomes, not those with the best. This is the same picture as stage 3 seen across the whole distribution.</p>
+      <p><b>Changes, not levels.</b> These are percentiles of earnings changes, not of earnings levels: the 95th percentile is the man with one of the largest gains, whoever he is. {sec:who} shows the extra large gains come mostly from men who were low earners before the window, while the top third of earners has fewer large gains. The extra large losses come from both ends: per point, {v:sw_who_loss30_earn3_bottom} pp in the bottom third and {v:sw_who_loss30_earn3_top} in the top, against {v:sw_who_loss30_earn3_middle} in the middle, so about {v:d_who_share_bottom}% of the extra losers were low earners and {v:d_who_share_top}% high earners.</p>
       <p><b>R&amp;D/sales:</b> the 25th percentile falls ({v:rdgo_rif_p25_1}, SE {v:rdgo_rif_p25_se1}) and the 75th rises ({v:rdgo_rif_p75_1}, SE {v:rdgo_rif_p75_se1}): a slightly wider middle, no tail effect. Given the problems with R&amp;D rises ({sec:alt}), this is weak evidence.</p>
     </div>
     <div>

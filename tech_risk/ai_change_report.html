@@ -103,7 +103,7 @@ summary{cursor:pointer;font-weight:600}
     <div>
       <h3 style="margin-top:0">In brief</h3>
       <ol>
-        <li><b>The finding.</b> In the PSID, +3.28 pp more men have a large two-year loss after a large software rise in their industry; the lower tail of earnings changes moves down and the top does not; no reliable relationship is detected for falls (<a href="#main">Section 9</a>, <a href="#dose">Section 10</a>, <a href="#quant">Section 11</a>).</li>
+        <li><b>The finding.</b> In the PSID, +3.28 pp more men have a large two-year loss after a large software rise in their industry; the lower tail of earnings changes moves down and the upper tail does not; no reliable relationship is detected for falls (<a href="#main">Section 9</a>, <a href="#dose">Section 10</a>, <a href="#quant">Section 11</a>).</li>
         <li><b>Worker controls.</b> The main PSID estimates hold fixed occupation, state and industry union coverage as well as age and education; without them the result is slightly smaller (+3.04 pp) (<a href="#robust">Section 12</a>).</li>
         <li><b>The shape.</b> The extra losses are roughly 45-70 log points deep, depending on how the depth is identified; point estimates suggest substantial recovery within six years, but persistence is uncertain; extra large household-income losses are about half as frequent as extra large own-earnings losses (+2.80 against +5.71 pp per point), though those that occur can still be deep; no reliable dependence on stock returns is detected (<a href="#size">Section 19</a>, <a href="#recov">Section 22</a>, <a href="#hh">Section 24</a>, <a href="#returns">Section 42</a>).</li>
         <li><b>The industry side.</b> No measurable gain in output or productivity is detected within four years; the pay result depends on weighting (<a href="#industry">Section 6</a>).</li>
@@ -419,17 +419,18 @@ earnings:              y(t) --> y(t+2)</p>
 </div></section>
 
 <section class="band" id="quant"><div class="wrap">
-  <h2><span class="num">11</span> Stage 4. Across the distribution: the lower half moves down, the top does not move</h2>
+  <h2><span class="num">11</span> Stage 4. Across the distribution: the lower tail of earnings changes moves down, the upper tail does not</h2>
   <div class="two">
     <div>
       <p>Unconditional quantile regressions estimate how each percentile of the distribution of two-year earnings changes shifts when the industry&rsquo;s software/sales rises by 1 pt, with the same dummies as before. (They are also called RIF regressions, after the recentred influence function of Firpo, Fortin and Lemieux, 2009.) A coefficient of &minus;10 at the 10th percentile means the change that only 10% of men do worse than is 10 log points lower.</p>
       <ul>
         <li><b>Lower tail:</b> the 5th percentile falls by 20.7 log points per point (SE 9.2; bootstrap p 0.058), the 10th by 13.3 (SE 4.1; p 0.010) and the 25th by 6.7 (SE 1.2).</li>
         <li><b>Median:</b> &minus;2.7 (SE 0.7). The typical worker loses a little.</li>
-        <li><b>Upper tail:</b> 75th &minus;1.4 (SE 1.5), 90th +4.0 (SE 4.6), 95th +14.9 (SE 8.3). Positive at the very top, but not reliably.</li>
+        <li><b>Upper tail:</b> 75th &minus;1.4 (SE 1.5), 90th +4.0 (SE 4.6), 95th +14.9 (SE 8.3). Positive for the largest gains, but not reliably.</li>
       </ul>
       <p>These are per 1 pt, a very large rise; for a typical rise divide by about seven. The 5th percentile is the least certain: without the three most influential industries it is &minus;14.6 (SE 11.9). The 10th and 25th percentiles are the firmer evidence.</p>
       <p>So software rises mainly affected the workers with the worst outcomes, not those with the best. This is the same picture as stage 3 seen across the whole distribution.</p>
+      <p><b>Changes, not levels.</b> These are percentiles of earnings changes, not of earnings levels: the 95th percentile is the man with one of the largest gains, whoever he is. <a href="#who">Section 25</a> shows the extra large gains come mostly from men who were low earners before the window, while the top third of earners has fewer large gains. The extra large losses come from both ends: per point, +6.61 pp in the bottom third and +4.96 in the top, against +0.48 in the middle, so about 55% of the extra losers were low earners and 41% high earners.</p>
       <p><b>R&amp;D/sales:</b> the 25th percentile falls (&minus;1.7, SE 0.7) and the 75th rises (+1.4, SE 0.6): a slightly wider middle, no tail effect. Given the problems with R&amp;D rises (<a href="#alt">Section 15</a>), this is weak evidence.</p>
     </div>
     <div>

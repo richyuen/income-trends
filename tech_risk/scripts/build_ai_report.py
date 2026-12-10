@@ -602,6 +602,9 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     for k_, sh_ in (("avg", 0.07), ("high", 0.25)):                 # chance of at least one jump, ages 25-63
         V[f"d_jump_life_{k_}"] = f((1 - (1 - e("jump.p_big") / 100 / 2 * sh_) ** 39) * 100, 1)
     V["d_hh_cushion"] = f((1 - e("hh.rise.loss") / e("hh.rise.loss_own")) * 100, 0)
+    _w = {g: e(f"sw.who.loss30.earn3.{g}") for g in ("bottom", "middle", "top")}   # thirds are equal-sized
+    V["d_who_share_bottom"] = f(_w["bottom"] / sum(_w.values()) * 100, 0)
+    V["d_who_share_top"] = f(_w["top"] / sum(_w.values()) * 100, 0)
     V["d_jump_low_avg_p_year"] = f(e("jump.low.p") / 2 * 0.07, 3)
     SC = [("once40", "One large rise at 40; recovers after six years"), ("once40_lasting", "One large rise at 40; the six-year loss lasts"),
           ("once40_ordinary", "One large rise at 40; recovers like ordinary losses"),
