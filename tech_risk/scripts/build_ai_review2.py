@@ -167,7 +167,7 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
                          td(f"{v5(f'cgmeq.once.{nm}.dvt34')} / {V[f'cgmeq_once_{nm}_mt34']}"),
                          td(f"{v5(f'cgmeq.once.{nm}.dvt56')} / {V[f'cgmeq_once_{nm}_mt56']}"),
                          *[td(f"{v6(f'cgmeq.{c}.{nm}.dvt')} ({V[f'cgmeq_{c}_{nm}_dvt_pct']}%) / {v6(f'cgmeq.{c}.{nm}.dvp')} ({V[f'cgmeq_{c}_{nm}_dvp_pct']}%)"
-                              f"<br>mean drop {f(abs(e(f'cgmeq.{c}.{nm}.mt_ss')), 3)} / {f(abs(e(f'cgmeq.{c}.{nm}.mp_yr')), 4)}")
+                              f"<br>mean drop {f(abs(e(f'cgmeq.{c}.{nm}.mt_ss')), 3)} / {f(abs(e(f'cgmeq.{c}.{nm}.mp_yr')), 4)} a year")
                            for c in ("avg", "high")]])
         gaps = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) for g in (5, 10) for nm in ("rec", "last", "ord")]
         rel = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) / e(f"cgmeq.g{g}.once.{nm}.jump_cost") * 100
@@ -176,10 +176,29 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
         V["d_cgmeq_once_gap_lo"], V["d_cgmeq_once_gap_hi"] = f(min(rel), 0), f(max(rel), 0)
         V["d_cgmeq_once_gap_max"] = f(max(gaps), 2)
         V["d_cgmeq_once_k_lo"], V["d_cgmeq_once_k_hi"] = f(min(ks), 1), f(max(ks), 1)
-        B["tab_cgmeq"] = table(["Persistence path", "One rise at 40: permanent shock at the rise, extra variance / mean drop %",
-                                "Transitory, ages 41-42: extra variance a year / mean drop %", "Ages 43-44", "Ages 45-46",
-                                "Average exposure: extra transitory / permanent variance a year (% of baseline); mean drop, transitory % / permanent % a year",
+        B["tab_cgmeq"] = table(["Persistence path", "One rise at 40: permanent shock at the rise, extra variance / mean drop",
+                                "Transitory, ages 41-42: extra variance a year / mean drop", "Ages 43-44", "Ages 45-46",
+                                "Average exposure: extra transitory / permanent variance a year (% of baseline); mean drop in log points, transitory / permanent drift",
                                 "High-exposure career: the same"], rows)
+        rows = []
+        for kind, kl in (("avg", "Average exposure"), ("high", "High-exposure career")):
+            for nm in ("rec", "last", "ord"):
+                r = [td(f"{kl}; {labs[nm] if labs[nm].startswith('PSID') else labs[nm][0].lower() + labs[nm][1:]}")]
+                r.append(td(f"{v6(f'cgmeq.{kind}.{nm}.dvt')} / {v6(f'cgmeq.{kind}.{nm}.dvp')}"))
+                for tag in ("1_15", "1_10", "3_22"):
+                    r.append(td(f"{v6(f'cgmeq.lag.{kind}.{nm}.{tag}.dvt')} / {v6(f'cgmeq.lag.{kind}.{nm}.{tag}.dvp')}"))
+                rows.append(r)
+        kx = round(e("cgmeq.g5.high.last.scale"), 2)
+        V["d_cgmex_k"] = f(kx, 2)
+        V["d_cgmex_dvp"], V["d_cgmex_dvt"] = f(e("cgmeq.high.last.dvp"), 7), f(e("cgmeq.high.last.dvt"), 7)
+        V["d_cgmex_dvp_k"], V["d_cgmex_dvt_k"] = f(kx * e("cgmeq.high.last.dvp"), 7), f(kx * e("cgmeq.high.last.dvt"), 7)
+        V["d_cgmex_s2p"], V["d_cgmex_s2t"] = f(e("cgmeq.s2p_full"), 7), f(e("cgmeq.s2t_full"), 7)
+        V["d_cgmex_s2p_new"] = f(e("cgmeq.s2p_full") + kx * e("cgmeq.high.last.dvp"), 7)
+        V["d_cgmex_s2t_new"] = f(e("cgmeq.s2t_full") + kx * e("cgmeq.high.last.dvt"), 7)
+        V["d_cgmex_mp"], V["d_cgmex_mt"] = f(e("cgmeq.high.last.mp_yr"), 4), f(e("cgmeq.high.last.mt_ss"), 3)
+        B["tab_cgmlag"] = table(["Scenario", "Lags 1-22 (used): transitory / permanent", "Lags 1-15", "Lags 1-10", "Lags 3-22"], rows)
+        lagr = [e(f"cgmeq.lag.{c}.last.{t}.dvt") / e(f"cgmeq.{c}.last.dvt") for c in ("avg", "high") for t in ("1_15", "1_10", "3_22")]
+        V["d_cgmlag_last_lo"], V["d_cgmlag_last_hi"] = f(min(lagr) * 100, 0), f(max(lagr) * 100, 0)
         rows = []
         for kind, kl in (("once", "One large rise at 40"), ("avg", "Average exposure"), ("high", "High-exposure career")):
             for nm in ("rec", "last", "ord"):

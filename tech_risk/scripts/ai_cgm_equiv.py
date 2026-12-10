@@ -8,9 +8,11 @@ ai_jump.py, and a welfare-equivalent scale factor for each:
    into a part that lasts (Lp: the six-year loss on lasting paths, 0 if it is regained) and a part that fades (L_h - Lp).
    With probability p the household is hit. The CGM version gives every exposed household
    - a permanent shock at the rise (income from 41) with extra log variance p (1 - p) Lp^2, and
-   - extra transitory log variance p (1 - p) (L_h - Lp)^2 at ages 41-46,
-   with the jump's expected income (level) at every age and the variance of its log loss split into a lasting and a
-   fading part (statistical match). CGM transitory shocks
+   - extra transitory log variance p (1 - p) (L_h^2 - Lp^2) at ages 41-46 (the jump's whole variance p (1 - p) L_h^2
+     less the permanent part: the lasting and fading parts hit the same households, so they covary, and independent
+     CGM shocks can only match the total),
+   with the jump's expected income (level) and the marginal variance of its log loss at every age (statistical
+   match). CGM transitory shocks
    are independent from year to year, while the jump's fading loss stays on the same household for six years, so this
    match understates the jump's risk.
 2. Career exposure ('avg', 'high'): annual hazard p/2 times the share of two-year windows spent in an industry with
@@ -104,27 +106,35 @@ def once_map(p, d, age=40):
     for k in range(1, 7):
         Lh = [d[0], d[0], d[1], d[1], d[2], d[2]][k - 1] / 100
         Et = 1 - p * (1 - np.exp(-Lh))                       # level mean of the whole loss at that age
-        dvt[i0 + k - 1], mt[i0 + k - 1] = p * (1 - p) * (Lh - Lp) ** 2, np.log(Et / Ep)
+        # transitory variance = the jump's whole variance at that horizon minus the permanent one, so the independent
+        # CGM shocks match the marginal variance of log income (the jump's lasting and fading parts hit the same
+        # households, so their covariance belongs in the total)
+        dvt[i0 + k - 1], mt[i0 + k - 1] = p * (1 - p) * (Lh ** 2 - Lp ** 2), np.log(Et / Ep)
     return dvp, dvt, mp, mt
 
 
-def jump_paths(lam, d, n=100000, seed=11):
-    """Simulated jump factor (working ages), split into the lasting part (accumulated lasting losses plus the lasting
-    part of a jump under way) and the rest, as in ai_jump.jump_log_moments. Returns the level mean of the lasting factor
-    and of the whole factor relative to it, by age."""
-    rng = np.random.default_rng(seed)
+def jump_paths(lam, d):
+    """Expected jump factor (working ages), split into the lasting part (accumulated lasting losses plus the lasting
+    part of a jump under way) and the rest, computed exactly from the jump chain (state k = years since a jump, 0-6;
+    n = completed jumps whose lasting part has set in), with the timing of ai_jump.jump_log_moments. Returns the level
+    mean of the lasting factor and of the whole factor relative to it, by age."""
     nW = J.AR - J.A0
     dep = np.array([0.0] + [d[0], d[0], d[1], d[1], d[2], d[2]])
-    k, L = np.zeros(n, int), np.zeros(n)
+    N = nW // 6 + 2
+    P = np.zeros((7, N))
+    P[0, 0] = 1.0
+    n_ = np.arange(N)[None, :]
+    lastk = np.array([0.0] + [d[3]] * 6)[:, None]
     perm, fade = np.zeros(nW), np.zeros(nW)
     for i in range(nW):
-        tot = L + dep[k]
-        lastk = np.where(k > 0, d[3], 0.0)                   # the part of a current jump that will last
-        perm[i] = np.exp(-(L + lastk) / 100).mean()         # level mean of the lasting part
-        fade[i] = np.exp(-tot / 100).mean() / perm[i]        # level mean of the whole loss relative to it
-        hit = (k == 0) & (rng.random(n) < lam[i])
-        L = L + np.where(k == 6, d[3], 0.0)
-        k = np.where(k == 0, hit.astype(int), np.where(k < 6, k + 1, 0))
+        perm[i] = (P * np.exp(-(n_ * d[3] + lastk) / 100)).sum()
+        fade[i] = (P * np.exp(-(n_ * d[3] + dep[:, None]) / 100)).sum() / perm[i]
+        Q = np.zeros_like(P)
+        Q[0] += P[0] * (1 - lam[i])
+        Q[1] += P[0] * lam[i]
+        Q[2:7] += P[1:6]
+        Q[0, 1:] += P[6, :-1]
+        P = Q
     return perm, fade
 
 
@@ -184,7 +194,7 @@ def means_only():
     """Add the career mean drops to an existing ai_est_cgmeq.csv without re-solving the model."""
     fn = os.path.join(tr.OUT, "ai_est_cgmeq.csv")
     old = pd.read_csv(fn)
-    old = old[~old["key"].str.contains(r"\.(?:mt_ss|mp_yr|mp_cum64)$")]
+    old = old[~old["key"].str.contains(r"\.(?:mt_ss|mp_yr|mp_cum64|s2p_full|s2t_full)$")]
     A.EST.extend(old.to_dict("records"))
     E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("hh", "dose")]).set_index("key")["coef"]
     p = E["sw.loss30.band.rise30"] / 100
@@ -196,6 +206,8 @@ def means_only():
         for nm, d in PATHS.items():
             dvp, dvt, mp, mt, dt, dp = every_map(np.full(nW, p / 2 * sh), d)
             career_means(kind, nm, mp, mt)
+    hh = json.load(open(os.path.join(J.ROOT, "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
+    A.put("cgmeq.s2p_full", hh["s2_perm"], k=7), A.put("cgmeq.s2t_full", hh["s2_trans"], k=7)
     A.flush("cgmeq")
 
 
@@ -234,7 +246,13 @@ def main():
             put(f"cgmeq.{kind}.{nm}.dvp_pct", dp / s2p * 100, k=2)
             put(f"cgmeq.{kind}.{nm}.mloss45", -(mp[:45 - J.A0].sum() + mt[45 - J.A0 - 1]) * 100, k=2)
             career_means(kind, nm, mp, mt)
+            # sensitivity of the Carroll-Samwick extras to the lag range used by the estimator
+            for tag, lo, hi in (("1_10", 1, 10), ("1_15", 1, 15), ("3_22", 3, 22)):
+                lt, lp = J.jump_log_moments(lam, d, max_d=hi, min_d=lo)
+                put(f"cgmeq.lag.{kind}.{nm}.{tag}.dvt", lt, k=6)
+                put(f"cgmeq.lag.{kind}.{nm}.{tag}.dvp", lp, k=6)
     put("cgmeq.s2p", s2p, k=4), put("cgmeq.s2t", s2t, k=4)
+    put("cgmeq.s2p_full", s2p, k=7), put("cgmeq.s2t_full", s2t, k=7)
     for gamma in (5, 10):
         pol0, W0 = solve_cgm(gamma, s2p, s2t, Z, Z, Z, Z)
         v0 = J.value25(W0[None, :], s2t, gamma)
@@ -262,15 +280,39 @@ def main():
     A.flush("cgmeq")
 
 
+def age_means(kind, nm):
+    """Exact age-specific mean adjustments for career exposure (natural log, income at ages 26-64), as used in the
+    welfare calibration."""
+    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("hh", "dose")]).set_index("key")["coef"]
+    p = E["sw.loss30.band.rise30"] / 100
+    hpath = (-E["hh.band.path.2"], -E["hh.band.path.4"], -E["hh.band.path.6"])
+    opath = (-E["hh.ord.path.2"], -E["hh.ord.path.4"], -E["hh.ord.path.6"])
+    d = {"rec": hpath + (0.0,), "last": hpath + (hpath[2],), "ord": opath + (opath[2],)}[nm]
+    nW = J.AR - J.A0
+    sh = {"avg": J.AVG_SHARE, "high": J.HIGH_SHARE}[kind]
+    _, _, mp, mt, _, _ = every_map(np.full(nW, p / 2 * sh), d)
+    return {"units": "natural log (add to log income)", "first_income_age": J.A0 + 1, "last_income_age": J.AR - 1,
+            "permanent_log_drift": [round(float(x), 8) for x in mp[:nW - 1]],
+            "transitory_log_mean": [round(float(x), 8) for x in mt[:nW - 1]]}
+
+
 def write_json():
     """Add the cgm_equivalent block to dataset/tech_jump_scenario.json from output/ai_est_cgmeq.csv (ai_jump.py keeps
     it when it rewrites the file)."""
     E = pd.read_csv(os.path.join(tr.OUT, "ai_est_cgmeq.csv")).set_index("key")["coef"]
     fn = os.path.join(J.ROOT, "dataset", "tech_jump_scenario.json")
     spec = json.load(open(fn))
-    blk = {"what": ("Normal (CGM) stand-in for the jump: extra shock variances (log units) and mean drops (% of income) "
-                    "for a worker whose industry has a large software rise, on top of the baseline s2_perm and "
-                    "s2_trans. Expected income equals the jump's."),
+    blk = {"what": ("Normal (CGM) stand-in for the jump: extra shock variances (log units) and mean drops for a worker "
+                    "whose industry has a large software rise, on top of the baseline s2_perm and s2_trans. Expected "
+                    "income equals the jump's. Two uses: (1) incremental future-risk scenario: baseline_1969_2022 "
+                    "variances + k x the extras below; (2) historical decomposition: the net_baseline_for_decomposition "
+                    "variances (top level) + the extras. The net baseline removes the UNSCALED average-exposure "
+                    "PSID-lasting extras; for another persistence path or a welfare-scaled decomposition, recompute it "
+                    "(baseline minus that path's average-exposure extras, times k if scaled)."),
+           "mean_adjustment_units": ("log points: 100 x minus the log of the level mean multiplier. Apply as "
+                                     "exp(-x/100) on income (permanent drift: on permanent income each year; "
+                                     "transitory: on current income in that year only)."),
+           "variance_scale_applies_to": "extra variances only (never the baseline, never the mean drops)",
            "one_rise": {}, "average_exposure": {}, "high_exposure_career": {},
            "welfare_scale_factor": ("multiply the extra variances (permanent and transitory alike) by this for the CGM "
                                     "model to cost the same as the jump; risk aversion 5 and 10. The mean drops are "
@@ -280,28 +322,30 @@ def write_json():
     for nm, lab in (("rec", "regained_after_six_years"), ("last", "psid_path_lasting"), ("ord", "ordinary_loss_path")):
         blk["one_rise"][lab] = {
             "permanent_shock_at_rise": {"extra_variance": round(float(E[f"cgmeq.once.{nm}.dvp"]), 6),
-                                        "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mp"]), 3)},
+                                        "mean_drop_log_points": round(float(E[f"cgmeq.once.{nm}.mp"]), 4)},
             "transitory_years_1_2": {"extra_variance_per_year": round(float(E[f"cgmeq.once.{nm}.dvt12"]), 6),
-                                     "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mt12"]), 3)},
+                                     "mean_drop_log_points": round(float(E[f"cgmeq.once.{nm}.mt12"]), 4)},
             "transitory_years_3_4": {"extra_variance_per_year": round(float(E[f"cgmeq.once.{nm}.dvt34"]), 6),
-                                     "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mt34"]), 3)},
+                                     "mean_drop_log_points": round(float(E[f"cgmeq.once.{nm}.mt34"]), 4)},
             "transitory_years_5_6": {"extra_variance_per_year": round(float(E[f"cgmeq.once.{nm}.dvt56"]), 6),
-                                     "mean_drop_pct": round(float(E[f"cgmeq.once.{nm}.mt56"]), 3)},
+                                     "mean_drop_log_points": round(float(E[f"cgmeq.once.{nm}.mt56"]), 4)},
             "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.once.{nm}.scale"]), 2) for g in (5, 10)}}
         for kind, bk, sh in (("avg", "average_exposure", "share_of_worker_years_with_large_rise_1990_2022"),
                              ("high", "high_exposure_career", "high_exposure_share_of_windows")):
             blk[bk][lab] = {
                 "extra_transitory_variance_per_year": round(float(E[f"cgmeq.{kind}.{nm}.dvt"]), 7),
                 "extra_permanent_variance_per_year": round(float(E[f"cgmeq.{kind}.{nm}.dvp"]), 7),
-                "transitory_mean_drop_pct": round(float(E[f"cgmeq.{kind}.{nm}.mt_ss"]), 4),
-                "permanent_mean_drop_pct_per_year": round(float(E[f"cgmeq.{kind}.{nm}.mp_yr"]), 5),
-                "cumulative_permanent_drop_by_64_pct": round(float(E[f"cgmeq.{kind}.{nm}.mp_cum64"]), 3),
+                "transitory_mean_drop_log_points_ages_31_64": round(float(E[f"cgmeq.{kind}.{nm}.mt_ss"]), 4),
+                "permanent_drift_log_points_per_year": round(float(E[f"cgmeq.{kind}.{nm}.mp_yr"]), 5),
+                "cumulative_permanent_drop_by_64_log_points": round(float(E[f"cgmeq.{kind}.{nm}.mp_cum64"]), 3),
+                "age_specific_means": age_means(kind, nm),
                 "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.{kind}.{nm}.scale"]), 2)
                                          for g in (5, 10)},
                 "note": (f"annual hazard = half the per-rise probability x {sh} (top-level key) in each year from 25 to "
-                         "63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year "
-                         "(flat from about age 31; it builds up over the first six years from 25) and a permanent drop "
-                         "that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map")}
+                         "63 with no jump under way. Mean drops are those of the jump (exact, from the jump chain): a transitory "
+                         "mean drop each year (flat from about age 31; it builds up over the first six years from 25) "
+                         "and a permanent drift that accumulates; age_specific_means gives the exact path used in the "
+                         "welfare calibration")}
     spec["cgm_equivalent"] = blk
     json.dump(spec, open(fn, "w"), indent=1)
 

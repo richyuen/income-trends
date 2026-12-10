@@ -599,6 +599,8 @@ def review_blocks(E, V, B, e, se, cc, pcell, table, td, row, hdr):
     V["d_jump_p_year"] = f(e("jump.p_big") / 2, 2)               # annual hazard in a year with a large rise
     V["d_jump_avg_p_year"] = f(e("jump.p_big") / 2 * 0.07, 3)    # 'avg': annual hazard x 7% of worker-years
     V["d_jump_high_p_year"] = f(e("jump.p_big") / 2 * 0.25, 2)   # 'high': annual hazard x a quarter of windows
+    for k_, sh_ in (("avg", 0.07), ("high", 0.25)):                 # chance of at least one jump, ages 25-63
+        V[f"d_jump_life_{k_}"] = f((1 - (1 - e("jump.p_big") / 100 / 2 * sh_) ** 39) * 100, 1)
     V["d_hh_cushion"] = f((1 - e("hh.rise.loss") / e("hh.rise.loss_own")) * 100, 0)
     V["d_jump_low_avg_p_year"] = f(e("jump.low.p") / 2 * 0.07, 3)
     SC = [("once40", "One large rise at 40; recovers after six years"), ("once40_lasting", "One large rise at 40; the six-year loss lasts"),

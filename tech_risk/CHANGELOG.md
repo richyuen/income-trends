@@ -2,6 +2,13 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Second ChatGPT review of the life-cycle part (2026-12-10)
+- One-rise CGM mapping now matches the total variance of log income at each age: transitory extra = p(1-p)(L_h^2 - Lp^2) (the lasting and fading parts of the jump hit the same households and covary). Welfare costs barely move; scale factors rerun.
+- Career mean paths computed exactly from the jump chain (no simulation noise); JSON exports the age-by-age permanent drift and transitory log mean (`age_specific_means`), states units (log points, apply as exp(-x/100)) and the two uses (incremental vs netted historical baseline). Keys `*_pct` renamed `*_log_points`.
+- Carroll-Samwick lag-range sensitivity (lags 1-15, 1-10, 3-22) for the career extras (new table).
+- Section 41: calibration table, worked example, k described as model-specific (stable over 7-25% exposure, not across exposure structures).
+- Lifetime chance of at least one jump (average and high-exposure career); 7% noted as rounded from 7.41%; Table 56 denominator (working-life and retirement income); netted-baseline welfare gap explained by mean, skewness and persistence; normal-shock heading narrowed to losses as lasting as ordinary ones.
+
 ## Life-cycle model: EGM solver, normal-shock and CGM-equivalent versions (2026-12-10)
 - The life-cycle model (`ai_jump.py`) now solves saving by the endogenous grid method; the old grid search made welfare costs depend on the wealth grid (a test now checks grid invariance). All life-cycle numbers were rerun. One large rise at 40: 0.09 / 0.12 / 0.45% of consumption (recover / PSID lasting / ordinary path, risk aversion 5), 0.08 / 0.11 / 0.48% (risk aversion 10). Risk aversion 10 no longer looks much costlier for one episode (ordinary path 0.48%, earlier 2.63% was a grid artefact).
 - The repeated-exposure stress test (a large rise in every two-year window, 1.64% a year) is replaced by career exposure: average (7% of windows, 0.115% a year) and a high-exposure career (a quarter of windows, 0.41% a year; men's own careers: 90th percentile 22%, 95th 31% of windows with a large rise; `ai_jump.exposure_shares`). Average exposure 0.17% (0.67% ordinary path); high-exposure career 0.60% (2.29%; 3.35% at risk aversion 10). JSON: `high_exposure_share_of_windows`, `exposure_distribution_1990_2022`; `cgm_equivalent` has `average_exposure` and `high_exposure_career` in place of `repeated_exposure`.

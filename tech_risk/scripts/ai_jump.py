@@ -236,7 +236,7 @@ def jump_factor(lam, d, n=200000, seed=7):
     return out
 
 
-def jump_log_moments(lam, d, n=100000, seed=11, max_d=22):
+def jump_log_moments(lam, d, n=100000, seed=11, max_d=22, min_d=1):
     """Carroll-Samwick decomposition of the jump process alone: Var of d-year differences of the log income factor
     (working ages), OLS on d as in incproc.cs_variances -> (added transitory variance, added permanent variance)."""
     rng = np.random.default_rng(seed)
@@ -250,7 +250,7 @@ def jump_log_moments(lam, d, n=100000, seed=11, max_d=22):
         hit = (k == 0) & (rng.random(n) < lam[i])
         L = L + np.where(k == 6, lasting, 0.0)
         k = np.where(k == 0, hit.astype(int), np.where(k < 6, k + 1, 0))
-    ds = np.arange(1, max_d + 1)
+    ds = np.arange(min_d, max_d + 1)
     v = np.array([(J[:, dd:] - J[:, :-dd]).var() for dd in ds])
     X = np.column_stack([np.full(len(ds), 2.0), ds])
     c = np.linalg.lstsq(X, v, rcond=None)[0]
