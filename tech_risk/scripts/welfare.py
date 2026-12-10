@@ -253,7 +253,7 @@ def grid_check():
             vm, vs, se = simulate(p2, t2, 5)
             rows.append(dict(grid="simulation, 400,000 lives", gamma=5, level=lvl, measure=s["measure"], bin=s["bin"],
                              cost_total=ce(vs, v0, 5), cost_model=ce(vm, v0, 5),
-                             cost_lo=ce(vs - 1.96 * se, v0, 5), cost_hi=ce(vs + 1.96 * se, v0, 5)))
+                             cost_lo=ce(vs + 1.96 * se, v0, 5), cost_hi=ce(vs - 1.96 * se, v0, 5)))
     out = pd.DataFrame(rows)
     out.to_csv(os.path.join(OUT, "welfare_grid.csv"), index=False, float_format="%.6g")
     piv = out.pivot_table(index=["level", "measure", "bin", "gamma"], columns="grid", values="cost_total")

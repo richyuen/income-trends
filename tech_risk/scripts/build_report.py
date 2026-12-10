@@ -157,6 +157,8 @@ def review_parts():
     V["ctl.se_share"] = f"{C[C['spec'] == 'A']['se_share'].iloc[0]:.0f}"
     V["ctl.n_common"] = f"{int(C[C['spec'] == 'A']['n'].iloc[0]):,}"
     V["ctl.n_emp"] = f"{int(C[(C['spec'] == 'A5') & (C['outcome'] == 'loss30')]['n'].iloc[0]):,}"
+    V["ctl.n_full"] = f"{int(C[(C['spec'] == 'A_full') & (C['outcome'] == 'loss30')]['n'].iloc[0]):,}"
+    V["ctl.n_any"] = f"{int(C[(C['spec'] == 'A5_any') & (C['outcome'] == 'loss30')]['n'].iloc[0]):,}"
     # --- household variances
     Hh = rd_("level_hh.csv")
     hv = lambda smp, m, k, c="coef": float(Hh[(Hh["sample"] == smp) & (Hh["measure"] == m) & (Hh["key"] == k)][c].iloc[0])
@@ -181,6 +183,7 @@ def review_parts():
                 V[f"hh.{m}.{inc}.{comp}.hl"] = f"{hv('all', m, k):.2f}"
                 V[f"hh.{m}.{inc}.{comp}.hl_ci"] = f"{hv('all', m, k, 'lo'):.2f} to {hv('all', m, k, 'hi'):.2f}"
                 V[f"hh.{m}.{inc}.{comp}.hl_emp"] = f"{hv('employees', m, k):.2f}"
+                V[f"hh.{m}.{inc}.{comp}.hl_emp_ci"] = f"{hv('employees', m, k, 'lo'):.2f} to {hv('employees', m, k, 'hi'):.2f}"
         h += (f"<tr><td>High / low</td><td>{hv('all', m, 'individual.perm.high_over_low'):.2f}</td>"
               f"<td>{hv('all', m, 'household.perm.high_over_low'):.2f}</td><td>{hv('all', m, 'individual.trans.high_over_low'):.2f}</td>"
               f"<td>{hv('all', m, 'household.trans.high_over_low'):.2f}</td><td></td><td></td><td></td></tr>")
@@ -385,7 +388,27 @@ def calibration_json(mr):
                                                "by the man's origin third; ratio SEs from a 200-draw man x industry "
                                                "bootstrap")},
            "recommended": "household_direct where available, else two_year_moments",
+           "normalization": ("Each ratio is the third's variance divided by the equally weighted arithmetic mean of the "
+                             "three private-sector thirds, so the three ratios average to one only with equal group "
+                             "weights. A model with a different employment mix may renormalize them to preserve its own "
+                             "pooled baseline."),
+           "permanent_risk_uncertainty": ("Permanent ratios are point estimates close to one and their intervals are "
+                                          "wide; they are not evidence that permanent variance differs reliably across "
+                                          "thirds. Holding permanent variance at the baseline and scaling only "
+                                          "transitory variance is a reasonable sensitivity case."),
+           "relative_not_absolute": ("Ratios transfer the relative gradient onto baseline_household_process (pooled "
+                                     "Carroll-Samwick). They are not the absolute household variances of the level "
+                                     "report's household table (two-year moments, a different level)."),
+           "employee_only": ("household_direct_employees: the same household ratios for windows where the man was not "
+                             "self-employed at t-2; use for models that exclude the self-employed. Their transitory "
+                             "high/low intervals include one."),
+           "ai_jump_combination": ("If combined with dataset/tech_jump_scenario.json, the jump is incremental future "
+                                   "transition risk; its welfare factors k were solved on the pooled baseline, so exact "
+                                   "welfare equivalence under group-specific baselines would require re-solving k "
+                                   "(variance matching with k = 1 still applies)."),
            "measures": {}}
+    HE = pd.read_csv(os.path.join(OUT, "level_hh.csv"))
+    HE = HE[HE["sample"] == "employees"].set_index(["measure", "key"])
     lab = {"rdgo": "R&D/sales", "swgo": "software/sales", "rd": "R&D stock share", "ict": "ICT share"}
     rd = lambda v: None if v is None or not np.isfinite(v) else round(float(v), 4)
     for m, D in mr.groupby("measure"):
@@ -400,6 +423,11 @@ def calibration_json(mr):
                                          "perm_ratio_se": rd(r["hh_direct_perm_ratio_se"]),
                                          "trans_ratio": rd(r["hh_direct_trans_ratio"]),
                                          "trans_ratio_se": rd(r["hh_direct_trans_ratio_se"])}
+            ke = (m, f"household.perm.{r['bin']}.ratio_to_mean")
+            if ke in HE.index:
+                kt = (m, f"household.trans.{r['bin']}.ratio_to_mean")
+                b["household_direct_employees"] = {"perm_ratio": rd(HE.loc[ke, "coef"]), "perm_ratio_se": rd(HE.loc[ke, "se"]),
+                                                   "trans_ratio": rd(HE.loc[kt, "coef"]), "trans_ratio_se": rd(HE.loc[kt, "se"])}
             bins[r["bin"]] = b
         out["measures"][m] = {"label": lab[m], "thirds": bins}
     with open(os.path.join(os.path.dirname(TR), "dataset", "tech_level_calibration.json"), "w") as f:

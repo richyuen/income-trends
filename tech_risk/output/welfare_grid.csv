@@ -175,11 +175,11 @@ finest,1000,1e-06,600,15,5,individual,swgo,low,0.609223,0.112377,,,
 finest,1000,1e-06,600,15,5,household-scaled,swgo,low,0.413693,0.123164,,,
 finest,1000,1e-06,600,15,5,individual,swgo,high,0.622109,0.0719356,,,
 finest,1000,1e-06,600,15,5,household-scaled,swgo,high,0.424784,0.0784612,,,
-"simulation, 400,000 lives",,,,,5,individual,rdgo,low,0.612354,,0.61229,0.613922,0.610754
-"simulation, 400,000 lives",,,,,5,household-scaled,rdgo,low,0.415934,,0.416356,0.417334,0.414518
-"simulation, 400,000 lives",,,,,5,individual,rdgo,high,0.594555,,0.594484,0.5961,0.592979
-"simulation, 400,000 lives",,,,,5,household-scaled,rdgo,high,0.39411,,0.394442,0.395531,0.392672
-"simulation, 400,000 lives",,,,,5,individual,swgo,low,0.609211,,0.609152,0.610779,0.607611
-"simulation, 400,000 lives",,,,,5,household-scaled,swgo,low,0.413084,,0.4135,0.414482,0.411668
-"simulation, 400,000 lives",,,,,5,individual,swgo,high,0.622169,,0.622044,0.623694,0.620612
-"simulation, 400,000 lives",,,,,5,household-scaled,swgo,high,0.4243,,0.424605,0.425773,0.422808
+"simulation, 400,000 lives",,,,,5,individual,rdgo,low,0.612354,,0.61229,0.610754,0.613922
+"simulation, 400,000 lives",,,,,5,household-scaled,rdgo,low,0.415934,,0.416356,0.414518,0.417334
+"simulation, 400,000 lives",,,,,5,individual,rdgo,high,0.594555,,0.594484,0.592979,0.5961
+"simulation, 400,000 lives",,,,,5,household-scaled,rdgo,high,0.39411,,0.394442,0.392672,0.395531
+"simulation, 400,000 lives",,,,,5,individual,swgo,low,0.609211,,0.609152,0.607611,0.610779
+"simulation, 400,000 lives",,,,,5,household-scaled,swgo,low,0.413084,,0.4135,0.411668,0.414482
+"simulation, 400,000 lives",,,,,5,individual,swgo,high,0.622169,,0.622044,0.620612,0.623694
+"simulation, 400,000 lives",,,,,5,household-scaled,swgo,high,0.4243,,0.424605,0.422808,0.425773
