@@ -170,6 +170,35 @@ def scale_factor(gamma, s2p, s2t, ex, target_cost, v0, kmax=40.0):
     return (lo + hi) / 2, None
 
 
+def career_means(kind, nm, mp, mt):
+    """Mean drops for career exposure, in % of income: the transitory mean drop once the hazard has run six years
+    (average over ages 31-64; it is flat from then on), the permanent mean drop per year of exposure (average over
+    ages 26-64) and the cumulative permanent drop by 64."""
+    nW = J.AR - J.A0
+    A.put(f"cgmeq.{kind}.{nm}.mt_ss", -mt[5:nW - 1].mean() * 100, k=3)
+    A.put(f"cgmeq.{kind}.{nm}.mp_yr", -mp[:nW - 1].mean() * 100, k=4)
+    A.put(f"cgmeq.{kind}.{nm}.mp_cum64", -mp[:nW - 1].sum() * 100, k=2)
+
+
+def means_only():
+    """Add the career mean drops to an existing ai_est_cgmeq.csv without re-solving the model."""
+    fn = os.path.join(tr.OUT, "ai_est_cgmeq.csv")
+    old = pd.read_csv(fn)
+    old = old[~old["key"].str.contains(r"\.(?:mt_ss|mp_yr|mp_cum64)$")]
+    A.EST.extend(old.to_dict("records"))
+    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("hh", "dose")]).set_index("key")["coef"]
+    p = E["sw.loss30.band.rise30"] / 100
+    hpath = (-E["hh.band.path.2"], -E["hh.band.path.4"], -E["hh.band.path.6"])
+    opath = (-E["hh.ord.path.2"], -E["hh.ord.path.4"], -E["hh.ord.path.6"])
+    PATHS = {"rec": hpath + (0.0,), "last": hpath + (hpath[2],), "ord": opath + (opath[2],)}
+    nW = J.AR - J.A0
+    for kind, sh in (("avg", J.AVG_SHARE), ("high", J.HIGH_SHARE)):
+        for nm, d in PATHS.items():
+            dvp, dvt, mp, mt, dt, dp = every_map(np.full(nW, p / 2 * sh), d)
+            career_means(kind, nm, mp, mt)
+    A.flush("cgmeq")
+
+
 def main():
     hh = json.load(open(os.path.join(J.ROOT, "dataset", "income_process_model.json")))["baseline_1969_2022"]["all"]
     s2p, s2t = hh["s2_perm"], hh["s2_trans"]
@@ -204,6 +233,7 @@ def main():
             put(f"cgmeq.{kind}.{nm}.dvt_pct", dt / s2t * 100, k=2)
             put(f"cgmeq.{kind}.{nm}.dvp_pct", dp / s2p * 100, k=2)
             put(f"cgmeq.{kind}.{nm}.mloss45", -(mp[:45 - J.A0].sum() + mt[45 - J.A0 - 1]) * 100, k=2)
+            career_means(kind, nm, mp, mt)
     put("cgmeq.s2p", s2p, k=4), put("cgmeq.s2t", s2t, k=4)
     for gamma in (5, 10):
         pol0, W0 = solve_cgm(gamma, s2p, s2t, Z, Z, Z, Z)
@@ -261,15 +291,22 @@ def write_json():
             blk[bk][lab] = {
                 "extra_transitory_variance_per_year": round(float(E[f"cgmeq.{kind}.{nm}.dvt"]), 7),
                 "extra_permanent_variance_per_year": round(float(E[f"cgmeq.{kind}.{nm}.dvp"]), 7),
+                "transitory_mean_drop_pct": round(float(E[f"cgmeq.{kind}.{nm}.mt_ss"]), 4),
+                "permanent_mean_drop_pct_per_year": round(float(E[f"cgmeq.{kind}.{nm}.mp_yr"]), 5),
+                "cumulative_permanent_drop_by_64_pct": round(float(E[f"cgmeq.{kind}.{nm}.mp_cum64"]), 3),
                 "welfare_scale_factor": {f"risk_aversion_{g}": round(float(E[f"cgmeq.g{g}.{kind}.{nm}.scale"]), 2)
                                          for g in (5, 10)},
                 "note": (f"annual hazard = half the per-rise probability x {sh} (top-level key) in each year from 25 to "
-                         "63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)")}
+                         "63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year "
+                         "(flat from about age 31; it builds up over the first six years from 25) and a permanent drop "
+                         "that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map")}
     spec["cgm_equivalent"] = blk
     json.dump(spec, open(fn, "w"), indent=1)
 
 
 if __name__ == "__main__":
-    if "--json" not in sys.argv:
+    if "--means" in sys.argv:
+        means_only()
+    elif "--json" not in sys.argv:
         main()
     write_json()

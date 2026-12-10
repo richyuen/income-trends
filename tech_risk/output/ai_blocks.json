@@ -12,10 +12,10 @@
   "note": "backfilled from file modification time (run before provenance was recorded)"
  },
  "cgmeq": {
-  "at": "2026-12-10T13:00:10Z",
-  "commit": "4e9a1ba",
+  "at": "2026-12-10T13:50:25Z",
+  "commit": "a5253cd",
   "nboot": 9999,
-  "panel": "worker_panel.csv",
+  "panel": "--means",
   "script": "ai_cgm_equiv.py",
   "worker_controls": true
  },

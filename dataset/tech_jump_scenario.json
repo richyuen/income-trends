@@ -150,58 +150,76 @@
    "regained_after_six_years": {
     "extra_transitory_variance_per_year": 0.0005369,
     "extra_permanent_variance_per_year": 1.49e-05,
+    "transitory_mean_drop_pct": 0.1298,
+    "permanent_mean_drop_pct_per_year": -0.0,
+    "cumulative_permanent_drop_by_64_pct": -0.0,
     "welfare_scale_factor": {
      "risk_aversion_5": 0.53,
      "risk_aversion_10": 0.62
     },
-    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year (flat from about age 31; it builds up over the first six years from 25) and a permanent drop that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map"
    },
    "psid_path_lasting": {
     "extra_transitory_variance_per_year": 0.0005171,
     "extra_permanent_variance_per_year": 1.24e-05,
+    "transitory_mean_drop_pct": 0.107,
+    "permanent_mean_drop_pct_per_year": 0.0038,
+    "cumulative_permanent_drop_by_64_pct": 0.148,
     "welfare_scale_factor": {
      "risk_aversion_5": 0.91,
      "risk_aversion_10": 1.13
     },
-    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year (flat from about age 31; it builds up over the first six years from 25) and a permanent drop that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map"
    },
    "ordinary_loss_path": {
     "extra_transitory_variance_per_year": 0.0002904,
     "extra_permanent_variance_per_year": 7.91e-05,
+    "transitory_mean_drop_pct": 0.0456,
+    "permanent_mean_drop_pct_per_year": 0.02567,
+    "cumulative_permanent_drop_by_64_pct": 1.001,
     "welfare_scale_factor": {
      "risk_aversion_5": 1.5,
      "risk_aversion_10": 2.38
     },
-    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x share_of_worker_years_with_large_rise_1990_2022 (top-level key) in each year from 25 to 63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year (flat from about age 31; it builds up over the first six years from 25) and a permanent drop that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map"
    }
   },
   "high_exposure_career": {
    "regained_after_six_years": {
     "extra_transitory_variance_per_year": 0.0018907,
     "extra_permanent_variance_per_year": 5.06e-05,
+    "transitory_mean_drop_pct": 0.4595,
+    "permanent_mean_drop_pct_per_year": -0.0,
+    "cumulative_permanent_drop_by_64_pct": -0.0,
     "welfare_scale_factor": {
      "risk_aversion_5": 0.54,
      "risk_aversion_10": 0.63
     },
-    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year (flat from about age 31; it builds up over the first six years from 25) and a permanent drop that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map"
    },
    "psid_path_lasting": {
     "extra_transitory_variance_per_year": 0.0018218,
     "extra_permanent_variance_per_year": 4.21e-05,
+    "transitory_mean_drop_pct": 0.3792,
+    "permanent_mean_drop_pct_per_year": 0.01341,
+    "cumulative_permanent_drop_by_64_pct": 0.523,
     "welfare_scale_factor": {
      "risk_aversion_5": 0.93,
      "risk_aversion_10": 1.13
     },
-    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year (flat from about age 31; it builds up over the first six years from 25) and a permanent drop that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map"
    },
    "ordinary_loss_path": {
     "extra_transitory_variance_per_year": 0.0010372,
     "extra_permanent_variance_per_year": 0.0002685,
+    "transitory_mean_drop_pct": 0.1623,
+    "permanent_mean_drop_pct_per_year": 0.09088,
+    "cumulative_permanent_drop_by_64_pct": 3.544,
     "welfare_scale_factor": {
      "risk_aversion_5": 1.49,
      "risk_aversion_10": 2.24
     },
-    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way; mean loss by age as for the jump (see ai_cgm_equiv.every_map)"
+    "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year (flat from about age 31; it builds up over the first six years from 25) and a permanent drop that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map"
    }
   },
   "welfare_scale_factor": "multiply the extra variances by this (expected income unchanged) for the CGM model to cost the same as the jump; risk aversion 5 and 10",

@@ -166,7 +166,8 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
                          td(f"{v5(f'cgmeq.once.{nm}.dvt12')} / {V[f'cgmeq_once_{nm}_mt12']}"),
                          td(f"{v5(f'cgmeq.once.{nm}.dvt34')} / {V[f'cgmeq_once_{nm}_mt34']}"),
                          td(f"{v5(f'cgmeq.once.{nm}.dvt56')} / {V[f'cgmeq_once_{nm}_mt56']}"),
-                         *[td(f"{v6(f'cgmeq.{c}.{nm}.dvt')} ({V[f'cgmeq_{c}_{nm}_dvt_pct']}%) / {v6(f'cgmeq.{c}.{nm}.dvp')} ({V[f'cgmeq_{c}_{nm}_dvp_pct']}%)")
+                         *[td(f"{v6(f'cgmeq.{c}.{nm}.dvt')} ({V[f'cgmeq_{c}_{nm}_dvt_pct']}%) / {v6(f'cgmeq.{c}.{nm}.dvp')} ({V[f'cgmeq_{c}_{nm}_dvp_pct']}%)"
+                              f"<br>mean drop {f(abs(e(f'cgmeq.{c}.{nm}.mt_ss')), 3)} / {f(abs(e(f'cgmeq.{c}.{nm}.mp_yr')), 4)}")
                            for c in ("avg", "high")]])
         gaps = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) for g in (5, 10) for nm in ("rec", "last", "ord")]
         rel = [(e(f"cgmeq.g{g}.once.{nm}.jump_cost") - e(f"cgmeq.g{g}.once.{nm}.cgm_cost")) / e(f"cgmeq.g{g}.once.{nm}.jump_cost") * 100
@@ -177,7 +178,7 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
         V["d_cgmeq_once_k_lo"], V["d_cgmeq_once_k_hi"] = f(min(ks), 1), f(max(ks), 1)
         B["tab_cgmeq"] = table(["Persistence path", "One rise at 40: permanent shock at the rise, extra variance / mean drop %",
                                 "Transitory, ages 41-42: extra variance a year / mean drop %", "Ages 43-44", "Ages 45-46",
-                                "Average exposure: extra transitory / permanent variance a year (% of baseline)",
+                                "Average exposure: extra transitory / permanent variance a year (% of baseline); mean drop, transitory % / permanent % a year",
                                 "High-exposure career: the same"], rows)
         rows = []
         for kind, kl in (("once", "One large rise at 40"), ("avg", "Average exposure"), ("high", "High-exposure career")):
