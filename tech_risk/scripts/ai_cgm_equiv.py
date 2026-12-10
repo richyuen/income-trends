@@ -105,6 +105,7 @@ def once_map(p, d, age=40):
     dvp[i0], mp[i0] = p * (1 - p) * Lp ** 2, np.log(Ep)
     for k in range(1, 7):
         Lh = [d[0], d[0], d[1], d[1], d[2], d[2]][k - 1] / 100
+        assert Lh >= Lp, "loss below its lasting part: not representable by independent permanent/transitory shocks"
         Et = 1 - p * (1 - np.exp(-Lh))                       # level mean of the whole loss at that age
         # transitory variance = the jump's whole variance at that horizon minus the permanent one, so the independent
         # CGM shocks match the marginal variance of log income (the jump's lasting and fading parts hit the same
@@ -297,11 +298,12 @@ def age_means(kind, nm):
 
 
 def write_json():
-    """Add the cgm_equivalent block to dataset/tech_jump_scenario.json from output/ai_est_cgmeq.csv (ai_jump.py keeps
-    it when it rewrites the file)."""
+    """The single writer of dataset/tech_jump_scenario.json: the jump parameters from output/ai_jump_spec.json
+    (ai_jump.py) plus the cgm_equivalent block from output/ai_est_cgmeq.csv, with the CGM run's own provenance."""
     E = pd.read_csv(os.path.join(tr.OUT, "ai_est_cgmeq.csv")).set_index("key")["coef"]
     fn = os.path.join(J.ROOT, "dataset", "tech_jump_scenario.json")
-    spec = json.load(open(fn))
+    spec = json.load(open(os.path.join(tr.OUT, "ai_jump_spec.json")))
+    prov = json.load(open(os.path.join(tr.OUT, "ai_blocks.json"))).get("cgmeq", {})
     blk = {"what": ("Normal (CGM) stand-in for the jump: extra shock variances (log units) and mean drops for a worker "
                     "whose industry has a large software rise, on top of the baseline s2_perm and s2_trans. Expected "
                     "income equals the jump's. Two uses: (1) incremental future-risk scenario: baseline_1969_2022 "
@@ -346,6 +348,11 @@ def write_json():
                          "mean drop each year (flat from about age 31; it builds up over the first six years from 25) "
                          "and a permanent drift that accumulates; age_specific_means gives the exact path used in the "
                          "welfare calibration")}
+    blk["source_commit"] = prov.get("commit", "")
+    blk["estimated_at"] = prov.get("at", "")
+    blk["reading_the_means"] = ("Summary values are positive log points: permanent log drift per year = "
+                                "-permanent_drift_log_points_per_year / 100. age_specific_means arrays are already "
+                                "signed natural logs: use permanent_log_drift[i] as is, do not divide by 100 again.")
     spec["cgm_equivalent"] = blk
     json.dump(spec, open(fn, "w"), indent=1)
 
@@ -355,4 +362,5 @@ if __name__ == "__main__":
         means_only()
     elif "--json" not in sys.argv:
         main()
-    write_json()
+    if "--nojson" not in sys.argv:
+        write_json()

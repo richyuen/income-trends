@@ -110,6 +110,35 @@ def test_scenario_json_fields():
     for k in sch["required"]:
         assert k in J, k
     assert 0 <= J["extra_jump_probability_per_large_rise"] <= 0.2
+    try:
+        import jsonschema
+    except ImportError:
+        jsonschema = None
+    if jsonschema is not None:
+        jsonschema.validate(J, sch)
+    C = J["cgm_equivalent"]                           # checked without jsonschema too
+    for grp in ("average_exposure", "high_exposure_career"):
+        for path, v in C[grp].items():
+            m = v["age_specific_means"]
+            assert len(m["permanent_log_drift"]) == len(m["transitory_log_mean"]) == 39, (grp, path)
+            assert "transitory_mean_drop_pct" not in v and "welfare_scale_factor" in v, (grp, path)
+
+
+def test_cgm_json_matches_estimates():
+    """The exported CGM block agrees with output/ai_est_cgmeq.csv and its age-specific means sum to the summaries."""
+    import pandas as pd
+    J = json.load(open(os.path.join(ROOT, "dataset", "tech_jump_scenario.json")))["cgm_equivalent"]
+    E = pd.read_csv(os.path.join(ROOT, "tech_risk", "output", "ai_est_cgmeq.csv")).set_index("key")["coef"]
+    lab = {"rec": "regained_after_six_years", "last": "psid_path_lasting", "ord": "ordinary_loss_path"}
+    for kind, grp in (("avg", "average_exposure"), ("high", "high_exposure_career")):
+        for nm, path in lab.items():
+            v = J[grp][path]
+            assert abs(v["extra_transitory_variance_per_year"] - E[f"cgmeq.{kind}.{nm}.dvt"]) < 1e-6
+            assert abs(v["welfare_scale_factor"]["risk_aversion_5"] - E[f"cgmeq.g5.{kind}.{nm}.scale"]) < 0.006
+            cum = -sum(v["age_specific_means"]["permanent_log_drift"]) * 100
+            assert abs(cum - v["cumulative_permanent_drop_by_64_log_points"]) < 2e-3, (grp, path, cum)
+    for nm, path in lab.items():
+        assert abs(J["one_rise"][path]["welfare_scale_factor"]["risk_aversion_10"] - E[f"cgmeq.g10.once.{nm}.scale"]) < 0.006
 
 
 if __name__ == "__main__":
