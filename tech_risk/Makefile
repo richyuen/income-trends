@@ -69,3 +69,16 @@ ai_change_report.html: $(S)/build_ai_report.py $(S)/build_ai_review2.py $(S)/ai_
 
 test:
 	cd .. && python3 -m pytest -q tech_risk/tests || python3 tech_risk/tests/test_ai_report.py
+
+# ---- Tech intensity (level) report: make tech
+# Estimates in tech_risk.py / shiftshare.py / level_review.py are run by hand (slow, person-level data); the model
+# outputs and the page are rebuilt whenever the solver, the variances or the household baseline change.
+LEVEL = $(wildcard $(O)/level_*.csv)
+.PHONY: tech
+tech: tech_risk_report.html
+
+$(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv &: $(S)/welfare.py $(S)/ai_jump.py $(O)/shocks_moments.csv $(O)/shocks_cs.csv $(O)/level_hh_variances.csv ../dataset/income_process_model.json ../dataset/age_profiles.csv
+	cd .. && $(PY) tech_risk/$(S)/welfare.py --grid
+
+tech_risk_report.html $(O)/model_ready.csv ../dataset/tech_level_calibration.json &: $(S)/build_report.py $(S)/report_template.html $(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv $(LEVEL) $(O)/shiftshare.csv
+	cd .. && $(PY) tech_risk/$(S)/build_report.py

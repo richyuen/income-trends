@@ -2,6 +2,24 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Software-first text throughout the tech intensity report (2026-12-10)
+
+- Every general section now quotes software/sales first with R&D/sales beside it (losses, gains, percentiles, volatility, growth, dispersion, shocks, regressions, confounders, hours, worker controls, worker history, heterogeneity, odd years, women, cycle, shift-share, model). R&D-specific sections (R&D levels behind the thirds, R&D share of capital, within-industry R&D) unchanged; the software section is now a short "Software and R&D compared".
+- Robustness table (`trob`) has software and R&D columns; regression table rows start with software, and J for software holds R&D/sales fixed. Build tables (`ML`) list software first.
+- `shiftshare.py` adds fixed software/sales thirds (`level = thirds_sw`; `measure` column in the thirds, composition and fixed-thirds files); the composition chart and Table 34 follow the measure. Employment moved toward software-intensive industries, so the software between part is about zero or negative (-0.16, SE 0.28).
+- `macro_checks.py` writes manufacturing/union/premium means by software third and the software rank's correlations (`conf_by_third.csv`, `conf_correlations.csv`).
+- New text findings: software deciles fall steadily with a rise in the top decile; the high software third is the most dispersed private third after 2000; software gradient is as large for college men; clear stayer-vs-switcher difference for software; women show a software gradient like men's.
+
+## ChatGPT review of the tech intensity report (2026-12-10)
+
+- Retitled *Technology Intensity and Earnings Risk: Evidence from the PSID, 1967-2022*; opens with the research question. Software/sales is now the sole lead measure (Richard's choice after the worker-control results); R&D/sales is secondary; charts open on software/sales.
+- `welfare.py` now uses `ai_jump.egm_state` (transformed-value endogenous grid) with the stock share fixed at zero. The old raw-value interpolation overstated individual costs at risk aversion 5 (low R&D third 88.0% -> 61.2%); household-scale costs changed by about 0.1-0.7 pp. `--grid` writes `output/welfare_grid.csv` (grids, minimum/maximum, quadrature nodes, plus a 400,000-life simulation check; all within 0.15 pp).
+- New `scripts/level_review.py`: nested worker controls (occupation, state, industry union coverage, employees only; A-A5, B4, J4) for software/sales and R&D/sales; household-income variances by third estimated directly; shock checks (common grouping, employees, industry-cluster Carroll-Samwick intervals); tail shares at 30/50/70/100 log points; 1997+ sample; refined inference (Webb weights, sector clusters, test-inversion intervals); self-employment shares.
+- `shiftshare.py` adds the symmetric decomposition (`within_sym`, `between_sym`).
+- `model_ready.csv` adds variance ratios by estimator (`perm_ratio_2yr`, `trans_ratio_2yr`, `perm_ratio_cs`, `trans_ratio_cs`), `hh_perm_cs`, `hh_trans_cs`, household-direct variances and ratios with SEs, and `cost_g5`; new `dataset/tech_level_calibration.json`.
+- Wording: permanent variance depends on the estimator; A and B are two descriptive comparisons, not bounds; within-person results not an industry-mover design; heterogeneity read from interaction tests; women's employment transitions "may contribute"; clustered-SE wording; cyclicality and shift-share headings; employment composition, not men moving; welfare illustrative; Section 15 timing (t-2 is two years before the window starts).
+- Makefile target `tech` for this report.
+
 ## Distribution of income changes: jump vs CGM stand-in (2026-12-10)
 
 - New `scripts/ai_dist.py` (about 30 s; `output/ai_est_dist.csv`, Makefile target, build dependency on cgmeq and jump): exact model distributions of household-income changes 2, 4 and 6 years after one large rise under the jump and its unscaled CGM stand-in (PSID and ordinary-loss paths), against the normal CGM baseline (the script also records the PSID's own changes, not shown in the report).

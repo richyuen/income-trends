@@ -4,10 +4,12 @@ industries (between), and how much from risk changing inside industries (within)
 Risk R in a period = sum over industries of s_i (share of the period's two-year windows whose origin industry is i)
 times r_i (the outcome's mean in i). Between base period 0 and period 1:
     dR = sum s0 dr  (within)  +  sum ds r0  (between)  +  sum ds dr  (interaction).
+Also the symmetric split with average shares and risks, dR = sum sbar dr + sum rbar ds (within_sym, between_sym),
+which shares the interaction between the two (added 2026-12-10 after the ChatGPT review).
 Two levels:
   industry  every origin industry (BEA industry; government and private households by PSID code); industries seen in
             only one of the two periods are pooled into one "other" cell, so they count as between.
-  thirds    fixed R&D/sales groups: each BEA industry is placed once, by its average within-year R&D/sales rank over
+  thirds    fixed R&D/sales groups (thirds_sw: the same with software/sales, added 2026-12-10): each BEA industry is placed once, by its average within-year R&D/sales rank over
             1967-2022 (men-weighted), into a fixed low/middle/high third; government and households are a fourth group.
             Unlike the report's yearly thirds, these can grow or shrink, so "between" here is the effect of men moving
             out of (or into) R&D-heavy industries.
@@ -34,11 +36,16 @@ N = tr.N_BOOT
 rng = np.random.default_rng(20261204)
 
 
-def fixed_thirds(D):
-    """BEA industry -> fixed R&D/sales third, from its men-weighted average within-year rank over all years."""
-    P = D[D["bea_code_m2"].notna() & D["rank_rdgo_m2"].notna()]
-    a = P.groupby("bea_code_m2").agg(rank=("rank_rdgo_m2", "mean"), n=("rank_rdgo_m2", "size"),
-                                     level=("rd_go_m2", "mean")).sort_values("rank")
+LEVEL = {"rdgo": "rd_go_m2", "swgo": "sw_go_m2"}
+THIRDS = {"thirds": "rdgo", "thirds_sw": "swgo"}   # level label -> measure (thirds_sw added 2026-12-10)
+
+
+def fixed_thirds(D, m="rdgo"):
+    """BEA industry -> fixed third of measure m, from its men-weighted average within-year rank over all years."""
+    rk = f"rank_{m}_m2"
+    P = D[D["bea_code_m2"].notna() & D[rk].notna()]
+    a = P.groupby("bea_code_m2").agg(rank=(rk, "mean"), n=(rk, "size"),
+                                     level=(LEVEL[m], "mean")).sort_values("rank")
     c = (a["n"].cumsum() - a["n"] / 2) / a["n"].sum()
     a["third"] = pd.cut(c, [-0.01, 1 / 3, 2 / 3, 1.01], labels=tr.BINS).astype(str)
     return a
@@ -59,7 +66,9 @@ def components(y, cell, per, w):
     R0, R1 = (s[0] * r[0]).sum(), (s[1] * r[1]).sum()
     ds, dr = s[1] - s[0], r[1] - r[0]
     out.update(R0=R0, R1=R1, dR=R1 - R0, within=(s[0] * dr).sum(), between=(ds * r[0]).sum(),
-               interaction=(ds * dr).sum())
+               interaction=(ds * dr).sum(),
+               # symmetric split (average shares and risks of the two periods; no interaction term)
+               within_sym=((s[0] + s[1]) / 2 * dr).sum(), between_sym=(ds * (r[0] + r[1]) / 2).sum())
     return out, s, r
 
 
@@ -80,9 +89,9 @@ def run(D, y, cell, label, outcome):
         se = pd.DataFrame(dr).std(ddof=1)
         rows.append(dict(level=label, outcome=outcome, period=pk, n_cells=len(s), **est,
                          **{f"{k}_se": se[k] for k in est}))
-        if label == "thirds":
+        if label in THIRDS:
             for c in s.index:
-                shares.append(dict(outcome=outcome, period=pk, group=c, share0=s.loc[c, 0], share1=s.loc[c, 1],
+                shares.append(dict(measure=THIRDS[label], outcome=outcome, period=pk, group=c, share0=s.loc[c, 0], share1=s.loc[c, 1],
                                    r0=r.loc[c, 0], r1=r.loc[c, 1]))
     return rows, shares
 
@@ -103,27 +112,32 @@ def counterfactual(D, y, cell, outcome):
 
 def main():
     _, Gx, H = ex.prepare()
-    th = fixed_thirds(H)
+    TH = {lab: fixed_thirds(H, m) for lab, m in THIRDS.items()}
     rows, shares, cf = [], [], []
     for oc, sc in OUTCOMES.items():
         D = (Gx if oc == "drop_half" else H).reset_index(drop=True)
         y = D[oc].to_numpy(float) * sc
         ind = tr.ind_key(D)
-        grp = D["bea_code_m2"].map(th["third"]).fillna("gov").to_numpy()
-        for label, cell in [("industry", ind), ("thirds", grp)]:
+        cells = [("industry", ind)] + [(lab, D["bea_code_m2"].map(th["third"]).fillna("gov").to_numpy())
+                                       for lab, th in TH.items()]
+        for label, cell in cells:
             r, s = run(D, y, cell, label, oc)
             rows += r
             shares += s
         cf += counterfactual(D, y, ind, oc)
         print(f"  {oc}", flush=True)
     # share of windows in each fixed third by year (employment composition)
-    H["third"] = H["bea_code_m2"].map(th["third"]).fillna("gov")
-    comp = H.groupby("t")["third"].value_counts(normalize=True).unstack().reset_index()
+    comp = []
+    for lab, th in TH.items():
+        c = H["bea_code_m2"].map(th["third"]).fillna("gov").groupby(H["t"]).value_counts(normalize=True).unstack()
+        comp.append(c.reset_index().assign(measure=THIRDS[lab]))
+    comp = pd.concat(comp, ignore_index=True)
     pd.DataFrame(rows).to_csv(os.path.join(tr.OUT, "shiftshare.csv"), index=False, float_format="%.6g")
     pd.DataFrame(shares).to_csv(os.path.join(tr.OUT, "shiftshare_thirds.csv"), index=False, float_format="%.6g")
     pd.DataFrame(cf).to_csv(os.path.join(tr.OUT, "shiftshare_counterfactual.csv"), index=False, float_format="%.6g")
     comp.to_csv(os.path.join(tr.OUT, "shiftshare_composition.csv"), index=False, float_format="%.6g")
-    th.reset_index().to_csv(os.path.join(tr.OUT, "shiftshare_fixed_thirds.csv"), index=False, float_format="%.6g")
+    pd.concat([th.reset_index().assign(measure=THIRDS[lab]) for lab, th in TH.items()]).to_csv(
+        os.path.join(tr.OUT, "shiftshare_fixed_thirds.csv"), index=False, float_format="%.6g")
 
 
 if __name__ == "__main__":
