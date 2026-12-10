@@ -3,12 +3,20 @@
   "finished": "2026-12-09",
   "panel_built": "2026-12-08"
  },
+ "ai_common.py": {
+  "finished": "2026-12-09",
+  "panel_built": "2026-12-08"
+ },
  "ai_cps.py": {
   "finished": "2026-12-09",
   "panel_built": "2026-12-08"
  },
  "ai_jump.py": {
-  "finished": "2026-12-09",
+  "at": "2026-12-10T13:15:09Z",
+  "commit": "4e9a1ba+dirty",
+  "finished": "2026-12-10",
+  "nboot": "9999",
+  "only": "all",
   "panel_built": "2026-12-08"
  },
  "ai_reconcile.py": {
@@ -16,6 +24,14 @@
   "panel_built": "2026-12-08"
  },
  "ai_review.py": {
+  "at": "2026-12-09T23:57:49Z",
+  "commit": "f10cc0e+dirty",
+  "finished": "2026-12-09",
+  "nboot": "9999",
+  "only": "dollars",
+  "panel_built": "2026-12-08"
+ },
+ "ai_review2.py": {
   "finished": "2026-12-09",
   "panel_built": "2026-12-08"
  },

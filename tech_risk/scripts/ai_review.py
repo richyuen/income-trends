@@ -36,7 +36,7 @@ SPLIT, BIG = A.SPLIT, A.BIG
 def band_cols(dx, post):
     """The band version: dummies for each band except the flat reference (from 1990) plus the pre-1990 slope. The
     large-rise dummy (0.3+) comes first."""
-    cols = [((dx > lo) & (dx <= hi)).astype(float) * post for lo, hi, nm in A.BANDS if nm != "ref"]
+    cols = [A.inband(dx, lo, hi).astype(float) * post for lo, hi, nm in A.BANDS if nm != "ref"]
     order = [4, 0, 1, 2, 3]                                   # rise30 first
     return [cols[i] for i in order] + [dx * (1 - post)]
 
@@ -56,6 +56,9 @@ def ratio(D, num, den, cols, key, k=1, boot=False, grid=None):
         acc = grid[ps > 0.05]
         put(key + ".lo", acc.min() if len(acc) else np.nan, k=k)
         put(key + ".hi", acc.max() if len(acc) else np.nan, k=k)
+        # an accepted set touching a grid end means the interval may be unbounded on that side
+        put(key + ".open_lo", float(len(acc) > 0 and acc.min() <= grid.min()), k=0)
+        put(key + ".open_hi", float(len(acc) > 0 and acc.max() >= grid.max()), k=0)
     return R
 
 
@@ -101,7 +104,7 @@ def cut_block(H):
     D, dx, post = base(H, "sw")
     y = A.yv(D, "loss30")
     for c in (0.2, 0.25, 0.3, 0.4, 0.5):
-        b_ = lambda lo, hi: ((dx > lo) & (dx <= hi)).astype(float) * post
+        b_ = lambda lo, hi: A.inband(dx, lo, hi).astype(float) * post
         cols = [b_(c, 99), b_(0.03, 0.1), b_(0.1, c), b_(-0.1, -0.03), b_(-99, -0.1), dx * (1 - post)]
         b, V, n = reg(D, y, cols)
         put(f"cut.flat.{int(c * 100)}", b[0], np.sqrt(V[0, 0]), n=int(cols[0].sum()))
@@ -167,21 +170,30 @@ def pv_path(earn, depth, age, r=0.03, retire=65, persist=True):
 
 def dollars_block():
     """The extra losses in 2025 dollars: one extra loser with the median starting earnings and age of men in
-    large-rise windows, his loss path from the recov block (same men, log points below his start relative to
-    peers), discounted at 3% a year. 'Recovers' = nothing lost after six years; 'lasts' = the six-year loss stays to
-    65; 'ordinary' = the path of ordinary large losses (which mostly last). Expected cost per man in a large-rise
-    industry = the extra probability (large-rise band estimate) times the cost per extra loser."""
-    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("recov", "sizeq", "dose")]).set_index("key")["coef"]
+    large-rise windows, his loss path (same men, log points below his start relative to peers), discounted at 3% a
+    year. Paths: 'band' = the large-rise (band) estimates of the depth at 2, 4, 6 years, matching the band
+    probability used for the expected cost (main since 2026-12-09; the earlier version used the continuous-slope path
+    'pt'); 'pt' = continuous-slope path; 'mm' = moment-matched extra fall (ai_review2 mix: pi, delta_h); 'ordinary' =
+    the path of ordinary large losses. 'Recovers' = nothing lost after six years; 'lasts' = the six-year loss stays to
+    65. Expected cost per man in a large-rise industry = probability x cost per extra loser (band probability for
+    band, pt and ordinary; the fitted pi for mm). Reads the CURRENT dose/recov/sizeq/mix outputs; build_ai_report.py
+    checks exp = pv x p."""
+    E = pd.concat([pd.read_csv(os.path.join(tr.OUT, f"ai_est_{b}.csv")) for b in ("recov", "sizeq", "dose", "mix")]).set_index("key")["coef"]
     earn, age = E["sz.earn_med_big"], E["sz.age_med_big"]
     p = E["sw.loss30.band.rise30"] / 100
-    paths = {"pt": {h: -E[f"rc.rise.depth.{h}"] for h in (2, 4, 6)}, "ord": {h: -E[f"rc.ord.depth.{h}"] for h in (2, 4, 6)}}
-    for nm, d in paths.items():
+    put("usd.p", p * 100, k=2)
+    put("usd.p_mm", E["mx.own.pi"], k=2)
+    paths = {"band": ({h: -E[f"rc.band.depth.{h}"] for h in (2, 4, 6)}, p),
+             "pt": ({h: -E[f"rc.rise.depth.{h}"] for h in (2, 4, 6)}, p),
+             "mm": ({h: E[f"mx.own.delta.{h}"] for h in (2, 4, 6)}, E["mx.own.pi"] / 100),
+             "ord": ({h: -E[f"rc.ord.depth.{h}"] for h in (2, 4, 6)}, p)}
+    for nm, (d, pr) in paths.items():
         for keep in (False, True):
             pv, l6 = pv_path(earn, d, age, persist=keep)
             tag = f"{nm}.{'lasts' if keep else 'recovers'}"
             put(f"usd.{tag}.pv", pv, k=0)
             put(f"usd.{tag}.six", l6, k=0)
-            put(f"usd.{tag}.exp", pv * p, k=0)
+            put(f"usd.{tag}.exp", pv * pr, k=0)
             put(f"usd.{tag}.pct", pv / sum(earn / 1.03 ** y for y in range(1, 65 - int(age) + 1)) * 100, k=1)
     flush("dollars")
 
@@ -618,6 +630,12 @@ def hh_block(H):
     Relative household income = log real cgm_inc minus a year-specific cubic in the head's age (fitted on male heads
     25-60 with cgm_inc above the same $2,000-of-1992 floor). The man's own earnings change in the same windows is
     reported alongside, so the difference is what the spouse and transfers absorb."""
+    H, bus = hh_frame(H)
+    _hh_estimates(H, bus)
+
+
+def hh_frame(H):
+    """H with relative household income attached: gh, gh4, gh6 (changes from t to t+2/4/6) and lossh."""
     pan = pd.read_csv(tr.PANEL, usecols=["person_id", "year", "survey_year", "fid", "role", "sex", "age"])
     pan = pan[(pan["sex"] == 1) & (pan["role"] == "head")]
     fam = pd.read_parquet(FAM, columns=["year", "income_year", "fid", "cgm_inc", "buslab_h"]).rename(columns={"year": "survey_year"})
@@ -641,6 +659,10 @@ def hh_block(H):
     H = H.assign(h_m2=at(-2), h_0=at(0), h_2=at(2), h_4=at(4), h_6=at(6))
     H["gh"], H["gh4"], H["gh6"] = H["h_2"] - H["h_0"], H["h_4"] - H["h_0"], H["h_6"] - H["h_0"]
     H["lossh"] = (H["gh"] <= -0.3).astype(float).where(H["gh"].notna())
+    return H, bus
+
+
+def _hh_estimates(H, bus):
     D, dx, post = base(H, "sw", ["gh", "h_m2"])
     pm = post == 1
     put("hh.n_post", int(pm.sum()), k=0)
@@ -850,8 +872,17 @@ def stamp(script):
     f = os.path.join(tr.OUT, "ai_run.json")
     d = json.load(open(f)) if os.path.exists(f) else {}
     man = os.path.join(os.path.dirname(tr.PANEL), "MANIFEST.json")
+    import subprocess
+    root = os.path.dirname(os.path.dirname(HERE))
+    commit = subprocess.run(["git", "-C", root, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "-C", root, "status", "--porcelain", "--", "tech_risk/scripts"], capture_output=True,
+                                text=True).stdout.strip())
     d[script] = dict(finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
-                     panel_built=json.load(open(man))["built"][:10] if os.path.exists(man) else "unknown")
+                     panel_built=json.load(open(man))["built"][:10] if os.path.exists(man) else "unknown",
+                     # provenance (review 2026-12-09): code commit, uncommitted script edits, blocks and run settings
+                     commit=commit + ("+dirty" if dirty else ""), only=os.environ.get("ONLY", "all"),
+                     nboot=os.environ.get("NBOOT", "9999"),
+                     at=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     json.dump(d, open(f, "w"), indent=1, sort_keys=True)
 
 
@@ -976,7 +1007,7 @@ def rev_block(H):
         c = BIG * k / 2                                       # same pace per year as 0.3 over two years
         flat = np.abs(x) <= 0.03 * k / 2
         bigk = (x >= c).astype(float) * post
-        oth = [((x > c * lo / BIG) & (x <= c * hi / BIG)).astype(float) * post for lo, hi in [(0.03, 0.1), (0.1, BIG)]] + \
+        oth = [A.inband(x, c * lo / BIG, c * hi / BIG).astype(float) * post for lo, hi in [(0.03, 0.1), (0.1, BIG)]] + \
               [((x < -0.03 * k / 2) & (x >= -0.1 * k / 2)).astype(float) * post, (x < -0.1 * k / 2).astype(float) * post]
         est(f"rev.winbig{k}", D, yk, [bigk] + oth + [x * (1 - post)])
         put(f"rev.winbig{k}.n", int(bigk.sum()), k=0)
