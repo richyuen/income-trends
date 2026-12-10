@@ -272,8 +272,10 @@ def write_json():
                     "for a worker whose industry has a large software rise, on top of the baseline s2_perm and "
                     "s2_trans. Expected income equals the jump's."),
            "one_rise": {}, "average_exposure": {}, "high_exposure_career": {},
-           "welfare_scale_factor": ("multiply the extra variances by this (expected income unchanged) for the CGM "
-                                    "model to cost the same as the jump; risk aversion 5 and 10"),
+           "welfare_scale_factor": ("multiply the extra variances (permanent and transitory alike) by this for the CGM "
+                                    "model to cost the same as the jump; risk aversion 5 and 10. The mean drops are "
+                                    "NEVER scaled: they keep expected income equal to the jump's (centre each extra "
+                                    "shock with the -sigma^2/2 adjustment on the scaled variance)."),
            "source": "tech_risk/scripts/ai_cgm_equiv.py, tech_risk/output/ai_est_cgmeq.csv"}
     for nm, lab in (("rec", "regained_after_six_years"), ("last", "psid_path_lasting"), ("ord", "ordinary_loss_path")):
         blk["one_rise"][lab] = {

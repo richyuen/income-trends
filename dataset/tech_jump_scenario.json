@@ -222,7 +222,7 @@
     "note": "annual hazard = half the per-rise probability x high_exposure_share_of_windows (top-level key) in each year from 25 to 63 with no jump under way. Mean drops (% of income) are those of the jump: a transitory mean drop each year (flat from about age 31; it builds up over the first six years from 25) and a permanent drop that accumulates each year of exposure; exact path by age in ai_cgm_equiv.every_map"
    }
   },
-  "welfare_scale_factor": "multiply the extra variances by this (expected income unchanged) for the CGM model to cost the same as the jump; risk aversion 5 and 10",
+  "welfare_scale_factor": "multiply the extra variances (permanent and transitory alike) by this for the CGM model to cost the same as the jump; risk aversion 5 and 10. The mean drops are NEVER scaled: they keep expected income equal to the jump's (centre each extra shock with the -sigma^2/2 adjustment on the scaled variance).",
   "source": "tech_risk/scripts/ai_cgm_equiv.py, tech_risk/output/ai_est_cgmeq.csv"
  }
 }
