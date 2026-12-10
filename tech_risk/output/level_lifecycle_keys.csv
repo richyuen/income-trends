@@ -166,3 +166,17 @@ lc.emp.swgo.high.jump.high,0.602343,3
 lc.emp.swgo.high.jump.high.rel,1.00355,2
 lc.emp_pfix.swgo.high.jump.high,0.600501,3
 lc.emp_pfix.swgo.high.jump.high.rel,1.00048,2
+lc.k.once40.k0,2.58594,2
+lc.k.once40.err_pooled,0.0387881,1
+lc.k.once40.err_lo,-0.193124,1
+lc.k.once40.err_hi,0.267085,1
+lc.k.once40.err_maxabs,0.267085,1
+lc.k.once40.dev_lo,-0.231913,1
+lc.k.once40.dev_hi,0.228297,1
+lc.k.high.k0,0.917969,2
+lc.k.high.err_pooled,-0.00658562,1
+lc.k.high.err_lo,-1.07938,1
+lc.k.high.err_hi,0.644497,1
+lc.k.high.err_maxabs,1.07938,1
+lc.k.high.dev_lo,-1.0728,1
+lc.k.high.dev_hi,0.651083,1

@@ -2,6 +2,14 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Final review of the tech intensity report (2026-12-10)
+
+- Direct test of the AI report's pooled welfare factor k on the 15 third baselines (`level_lifecycle.py --kcheck`, `output/level_lifecycle_kcheck.csv`, report Table 41): the CGM welfare approximation with the pooled k is within 0.3% of the explicit jump's cost for one rise at 40 and within 1.1% for a high-exposure career (risk aversion 5, PSID lasting path). Text and JSON now say the pooled k carries over.
+- Wording: ex-ante exposure cost vs cost of suffering a loss; why Section 31 values are smaller than Section 30's transitory-only gap; employee value becomes smaller rather than disappearing; mean-one recentring formula in the CGM guide; explicit jump, CGM statistical and CGM welfare approximations are alternatives; pooled historical-jump subtraction assumes average group exposure; thirds hold equal numbers of workers; precision sentence.
+- `dataset/tech_level_calibration.json`: `recommended` names the employee-only set, new `recommended_permanent_treatment` (hold permanent fixed in the main calibration; schema updated); `how_to_use` steps 3, 5, 6 revised.
+- Makefile: grouped rule for the life-cycle outputs (both passes), a dependency of the tech report.
+- Opening overview trimmed: the duplicate findings list and within-industry card are replaced by a short reading guide; Part 1 is the executive summary.
+
 ## One-page summary, life-cycle implications and CGM guide in the tech intensity report (2026-12-10)
 
 - New Part 1 "One-page summary" (Section 1, Table 1): question, answer, seven findings, at-a-glance table (software and R&D), model guidance. Later parts renumbered 2-7.

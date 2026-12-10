@@ -381,6 +381,28 @@ def review_parts():
         for bn, bl in (("low", "Low"), ("mid", "Middle"), ("high", "High")):
             h += lrow(bl, ("hh", "rdgo", bn))
         T["lifecyc"] = h + "</tbody>"
+        kc = os.path.join(OUT, "level_lifecycle_kcheck.csv")
+        if os.path.exists(kc):
+            KC = pd.read_csv(kc).set_index(["set", "measure", "bin", "case"])
+            h = ("<thead><tr><th>Baseline</th><th>One rise at 40: CGM with pooled k</th><th>One rise at 40: jump</th>"
+                 "<th>Error (%)</th><th>High-exposure career: CGM with pooled k</th><th>High-exposure career: jump</th>"
+                 "<th>Error (%)</th></tr></thead><tbody>")
+
+            def krow(lab, idx):
+                a_, b_ = KC.loc[idx + ("once40",)], KC.loc[idx + ("high",)]
+                return (f"<tr><td>{lab}</td><td>{a_['cgm_cost']:.3f}</td><td>{a_['jump_cost']:.3f}</td>"
+                        f"<td>{_f(a_['rel_error'] * 100, 1)}</td><td>{b_['cgm_cost']:.3f}</td><td>{b_['jump_cost']:.3f}</td>"
+                        f"<td>{_f(b_['rel_error'] * 100, 1)}</td></tr>")
+            h += krow("Pooled household process", ("pooled", "all", "pooled"))
+            for st, m, lab_ in (("hh", "swgo", "Software/sales, household ratios, all male heads"),
+                                ("hh_pfix", "swgo", "Software/sales, permanent held at the pooled value"),
+                                ("emp", "swgo", "Software/sales, employees only"),
+                                ("emp_pfix", "swgo", "Software/sales, employees only, permanent held fixed"),
+                                ("hh", "rdgo", "R&amp;D/sales, household ratios, all male heads")):
+                h += f"<tr><td colspan=\"7\" style=\"font-weight:600;padding-top:12px\">{lab_}</td></tr>"
+                for bn, bl in (("low", "Low"), ("mid", "Middle"), ("high", "High")):
+                    h += krow(bl, (st, m, bn))
+            T["kcheck"] = h + "</tbody>"
     # worked example for the CGM guide: group variances from dataset/tech_level_calibration.json
     cj = os.path.join(os.path.dirname(TR), "dataset", "tech_level_calibration.json")
     if os.path.exists(cj):
@@ -453,7 +475,10 @@ def calibration_json(mr):
                           "household_direct": ("household income (CGM definition) of male heads, two-year moments, "
                                                "by the man's origin third; ratio SEs from a 200-draw man x industry "
                                                "bootstrap")},
-           "recommended": "household_direct where available, else two_year_moments",
+           "recommended": ("household_direct where available, or household_direct_employees for employee-only "
+                           "models; two_year_moments only as a check"),
+           "recommended_permanent_treatment": ("Hold permanent variance at the pooled value in the main calibration; "
+                                               "use the estimated permanent ratios as a sensitivity."),
            "normalization": ("Each ratio is the third's variance divided by the equally weighted arithmetic mean of the "
                              "three private-sector thirds, so the three ratios average to one only with equal group "
                              "weights. A model with a different employment mix may renormalize them to preserve its own "
@@ -469,23 +494,27 @@ def calibration_json(mr):
                              "self-employed at t-2; use for models that exclude the self-employed. Their transitory "
                              "high/low intervals include one."),
            "ai_jump_combination": ("If combined with dataset/tech_jump_scenario.json, the jump is incremental future "
-                                   "transition risk; its welfare factors k were solved on the pooled baseline, so exact "
-                                   "welfare equivalence under group-specific baselines would require re-solving k "
-                                   "(variance matching with k = 1 still applies)."),
+                                   "transition risk, in one of three alternative forms (explicit jump, CGM statistical "
+                                   "approximation with k = 1, or CGM welfare approximation with k x extra variances). Its "
+                                   "welfare factors k were solved on the pooled baseline."),
            "how_to_use": [
                "1. Start from your own household income process (permanent variance s2_P0, transitory s2_T0); "
                "baseline_household_process is the project's pooled one.",
                "2. Choose the ratio set: household_direct by default; household_direct_employees if the model "
                "leaves out the self-employed; the individual-earnings estimators only as checks.",
-               "3. Decide how to treat permanent risk: scale it by perm_ratio, or (recommended sensitivity, since the "
-               "permanent ratios are close to one and imprecise) hold it at s2_P0 for every third.",
+               "3. Permanent risk: in the main calibration hold it at s2_P0 for every third (the permanent ratios are "
+               "close to one and imprecise, and they decide welfare rankings); scale it by perm_ratio as a sensitivity.",
                "4. Renormalize to your own employment mix if it is not one third each: r'_g = r_g / sum_h(w_h r_h), so "
                "the weighted mean variance equals your baseline.",
-               "5. Set s2_P,g = r'_P,g x s2_P0 and s2_T,g = r'_T,g x s2_T0. Keep the same age profile and mean-one "
-               "shocks: the ratios change risk, not expected income.",
-               "6. Optional: add the AI report's transition risk (dataset/tech_jump_scenario.json: the jump, or its "
-               "cgm_equivalent variance additions and mean adjustments) on top, as incremental future risk: "
-               "s2_g + k x extra variance; apply mean drops unscaled.",
+               "5. Set s2_P,g = r'_P,g x s2_P0 and s2_T,g = r'_T,g x s2_T0. Keep the same age profile and keep shocks "
+               "mean-one by recentring each lognormal shock on minus half its new variance (log shock ~ "
+               "N(-s2_g/2, s2_g)): the ratios change risk, not expected income.",
+               "6. Optional: add the AI report's transition risk (dataset/tech_jump_scenario.json) on top, as "
+               "incremental future risk, in ONE of three alternative forms (not cumulative): the explicit jump (jump "
+               "state, probability and loss path); the CGM statistical approximation (cgm_equivalent extra variances "
+               "with k = 1 plus its mean adjustments); or the CGM welfare approximation (k x extra variances, mean "
+               "adjustments unscaled). Subtracting the pooled average-exposure jump from a group baseline assumes the "
+               "group's historical exposure was average.",
                "7. Read the results as descriptive differences between industries, not effects of technology "
                "investment; part of the transitory gap is self-employment and possibly reporting error."],
            "measures": {}}
@@ -494,9 +523,20 @@ def calibration_json(mr):
         K = pd.read_csv(lk)
         rel = K[K["key"].str.endswith(".rel")]["value"]
         out["ai_jump_combination"] += (
-            f" Check (level_lifecycle.py, risk aversion 5): the welfare cost of the PSID jump, once at 40 or over a "
-            f"high-exposure career, is {rel.min():.2f}-{rel.max():.2f} times its cost on the pooled baseline across "
-            f"all third baselines, so using k from the pooled baseline is a close approximation.")
+            f" Check (level_lifecycle.py, risk aversion 5, PSID lasting path): the welfare cost of the explicit jump, "
+            f"once at 40 or over a high-exposure career, is {rel.min():.2f}-{rel.max():.2f} times its cost on the "
+            f"pooled baseline across the 15 third baselines.")
+        kc = os.path.join(OUT, "level_lifecycle_kcheck.csv")
+        if os.path.exists(kc):
+            KC = pd.read_csv(kc)
+            KC = KC[KC["set"] != "pooled"]
+            e1 = KC[KC["case"] == "once40"]["rel_error"].abs().max() * 100
+            e2 = KC[KC["case"] == "high"]["rel_error"].abs().max() * 100
+            out["ai_jump_combination"] += (
+                f" Direct test (level_lifecycle.py --kcheck): the CGM welfare approximation with the pooled k on each "
+                f"third baseline is within {e1:.1f}% of the explicit jump's cost on that baseline for one rise at 40 "
+                f"and within {e2:.1f}% for a high-exposure career, so the pooled k can be used on group baselines; "
+                f"for other paths or risk aversions re-solve k with ai_cgm_equiv.py.")
     HE = pd.read_csv(os.path.join(OUT, "level_hh.csv"))
     HE = HE[HE["sample"] == "employees"].set_index(["measure", "key"])
     lab = {"rdgo": "R&D/sales", "swgo": "software/sales", "rd": "R&D stock share", "ict": "ICT share"}
