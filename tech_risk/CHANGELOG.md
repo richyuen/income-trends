@@ -2,6 +2,11 @@
 
 Dated notes on each round of work. The current layout and build are in `README.md`.
 
+## Distribution of income changes: jump vs CGM stand-in (2026-12-10)
+
+- New `scripts/ai_dist.py` (about 30 s; `output/ai_est_dist.csv`, Makefile target, build dependency on cgmeq and jump): exact model distributions of household-income changes 2, 4 and 6 years after one large rise under the jump and its unscaled CGM stand-in (PSID and ordinary-loss paths), against the normal CGM baseline (the script also records the PSID's own changes, not shown in the report).
+- CGM-equivalent section: two new tables (percentiles; chance of 30/50/75/100+ log-point falls and what each version adds) and two paragraphs. The stand-in matches the jump's percentiles closely; at two years it adds slightly more moderate losses and about a quarter fewer 100+ point losses; at four and six years they agree within 0.03 pp.
+
 ## Final-draft editorial review (2026-12-10)
 
 Text only, no reruns:

@@ -210,6 +210,44 @@ def blocks(E, V, B, e, se, cc, pcell, table, td, f):
                 rows.append(r)
         B["tab_cgmeqw"] = table(["Scenario", "Jump (5)", "CGM-equivalent (5)", "Scale factor (5)", "Jump (10)",
                                  "CGM-equivalent (10)", "Scale factor (10)"], rows)
+    # ---- distribution of income changes: jump vs its CGM stand-in vs PSID data (ai_dist.py)
+    if "dist.p" in E.index:
+        pct = lambda x: f(100 * (np.exp(x / 100) - 1), 0)
+        cell = lambda k: td(f"{f(e(k), 1)} ({pct(e(k))}%)")
+        rows = []
+        for h in (2, 4, 6):
+            for q in (50, 25, 10, 5, 1):
+                lab = f"<b>{h} years</b>: " if q == 50 else f"{h} years: "
+                lab += "median" if q == 50 else f"{q}th percentile" if q != 1 else "1st percentile"
+                rows.append([td(lab), cell(f"dist.h{h}.base.q{q}"),
+                             cell(f"dist.h{h}.last.jump.q{q}"), cell(f"dist.h{h}.last.cgm.q{q}"),
+                             cell(f"dist.h{h}.ord.jump.q{q}"), cell(f"dist.h{h}.ord.cgm.q{q}")])
+        B["tab_cgmdist"] = table(["Change in household income since the year before the rise",
+                                  "CGM baseline, no rise", "PSID path: jump", "PSID path: CGM stand-in",
+                                  "Ordinary-loss path: jump", "Ordinary-loss path: CGM stand-in"], rows)
+        rows = []
+        for h in (2, 4, 6):
+            for c in (30, 50, 75, 100):
+                lab = (f"<b>{h} years</b>: " if c == 30 else f"{h} years: ") + f"{c}+ log points ({f(100 * (1 - np.exp(-c / 100)), 0)}%+ fall)"
+                rows.append([td(lab), td(f(e(f"dist.h{h}.base.loss{c}"), 1)),
+                             *[td(f(e(f"dist.h{h}.{nm}.{m}.loss{c}"), 2, True)) for nm in ("last", "ord") for m in ("jump", "cgm")]])
+        B["tab_cgmprob"] = table(["Two-, four- or six-year change", "CGM baseline, no rise, %",
+                                  "PSID path: jump adds, pp", "PSID path: CGM adds, pp",
+                                  "Ordinary-loss path: jump adds, pp", "Ordinary-loss path: CGM adds, pp"], rows)
+        for k in ["dist.h2.base.q1", "dist.h2.last.jump.q1", "dist.h2.last.cgm.q1", "dist.h2.base.q5", "dist.h2.last.jump.q5",
+                  "dist.h2.last.cgm.q5", "dist.h2.data.q1", "dist.h2.data.q25", "dist.h2.base.q25", "dist.h2.sd", "dist.h2.data.sd",
+                  "dist.h2.base.loss30", "dist.h2.data.loss30", "dist.h2.base.loss100", "dist.h2.data.loss100"]:
+            V["d_" + k.replace(".", "_")] = f(e(k), 1)
+        for k in ["dist.h2.last.jump.loss30", "dist.h2.last.cgm.loss30", "dist.h2.last.jump.loss100", "dist.h2.last.cgm.loss100"]:
+            V["d_" + k.replace(".", "_")] = f(e(k), 2)
+        V["d_dist_h2_short100"] = f(100 * (1 - e("dist.h2.last.cgm.loss100") / e("dist.h2.last.jump.loss100")), 0)
+        V["d_dist_h2_rel100"] = f(100 * e("dist.h2.last.jump.loss100") / e("dist.h2.base.loss100"), 0)
+        V["d_dist_h2_rel30"] = f(100 * e("dist.h2.last.jump.loss30") / e("dist.h2.base.loss30"), 0)
+        gap46 = max(abs(e(f"dist.h{h}.{nm}.jump.{x}") - e(f"dist.h{h}.{nm}.cgm.{x}")) for h in (4, 6) for nm in ("last", "ord")
+                    for x in [f"loss{c}" for c in (30, 50, 75, 100)])
+        V["d_dist_gap46"] = f(gap46, 2)
+        V["d_dist_n2"] = f"{int(e('dist.h2.data.n')):,}"
+        V["d_dist_skew2"] = f(e("dist.h2.last.jump.skew"), 2)
     rows = []
     for step in ("10", "05", "02"):
         rows.append([td(f"{int(step)}% steps"), td(V[f"jump_conv{step}_once40_lasting_cost"]), td(V[f"jump_conv{step}_high_cost"]),
