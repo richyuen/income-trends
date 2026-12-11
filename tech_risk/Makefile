@@ -6,6 +6,9 @@ PY = python3 -I
 S = scripts
 O = output
 PANEL = /mnt/project-files/psid/worker_panel.csv
+# household baseline and age profile read by every life-cycle model (ai_jump, ai_gauss, ai_cgm_equiv, welfare,
+# level_lifecycle)
+MODEL_INPUTS = ../dataset/income_process_model.json ../dataset/age_profiles.csv
 
 CORE = main dose lev checks persist who hours timing rif pt size alt women extra level
 REV = cut recov sizeq cycle sample swtype holdout returns occ hh bargain selfemp ctl rev work gaps
@@ -44,13 +47,13 @@ $(O)/ai_est_common.csv: $(S)/ai_common.py $(S)/ai_reconcile.py $(S)/ai_sipp.py $
 $(O)/ai_est_lehd.csv: $(S)/ai_lehd.py
 	cd .. && $(PY) tech_risk/$(S)/ai_lehd.py
 
-$(O)/ai_est_jump.csv $(O)/ai_jump_spec.json &: $(S)/ai_jump.py $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_recon_psid.csv $(O)/ai_est_cps.csv $(O)/ai_est_sipp.csv $(O)/ai_est_mix.csv
+$(O)/ai_est_jump.csv $(O)/ai_jump_spec.json &: $(S)/ai_jump.py $(MODEL_INPUTS) $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_recon_psid.csv $(O)/ai_est_cps.csv $(O)/ai_est_sipp.csv $(O)/ai_est_mix.csv
 	cd .. && $(PY) tech_risk/$(S)/ai_jump.py
 
-$(O)/ai_est_gauss.csv: $(S)/ai_gauss.py $(S)/ai_jump.py $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_recov.csv
+$(O)/ai_est_gauss.csv: $(S)/ai_gauss.py $(S)/ai_jump.py $(MODEL_INPUTS) $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_recov.csv
 	cd .. && $(PY) tech_risk/$(S)/ai_gauss.py
 
-$(O)/ai_est_cgmeq.csv: $(S)/ai_cgm_equiv.py $(S)/ai_jump.py $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv
+$(O)/ai_est_cgmeq.csv: $(S)/ai_cgm_equiv.py $(S)/ai_jump.py $(MODEL_INPUTS) $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv
 	cd .. && $(PY) tech_risk/$(S)/ai_cgm_equiv.py --nojson
 
 $(O)/ai_est_dist.csv: $(S)/ai_dist.py $(O)/ai_est_cgmeq.csv $(O)/ai_est_jump.csv $(PANEL)
@@ -77,13 +80,13 @@ LEVEL = $(wildcard $(O)/level_*.csv)
 .PHONY: tech
 tech: tech_risk_report.html
 
-$(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv &: $(S)/welfare.py $(S)/ai_jump.py $(O)/shocks_moments.csv $(O)/shocks_cs.csv $(O)/level_hh_variances.csv ../dataset/income_process_model.json ../dataset/age_profiles.csv
+$(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv &: $(S)/welfare.py $(S)/ai_jump.py $(O)/shocks_moments.csv $(O)/shocks_cs.csv $(O)/level_hh_variances.csv $(MODEL_INPUTS)
 	cd .. && $(PY) tech_risk/$(S)/welfare.py --grid
 
 # life-cycle comparisons of the thirds (and the pooled-k check) in the AI report's portfolio model; both passes run
 # together because the k check appends its keys to level_lifecycle_keys.csv
 LIFECYCLE = $(O)/level_lifecycle.csv $(O)/level_lifecycle_keys.csv $(O)/level_lifecycle_kcheck.csv
-$(LIFECYCLE) &: $(S)/level_lifecycle.py $(S)/ai_jump.py $(S)/ai_cgm_equiv.py $(O)/level_hh_variances.csv $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_cgmeq.csv ../dataset/income_process_model.json ../dataset/age_profiles.csv
+$(LIFECYCLE) &: $(S)/level_lifecycle.py $(S)/ai_jump.py $(S)/ai_cgm_equiv.py $(O)/level_hh_variances.csv $(O)/ai_est_hh.csv $(O)/ai_est_dose.csv $(O)/ai_est_cgmeq.csv $(MODEL_INPUTS)
 	cd .. && $(PY) tech_risk/$(S)/level_lifecycle.py && $(PY) tech_risk/$(S)/level_lifecycle.py --kcheck
 
 tech_risk_report.html $(O)/model_ready.csv ../dataset/tech_level_calibration.json &: $(S)/build_report.py $(S)/report_template.html $(O)/welfare.csv $(O)/welfare_household.csv $(O)/welfare_grid.csv $(LEVEL) $(LIFECYCLE) $(O)/shiftshare.csv
